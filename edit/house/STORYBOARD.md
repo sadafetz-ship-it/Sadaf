@@ -1,3 +1,26 @@
+# Storyboard v5: photos added (waiting for approval)
+
+Six AI-generated golden-hour photos (`edit/house/photos/`) placed in side zones or inside the full-screen scenes, never over the face; captions stay in the lower third.
+Every photo sits in a gold-edged glass frame (radius 28, warm glow) with a slow zoom inside (scale 1.00 → 1.08) and enters at the slower house pace.
+
+| # | Time | Words | Photo | Where | Motion |
+|---|---|---|---|---|---|
+| 1 | 0.8–2.0 s | buying a new **home** | 01 dream house | right zone (HOME builds on the left) | drop-in on "buying" (f24) with light-sweep reveal; holds ~1.2 s; shrinks and **morphs into the "10 yrs" gauge** on "10" (f58) |
+| 2 | 2.0–2.6 s | in the next 10 years? | (gauge) | right zone | unchanged |
+| 3 | 3.2–4.4 s | If you're in your **late twenties** | 03 couple moving in | left zone | whip-in from the left on "late" (f97); blur-out before the cut (f128) |
+| 4 | 4.9–5.9 s | plan your **finances** | 04 savings jar | explainer A: tilted photo card on the left | glow reveal (develops from white) on "plan" (f152); exits with the bar and card at f177 |
+| 5 | 5.9–7.1 s | over the next 10 years | (timeline) | – | unchanged |
+| 6 | 7.9–9.4 s | buy a **home** before… thirties | 02 keys in hand | left: Homeowner card grows to 560×420 with the photo across its top | card whips in as now; photo fades in on "home" (f242); gold 3D key still drops in on the right |
+| 7 | 9.7–12.2 s | STEP BY STEP · calendar → Get started | – | – | unchanged |
+| 8 | 12.8–15.3 s | biggest financial **goals** | 06 starter home | explainer B: photo fills the top of the "Buy a home" card, small house badge on its corner | glow reveal on "home" (f383); ribbon loop as now |
+| 9 | 15.7–17.2 s | but as you're likely aware | – | captions only | unchanged |
+| 10 | 17.2–18.7 s | it's gotten pretty **pricey** | 05 for-sale sign | right zone, replaces the floating "$$$" | drop-in on "it's" (f516); "$$$" drops onto the blank sign panel one glyph at a time (rising pitch); sign pulses + ember edge flash on "pricey" (f538) |
+
+Sound: soft drop (#1, #10), whoosh slide (#3), glow-reveal sound (#4, #8), soft pop (#6). The big riser → whoosh → impact hits are unchanged; no file plays more than 8 times.
+Unchanged: warm gradient background, captions, HOME and STEP BY STEP titles, timings and pace.
+
+---
+
 # House video: storyboard v3 (waiting for approval, not built)
 
 ## v3.1: F8 is now a sequence: calendar → click on 23 → "Your home plan" card opens out of it (left zone)
