@@ -8,12 +8,70 @@
  *  - TypingPill : "Bayerische Motoren Werke" — dark pill that grows as its text types on (≈1 char / frame).
  */
 import React from 'react';
-import {Easing, interpolate, interpolateColors, random, useCurrentFrame} from 'remotion';
+import {Easing, Img, interpolate, interpolateColors, random, staticFile, useCurrentFrame} from 'remotion';
 import {C, FONT} from './theme';
 import {f, tw} from './timing';
 
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+// ───────────────────────── photos (Unsplash via Picsum, see public/img/CREDITS.md) ─────────────────────────
+/** A photo graded into the Nexus look: desaturated, darker, with a cyan→blue colour wash and a dark bottom fade. */
+export const GradedPhoto: React.FC<{src: string; pos?: string; style?: React.CSSProperties}> = ({src, pos = '50% 50%', style}) => (
+  <div style={{position: 'absolute', inset: 0, overflow: 'hidden', ...style}}>
+    <Img src={staticFile(`img/${src}`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos,
+      filter: 'saturate(.55) brightness(.78) contrast(1.08)'}} />
+    <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(160deg,#3FE0FF,#2F7BFF 55%,#5B3CFF)', mixBlendMode: 'color', opacity: 0.38}} />
+    <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(6,6,7,0) 45%,rgba(6,6,7,.75) 100%)'}} />
+  </div>
+);
+
+/** Photo card for the explainer scenes: rounded glass frame, label pill on the photo, whip-in + ghost-to-sharp. */
+export const PhotoCard: React.FC<{src: string; label: string; x: number; y: number; w: number; h: number; at: number; from: 1 | -1; pos?: string}> = ({
+  src, label, x, y, w, h, at, from, pos,
+}) => {
+  const frame = useCurrentFrame();
+  const S = f(at) - 1;
+  if (frame < S) return null;
+  const t = easeOut(interpolate(frame, [S, S + 9], [0, 1], cl));
+  const sharp = easeOut(interpolate(frame, [S, S + 10], [0, 1], cl));
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 40, overflow: 'hidden', zIndex: 6,
+      border: '2px solid rgba(181,243,255,.55)', boxShadow: '0 30px 60px -20px rgba(63,224,255,.45), inset 0 -3px 0 rgba(181,243,255,.8)',
+      opacity: interpolate(frame, [S, S + 2], [0, 1], cl) * (0.4 + 0.6 * sharp),
+      transform: `translateX(${from * 700 * (1 - t)}px) skewX(${-from * 14 * (1 - t)}deg) scale(${0.88 + 0.12 * sharp})`,
+      filter: `blur(${14 * (1 - sharp)}px)`}}>
+      <GradedPhoto src={src} pos={pos} />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 22, textAlign: 'center'}}>
+        <span style={{display: 'inline-block', padding: '10px 26px', borderRadius: 999, background: 'rgba(7,12,26,.85)', border: '1.5px solid rgba(181,243,255,.45)',
+          color: '#fff', font: `600 38px ${FONT.display}`, letterSpacing: -1}}>{label}</span>
+      </div>
+    </div>
+  );
+};
+
+/** Platform logos popping in and slowly orbiting a point (creator economy). */
+export const LogoOrbit: React.FC<{cx: number; cy: number; rx: number; ry: number; at: number; logos: string[]}> = ({cx, cy, rx, ry, at, logos}) => {
+  const frame = useCurrentFrame();
+  const S = f(at);
+  if (frame < S) return null;
+  return (
+    <>
+      {logos.map((l, i) => {
+        const a = S + 4 + i * 2;
+        const s = interpolate(frame, [a, a + 4, a + 7], [0, 1.15, 1], cl);
+        const ang = -Math.PI / 2 + i * (2 * Math.PI / logos.length) + (frame - S) * 0.035;
+        return (
+          <div key={l} style={{position: 'absolute', left: cx + Math.cos(ang) * rx - 38, top: cy + Math.sin(ang) * ry - 38, width: 76, height: 76, borderRadius: 22,
+            zIndex: 7, background: 'rgba(11,18,38,.92)', border: '1.5px solid rgba(181,243,255,.5)', boxShadow: '0 0 22px rgba(63,224,255,.45)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${s})`}}>
+            <Img src={staticFile(`img/logo_${l}.svg`)} style={{width: 40, height: 40}} />
+          </div>
+        );
+      })}
+    </>
+  );
+};
 
 // ───────────────────────── glowing card ─────────────────────────
 export const ICONS: Record<string, React.ReactNode> = {
@@ -65,8 +123,8 @@ const LightRing: React.FC<{w: number; h: number; color: string; at: number; seed
 
 export const GlowCard: React.FC<{
   title: string; sub: string; icon: keyof typeof ICONS; color: string; inAt: number; outAt: number; seed?: number;
-  x?: number; y?: number; w?: number;
-}> = ({title, sub, icon, color, inAt, outAt, seed = 0, x = 390, y = 925, w = 300}) => {
+  x?: number; y?: number; w?: number; photo?: string; photoPos?: string;
+}> = ({title, sub, icon, color, inAt, outAt, seed = 0, photo, photoPos, x = 390, y = 925, w = 300}) => {
   const frame = useCurrentFrame();
   const S = f(inAt), E = f(outAt);
   if (frame < S - 1 || frame > E + 6) return null;
@@ -86,7 +144,9 @@ export const GlowCard: React.FC<{
         {/* light top panel with the icon */}
         <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: top, background: 'linear-gradient(180deg,#E9FCFF,#BDEFFF)',
           display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          <div style={{transform: `scale(${interpolate(frame, [S + 2, S + 10], [0.7, 1], {...cl, easing: Easing.out(Easing.back(2))})})`}}>{ICONS[icon]}</div>
+          {photo
+            ? <div style={{position: 'absolute', inset: 0, transform: `scale(${interpolate(frame, [S + 2, S + 14], [1.12, 1], cl)})`}}><GradedPhoto src={photo} pos={photoPos} /></div>
+            : <div style={{transform: `scale(${interpolate(frame, [S + 2, S + 10], [0.7, 1], {...cl, easing: Easing.out(Easing.back(2))})})`}}>{ICONS[icon]}</div>}
         </div>
         {/* dark lower half */}
         <div style={{position: 'absolute', left: 0, right: 0, top, bottom: 0, background: `linear-gradient(180deg,#121B3A,#070C1A)`, textAlign: 'center', color: '#fff'}}>

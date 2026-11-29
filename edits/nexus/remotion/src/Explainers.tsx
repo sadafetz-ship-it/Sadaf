@@ -4,7 +4,7 @@ import {C, FONT} from './theme';
 import {f, tw} from './timing';
 import {BottomGlow, CardGrid, DrawPath, ExplainerBG} from './ui';
 import {Comet, GLOW, GLOW_FILL, glowReveal, ScriptPixels, whipIn} from './CardFx';
-import {Gauge, GlowWave, TypingPill} from './RefFx';
+import {Gauge, GlowWave, GradedPhoto, LogoOrbit, PhotoCard, TypingPill} from './RefFx';
 
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const gold: React.CSSProperties = {background: GLOW_FILL, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'};
@@ -47,13 +47,10 @@ export const LinkScene: React.FC = () => {
       </svg>
       <Comet d={L} at={f(5.18)} dur={16} />
       <Comet d={R} at={f(6.0)} dur={12} />
-      {/* pills whip in on their words */}
-      <div style={{...node, left: 60, top: 420, width: 400, height: 130, ...whipIn(frame, f(4.8) - 1, {from: -1, rot: 2})}}>
-        <span style={{position: 'relative', font: `600 44px ${FONT.display}`, letterSpacing: -2}}>Online business</span>
-      </div>
-      <div style={{...node, left: 620, top: 420, width: 400, height: 130, ...whipIn(frame, f(5.94) - 1, {from: 1, rot: -2})}}>
-        <span style={{position: 'relative', font: `600 44px ${FONT.display}`, letterSpacing: -2}}>Creator economy</span>
-      </div>
+      {/* photo cards whip in on their words (P1, P2); lines then run from their bottoms into NEXUS */}
+      <PhotoCard src="p1_online_business.jpg" label="Online business" x={50} y={250} w={420} h={310} at={4.8} from={-1} pos="40% 50%" />
+      <PhotoCard src="p2_creator.jpg" label="Creator economy" x={610} y={250} w={420} h={310} at={5.94} from={1} pos="50% 30%" />
+      <LogoOrbit cx={820} cy={405} rx={240} ry={200} at={5.94} logos={['youtube', 'instagram', 'tiktok']} />
       <div style={{...node, left: 340, top: 860, width: 400, height: 150, borderColor: C.violet,
         opacity: interpolate(frame, [n, n + 2], [0, 1], cl) * (0.4 + 0.6 * sharp), filter: `blur(${14 * (1 - sharp)}px)`,
         transform: `scale(${0.88 + 0.12 * sharp})`,
@@ -85,6 +82,9 @@ export const LadderScene: React.FC = () => {
   const landed = frame >= land;
   return (
     <SceneWrap start={24.1} end={28.8} seed={23}>
+      {/* P6: the climb to $10M happens over the city, very faint under the style-B spotlight */}
+      <GradedPhoto src="p6_skyline.jpg" pos="60% 60%" style={{opacity: 0.22 * tw(frame, f(24.1), 12, 0, 1), filter: 'blur(2px)',
+        WebkitMaskImage: 'linear-gradient(180deg,transparent 0%,#000 30%,#000 75%,transparent 100%)'}} />
       {bars.map((b, i) => {
         const x = 110 + i * 300;
         const hero = i === 2;

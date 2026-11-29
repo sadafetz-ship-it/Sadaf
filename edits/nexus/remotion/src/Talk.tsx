@@ -167,9 +167,9 @@ export const Talk: React.FC = () => {
       </AbsoluteFill>
       <ThreeTiles />
       {/* glowing program cards (reference grid: "advantage / Faster / Stronger / Unstoppable") */}
-      <GlowCard title="Launchpad" sub="$0 → $10K / month" icon="rocket" color={C.violet} inAt={12.6} outAt={15.55} seed={0} />
-      <GlowCard title="Media Pro" sub="$10K → $50K / month" icon="chart" color="#2F7BFF" inAt={16.6} outAt={19.35} seed={1} />
-      <GlowCard title="Mastery" sub="$50K → $10M / month" icon="crown" color="#7A5CFF" inAt={22.6} outAt={24.1} seed={2} />
+      <GlowCard title="Launchpad" sub="$0 → $10K / month" icon="rocket" color={C.violet} inAt={12.6} outAt={15.55} seed={0} photo="p3_launchpad.jpg" photoPos="70% 50%" />
+      <GlowCard title="Media Pro" sub="$10K → $50K / month" icon="chart" color="#2F7BFF" inAt={16.6} outAt={19.35} seed={1} photo="p4_pro.jpg" photoPos="50% 50%" />
+      <GlowCard title="Mastery" sub="$50K → $10M / month" icon="crown" color="#7A5CFF" inAt={22.6} outAt={24.1} seed={2} photo="p5_mastery.jpg" photoPos="55% 60%" />
       {/* number tiles stacked beside the head: newest in front */}
       <StackTiles times={[f(11.04), f(16.0), f(21.48)]} show={[[f(JUMP_CUT), f(24.1)]]} />
       {/* sparkles on name moments */}
