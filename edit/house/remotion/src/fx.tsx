@@ -1,6 +1,6 @@
 // Animation recipes (house CardFx, recoloured Golden Hour) + new ones from the reference grid.
 import React from 'react';
-import {Easing, interpolate, random, useCurrentFrame} from 'remotion';
+import {Easing, Img, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
 import {C} from './theme';
 
 export const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -176,3 +176,27 @@ export const GoldKey: React.FC<{w: number; style?: React.CSSProperties}> = ({w, 
     </g>
   </svg>
 );
+
+/** Gold-edged glass photo frame with a slow Ken Burns zoom inside (house photos, Nov 2026). */
+export const PhotoFrame: React.FC<{src: string; w: number; h: number; at: number; zoomFrom?: number; zoomTo?: number; dur?: number; pos?: string; radius?: number; children?: React.ReactNode}> = ({
+  src, w, h, at, zoomFrom = 1.0, zoomTo = 1.08, dur = 90, pos = '50% 50%', radius = 28, children,
+}) => {
+  const f = useCurrentFrame();
+  const z = zoomFrom + (zoomTo - zoomFrom) * interpolate(f, [at, at + dur], [0, 1], cl);
+  return (
+    <div style={{position: 'relative', width: w, height: h, borderRadius: radius, overflow: 'hidden', border: '2px solid rgba(255,214,120,.75)',
+      boxShadow: '0 24px 60px rgba(0,0,0,.55),0 0 28px rgba(255,170,40,.32),inset 0 -2px 0 rgba(255,220,140,.8)', background: '#140b05'}}>
+      <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${z})`, transformOrigin: pos}} />
+      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(255,200,120,.06),transparent 40%,rgba(20,10,4,.28))'}} />
+      {children}
+    </div>
+  );
+};
+
+/** Light-sweep reveal: a soft diagonal band of light crosses the frame as it appears (dur f). */
+export const LightSweep: React.FC<{at: number; dur?: number}> = ({at, dur = 16}) => {
+  const f = useCurrentFrame();
+  if (f < at || f > at + dur) return null;
+  const p = prog(f, at, at + dur, easeInOut);
+  return <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: `linear-gradient(115deg,transparent ${p * 140 - 40}%,rgba(255,244,222,.55) ${p * 140 - 25}%,transparent ${p * 140 - 10}%)`, mixBlendMode: 'screen'}} />;
+};
