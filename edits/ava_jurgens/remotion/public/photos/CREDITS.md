@@ -13,3 +13,4 @@
 | P10_creator_gimbal.jpg | https://www.pexels.com/photo/a-man-holding-a-gimbal-with-a-smartphone-13835575/ |
 
 Source switched from Unsplash to Pexels: unsplash.com pages are behind a bot check that can't be passed from this session; Pexels serves its image CDN directly.
+| P11_creator_neon_studio.jpg | https://www.pexels.com/photo/woman-in-blue-cropped-long-sleeves-standing-infront-of-phone-and-ring-light-7676395/ |

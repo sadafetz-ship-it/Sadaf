@@ -272,7 +272,7 @@ export const GaugeScene: React.FC = () => {
 /* ---------------- F8: content orbit ---------------- */
 export const Orbit: React.FC = () => {
   const f = useCurrentFrame();
-  const items = ['pbl/post1.jpg', 'photos/P8_creator_ring_light.jpg', 'pbl/post2.jpg', 'photos/P9_creator_tripod_kitchen.jpg', 'pbl/post3.jpg', 'photos/P10_creator_gimbal.jpg', 'pbl/avatar.png', 'pbl/post1.jpg'];
+  const items = ['pbl/post1.jpg', 'photos/P8_creator_ring_light.jpg', 'pbl/post2.jpg', 'photos/P9_creator_tripod_kitchen.jpg', 'pbl/post3.jpg', 'photos/P10_creator_gimbal.jpg', 'pbl/avatar.png', 'photos/P11_creator_neon_studio.jpg'];
   const inn = p(f, 612, 14);
   const col = p(f, 638, 9, eio);
   const rot = (f - 612) * 1.2;
@@ -287,7 +287,7 @@ export const Orbit: React.FC = () => {
         const tilt = [-14, -8, 8, 14, 4, -6, 10, -12][i];
         const isPhoto = src.startsWith('photos/');
         if (isPhoto) {
-          const at = 620 + [0, 0, 0, 5, 0, 10][i] ; // develop on "a lot of content", staggered
+          const at = 620 + [0, 0, 0, 4, 0, 8, 0, 11][i]; // develop on "a lot of content", staggered
           const W = 172, H = 218;
           return <div key={i} style={{position: 'absolute', left: x - (W - 150) / 2, top: y - (H - 190) / 2, width: W, height: H, padding: 4, borderRadius: 22, background: ACC,
             boxShadow: `0 0 ${36 * (1 - p(f, at, 8)) + 18}px rgba(132,229,114,.55),0 18px 40px -14px rgba(0,0,0,.7)`,
