@@ -2,6 +2,7 @@
 import React from 'react';
 import {getInputProps, interpolate, OffthreadVideo, random, staticFile, useCurrentFrame} from 'remotion';
 import {C} from './theme';
+import {Pictures} from './Pictures';
 import {BigNum, cl, Corner, DrawPath, easeInOut, OutlinePill, pop, prog, Roll, ScriptPixels, sp, Widget} from './fx';
 
 /** Black world with texture. Variant picked by --props {"bg":"A|B|C|D"} (default BG below).
@@ -130,6 +131,7 @@ export const ExplainA: React.FC = () => {
         <div style={{position: 'absolute', left: 116, top: 70, fontSize: 22, color: C.grey}}>{pct}% · no charge since you started</div>
       </Widget>
       {/* energy level (wave widget look) */}
+      <div style={{position: 'absolute', inset: 0, transformOrigin: '190px 400px', transform: 'translate(-130px, 30px) scale(0.8)'}}>
       <Widget x={190} y={400} w={700} h={760} at={180} radius={110} grid={false} enter="drop">
         <svg width={700} height={760} style={{position: 'absolute', inset: 0}}>
           <defs><linearGradient id="wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8FB0FF" /><stop offset=".4" stopColor="#657EFC" /><stop offset="1" stopColor="#2A2F9C" /></linearGradient></defs>
@@ -147,7 +149,9 @@ export const ExplainA: React.FC = () => {
         <div style={{position: 'absolute', right: 50, bottom: 50, width: 120, height: 120, borderRadius: '50%', background: 'rgba(255,255,255,.18)',
           border: '1.5px solid rgba(255,255,255,.45)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 64, fontWeight: 300, color: '#fff'}}>+</div>
       </Widget>
-      <ScriptPixels at={224} x={190} y={400} w={700} h={760} seed="bat" size={34} anchors={[[-0.08, -0.06], [1.0, 0.95]]} />
+      </div>
+      <Pictures layer="A" />
+      <ScriptPixels at={224} x={60} y={430} w={560} h={608} seed="bat" size={34} anchors={[[-0.08, -0.06], [1.0, 0.95]]} />
     </div>
   );
 };
@@ -184,6 +188,7 @@ export const ExplainB: React.FC = () => {
       })}
       {f >= 471 ? <div style={{position: 'absolute', left: 900, top: 380, width: 92, height: 92, borderRadius: '50%', background: C.magenta, boxShadow: `0 0 28px ${C.magenta}`,
         font: "800 40px 'Inter'", color: '#fff', textAlign: 'center', lineHeight: '92px', ...pop(f, 471)}}>47</div> : null}
+      <Pictures layer="B" />
     </div>
   );
 };
@@ -212,6 +217,7 @@ export const ExplainC: React.FC = () => {
           <OutlinePill dot="#7FD4FF" style={{background: 'rgba(7,10,31,.85)', fontSize: 24}}>New order · <b style={{color: '#fff'}}>+$27</b></OutlinePill>
         </div>
       ) : null))}
+      <Pictures layer="C" />
     </div>
   );
 };

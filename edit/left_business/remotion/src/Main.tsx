@@ -9,6 +9,7 @@ import {Music} from './Music';
 import {CTA, EdgeFlash, TalkOverlays} from './Talk';
 import {C, CUT, DURATION, FACE} from './theme';
 import {BehindHook, BehindReveal, FrontHook} from './Titles';
+import {Pictures} from './Pictures';
 
 // Fonts: Inter, Inter Display and Allura are installed system-wide in the render machine (copies in public/ for reference).
 
@@ -72,7 +73,7 @@ export const Main: React.FC = () => {
         {wiping ? <><Footage filter={COLD} /><Footage filter={WARM} clip={warmClip} /></> : null}
         {warm && !wiping ? <Footage filter={WARM} /> : null}
         {warm ? <WarmExtras o={wiping ? wp : 1} /> : null}
-        {behindHook ? <BehindHook /> : null}
+        {behindHook ? <><Pictures layer="behind" /><BehindHook /></> : null}
         {behindReveal ? <BehindReveal /> : null}
         {showCut ? <AbsoluteFill style={{WebkitMaskImage: 'linear-gradient(180deg,#000 0px,#000 640px,transparent 900px)', maskImage: 'linear-gradient(180deg,#000 0px,#000 640px,transparent 900px)'}}><OffthreadVideo src={staticFile('speaker_cutout.webm')} transparent muted style={{filter: warm ? WARM : NEUTRAL}} /></AbsoluteFill> : null}
         {/* vignette grade drawn over the cut-out too (no seam) */}
@@ -87,6 +88,7 @@ export const Main: React.FC = () => {
       <Burst x={546} y={262} at={50} r={260} color={C.magenta} />
       <FrontHook />
       <TalkOverlays />
+      <Pictures layer="front" />
       <EdgeFlash at={673} />
       <Burst x={540} y={1145} at={662} r={300} />
       <Burst x={540} y={1600} at={675} r={200} color={C.magenta} />
