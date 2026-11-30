@@ -357,6 +357,24 @@ Plus `remotion_house_theme.ts` and `make_sfx.py`.
 | **Neon light ribbon** | "isn't a Luxury" ribbon | A thick blurred cream stroke with accent glow drawn across an explainer background, then flowing. | explainer backgrounds |
 | **Explainer world: warm gradient (chosen)** (user, Nov 2026: asked for black with texture, then called the textured version "ugly" and picked option 5 of 5) | house | A smooth `linear-gradient(160deg,#050403 0%,#120a05 55%,#1d0f06 100%)` from black to espresso. A warm **amber/ember glow** rises from the bottom-left (`radial-gradient(70% 80% at ~18% 105%, rgba(235,136,88,.30))`, drifting ±4 %) and a faint gold glow sits top-right (rgba(255,192,0,.14)). One very soft diagonal sheen at 3.5 % alpha. **No texture, grid, grain or particles.** The other options are in `World` (`studio`, `bokeh`, `dots`, `beams`, `warm`), selectable with the input prop `bg`. When the user asks for a new background, render all of them on one board and let them pick. | all full-screen scenes |
 
+**Photos in the edit** (user, Nov 2026: "download the pictures you want to use in the video, put them in"):
+- **Pick one photo per concrete idea in the script** (house, keys, couple moving in, savings jar, for-sale sign, starter home), all in the video's light and palette (golden hour for this one).
+- **Sourcing:**
+  - Free libraries (Openverse, Wikimedia Commons) rate-limit cloud containers (429 / Cloudflare), and their keyword relevance for stock-style shots is poor.
+  - Unsplash's internal endpoint is refused; use official APIs only.
+  - With the user's OK, generate the photos with Figma AI (`generate_image`, paid credits: ask first), 16:9 at 1536×864.
+  - Download the full-resolution files at once, because the links expire in 7 days.
+  - Ask for blank sign panels and no text, so text can be animated onto them.
+- **Placement:** side zones or inside explainer cards only, never over the face. Frame: `PhotoFrame` in `scripts/remotion_HouseFx.tsx` (gold-edged glass, radius 28, slow Ken Burns zoom 1.00→1.08, warm bottom shade).
+- **Entrances, matched to the existing recipes:**
+  - drop-in plus `LightSweep`
+  - whip-in
+  - glow-reveal (develops from white)
+  - photo strip fading in on top of an existing card
+- **Transitions between graphics:** a photo card can **morph into the next widget** (house → gauge).
+- **Text onto a photo:** measure the blank panel in the photo and drop glyphs onto it (the `$ $ $` on the for-sale sign).
+- **Sounds:** each photo gets one sound (drop, slide, glow-reveal or pop). Recount plays per file afterwards, keeping each at 8 or fewer.
+
 **Golden Hour reveal** (the circled reference, measured frame by frame):
 - f0: 1 f white flash cut.
 - From f1: the script sits in the pill, and the heavy word types letter by letter, about 3–4 f per letter.

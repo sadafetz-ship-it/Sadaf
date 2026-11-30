@@ -1,10 +1,11 @@
 // From the user's house edit (16:9, Golden Hour accent, Nov 2026).
-// Explainer world: default bg "gradient" (user's pick); options studio/bokeh/dots/beams/warm via input prop bg. Absolute frames - mount by frame range, not inside <Sequence>.
+// Explainers (bg 'gradient' default) incl. savings-jar photo card and starter-home photo on the goal card.
 // Full-background explainer scenes + transitions (light-beam sweep, zoom-blur/white-flash).
 import React from 'react';
 import {getInputProps, interpolate, random, useCurrentFrame} from 'remotion';
 import {C, GLASS, HEAVY_FILL, HEAVY_FILTER} from './theme';
-import {back, cl, DrawPath, easeInOut, glassPop, HouseIcon, pop, prog, Ripple, whipIn, wordIn, zoomDropIn} from './fx';
+import {back, cl, DrawPath, easeInOut, glassPop, HouseIcon, LightSweep, PhotoFrame, pop, prog, Ripple, whipIn, wordIn, zoomDropIn} from './fx';
+import {Img, staticFile} from 'remotion';
 
 /* ---------- world background ---------- */
 /** Explainer background. Options rendered for the user to choose (BG prop / input prop "bg"):
@@ -115,6 +116,12 @@ export const ExplainA: React.FC = () => {
       <World seed={4} />
       <Ribbon d="M-60 640 C 300 420, 520 820, 960 600 S 1600 380, 1980 560" a={138} b={165} w={10} o={0.8} />
       <div style={outStyle}>
+        {f >= 151 ? (() => { const dv = prog(f, 152, 166); return (
+          <div style={{position: 'absolute', left: 50, top: 300, transform: `rotate(-4deg) scale(${interpolate(f, [152, 159, 166], [0.6, 1.05, 1], cl)})`, opacity: interpolate(f, [151, 154], [0, 1], cl)}}>
+            <PhotoFrame src="photos/04_savings_jar_plan.jpg" w={520} h={292} at={152} pos="50% 55%">
+              <div style={{position: 'absolute', inset: 0, background: '#FFF8E8', opacity: 1 - dv}} />
+            </PhotoFrame>
+          </div>); })() : null}
         {f >= 140 ? (
           <div style={{...GLASS, left: 960 - barW / 2, top: 150, width: barW, height: 140, borderRadius: 70, display: 'flex', alignItems: 'center', gap: 26, padding: '0 34px',
             opacity: interpolate(f, [140, 144], [0, 1], cl)}}>
@@ -186,9 +193,10 @@ export const ExplainB: React.FC = () => {
         <div style={{position: 'absolute', left: 740, top: 90, width: 440, height: 520, borderRadius: 52, overflow: 'hidden',
           opacity: interpolate(f, [at - 1, at + 1], [0, 1], cl), transform: `translateY(${float}px) scale(${interpolate(f, [at, at + 7, at + 14], [0.6, 1.06, 1], cl)})`,
           boxShadow: `0 30px 80px rgba(0,0,0,.6),0 0 0 2px rgba(255,226,150,.6),0 0 ${40 * (1 - dev) + 30 * pulse + 10}px rgba(255,214,140,${0.9 * (1 - dev) + 0.5 * pulse + 0.15})`}}>
-          <div style={{height: 280, background: 'linear-gradient(180deg,#FFF1CF,#FFD580)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-            <div style={{width: 160, height: 160, borderRadius: 42, background: 'linear-gradient(160deg,#FFC000,#EB8858)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: '0 16px 30px rgba(107,52,16,.35)', ...pop(f, at + 8, 14)}}><HouseIcon s={104} /></div>
+          <div style={{height: 280, position: 'relative', overflow: 'hidden', background: '#1a0e06'}}>
+            <Img src={staticFile('photos/06_starter_home_card.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 60%', transform: `scale(${1.1 - 0.08 * prog(f, at, at + 80)})`}} />
+            <div style={{position: 'absolute', left: 18, bottom: 16, width: 64, height: 64, borderRadius: 18, background: 'linear-gradient(160deg,#FFC000,#EB8858)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              boxShadow: '0 10px 20px rgba(0,0,0,.4)', ...pop(f, at + 10, 14)}}><HouseIcon s={40} /></div>
           </div>
           <div style={{height: 240, background: 'linear-gradient(180deg,#2A1508,#160C06)', textAlign: 'center', paddingTop: 30}}>
             <div style={{fontWeight: 800, fontStyle: 'italic', fontSize: 58, color: C.cream, letterSpacing: -2, ...wordIn(f, at + 8)}}>Buy a home</div>

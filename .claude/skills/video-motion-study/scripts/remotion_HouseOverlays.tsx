@@ -1,11 +1,12 @@
-// From the user's house edit (16:9, Golden Hour accent, Nov 2026). Drop into a Remotion src/ with theme.ts (C, GLASS, HEAVY_FILL, HEAVY_FILTER).
-// Talk-shot overlays in side zones: Scripts-style title (HOME) + StackedScriptsTitle (STEP BY / STEP, word-by-word), glass gauge + pixel-mosaic, card + 3D gold key + orbit, calendar -> click -> card morph -> button press, $$$ + V lines, edge flash.
+// From the user's house edit (16:9, Golden Hour accent, Nov 2026).
+// Talk-shot overlays: Scripts titles, HousePhoto→gauge morph, gauge, CouplePhoto, Homeowner card w/ keys photo + gold key, calendar→card, SignPhoto with $ glyphs on the blank panel, edge flash.
 // Overlays on the talking-head shots. Face zone (x 690–1165, y 60–540) is kept clear: everything lives in the
 // left zone (x 60–640) or right zone (x 1240–1860).
 import React from 'react';
 import {interpolate, random, useCurrentFrame} from 'remotion';
 import {C, GLASS, HEAVY_FILL, HEAVY_FILTER} from './theme';
-import {back, bloomIn, cl, Cursor, DrawPath, easeInOut, exitStyle, glassPop, GoldKey, HouseIcon, InkLine, pop, prog, Ripple, ScriptPixels, whipIn, wordIn, zoomDropIn} from './fx';
+import {back, bloomIn, cl, Cursor, DrawPath, easeInOut, exitStyle, glassPop, GoldKey, HouseIcon, InkLine, LightSweep, PhotoFrame, pop, prog, Ripple, ScriptPixels, whipIn, wordIn, zoomDropIn} from './fx';
+import {Img, staticFile} from 'remotion';
 
 /* ---------- "Make better Scripts" title (HOME / PLAN) ---------- */
 const ScriptsTitle: React.FC<{word: string; left: string; right: string; x: number; top: number; size: number; tl: number; tr: number; at: number; out: number; seed: string}> = ({
@@ -141,8 +142,13 @@ const HomeownerAndKey: React.FC<{at: number; keyAt: number; chipAt: number; out:
   };
   return (
     <div style={exitStyle(f, out)}>
-      <div style={{...GLASS, left: 70, top: 200, width: 560, height: 290, ...whipIn(f, at, {from: -1, dist: 640, rot: -3})}}>
-        <div style={{position: 'relative', padding: '34px 36px', display: 'flex', gap: 24, alignItems: 'center'}}>
+      <div style={{...GLASS, left: 70, top: 130, width: 560, height: 460, ...whipIn(f, at, {from: -1, dist: 640, rot: -3})}}>
+        <div style={{position: 'relative', height: 190, overflow: 'hidden', borderBottom: '2px solid rgba(255,214,120,.6)', background: '#1a0e06'}}>
+          <Img src={staticFile('photos/02_keys_in_hand.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '40% 38%',
+            opacity: interpolate(f, [at + 2, at + 14], [0, 1], cl), transform: `scale(${1.12 - 0.06 * prog(f, at + 2, at + 60)})`}} />
+          <LightSweep at={at + 4} dur={18} />
+        </div>
+        <div style={{position: 'relative', padding: '26px 36px', display: 'flex', gap: 24, alignItems: 'center'}}>
           <div style={{width: 104, height: 104, borderRadius: 30, background: 'linear-gradient(160deg,#FFE27A,#F0913A)', display: 'flex', alignItems: 'center', justifyContent: 'center', ...pop(f, at + 5)}}>
             <HouseIcon s={64} />
           </div>
@@ -285,14 +291,71 @@ export const EdgeFlash: React.FC<{at: number}> = ({at}) => {
   return <div style={{position: 'absolute', inset: 0, boxShadow: `inset 0 0 160px 24px rgba(235,136,88,${0.6 * o})`, pointerEvents: 'none'}} />;
 };
 
+/* ---------- #1 dream house (right zone) → morphs into the "10 yrs" gauge ---------- */
+const HousePhoto: React.FC<{at: number; morph: number}> = ({at, morph}) => {
+  const f = useCurrentFrame();
+  if (f < at - 1 || f > morph + 10) return null;
+  const m = prog(f, morph, morph + 10, easeInOut);
+  const r0 = {x: 1290, y: 150, w: 540, h: 304}, r1 = {x: 1380, y: 170, w: 320, h: 320};
+  const L = (a: number, b: number) => a + (b - a) * m;
+  const d = zoomDropIn(f, at, {dx: 60, dy: -120, from: 1.25, rot: 3});
+  return (
+    <div style={{position: 'absolute', left: L(r0.x, r1.x), top: L(r0.y, r1.y), ...d, opacity: (d.opacity as number) * (1 - m), filter: `${d.filter} blur(${6 * m}px)`}}>
+      <PhotoFrame src="photos/01_dream_house_golden_hour.jpg" w={L(r0.w, r1.w)} h={L(r0.h, r1.h)} at={at} radius={28 + 56 * m} pos="55% 55%">
+        <LightSweep at={at + 6} dur={18} />
+      </PhotoFrame>
+    </div>
+  );
+};
+
+/* ---------- #3 couple moving in (left zone) ---------- */
+const CouplePhoto: React.FC<{at: number; out: number}> = ({at, out}) => {
+  const f = useCurrentFrame();
+  if (f < at - 1 || f > out + 10) return null;
+  return (
+    <div style={{position: 'absolute', left: 70, top: 170, ...exitStyle(f, out)}}>
+      <div style={whipIn(f, at, {from: -1, dist: 620, rot: -3})}>
+        <PhotoFrame src="photos/03_couple_moving_in.jpg" w={540} h={304} at={at} pos="55% 40%" />
+      </div>
+    </div>
+  );
+};
+
+/* ---------- #10 for-sale sign (right zone): $$$ drops onto the blank panel, pulses on "pricey" ---------- */
+const SignPhoto: React.FC<{at: number; hit: number}> = ({at, hit}) => {
+  const f = useCurrentFrame();
+  if (f < at - 1) return null;
+  const W = 600, H = 338;
+  const pulse = interpolate(f, [hit, hit + 5, hit + 16], [1, 1.06, 1], cl);
+  // blank panel inside the photo (measured): x 0.235–0.49, y 0.29–0.80 of the frame
+  const px = 0.235 * W, py = 0.29 * H, pw = 0.255 * W, ph = 0.51 * H;
+  return (
+    <div style={{position: 'absolute', left: 1265, top: 140, ...zoomDropIn(f, at, {dx: 70, dy: -140, from: 1.3, rot: 2})}}>
+      <div style={{transform: `scale(${pulse})`, transformOrigin: '30% 50%'}}>
+        <PhotoFrame src="photos/05_for_sale_sign.jpg" w={W} h={H} at={at} pos="50% 50%" zoomFrom={1} zoomTo={1}>
+          <div style={{position: 'absolute', left: px, top: py, width: pw, height: ph, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2}}>
+            {[0, 1, 2].map((k) => {
+              const t = at + 10 + k * 4; const p = prog(f, t, t + 12, back);
+              return <span key={k} style={{fontFamily: 'Antonio', fontWeight: 700, fontSize: 74, lineHeight: 1, color: '#6B3410', display: 'inline-block',
+                opacity: interpolate(f, [t, t + 4], [0, 1], cl), transform: `translateY(${-60 * (1 - p)}px) scale(${1.3 - 0.3 * p})`, filter: `blur(${8 * (1 - prog(f, t, t + 8))}px)`}}>$</span>;
+            })}
+          </div>
+        </PhotoFrame>
+      </div>
+    </div>
+  );
+};
+
 export const TalkOverlays: React.FC = () => (
   <>
     <ScriptsTitle word="HOME" left="buying a" right="new" x={70} top={250} size={230} tl={24} tr={37} at={41} out={74} seed="home" />
+    <HousePhoto at={24} morph={54} />
     <Gauge at={58} out={112} />
+    <CouplePhoto at={97} out={124} />
     <HomeownerAndKey at={240} keyAt={250} chipAt={274} out={281} />
     <StackedScriptsTitle lines={[[{w: 'STEP', at: 308}, {w: 'BY', at: 315}], [{w: 'STEP', at: 320}]]} left="Let's break" right="it down"
       x={1235} top={215} size={140} tl={291} tr={299} out={352} seed="sbs" />
     <CalendarToCard at={310} click={336} press={362} out={368} />
-    <Dollars at={516} hit={538} />
+    <SignPhoto at={516} hit={538} />
   </>
 );

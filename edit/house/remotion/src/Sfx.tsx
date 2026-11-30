@@ -40,15 +40,19 @@ const CUES: Cue[] = [
   // ── hook: HOME lands
   ...hit(s(41), 1, 1).map((c) => ({...c, vol: c.vol * 0.8})), // voice is quiet here
   {file: 'dissolve', at: s(44), vol: 0.22}, // pixel clusters crackle
+  {file: 'ref2_g_drop', at: s(38), vol: 0.34}, // #1 dream-house photo drops in (right)
+  {file: 'dissolve', at: s(57), vol: 0.24, rate: 1.1}, // house photo morphs into the gauge
   // ── "10 yrs" gauge: pixel mosaic → glass, dial ticks fill, number lands
   {file: 'pop_media', at: s(62), vol: 0.45},
   {file: 'gears', at: s(66), vol: 0.22, len: 0.8},
 
+  {file: 'paper_slide', at: s(104), vol: 0.3}, // #3 couple photo slides in (left)
   // ── cut INTO explainer A (light-beam sweep)
   ...hit(s(CUT.explainA), 1, 0.92),
   {file: 'ref_light_reveal', at: s(CUT.explainA + 4), vol: 0.18, len: 0.6}, // beam shimmer
   {file: 'paper_slide', at: s(150), vol: 0.28}, // input bar stretches open
   {file: 'ref_typing_b', at: s(152), vol: 0.17, len: 0.8},
+  {file: 'ref2_g_comet', at: s(158), vol: 0.32}, // #4 savings-jar photo develops
   {file: 'ref2_g_drop', at: s(174), vol: 0.45}, // plan card drops in
   {file: 'whoosh_air', at: s(182), rate: 1.35, vol: 0.2}, // bar + card lift away
   {file: 'gears', at: s(186), vol: 0.22, len: 0.7}, // timeline draws
@@ -60,6 +64,7 @@ const CUES: Cue[] = [
   // Homeowner card whips in, gold key drops onto its orbit, sparkles
   {file: 'whoosh_air', at: s(246), rate: 1.25, vol: 0.26},
   {file: 'pop_media', at: s(251), vol: 0.4},
+  {file: 'pop_ui', at: s(248), vol: 0.3, rate: 1.1}, // #6 keys photo appears on the card
   {file: 'ref2_g_drop', at: s(266), vol: 0.5},
   {file: 'ref_light_reveal', at: s(268), vol: 0.14, len: 0.5},
   {file: 'dissolve', at: s(283), vol: 0.2}, // card + key blur out
@@ -84,7 +89,8 @@ const CUES: Cue[] = [
   // ── cut BACK to the speaker: light hit
   ...hit(s(CUT.talkC), 0.65, 1.18),
   // $$$ drop in (rising pitch), "pricey" lands with impact + ding + edge flash
-  ...[526, 530, 534].map((f, i) => ({file: 'pop_media', at: s(f), vol: 0.4, rate: 1 + i * 0.08})),
+  {file: 'ref2_g_drop', at: s(530), vol: 0.4}, // #10 for-sale sign photo lands
+  ...[534, 538, 542].map((f, i) => ({file: 'pop_media', at: s(f), vol: 0.36, rate: 1 + i * 0.08})), // $ $ $ land on the sign
   {file: 'impact', at: s(538), peak: 0.04, len: 0.7, vol: 0.45, hero: true},
   {file: 'ref_ding', at: s(539), vol: 0.34},
 ];
