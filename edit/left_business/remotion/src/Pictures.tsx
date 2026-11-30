@@ -1,41 +1,56 @@
-// Figma AI pictures (glass objects on black) placed into the talking-head edit.
-// Screen blend drops the black background, a radial mask hides the square edges, so only the glowing object floats in the scene.
+// Photo cards (Figma AI photos) placed into the talking-head edit, in the style of the user's references:
+// rounded photo with a glowing accent border, dark label strip with a bold italic title + small subtitle.
 import React from 'react';
 import {Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {cl, prog, sp} from './fx';
+import {C, GRAD} from './theme';
+import {cl, Shine, spring3D} from './fx';
 
-type Pic = {file: string; at: number; out: number; x: number; y: number; size: number; rot?: number; layer: 'behind' | 'front' | 'A' | 'B' | 'C'};
+type Card = {file: string; at: number; out: number; x: number; y: number; w: number; title: string; sub: string; rot?: number; dir?: 'up' | 'down' | 'right' | 'left';
+  layer: 'front' | 'A' | 'B' | 'C'};
 
-export const PICS: Pic[] = [
-  {file: '01_hook_shattered_dollar', at: 47, out: 150, x: -10, y: 600, size: 330, rot: -6, layer: 'front'}, // on the $30K slash, left of the head
-  {file: '02_digital_products_stack', at: 119, out: 156, x: -10, y: 620, size: 320, rot: -5, layer: 'front'}, // "digital"
-  {file: '03_burnout_battery', at: 196, out: 247, x: 570, y: 390, size: 540, layer: 'A'}, // beside the energy widget
-  {file: '04_hourglass_clock_12h', at: 300, out: 345, x: 730, y: 200, size: 350, rot: -4, layer: 'front'}, // "working 10"
-  {file: '05_calendar_no_weekends', at: 383, out: 425, x: 730, y: 200, size: 350, rot: 4, layer: 'front'}, // "clients" → "no weekends"
-  {file: '06_phone_family_friends', at: 451, out: 482, x: 350, y: 930, size: 380, layer: 'B'}, // "family"
-  {file: '07_plate_dumbbell_skipped', at: 528, out: 640, x: 730, y: 200, size: 350, rot: -5, layer: 'front'}, // "gym" → "meals"
-  {file: '08_switch_toggle', at: 662, out: 700, x: 730, y: 190, size: 360, layer: 'front'}, // "switch"
-  {file: '09_audience_ring', at: 830, out: 862, x: 360, y: 50, size: 360, layer: 'C'}, // "audience"
-  {file: '10_cta_cursor_click', at: 872, out: 905, x: 730, y: 250, size: 350, rot: 4, layer: 'front'}, // CTA
+export const CARDS: Card[] = [
+  {file: '01_agency_desk_night', at: 47, out: 112, x: 22, y: 640, w: 250, title: 'My agency', sub: '$30K business · client work', rot: -4, dir: 'left', layer: 'front'},
+  {file: '02_digital_product_laptop', at: 120, out: 156, x: 22, y: 640, w: 250, title: 'Digital products', sub: 'low-ticket · sell once', rot: -4, dir: 'left', layer: 'front'},
+  {file: '03_burnout_desk', at: 196, out: 247, x: 640, y: 450, w: 400, title: 'Burnout', sub: 'every night, for years', rot: 3, dir: 'right', layer: 'A'},
+  {file: '04_clock_2am', at: 300, out: 345, x: 732, y: 170, w: 320, title: '12-hour days', sub: '9 AM → 9 PM, every day', rot: 3, dir: 'right', layer: 'front'},
+  {file: '05_calendar_weekends', at: 383, out: 425, x: 732, y: 170, w: 320, title: 'No weekends', sub: '7 days on client work', rot: -3, dir: 'right', layer: 'front'},
+  {file: '06_family_dinner_missed', at: 451, out: 482, x: 360, y: 925, w: 360, title: 'Missed again', sub: 'family dinner · friends night', rot: -2, dir: 'up', layer: 'B'},
+  {file: '07_gym_bag_cold_meal', at: 528, out: 640, x: 732, y: 170, w: 320, title: 'Skipped', sub: 'gym · meals · me-time', rot: 3, dir: 'right', layer: 'front'},
+  {file: '08_phone_new_sales', at: 662, out: 700, x: 732, y: 160, w: 330, title: 'New sale', sub: 'digital products · live', rot: -3, dir: 'right', layer: 'front'},
+  {file: '09_audience_crowd', at: 830, out: 862, x: 360, y: 24, w: 360, title: 'Your audience', sub: 'they buy · you create', rot: -2, dir: 'down', layer: 'C'},
+  {file: '10_starter_pack_flatlay', at: 872, out: 905, x: 732, y: 220, w: 320, title: 'Starter pack', sub: 'link in bio', rot: 3, dir: 'right', layer: 'front'},
 ];
 
-const One: React.FC<{p: Pic}> = ({p}) => {
+const PhotoCard: React.FC<{c: Card}> = ({c}) => {
   const f = useCurrentFrame();
-  if (f < p.at - 1 || f > p.out + 12) return null;
-  const s = Math.min(1.04, sp(f, p.at, {damping: 12, stiffness: 120}));
-  const ex = p.out >= 905 ? 0 : prog(f, p.out, p.out + 12);
-  const t = f - p.at;
-  const float = Math.sin(t / 22) * 6;
-  const glow = interpolate(f, [p.at, p.at + 4, p.at + 16], [1.8, 1.4, 1], cl);
+  if (f < c.at - 1 || f > c.out + 16) return null;
+  const e = spring3D(f, c.at, c.out >= 905 ? undefined : c.out, c.dir ?? 'up');
+  const photoH = Math.round((c.w - 16) * 0.68);
+  const flash = interpolate(f, [c.at, c.at + 3, c.at + 11], [0.9, 0.8, 0], cl);
+  const big = c.w >= 400;
   return (
-    <div style={{position: 'absolute', left: p.x, top: p.y + float, width: p.size, height: p.size, mixBlendMode: 'screen', pointerEvents: 'none',
-      opacity: interpolate(f, [p.at, p.at + 4], [0, 1], cl) * (1 - ex),
-      transform: `perspective(1000px) rotateY(${(1 - s) * -30}deg) rotateZ(${(p.rot ?? 0) + Math.sin(t / 40) * 1.5}deg) scale(${0.6 + 0.4 * s + 0.06 * ex})`,
-      filter: `blur(${Math.max(0, (1 - s) * 14) + 14 * ex}px) brightness(${glow})`}}>
-      <Img src={staticFile(`pictures/${p.file}.jpg`)} style={{width: '100%', height: '100%',
-        WebkitMaskImage: 'radial-gradient(closest-side,#000 62%,transparent 100%)', maskImage: 'radial-gradient(closest-side,#000 62%,transparent 100%)'}} />
+    <div style={{position: 'absolute', left: c.x, top: c.y, width: c.w, ...e,
+      transform: `${e.transform} rotate(${c.rot ?? 0}deg)`}}>
+      {/* gradient border + glow */}
+      <div style={{position: 'absolute', inset: -2, borderRadius: 32, background: GRAD, opacity: 0.9,
+        boxShadow: `0 0 34px rgba(101,126,252,.55),0 0 70px rgba(192,82,233,.35),0 30px 60px rgba(0,0,0,.6)`}} />
+      <div style={{position: 'relative', borderRadius: 30, padding: 8, overflow: 'hidden', background: 'linear-gradient(180deg,#0D1236 0%,#070A1F 100%)'}}>
+        <div style={{position: 'relative', height: photoH, borderRadius: 22, overflow: 'hidden'}}>
+          <Img src={staticFile(`photos/${c.file}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.08 - 0.08 * interpolate(f, [c.at, c.out + 16], [0, 1], cl)})`}} />
+          <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,transparent 55%,rgba(7,10,31,.7) 100%)'}} />
+          {flash > 0 ? <div style={{position: 'absolute', inset: 0, background: '#F4F6FF', opacity: flash}} /> : null}
+        </div>
+        <div style={{padding: big ? '14px 14px 10px' : '10px 10px 6px', fontFamily: 'Inter'}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
+            <span style={{width: big ? 12 : 10, height: big ? 12 : 10, borderRadius: '50%', background: C.magenta, boxShadow: `0 0 10px ${C.magenta}`}} />
+            <span style={{fontSize: big ? 38 : 28, fontWeight: 800, fontStyle: 'italic', letterSpacing: -1, color: '#fff', whiteSpace: 'nowrap'}}>{c.title}</span>
+          </div>
+          <div style={{fontSize: big ? 20 : 16, color: 'rgba(214,222,255,.7)', marginTop: 4, whiteSpace: 'nowrap'}}>{c.sub}</div>
+        </div>
+        <Shine at={c.at + 8} />
+      </div>
     </div>
   );
 };
 
-export const Pictures: React.FC<{layer: Pic['layer']}> = ({layer}) => <>{PICS.filter((p) => p.layer === layer).map((p) => <One key={p.file} p={p} />)}</>;
+export const Pictures: React.FC<{layer: Card['layer'] | 'behind'}> = ({layer}) => <>{CARDS.filter((c) => c.layer === layer).map((c) => <PhotoCard key={c.file} c={c} />)}</>;
