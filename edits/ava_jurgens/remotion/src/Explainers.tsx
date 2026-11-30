@@ -28,6 +28,35 @@ export const sceneEnv = (f: number, a: number, b: number): React.CSSProperties =
   return {opacity: i * (1 - o), transform: `scale(${1.12 - 0.12 * i - 0.06 * o})`, filter: (i < 1 || o > 0) ? `blur(${28 * (1 - i) + 20 * o}px)` : undefined};
 };
 
+/** Graded photo that "develops" from a glowing white tile (glow reveal, 8 f), with a slow Ken-Burns push. */
+export const Photo: React.FC<{src: string; at: number; style?: React.CSSProperties; radius?: number}> = ({src, at, style, radius = 0}) => {
+  const f = useCurrentFrame();
+  const dev = p(f, at, 8);
+  const kb = 1.06 - 0.04 * p(f, at, 90, (t) => t);
+  return (
+    <div style={{position: 'relative', overflow: 'hidden', borderRadius: radius, ...style}}>
+      <Img src={staticFile(`photos/${src}`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${kb})`,
+        filter: 'contrast(1.04) saturate(.92)'}} />
+      <div style={{position: 'absolute', inset: 0, background: '#7A963F', mixBlendMode: 'soft-light', opacity: 0.25}} />
+      <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: 1 - dev}} />
+    </div>
+  );
+};
+/** Photo with a mint→lime gradient frame, pop-in and glow (used on its own on scenes). */
+export const PhotoCard: React.FC<{src: string; at: number; x: number; y: number; w: number; h: number; tilt?: number; radius?: number}> = ({src, at, x, y, w, h, tilt = 0, radius = 24}) => {
+  const f = useCurrentFrame();
+  if (f < at - 1) return null;
+  const s = interpolate(f, [at, at + 4, at + 8], [0.6, 1.06, 1], cl);
+  const float = Math.sin((f - at) / 18) * 3;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, padding: 4, borderRadius: radius + 4, background: ACC,
+      boxShadow: `0 0 ${40 * (1 - p(f, at, 8)) + 18}px rgba(132,229,114,.45),0 24px 50px -18px rgba(0,0,0,.7)`,
+      transform: `translateY(${float}px) rotate(${tilt}deg) scale(${s})`, opacity: p(f, at - 1, 2)}}>
+      <Photo src={src} at={at} radius={radius} style={{width: '100%', height: '100%'}} />
+    </div>
+  );
+};
+
 /* ---------------- F2: Personal Brand Launch profile page ---------------- */
 const fmt = (n: number) => n.toLocaleString('en-US');
 export const PBLPage: React.FC = () => {
@@ -84,8 +113,8 @@ export const PBLPage: React.FC = () => {
 };
 
 /* ---------------- F3: glow-ring trait cards ---------------- */
-const TRAITS = [{t: 'Talented', s: 'skills that stop the scroll', ic: '✦', at: 188, ring: C.lime}, {t: 'Hardworking', s: 'shows up, every single day', ic: '⚡', at: 209, ring: C.mid},
-  {t: 'Committed', s: 'every deadline, every client', ic: '◎', at: 236, ring: C.mint}];
+const TRAITS = [{t: 'Talented', s: 'skills that stop the scroll', ph: 'P1_talented_editing_software.jpg', at: 188, ring: C.lime}, {t: 'Hardworking', s: 'shows up, every single day', ph: 'P2_hardworking_late_night.jpg', at: 209, ring: C.mid},
+  {t: 'Committed', s: 'every deadline, every client', ph: 'P3_committed_checklist.jpg', at: 236, ring: C.mint}];
 export const GlowCards: React.FC = () => {
   const f = useCurrentFrame();
   const cur = TRAITS.filter((t) => f >= t.at).length - 1;
@@ -106,7 +135,7 @@ export const GlowCards: React.FC = () => {
         return <div key={i} style={{position: 'absolute', left: 340, top: 640, width: 400, height: 430, borderRadius: 56, overflow: 'hidden', fontFamily: FONT,
           boxShadow: '0 0 60px rgba(132,229,114,.45),0 30px 60px rgba(0,0,0,.5)', opacity: p(f, t.at, 4) * (1 - leave * 0.6),
           transform: `translate(${-260 * leave}px, ${60 * leave}px) rotate(${-10 * leave}deg) scale(${s * (1 - 0.18 * leave)})`, filter: `blur(${(1 - p(f, t.at, 5)) * 14 + leave * 6}px)`, zIndex: i}}>
-          <div style={{height: 220, background: 'linear-gradient(160deg,#EFFFD2,#D8FF92)', display: 'grid', placeItems: 'center', fontSize: 120, color: C.ink}}>{t.ic}</div>
+          <Photo src={t.ph} at={t.at} style={{height: 220}} />
           <div style={{height: 210, background: `linear-gradient(180deg,#1E2B12,${C.ink})`, textAlign: 'center', paddingTop: 26, color: '#fff'}}>
             <div style={{fontSize: 54, fontWeight: 800, fontStyle: 'italic', letterSpacing: -1}}>{t.t}</div>
             <div style={{fontSize: 26, color: C.pale, opacity: 0.8, marginTop: 4}}>{t.s}</div>
@@ -133,7 +162,7 @@ export const ContentFlow: React.FC = () => {
   const rise = p(f, 260, 14);
   const draw = interpolate(f, [270, 316], [0, 1], {...cl, easing: eio});
   const cam = p(f, 258, 69, eio);
-  const nodes = [{x: 160, y: 320, l: 'Raw clip', ic: '●', at: 277}, {x: 380, y: 250, l: 'Edit', ic: '▶', at: 304}, {x: 590, y: 150, l: 'Publish', ic: '➚', at: 313}];
+  const nodes = [{x: 160, y: 300, l: 'Raw clip', ph: 'P4_rawclip_phone_tripod.jpg', at: 277}, {x: 380, y: 230, l: 'Edit', ph: 'P5_edit_timeline.jpg', at: 304}, {x: 590, y: 130, l: 'Publish', ph: 'P6_publish_phone_feed.jpg', at: 313}];
   return (
     <>
       <div style={{position: 'absolute', left: 90, top: 380, width: 900, height: 640, borderRadius: 40, overflow: 'hidden', fontFamily: FONT, color: '#fff',
@@ -154,8 +183,8 @@ export const ContentFlow: React.FC = () => {
           const s = pop(f, n.at, 8, 1.2); const on = f >= n.at;
           return <div key={i} style={{position: 'absolute', left: n.x, top: n.y, width: 150, textAlign: 'center', opacity: on ? 1 : 0}}>
             <div style={{fontSize: 28, marginBottom: 8, opacity: p(f, n.at + 3, 6)}}>{n.l}</div>
-            <div style={{margin: '0 auto', width: 92, height: 92, borderRadius: 24, display: 'grid', placeItems: 'center', fontSize: 52, background: ACCT, color: C.dk,
-              boxShadow: '0 0 24px rgba(132,229,114,.6)', transform: `scale(${s})`}}>{n.ic}</div></div>;
+            <div style={{margin: '0 auto', width: 124, height: 124, padding: 4, borderRadius: 26, background: ACC,
+              boxShadow: '0 0 24px rgba(132,229,114,.6)', transform: `scale(${s})`}}><Photo src={n.ph} at={n.at} radius={22} style={{width: '100%', height: '100%'}} /></div></div>;
         })}
         {draw > 0 && draw < 1 && <div style={{position: 'absolute', left: 40 + 760 * draw - 11, top: 560 - 390 * Math.pow(draw, 0.9) - 11, width: 22, height: 22, borderRadius: '50%',
           background: '#fff', boxShadow: `0 0 20px #fff,0 0 40px ${C.mid}`}} />}
@@ -179,6 +208,7 @@ export const RemoteScene: React.FC<{src: string}> = () => {
         <span style={{...pillStyle, padding: '30px 54px', fontSize: 60, letterSpacing: -1, gap: 24, transform: `scale(${pop(f, 500, 8)})`,
           boxShadow: 'inset 0 3px 0 rgba(255,255,255,.45),0 16px 44px rgba(76,218,180,.45)'}}>
           ⌂ {f < 508 ? 'Remote' : typed(f, 'Remote job · work from anywhere', 508, 528)}<Caret dark /></span></div>
+      <PhotoCard src="P7_remote_laptop_coffee.jpg" at={510} x={250} y={930} w={580} h={340} tilt={-3} />
     </>
   );
 };
@@ -242,7 +272,7 @@ export const GaugeScene: React.FC = () => {
 /* ---------------- F8: content orbit ---------------- */
 export const Orbit: React.FC = () => {
   const f = useCurrentFrame();
-  const items = ['post1.jpg', 'post2.jpg', 'post3.jpg', 'avatar.png', 'post2.jpg', 'post1.jpg', 'post3.jpg', 'post1.jpg'];
+  const items = ['pbl/post1.jpg', 'photos/P8_creator_ring_light.jpg', 'pbl/post2.jpg', 'photos/P9_creator_tripod_kitchen.jpg', 'pbl/post3.jpg', 'photos/P10_creator_gimbal.jpg', 'pbl/avatar.png', 'pbl/post1.jpg'];
   const inn = p(f, 612, 14);
   const col = p(f, 638, 9, eio);
   const rot = (f - 612) * 1.2;
@@ -257,7 +287,7 @@ export const Orbit: React.FC = () => {
         const tilt = [-14, -8, 8, 14, 4, -6, 10, -12][i];
         return <div key={i} style={{position: 'absolute', left: x, top: y, width: 150, height: 190, borderRadius: 18, overflow: 'hidden', border: '5px solid #fff',
           boxShadow: '0 0 24px rgba(132,229,114,.45)', transform: `rotate(${tilt * (1 - col) + (1 - inn) * 90}deg) scale(${1 + 0.2 * col})`, zIndex: i}}>
-          <Img src={staticFile(`pbl/${src}`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></div>;
+          <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></div>;
       })}
       <div style={{position: 'absolute', left: 0, right: 0, top: 700, textAlign: 'center', fontFamily: FONT, fontSize: 46, fontWeight: 300, color: '#fff', opacity: 1 - col}}>
         <div style={{opacity: p(f, 617, 6)}}>We get</div>

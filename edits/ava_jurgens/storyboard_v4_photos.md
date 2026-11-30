@@ -52,3 +52,12 @@ Each photo reveal uses the existing comet / glow-reveal SFX at a low level. No n
 1. Find and download the 10 Unsplash photos, and send you a contact sheet to approve before they go in.
 2. Grade and frame them, then add them to the Remotion scenes above.
 3. Run preview stills, then a full render, then re-add the Timeless hook music.
+
+## Picture storyboard (photos placed, stills from Remotion): `picture_storyboard.jpg`
+The photos come from **Pexels**, not Unsplash: unsplash.com is behind a bot check this session can't pass. Credits are in `remotion/public/photos/CREDITS.md`.
+- **P1–P3:** photos replace the icon panel at the top of each glow-ring card. Each develops from white as its card pops on the spoken word.
+- **P4–P6:** the Content Flow nodes are 124 px photo tiles with gradient frames, popping on "edit", "short-form" and "content".
+- **P7:** a 580×340 photo card, tilted −3°, under the "Remote job" pill, with a glow reveal at 17.0 s.
+- **P8–P10:** three creator photos mixed into the orbit with five PBL images, collapsing as before.
+
+The code is in `remotion/src/Explainers.tsx` (`Photo`, `PhotoCard`). **Not rendered yet**; waiting for approval.
