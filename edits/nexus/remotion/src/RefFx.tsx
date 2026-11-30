@@ -20,8 +20,9 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 export const GradedPhoto: React.FC<{src: string; pos?: string; style?: React.CSSProperties}> = ({src, pos = '50% 50%', style}) => (
   <div style={{position: 'absolute', inset: 0, overflow: 'hidden', ...style}}>
     <Img src={staticFile(`img/${src}`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos,
-      filter: 'saturate(.55) brightness(.78) contrast(1.08)'}} />
-    <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(160deg,#3FE0FF,#2F7BFF 55%,#5B3CFF)', mixBlendMode: 'color', opacity: 0.38}} />
+      filter: 'saturate(.9) brightness(.9) contrast(1.05)'}} />
+    {/* Figma AI images are already lit purple/cyan, so only a light colour wash */}
+    <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(160deg,#3FE0FF,#2F7BFF 55%,#5B3CFF)', mixBlendMode: 'color', opacity: 0.15}} />
     <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(6,6,7,0) 45%,rgba(6,6,7,.75) 100%)'}} />
   </div>
 );
