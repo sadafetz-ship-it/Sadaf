@@ -61,3 +61,6 @@ The photos come from **Pexels**, not Unsplash: unsplash.com is behind a bot chec
 - **P8–P10:** three creator photos mixed into the orbit with five PBL images, collapsing as before.
 
 The code is in `remotion/src/Explainers.tsx` (`Photo`, `PhotoCard`). **Not rendered yet**; waiting for approval.
+- **Update (user: "P8–P10 also"):** the three creator photos in the orbit now get the same photo treatment as P1–P7: a mint→lime gradient
+  frame, the green grade, and the white-glow "develop" reveal. They are staggered on "a lot of content" (20.67 s, 20.83 s, 21.0 s) and slightly
+  larger (172×218) than the PBL tiles. The PBL posts keep their white sticker border.

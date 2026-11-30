@@ -285,6 +285,15 @@ export const Orbit: React.FC = () => {
         const r = 360 * inn * (1 - col) + 900 * (1 - inn);
         const x = 540 + r * Math.cos(a) - 75, y = 780 + r * Math.sin(a) - 95;
         const tilt = [-14, -8, 8, 14, 4, -6, 10, -12][i];
+        const isPhoto = src.startsWith('photos/');
+        if (isPhoto) {
+          const at = 620 + [0, 0, 0, 5, 0, 10][i] ; // develop on "a lot of content", staggered
+          const W = 172, H = 218;
+          return <div key={i} style={{position: 'absolute', left: x - (W - 150) / 2, top: y - (H - 190) / 2, width: W, height: H, padding: 4, borderRadius: 22, background: ACC,
+            boxShadow: `0 0 ${36 * (1 - p(f, at, 8)) + 18}px rgba(132,229,114,.55),0 18px 40px -14px rgba(0,0,0,.7)`,
+            transform: `rotate(${tilt * (1 - col) + (1 - inn) * 90}deg) scale(${1 + 0.2 * col})`, zIndex: 20 + i}}>
+            <Photo src={src.replace('photos/', '')} at={at} radius={18} style={{width: '100%', height: '100%'}} /></div>;
+        }
         return <div key={i} style={{position: 'absolute', left: x, top: y, width: 150, height: 190, borderRadius: 18, overflow: 'hidden', border: '5px solid #fff',
           boxShadow: '0 0 24px rgba(132,229,114,.45)', transform: `rotate(${tilt * (1 - col) + (1 - inn) * 90}deg) scale(${1 + 0.2 * col})`, zIndex: i}}>
           <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></div>;
