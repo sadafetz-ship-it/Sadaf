@@ -15,7 +15,7 @@ export const World: React.FC<{seed: number; ghost?: [string, number, number, num
         backgroundImage: 'linear-gradient(rgba(243,247,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(243,247,255,.05) 1px,transparent 1px)', backgroundSize: '72px 72px',
         WebkitMaskImage: 'radial-gradient(60% 60% at 50% 45%,#000,transparent)'}} />
       {ghost.map(([t, x, y, s], i) => (
-        <div key={t} style={{position: 'absolute', left: x + (f % 2000) * (i % 2 ? -0.35 : 0.35), top: y, fontWeight: 600, fontSize: s, letterSpacing: '-0.04em', color: 'rgba(243,247,255,.09)', filter: 'blur(5px)', whiteSpace: 'nowrap'}}>{t}</div>
+        <div key={t} style={{position: 'absolute', left: x + (f % 2000) * (i % 2 ? -0.35 : 0.35), top: y, fontWeight: 600, fontSize: s, letterSpacing: '-0.04em', color: 'rgba(243,247,255,.24)', WebkitTextStroke: '1.5px rgba(230,255,79,.45)', filter: 'blur(1px) drop-shadow(0 0 18px rgba(230,255,79,.25))', whiteSpace: 'nowrap'}}>{t}</div>
       ))}
       {Array.from({length: 70}, (_, i) => {
         const s = [2, 3, 4, 5][Math.floor(random(`${seed}s${i}`) * 4)];
@@ -220,7 +220,7 @@ export const Panel: React.FC = () => {
   const press = interpolate(f, [a + 50, a + 52, a + 58], [0, 1, 0], cl);
   return (
     <div style={{position: 'absolute', inset: 0}}>
-      <World seed={13} ghost={[['forever', 200, 640, 240]]} />
+      <World seed={13} ghost={[['forever', 560, -20, 190]]} />
       <div style={{position: 'absolute', left: 330, top: 150, width: 1260, height: 520, perspective: 1600}}>
         <div style={{position: 'absolute', inset: 0, transform: `translateY(${260 * (1 - s)}px) rotateX(${28 * (1 - s)}deg) scale(${(0.92 + 0.08 * s) * (1 - 0.01 * press)})`, filter: `blur(${(1 - Math.min(1, s)) * 14}px)`,
           opacity: interpolate(f, [a, a + 5], [0, 1], cl), borderRadius: '90px 90px 40px 40px', overflow: 'hidden', background: `linear-gradient(180deg,#2457A0,${C.deep} 60%,#0B2350)`, boxShadow: '0 40px 100px rgba(0,0,0,.6)'}}>

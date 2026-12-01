@@ -53,8 +53,8 @@ export const ScriptsTitle: React.FC<{word: string; at: number; out: number; x: n
       <div style={{...st, transform: `translateX(${ghost}px)`, opacity: f >= at ? gO : 0, filter: 'blur(7px)'}}>{word}</div>
       <div style={{...st, opacity: interpolate(f, [at, at + 3], [0, 1], cl), transform: `translateX(${-90 * (1 - p)}px)`, filter: `blur(${16 * (1 - p)}px) drop-shadow(0 4px 18px rgba(8,24,58,.55))`}}>{word}</div>
       <div style={{position: 'absolute', left: -46, top: size * 0.3, width: 26, height: 26, border: `3px solid ${C.mist}`, ...pop(f, at + 3)}} />
-      {setL ? <div style={{position: 'absolute', left: 4, top: -50, whiteSpace: 'nowrap', fontWeight: 300, fontSize: 40, color: C.mist, textShadow: '0 0 6px rgba(8,24,58,.9),0 2px 16px rgba(8,24,58,.9)', ...wordIn(f, setL[1])}}>{setL[0]}</div> : null}
-      {setR ? <div style={{position: 'absolute', left: wEst - setR[0].length * 19, top: -50, fontWeight: 300, fontSize: 40, color: C.mist, textShadow: '0 0 6px rgba(8,24,58,.9),0 2px 16px rgba(8,24,58,.9)', whiteSpace: 'nowrap', ...wordIn(f, setR[1])}}>{setR[0]}</div> : null}
+      {setL ? <div style={{position: 'absolute', left: 4, top: -60, whiteSpace: 'nowrap', fontWeight: 600, fontSize: 38, color: C.mist, padding: '2px 16px 6px', borderRadius: 14, background: 'rgba(4,10,28,.74)', textShadow: 'none', ...wordIn(f, setL[1])}}>{setL[0]}</div> : null}
+      {setR ? <div style={{position: 'absolute', left: wEst - setR[0].length * 21 - 20, top: -60, fontWeight: 600, fontSize: 38, color: C.mist, padding: '2px 16px 6px', borderRadius: 14, background: 'rgba(4,10,28,.74)', textShadow: 'none', whiteSpace: 'nowrap', ...wordIn(f, setR[1])}}>{setR[0]}</div> : null}
       <ScriptPixels at={at} x={0} y={0} w={wEst} h={size * 0.9} seed={seed} size={Math.round(size * 0.13)} life={32}
         anchors={[[-0.05, 1.02], [1.02, 0.1], [0.96, 1.0], [0.5, -0.32]]} />
     </div>
