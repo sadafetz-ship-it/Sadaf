@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus reel</title>
+<style>
+/* VOICE: nothing but the reel
+   IDEA: a bare player, like the reel playing full screen on a phone
+   PICTURE: the 9:16 video, as large as the window allows
+   COLOUR and TYPE: plain black ground, no text
+   LAYOUT: the video alone, centred */
+:root{color-scheme:dark}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+video{display:block;height:100dvh;max-height:100dvh;width:auto;max-width:100vw;aspect-ratio:9/16;object-fit:contain;background:#000}
+</style>
+</head>
+<body>
+<video src="nexus.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="Nexus reel"></video>
+</body>
+</html>
