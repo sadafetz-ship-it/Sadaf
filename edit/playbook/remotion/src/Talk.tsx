@@ -1,6 +1,6 @@
 // Graphics over the speaker (side zones only: left x 60–700, right x 1240–1860). Absolute frames; mount by range.
 import React from 'react';
-import {interpolate, useCurrentFrame} from 'remotion';
+import {Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {BIG_NUM, C, GLASS, HL} from './theme';
 import {bez, bezD, bloomIn, Burst, Card3D, Caret, cl, Comet, DrawPath, easeInOut, exitStyle, pop, prog, Pulse, rollNum, ScriptPixels, Sparkles, spr, Star4, typed, wordIn} from './fx';
 
@@ -204,14 +204,28 @@ const F4: React.FC = () => {
   );
 };
 
+/* ---------- Photo card (Figma AI images): 3D spring card, Ken Burns push, lime rim, bottom fade + labels ---------- */
+const PhotoCard: React.FC<{src: string; at: number; out: number; from?: 'left' | 'right'; x: number; y: number; w: number; h: number; kicker: string; title: React.ReactNode}> = ({src, at, out, from = 'left', x, y, w, h, kicker, title}) => {
+  const f = useCurrentFrame();
+  const kb = 1.0 + 0.07 * prog(f, at, out + 10, (q) => q);
+  return (
+    <Card3D at={at} out={out} from={from} x={x} y={y} w={w} h={h} radius={30}
+      style={{border: '2px solid rgba(230,255,79,.9)', boxShadow: '0 0 26px rgba(230,255,79,.45),0 30px 70px rgba(0,0,0,.55)', background: C.night}}>
+      <Img src={staticFile(`photos/${src}`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${kb})`}} />
+      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(4,10,28,0) 45%,rgba(4,10,28,.94) 100%)'}} />
+      <div style={{position: 'absolute', left: 24, bottom: 22}}>
+        <div style={{fontSize: 18, fontWeight: 700, letterSpacing: 4, color: C.lime, ...wordIn(f, at + 8)}}>{kicker}</div>
+        <div style={{fontSize: 40, fontWeight: 800, letterSpacing: -1, color: C.mist, marginTop: 4, ...wordIn(f, at + 11)}}>{title}</div>
+      </div>
+    </Card3D>
+  );
+};
+
 /* ---------- F5b neon corner frame ---------- */
 const F5b: React.FC = () => {
   const f = useCurrentFrame();
   const out = 450;
   if (f < 393 || f > out + 12) return null;
-  const para = 'How one firm turned a single idea into the biggest playbook in finance…';
-  const shown = typed(f, para, 412, 446);
-  const parts = shown.split('biggest');
   return (
     <div style={exitStyle(f, out)}>
       <div style={{position: 'absolute', left: 1300, top: 120, width: 640, height: 520, borderTopLeftRadius: 70, overflow: 'hidden',
@@ -219,10 +233,13 @@ const F5b: React.FC = () => {
         WebkitMaskImage: 'linear-gradient(90deg,#000 70%,transparent),linear-gradient(180deg,#000 75%,transparent)', WebkitMaskComposite: 'source-in'}} />
       <DrawPath d="M1302 640 L1302 192 Q1302 122 1372 122 L1940 122" a={395} b={413} w={4} />
       <Comet pts={[[1302, 640], [1302, 400], [1302, 200], [1302, 192], [1302, 150], [1330, 122], [1372, 122], [1600, 122], [1800, 122], [1940, 122]]} a={395} b={413} size={9} />
-      <div style={{position: 'absolute', left: 1370, top: 230, fontWeight: 300, fontSize: 64, letterSpacing: 3, color: C.mist, textShadow: '0 0 20px rgba(243,247,255,.35)', ...bloomIn(f, 404)}}>CLASSIFIED</div>
-      <div style={{position: 'absolute', left: 1370, top: 330, width: 440, fontSize: 26, lineHeight: 1.5, color: 'rgba(243,247,255,.45)'}}>
-        {parts.length > 1 ? <>{parts[0]}<span style={HL}>biggest</span>{parts[1]}</> : shown}<Caret h={26} f={f} solid={f < 446} />
+      <div style={{position: 'absolute', left: 1370, top: 205, fontWeight: 300, fontSize: 64, letterSpacing: 3, color: C.mist, textShadow: '0 0 20px rgba(243,247,255,.35)', ...bloomIn(f, 404)}}>CLASSIFIED</div>
+      <div style={{position: 'absolute', left: 1370, top: 315, width: 460, height: 250, borderRadius: 10, overflow: 'hidden', border: '1.5px solid rgba(243,247,255,.25)',
+        opacity: prog(f, 404, 410), filter: `blur(${12 * (1 - prog(f, 404, 420))}px) grayscale(1) contrast(1.15)`}}>
+        <Img src={staticFile('photos/ai_p3_floor_1960s.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.04 + 0.05 * prog(f, 404, 462, (q) => q)})`}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: `${100 * prog(f, 404, 424)}%`, height: 4, background: C.lime, boxShadow: `0 0 14px ${C.lime},0 0 30px ${C.lime}`, opacity: f < 426 ? 1 : 0}} />
       </div>
+      <div style={{position: 'absolute', left: 1370, top: 582, fontSize: 24, fontWeight: 700, letterSpacing: 5, color: C.lime, textShadow: `0 0 12px ${C.lime}`, ...pop(f, 420)}}>✦ DISCOVERED · FILE 1963</div>
       <Sparkles pts={[[1300, 120, 16], [1820, 560, 11]]} at={410} seed="f5b" />
     </div>
   );
@@ -439,13 +456,14 @@ export const TalkOverlays: React.FC = () => {
         <ScriptsTitle word="PLAYBOOK" at={118} out={160} x={1250} y={230} size={118} setL={['the exact', 94]} setR={['that built', 136]} seed="pb" />
       </> : null}
       {between(f, 148, 208) ? <>
-        <Balance at={150} out={206} label="Assets under management" value={(ff) => fmtT(rollNum(ff, 160, 196, 400000, 1e12))} delta="▲" ticks={['1985', '1995', '2005', '2015', 'TODAY']} fill={(ff) => 100 * prog(ff, 162, 196, easeInOut)} small />
+        <PhotoCard src="ai_p1_tower.jpg" at={150} out={206} from="left" x={110} y={60} w={360} h={470} kicker="PARK AVENUE" title={<>{f < 196 ? `$${Math.round(rollNum(f, 160, 196, 0, 1000))}B` : '$1T+'} AUM</>} />
         <Dollars />
       </> : null}
       {between(f, 228, 282) ? <F4 /> : null}
       {between(f, 393, 452) ? <F5b /> : null}
       {between(f, 448, 562) ? <F6 /> : null}
       {between(f, 500, 606) ? <F7 /> : null}
+      {between(f, 630, 672) ? <PhotoCard src="ai_p4_walkout_1985.jpg" at={633} out={670} from="right" x={1350} y={80} w={380} h={500} kicker="LATE 1985" title={<span style={{fontSize: 30}}>Leaving Lehman Brothers</span>} /> : null}
       {between(f, 616, 668) ? <ScriptsTitle word="SCHWARZMAN" at={635} out={666} x={110} y={220} size={92} setL={['Steve', 624]} setR={['of Blackstone', 655]} seed="sz" /> : null}
       {between(f, 671, 752) ? <F9 /> : null}
       {between(f, 753, 798) ? <Balance at={755} out={796} label="Starting capital" value={() => '$0.00'} delta="−100%" ticks={['CASH', 'FUNDS', 'TEAM', 'BRAND', 'DEALS']}

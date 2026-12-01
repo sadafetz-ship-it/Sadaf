@@ -1,16 +1,21 @@
 // Full-screen explainers (absolute frames — mount by range) + transitions.
 import React from 'react';
-import {interpolate, random, useCurrentFrame} from 'remotion';
+import {Img, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
 import {BIG_NUM, C, GLASS} from './theme';
 import {bez, bezD, bloomIn, Burst, Card3D, Caret, cl, Comet, Cursor, DrawPath, easeInOut, exitStyle, pop, prog, Pulse, rollNum, spr, typed, wordIn} from './fx';
 
 /* ---------- world ---------- */
-export const World: React.FC<{seed: number; ghost?: [string, number, number, number][]}> = ({seed, ghost = []}) => {
+export const World: React.FC<{seed: number; ghost?: [string, number, number, number][]; photo?: {src: string; a: number; b: number; wash: number; blur?: number}}> = ({seed, ghost = [], photo}) => {
   const f = useCurrentFrame();
   const p1 = 25 + Math.sin(f / 50) * 6, p2 = 76 + Math.cos(f / 60) * 5;
   return (
     <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: C.night}}>
       <div style={{position: 'absolute', inset: 0, background: `radial-gradient(45% 55% at ${p1}% 28%,rgba(46,100,176,.55),transparent 70%),radial-gradient(40% 50% at ${p2}% 72%,rgba(30,76,140,.5),transparent 70%),radial-gradient(80% 80% at 50% 50%,#10285A,${C.night} 85%)`}} />
+      {photo ? <>
+        <Img src={staticFile(`photos/${photo.src}`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
+          transform: `scale(${1.02 + 0.08 * prog(f, photo.a, photo.b, (q) => q)}) translateX(${-12 * prog(f, photo.a, photo.b, (q) => q)}px)`, filter: `blur(${photo.blur ?? 1}px) saturate(1.05)`}} />
+        <div style={{position: 'absolute', inset: 0, background: '#040A1C', opacity: photo.wash}} />
+      </> : null}
       <div style={{position: 'absolute', inset: -72, transform: `translate(${(f * 0.3) % 72}px, ${(f * 0.15) % 72}px)`,
         backgroundImage: 'linear-gradient(rgba(243,247,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(243,247,255,.05) 1px,transparent 1px)', backgroundSize: '72px 72px',
         WebkitMaskImage: 'radial-gradient(60% 60% at 50% 45%,#000,transparent)'}} />
@@ -138,7 +143,7 @@ export const Gatekeepers: React.FC = () => {
   const title = 'Gatekeepers';
   return (
     <div style={{position: 'absolute', inset: 0}}>
-      <World seed={8} />
+      <World seed={8} photo={{src: 'ai_p2_exchange_facade.jpg', a: 285, b: 388, wash: 0.42, blur: 1.5}} />
       <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 60%,rgba(23,61,112,.4),rgba(4,10,26,.9) 75%)'}} />
       <div style={{position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '960px 400px'}}>
         <div style={{position: 'absolute', left: 0, right: 0, top: 20, textAlign: 'center', fontFamily: 'Playfair', fontWeight: 700, fontSize: 96, color: C.mist,
@@ -220,7 +225,7 @@ export const Panel: React.FC = () => {
   const press = interpolate(f, [a + 50, a + 52, a + 58], [0, 1, 0], cl);
   return (
     <div style={{position: 'absolute', inset: 0}}>
-      <World seed={13} ghost={[['forever', 560, -20, 190]]} />
+      <World seed={13} ghost={[['forever', 560, -20, 190]]} photo={{src: 'ai_p5_trading_floor.jpg', a: 1082, b: 1173, wash: 0.5, blur: 1.2}} />
       <div style={{position: 'absolute', left: 330, top: 150, width: 1260, height: 520, perspective: 1600}}>
         <div style={{position: 'absolute', inset: 0, transform: `translateY(${260 * (1 - s)}px) rotateX(${28 * (1 - s)}deg) scale(${(0.92 + 0.08 * s) * (1 - 0.01 * press)})`, filter: `blur(${(1 - Math.min(1, s)) * 14}px)`,
           opacity: interpolate(f, [a, a + 5], [0, 1], cl), borderRadius: '90px 90px 40px 40px', overflow: 'hidden', background: `linear-gradient(180deg,#2457A0,${C.deep} 60%,#0B2350)`, boxShadow: '0 40px 100px rgba(0,0,0,.6)'}}>
