@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Playbook</title>
+<style>
+/* VOICE: nothing but the video
+   IDEA: a bare player, like the edit playing full screen
+   PICTURE: the 16:9 video, as large as the window allows
+   COLOUR and TYPE: plain black ground, no text
+   LAYOUT: the video alone, centred */
+:root{color-scheme:dark}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+video{display:block;width:100vw;max-width:100vw;height:auto;max-height:100dvh;aspect-ratio:16/9;object-fit:contain;background:#000}
+</style>
+</head>
+<body>
+<video src="playbook.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="The Playbook"></video>
+</body>
+</html>
