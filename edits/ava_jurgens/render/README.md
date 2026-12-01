@@ -128,3 +128,19 @@ from the top centre** and fading to black at the edges and bottom.
 - **Removed:** the concrete texture, grid and particles. B has none.
 - **Kept:** only an ultra-faint grain (3.5 %), so the gradient doesn't band.
 - **Unchanged:** Ava's talking-head shots, and everything else.
+
+## v9: photos
+`ava_jurgens_v9_sfx.mp4` is the current no-music master. With music: `ava_v9_Timeless_hook.mp4`, which is git-ignored.
+
+11 free Pexels photos are in place, as in `../picture_storyboard.jpg` and `../storyboard_v4_photos.md`. Credits are in `remotion/public/photos/CREDITS.md`.
+
+| Slots | Placement |
+|---|---|
+| P1–P3 | the top halves of the Talented / Hardworking / Committed glow-ring cards |
+| P4–P6 | the Content Flow nodes (Raw clip / Edit / Publish) |
+| P7 | the remote-job photo card |
+| P8–P11 | the orbit; all 8 tiles are different |
+
+- **Treatment:** every photo has a mint→lime frame, a green grade, the white-glow "develop" reveal on its spoken word, and a slow push-in.
+- **New sounds:** a soft comet when the remote photo develops (17.0 s) and two when the orbit photos develop (20.7 s and 21.0 s). Everything else is unchanged.
+- **Render:** 3 min 45 s. Peak −4.3 dB with music, no clipping.

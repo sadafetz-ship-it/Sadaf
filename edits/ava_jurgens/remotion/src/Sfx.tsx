@@ -44,11 +44,13 @@ const CUES: Cue[] = [
   // → F6 light-beam wipe
   ...hit(459, 1), {s: 'ref_light_reveal', at: 455, v: 0.25, len: 0.5}, {s: 'pop_ui', at: 463, v: 0.3}, {s: 'pop_ui', at: 469, v: 0.3},
   {s: 'pop_media', at: 500, v: 0.45}, ...typing(508, 528, 0.16),
+  {s: 'ref2_g_comet', at: 511, v: 0.35}, // P7 remote photo develops
   // F7 gauge
   {s: 'paper_slide', at: 533, v: 0.45}, {s: 'pop_media', at: 554, v: 0.55}, {s: 'ref_ding', at: 566, v: 0.4},
   {s: 'ref_click', at: 589, v: 0.3}, {s: 'ref_click', at: 595, v: 0.3}, {s: 'ref_click', at: 601, v: 0.35},
   // F8 orbit
   {s: 'paper_slide', at: 614, v: 0.45}, {s: 'dissolve', at: 640, v: 0.4},
+  {s: 'ref2_g_comet', at: 621, v: 0.3}, {s: 'ref2_g_comet', at: 629, v: 0.28}, // P8–P11 orbit photos develop
   {s: 'whoosh_air', at: 648, v: 0.35, len: 1.0},
   // F9 "THIS JOB" name hit
   {s: 'pop_media', at: 665, v: 0.35}, {s: 'ref2_g_photostack', at: 666, v: 0.35},
