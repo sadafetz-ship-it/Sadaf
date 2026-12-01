@@ -15,9 +15,6 @@ export const OBJECTS: Obj[] = [
   {file: '05_calendar_x', at: 383, out: 425, x: 770, y: 170, w: 270, rot: -6, from: 'right', layer: 'front'}, // "no weekends"
   {file: '06_phone_missed_call', at: 451, out: 482, x: 400, y: 940, w: 290, rot: -6, from: 'up', layer: 'B'}, // "family or friends"
   {file: '07_dumbbell_plate', at: 528, out: 640, x: 745, y: 200, w: 320, rot: 4, from: 'right', layer: 'front'}, // "gym… meals"
-  {file: '08_toggle_on', at: 662, out: 700, x: 745, y: 230, w: 320, rot: -6, from: 'right', layer: 'front'}, // "switch"
-  {file: '09_audience_avatars', at: 830, out: 862, x: 390, y: 50, w: 300, rot: 0, from: 'down', layer: 'C'}, // "audience"
-  {file: '10_hand_pointer', at: 872, out: 905, x: 790, y: 230, w: 240, rot: 14, from: 'right', layer: 'front'}, // "link in bio"
 ];
 
 const OFF = {left: [-260, 40], right: [260, 40], up: [0, 220], down: [0, -220]} as const;
