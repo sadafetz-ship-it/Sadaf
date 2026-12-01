@@ -131,7 +131,6 @@ export const ExplainA: React.FC = () => {
         <div style={{position: 'absolute', left: 116, top: 70, fontSize: 22, color: C.grey}}>{pct}% · no charge since you started</div>
       </Widget>
       {/* energy level (wave widget look) */}
-      <div style={{position: 'absolute', inset: 0, transformOrigin: '190px 400px', transform: 'translate(-130px, 30px) scale(0.8)'}}>
       <Widget x={190} y={400} w={700} h={760} at={180} radius={110} grid={false} enter="drop">
         <svg width={700} height={760} style={{position: 'absolute', inset: 0}}>
           <defs><linearGradient id="wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8FB0FF" /><stop offset=".4" stopColor="#657EFC" /><stop offset="1" stopColor="#2A2F9C" /></linearGradient></defs>
@@ -149,9 +148,8 @@ export const ExplainA: React.FC = () => {
         <div style={{position: 'absolute', right: 50, bottom: 50, width: 120, height: 120, borderRadius: '50%', background: 'rgba(255,255,255,.18)',
           border: '1.5px solid rgba(255,255,255,.45)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 64, fontWeight: 300, color: '#fff'}}>+</div>
       </Widget>
-      </div>
       <Pictures layer="A" />
-      <ScriptPixels at={224} x={60} y={430} w={560} h={608} seed="bat" size={34} anchors={[[-0.08, -0.06], [1.0, 0.95]]} />
+      <ScriptPixels at={224} x={190} y={400} w={700} h={760} seed="bat" size={34} anchors={[[-0.08, -0.06], [1.0, 0.95]]} />
     </div>
   );
 };

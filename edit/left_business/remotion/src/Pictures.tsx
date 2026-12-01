@@ -7,15 +7,8 @@ import {cl, prog, sp} from './fx';
 type Obj = {file: string; at: number; out: number; x: number; y: number; w: number; rot?: number; from?: 'left' | 'right' | 'up' | 'down';
   layer: 'front' | 'A' | 'B' | 'C'};
 
-export const OBJECTS: Obj[] = [
-  {file: '01_cash_stack', at: 47, out: 112, x: 8, y: 640, w: 270, rot: -8, from: 'left', layer: 'front'}, // "$30,000 business" — left of the head
-  {file: '02_tablet_ebook', at: 120, out: 156, x: 30, y: 600, w: 230, rot: -10, from: 'left', layer: 'front'}, // "digital products"
-  {file: '03_battery_low', at: 196, out: 247, x: 640, y: 560, w: 410, rot: -12, from: 'right', layer: 'A'}, // "burnout"
-  {file: '04_alarm_clock', at: 300, out: 345, x: 770, y: 170, w: 270, rot: 8, from: 'right', layer: 'front'}, // "10 to 12 hours"
-  {file: '05_calendar_x', at: 383, out: 425, x: 770, y: 170, w: 270, rot: -6, from: 'right', layer: 'front'}, // "no weekends"
-  {file: '06_phone_missed_call', at: 451, out: 482, x: 400, y: 940, w: 290, rot: -6, from: 'up', layer: 'B'}, // "family or friends"
-  {file: '07_dumbbell_plate', at: 528, out: 640, x: 745, y: 200, w: 320, rot: 4, from: 'right', layer: 'front'}, // "gym… meals"
-];
+// User: "Remove the assets" — no object elements in the video for now.
+export const OBJECTS: Obj[] = [];
 
 const OFF = {left: [-260, 40], right: [260, 40], up: [0, 220], down: [0, -220]} as const;
 
