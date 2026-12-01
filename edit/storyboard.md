@@ -1,8 +1,10 @@
-# Storyboard v5 (sunset blend + real photos): “sound design” reel
+# Storyboard v6 (reference graphics, sunset blend): “sound design” reel
 
 House style (video-motion-study skill), **yellow-led gradient blend** (user: “blend, not separate colours”). Every element is one gradient that starts in yellow and melts into orange and pink: `#FFD000` (yellow holds ~40–60 %) → `#FF9A3C` → `#FF4D8D`. This covers titles, the script pill, heavy-word fill, highlight bars, card borders, buttons, the light ribbon, waveform, meter bars, pixel clusters and the explainer light pools. Dark berry-ink `#170A12` / `#34142A` for card bodies and the explainer world, text `#FFFBEA`. Other blends are compared in `accents/yellow_gradient_blends.jpg` (citrus, gold→sky). Format stays **9:16, 1080×1920**. Face box measured with U²-Net on every still: head at y ≈ 470–990. Titles go in the top zone behind the head, cards on the chest (y 1010–1380), captions in the lower third (bottom edge 270 px up).
 
-Preview stills: `storyboard_v5_sunset_photos/F01–F14.jpg`. Labelled boards: `storyboard_v5_sunset_photos/board_A_F01-F07.jpg`, `board_B_F08-F14.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`.)
+Preview stills: `storyboard_v6_reference_graphics/F01–F14.jpg`. Labelled boards: `storyboard_v6_reference_graphics/board_A_F01-F07.jpg`, `board_B_F08-F14.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`.)
+
+**v6 graphics** (user: “add these types of graphics and animation”, 5 reference reels from 1 Dec 2026). Study notes and sheets: `references_dec2026/`. The per-frame technique and reference for each beat are written on the boards (`board_A`, `board_B`) and in `tools/sb_v6.json`.
 
 **Real photos** (user: “take the pictures from the internet”): openly licensed photos from Wikimedia Commons in F2, F3, F7, F8, F10, F11, F12 and F14. Files and licences: `web_photos/CREDITS.md`.
 
