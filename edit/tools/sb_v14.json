@@ -201,7 +201,7 @@
 "range": "20.50–21.90",
 "mode": "white & gold explainer, Figma AI objects",
 "words": "but your videos get to a…",
-"motion": "Your circled V05 “Let’s rebuild” style: bright cream screen, heavy “Let’s level up”, gold pill “your videos”. The objects flying in from the corners are 3D gold renders made with Figma AI: headphones top-left, a waveform coin top-right, a studio microphone bottom-right and a mixer knob bottom-left (the last two slightly motion-blurred).",
+"motion": "Your circled V05 “Let’s rebuild” layout: bright cream screen, heavy “Let’s level up”, gold pill “your videos”, and two big objects arranged like the reference’s credit cards: Figma AI gold headphones tilted −30°, bleeding off the top-left corner, and a gold studio microphone tilted 26°, bleeding off the bottom-right corner with slight motion blur. Both fly in diagonally from their corners (10 f, ease-out) and drift 6 px.",
 "sfx": "pop_ui ×3 on the icons, ref_wheel under the bars",
 "new": true,
 "s": 15,
