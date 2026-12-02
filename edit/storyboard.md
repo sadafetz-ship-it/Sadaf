@@ -1,8 +1,8 @@
-# Storyboard v14 (Figma AI assets, 21 beats): “sound design” reel
+# Storyboard v15 (new liquid glass + glass ATM cards, 21 beats): “sound design” reel
 
 House style (video-motion-study skill), **yellow-led gradient blend** (user: “blend, not separate colours”). Every element is one gradient that starts in yellow and melts into orange and pink: `#FFD000` (yellow holds ~40–60 %) → `#FF9A3C` → `#FF4D8D`. This covers titles, the script pill, heavy-word fill, highlight bars, card borders, buttons, the light ribbon, waveform, meter bars, pixel clusters and the explainer light pools. Dark berry-ink `#170A12` / `#34142A` for card bodies and the explainer world, text `#FFFBEA`. Other blends are compared in `accents/yellow_gradient_blends.jpg` (citrus, gold→sky). Format stays **9:16, 1080×1920**. Face box measured with U²-Net on every still: head at y ≈ 470–990. Titles go in the top zone behind the head, cards on the chest (y 1010–1380), captions in the lower third (bottom edge 270 px up).
 
-Preview stills: `storyboard_v14_figma_assets/S01–S21.jpg`. Labelled boards: `storyboard_v14_figma_assets/board_1.jpg`, `board_2.jpg`, `board_3.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`, v6 reference graphics in `storyboard_v6_reference_graphics/`.)
+Preview stills: `storyboard_v15_new_liquid_glass/S01–S21.jpg`. Labelled boards: `storyboard_v15_new_liquid_glass/board_1.jpg`, `board_2.jpg`, `board_3.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`, v6 reference graphics in `storyboard_v6_reference_graphics/`.)
 
 **v7 fonts** (user’s circled reference “Cinematic / DESIGN FOR ATTENTION.”, a Tempting + Inter pairing): Tempting is a paid font, so the stand-in is **Pinyon Script** (free, closest match; see `storyboard_v7_fonts/font_match_comparison.jpg`). It is paired with **Inter Bold caps** in a lockup: big script word, small tracked caps tucked under its right side. Used for hero titles (F1, F7, F13), the caption pill and “Skills” (F12). Inter replaces the condensed font everywhere else (giant/ghost words, two-tone letters, arc text). Swap in the real Tempting file if you own it: same layout, one font line.
 
@@ -80,3 +80,13 @@ Apple-style liquid glass: backdrop blur 22 px + saturate 1.9 + brighten 1.18, a 
 
 ## v14: Figma AI assets (user: “the assets are not looking good, download them or make them in Figma AI”)
 Four 3D gold objects generated with Figma AI (gpt-image-2.5-flare) in the Figma file “Sound design reel – AI assets”: headphones, studio microphone, waveform coin, mixer knob. White backdrops removed (edge-connected + large enclosed white areas → transparent, 1 px feather). Cut-outs in `figma_ai_assets/` (PNG with alpha). Used on S15 in place of the hand-drawn SVG objects, arranged like the reference’s two credit cards (user: “arrange them like those ATM cards”): big headphones bleeding off the top-left corner, big microphone bleeding off the bottom-right, both tilted; coin and knob kept as spare assets.
+
+## v15: the NEW liquid glass (`references_dec2026/circled/circled_liquid_glass_new.jpg`, “Liquid Glass in 15 seconds”)
+A thick clear slab instead of frosted glass. Built in `tools/gen15.py` (class `.lg2`):
+- the content behind is re-drawn inside the card enlarged ×1.14 (1 px blur, +35 % saturation);
+- a 16 px rim band is enlarged ×1.38, so the edges bend harder, like real thick glass;
+- bevel highlights (inset top/bottom glints), a diagonal specular sheen and a soft drop shadow.
+
+Used on S10 (player), S20 (comment bar), S21 (message card), replacing the v13 frosted glass.
+
+**S15:** the ATM-card layout is back as warm gold liquid-glass cards (“Sound Design · SFX · 0200” top-left, “Pro Pack · MIX · 2026” bottom-right, both tilted and bleeding off the corners), with the Figma AI headphones and microphone on them.
