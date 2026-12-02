@@ -1,8 +1,8 @@
-# Storyboard v8 (more reference editing, 21 beats): “sound design” reel
+# Storyboard v9 (your circled styles, 21 beats): “sound design” reel
 
 House style (video-motion-study skill), **yellow-led gradient blend** (user: “blend, not separate colours”). Every element is one gradient that starts in yellow and melts into orange and pink: `#FFD000` (yellow holds ~40–60 %) → `#FF9A3C` → `#FF4D8D`. This covers titles, the script pill, heavy-word fill, highlight bars, card borders, buttons, the light ribbon, waveform, meter bars, pixel clusters and the explainer light pools. Dark berry-ink `#170A12` / `#34142A` for card bodies and the explainer world, text `#FFFBEA`. Other blends are compared in `accents/yellow_gradient_blends.jpg` (citrus, gold→sky). Format stays **9:16, 1080×1920**. Face box measured with U²-Net on every still: head at y ≈ 470–990. Titles go in the top zone behind the head, cards on the chest (y 1010–1380), captions in the lower third (bottom edge 270 px up).
 
-Preview stills: `storyboard_v8_more_editing/S01–S21.jpg`. Labelled boards: `storyboard_v8_more_editing/board_1.jpg`, `board_2.jpg`, `board_3.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`, v6 reference graphics in `storyboard_v6_reference_graphics/`.)
+Preview stills: `storyboard_v9_circled_styles/S01–S21.jpg`. Labelled boards: `storyboard_v9_circled_styles/board_1.jpg`, `board_2.jpg`, `board_3.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`, v6 reference graphics in `storyboard_v6_reference_graphics/`.)
 
 **v7 fonts** (user’s circled reference “Cinematic / DESIGN FOR ATTENTION.”, a Tempting + Inter pairing): Tempting is a paid font, so the stand-in is **Pinyon Script** (free, closest match; see `storyboard_v7_fonts/font_match_comparison.jpg`). It is paired with **Inter Bold caps** in a lockup: big script word, small tracked caps tucked under its right side. Used for hero titles (F1, F7, F13), the caption pill and “Skills” (F12). Inter replaces the condensed font everywhere else (giant/ghost words, two-tone letters, arc text). Swap in the real Tempting file if you own it: same layout, one font line.
 
@@ -44,3 +44,16 @@ Mode rhythm: title → card → row → caption-only → gauge → explainer ×2
 | S11 | 14.86–15.34 | ink/brush swipe transition into the explainer (replaces the light-beam sweep) | V01 swipe |
 | S15 | 20.50–21.90 | white chart explainer, bars + trend arrow + icons | V01 LOSSES / Expectations |
 | S17 | 22.40–24.06 | colour panel slides in behind the speaker, serif italic line | V02 teal panel |
+
+## v9: your circled styles (screenshots in `references_dec2026/circled/`)
+| beat | your circled reference | applied as |
+|---|---|---|
+| S03 | V05 “Tired of getting DENIED” + selection box + 😫 | “is ruining your VIDEOS”, condensed yellow → white word, dashed box with handles, stickers |
+| S04 | V03 contract with text lying on the paper | “YOU’RE MISSING” pill + “CLIENTS” lying on the table, “missed” script write-on |
+| S05 | V05 Car / Home / Credit card stack | Clients / Better videos / Opportunities glossy cards, “Learn more” links |
+| S07 | V04 3D room “EDITED by Claude” | chrome “MORE THAN” + script “200 videos”, footage on the back wall, timeline on the floor |
+| S08 | V02 “Money can buy Happiness” | sunburst dial behind the head, serif “200 videos” in a solid box |
+| S13 | V03 arc text around a circle window in a scene | “IT’S A WHOLE NEW” arcing over a round window, “WORLD” below |
+| S15 | V05 “Let’s rebuild your credit” | white/gold “Let’s level up · your videos”, gold cards flying in |
+| S16 | V05 14.0 s glow blocks + cursor | glowing checker blocks + cursor on the cut back |
+Fonts inside these styles follow the references (condensed for VIDEOS / MORE THAN, serif italic for “200 videos”); hero titles elsewhere keep your Tempting-style script + Inter pair.
