@@ -1,0 +1,114 @@
+[
+{
+"n": 1,
+"t": "0.00–2.02",
+"mode": "script + Inter lockup",
+"words": "Not focusing on this ONE THING",
+"motion": "“One thing” in big formal script (Tempting-style) behind the head, “NOT FOCUSING ON THIS” in Inter Bold caps tucked under its right side, exactly like your “Cinematic / DESIGN FOR ATTENTION.” reference. Checker pixels blink. The spoken setup sits in the lockup, so no separate caption here.",
+"sfx": "riser (ends 1.38) → air whoosh → impact on ONE"
+},
+{
+"n": 2,
+"t": "2.02–3.70",
+"mode": "letters + alerts + photo card",
+"words": "is ruining your videos.",
+"motion": "“RUINING” lands letter by letter in two-tone scattered Inter Black letters: cream/yellow/pink, each tilted and jittered (ref V03 THE DIFFERENCE). Red-orange alert triangles and a 😩 sticker pop beside the head (ref V05). A rounded photo card of a muted clip pops top-right (ref V03 house cards).",
+"sfx": "zoom drop-in (ref2_g_drop); dissolve under the flash"
+},
+{
+"n": 3,
+"t": "3.72–8.00",
+"mode": "stacked product cards",
+"words": "you're missing clients, better videos and so many opportunities.",
+"motion": "The frame blurs and darkens. Three glass cards drop in stacked, one per spoken word: Clients / Better videos / Opportunities, each with a real photo and a “missing” chip (ref V05 Car / Home / Credit card). A light streak sparks between them.",
+"sfx": "pop_media ×3 (one per tile), comet whoosh on first"
+},
+{
+"n": 4,
+"t": "8.38–9.50",
+"mode": "ghost word + highlight pill",
+"words": "Just because one thing,",
+"motion": "A giant outlined ghost “ONE THING” sits across the chest, with a yellow highlight pill “just because” over it (ref V01 REASONS + “three most common”). Heavy caption below.",
+"sfx": "none (captions stay silent)"
+},
+{
+"n": 5,
+"t": "9.58–11.84",
+"mode": "app counter + rising chart",
+"words": "I've edited more than 200 videos",
+"motion": "A glass app card “Projects” behind the head counts the number up to 200+ (ref V01 Accounts balance counter). A rising chart line draws across the frame behind you (ref V01 red line, flipped upward).",
+"sfx": "ref_wheel under the roll (low), pop_ui on landing"
+},
+{
+"n": 6,
+"t": "11.84–15.20",
+"mode": "focus brackets + selection box",
+"words": "…a few weeks ago that I discovered this.",
+"motion": "Viewfinder corner brackets snap around the face (ref V05). “this” gets a dashed selection box with handles, like a design tool (ref V05 DENIED).",
+"sfx": "whoosh + digital burst + light-reveal shimmer (scene cut)"
+},
+{
+"n": 7,
+"t": "15.34–17.00",
+"mode": "picture-in-picture explainer",
+"words": "The importance of sound designing,",
+"motion": "Your frame shrinks into a rounded card on the dark explainer world. Script + Inter lockup above: “Sound Design” / “THE IMPORTANCE OF”. Concentric rings, and chips (Whooshes / Risers / Ambience / Impacts) clicked by a cursor (ref V01).",
+"sfx": "light reveal + soft impact on card open; ref2_g_comet as ribbon draws"
+},
+{
+"n": 8,
+"t": "17.24–18.70",
+"mode": "circle inset + arc text",
+"words": "it's a whole new world.",
+"motion": "Your face sits in a glowing circle. “IT’S A WHOLE NEW” arcs around it (ref V03 circle + arc text) and real photo chips orbit it (ref V05 orbit chips). “world” swings in 3D.",
+"sfx": "ripple swell (short), impact on “world”"
+},
+{
+"n": 9,
+"t": "19.02–20.16",
+"mode": "floating paper tags",
+"words": "You may not get it now,",
+"motion": "Torn white paper tags pop in staggered all around the head: Whooshes, Risers, Foley, Room tone, Music bed, Impacts… Near-camera tags are big and out of focus for depth (ref V03 system labels).",
+"sfx": "whoosh only (screen change stays clean)"
+},
+{
+"n": 10,
+"t": "20.50–22.34",
+"mode": "two-tone letters + spark",
+"words": "but your videos get to a new level.",
+"motion": "“NEW LEVEL” in two-tone scattered Inter Black letters, with a glowing spark travelling across the words (ref V03 HEATING ember). Small level-meter card top-right.",
+"sfx": "ref_riser short build into “level” (no impact), pop_ui when card appears"
+},
+{
+"n": 11,
+"t": "22.40–24.44",
+"mode": "phone UI + arc text",
+"words": "I want to share with you the exact same video",
+"motion": "A phone tilts in on the chest, playing the video (headphones photo + play button). “THE EXACT SAME VIDEO” arcs over it (ref V05 phone + arc text). The setup caption moves to the top.",
+"sfx": "whoosh (whip), ref_click on the press"
+},
+{
+"n": 12,
+"t": "24.44–26.36",
+"mode": "script word in outline pill",
+"words": "that helped me master these skills.",
+"motion": "“Skills” in the formal script inside a glowing outline ellipse on the chest (ref V03 outline pills). Checker pixels blink.",
+"sfx": "none"
+},
+{
+"n": 13,
+"t": "26.40–27.88",
+"mode": "script lockup + orbit + prompt bar",
+"words": "Just comment some EFFECTS",
+"motion": "“Effects” in big script behind the head with “JUST COMMENT SOME” in Inter Bold caps under it. An orbit ring of app icons circles behind the head (ref V04), and a comment bar types “effects” (ref V04 prompt bar).",
+"sfx": "riser → whoosh → impact on EFFECTS; ref_typing_b low (0.18)"
+},
+{
+"n": 14,
+"t": "27.88–29.20",
+"mode": "white message card",
+"words": "and I send it to you right now.",
+"motion": "A clean white notification card pops on the chest: your avatar, “New message: Here’s the exact video”, Watch and Reply buttons (ref V05 message card CTA).",
+"sfx": "pop_ui on send, whoosh_air on the plane"
+}
+]
