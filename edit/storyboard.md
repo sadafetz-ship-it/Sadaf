@@ -89,4 +89,4 @@ A thick clear slab instead of frosted glass. Built in `tools/gen15.py` (class `.
 
 Used on S10 (player), S20 (comment bar), S21 (message card), replacing the v13 frosted glass.
 
-**S15:** the ATM-card layout is back as warm gold liquid-glass cards (“Sound Design · SFX · 0200” top-left, “Pro Pack · MIX · 2026” bottom-right, both tilted and bleeding off the corners), with the Figma AI headphones and microphone on them.
+**S15 is LOCKED** (user: “the level up board was perfect, don’t disrupt it”). It stays the v14 version: Figma AI gold headphones bleeding off the top-left corner and the microphone off the bottom-right, on the plain cream background, “Let’s level up · your videos”. The glass-card experiment is reverted; new glass is used only on S10, S20 and S21.
