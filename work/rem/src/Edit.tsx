@@ -29,6 +29,8 @@ const fontCss = `
 @font-face{font-family:P;src:url(${staticFile('fonts/poppins-latin-600-normal.woff2')});font-weight:600}
 @font-face{font-family:P;src:url(${staticFile('fonts/poppins-latin-700-normal.woff2')});font-weight:700}
 @font-face{font-family:P;src:url(${staticFile('fonts/poppins-latin-500-italic.woff2')});font-weight:500;font-style:italic}
+@font-face{font-family:A;src:url(${staticFile('fonts/anton-latin-400-normal.woff2')})}
+@font-face{font-family:S;src:url(${staticFile('fonts/playfair-display-latin-700-italic.woff2')});font-weight:700;font-style:italic}
 `;
 
 // Absolute-timeline frame inside a Sequence
@@ -389,38 +391,92 @@ const Caption: React.FC<{ws: W[]; base: number}> = ({ws, base}) => (
     <Words ws={ws} base={base} />
   </div>
 );
+// ---- big word behind the speaker (new reel references): footage, word, cut-out speaker, lead-in on top ----
+const Behind: React.FC<{base: number; cut: string; scale?: number; word: string; wordAt: number; size: number; top: number; gap?: number; lead: W[]; leadTop?: number; pill?: {t: string; at: number; x: number; y: number}}> = ({base, cut, scale = 1, word, wordAt, size, top, gap = 330, lead, leadTop = 40, pill}) => {
+  const f = useT(base);
+  const p = fade(f, wordAt, 7);
+  const po = pill ? fade(f, pill.at, 6) : 0;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: '950px 120px'}}>
+        <OffthreadVideo src={staticFile('base.mp4')} startFrom={base} muted style={{width: 1920, height: 1080}} />
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.35), transparent 55%)'}} />
+        {/* word split around the speaker's head so every letter stays readable */}
+        {[word.slice(0, Math.ceil(word.length / 2)), word.slice(Math.ceil(word.length / 2))].map((part, i) => (
+          <div key={i} style={{position: 'absolute', top, ...(i === 0 ? {right: 1920 - (950 - gap / 2), textAlign: 'right'} : {left: 950 + gap / 2, textAlign: 'left'}),
+            fontFamily: 'A, sans-serif', fontSize: size, lineHeight: 1, letterSpacing: 6,
+            backgroundImage: 'linear-gradient(180deg,#ffffff 35%,#7fe39b 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
+            opacity: p, transform: `translateX(${(i === 0 ? 1 : -1) * (1 - p) * 40}px)`, filter: 'drop-shadow(0 10px 30px rgba(0,0,0,.45))', whiteSpace: 'nowrap'}}>{part}</div>
+        ))}
+        <OffthreadVideo src={staticFile(cut)} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
+      </AbsoluteFill>
+      <div style={{position: 'absolute', left: 0, right: 0, top: leadTop, textAlign: 'center', color: '#fff', fontSize: 46, fontWeight: 600, textShadow: shadow}}><Words ws={lead} base={base} /></div>
+      {pill && <div style={{position: 'absolute', left: pill.x, top: pill.y, opacity: po, transform: `scale(${0.9 + 0.1 * po})`, background: G, color: '#fff', fontSize: 44, fontWeight: 700, padding: '10px 30px', borderRadius: 14, boxShadow: '0 12px 34px rgba(0,0,0,.4)'}}>{pill.t}</div>}
+    </AbsoluteFill>
+  );
+};
 const B01: React.FC<{base: number}> = ({base}) => (
-  <AbsoluteFill>
-    <Footage base={base} />
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 120, textAlign: 'center', color: '#fff', textShadow: shadow}}>
-      <div style={{fontSize: 86, fontWeight: 700, letterSpacing: 1}}>
-        <Words base={base} ws={[{t: 'AI', at: 0.92}, {t: 'MARKETING', at: 1.18}, {t: 'AGENCY', at: 1.46}]} />
-      </div>
-      <div style={{fontSize: 54, fontWeight: 600, marginTop: 6}}>
-        <Words base={base} ws={[{t: 'FROM', at: 2.04, c: LG}, {t: 'ZERO', at: 2.42, c: LG}, {t: '· 2026', at: 3.14}]} />
-      </div>
-    </div>
-  </AbsoluteFill>
+  <Behind base={base} cut="cut_b01.webm" word="ZERO" wordAt={2.42} size={430} top={110} gap={330}
+    lead={[{t: 'If', at: 0.0}, {t: 'I', at: 0.24}, {t: 'started', at: 0.38}, {t: 'an', at: 0.70}, {t: 'AI', at: 0.92}, {t: 'marketing', at: 1.18}, {t: 'agency', at: 1.46}, {t: 'from', at: 2.04}]}
+    pill={{t: 'IN 2026', at: 3.14, x: 1200, y: 560}} />
 );
+const B05: React.FC<{base: number}> = ({base}) => (
+  <Behind base={base} cut="cut_b05.webm" word="FASTER" wordAt={14.50} size={360} top={115} gap={340}
+    lead={[{t: 'AI', at: 13.32}, {t: 'helps', at: 13.48}, {t: 'you', at: 13.72}, {t: 'do', at: 14.06}, {t: 'the', at: 14.18}, {t: 'work', at: 14.30}]} />
+);
+const B12: React.FC<{base: number}> = ({base}) => (
+  <Behind base={base} cut="cut_b12.webm" scale={1.12} word="TIMELINE" wordAt={46.93} size={300} top={120} gap={420}
+    lead={[{t: "I'll", at: 45.77}, {t: 'be', at: 46.07}, {t: 'honest', at: 46.17}, {t: 'about', at: 46.51}, {t: 'the', at: 46.77}]} />
+);
+// mixed type caption (bold sans + italic serif accent), from reel 2
 const B03: React.FC<{base: number}> = ({base}) => (
   <AbsoluteFill>
     <Footage base={base} scale={1.12} />
-    <Caption base={base} ws={[{t: 'something', at: 9.44}, {t: 'they', at: 9.70}, {t: 'already', at: 9.90, c: LG}, {t: 'pay', at: 10.24, c: LG}, {t: 'for', at: 10.54, c: LG}]} />
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 90, textAlign: 'center', color: '#fff', textShadow: shadow, lineHeight: 1.05}}>
+      <div style={{fontSize: 52, fontWeight: 700}}><Words base={base} ws={[{t: 'something', at: 9.44}, {t: 'they', at: 9.70}]} /></div>
+      <div style={{fontFamily: 'S, serif', fontStyle: 'italic', fontWeight: 700, fontSize: 92, color: LG}}><Words base={base} ws={[{t: 'already', at: 9.90}, {t: 'pay', at: 10.24}, {t: 'for', at: 10.54}]} /></div>
+    </div>
   </AbsoluteFill>
 );
-const B12: React.FC<{base: number}> = ({base}) => (
-  <AbsoluteFill>
-    <Footage base={base} scale={1.12} />
-    <Caption base={base} ws={[{t: "I'll", at: 45.77}, {t: 'be', at: 46.07}, {t: 'honest', at: 46.17}, {t: 'about', at: 46.51}, {t: 'the', at: 46.77, c: LG}, {t: 'timeline', at: 46.93, c: LG}]} />
-  </AbsoluteFill>
-);
+// intro badge: speaker in a glowing ring with orbiting chips (reel 5), on the black theme
+const IntroBadge: React.FC<{base: number}> = ({base}) => {
+  const f = useT(base);
+  const ring = interpolate(f, [base, base + 14], [0, 1], {...clamp, easing: ease});
+  const spin = (f - base) * 0.4;
+  const D = 470, cx = 960, cy = 430;
+  const s = D / 520, fx = 950, fy = 420;
+  const chip = (t: string, at: number, x: number, y: number) => {
+    const o = fade(f, at, 6);
+    const drift = Math.sin((f - base) / 40 + x) * 6;
+    return <div style={{position: 'absolute', left: x, top: y + drift, opacity: o, transform: `scale(${0.9 + 0.1 * o})`, background: 'rgba(30,32,30,.94)', border: `2px solid ${G2}`, color: '#fff', fontSize: 30, fontWeight: 600, padding: '12px 24px', borderRadius: 999, boxShadow: '0 12px 34px rgba(0,0,0,.5)', whiteSpace: 'nowrap'}}>{t}</div>;
+  };
+  return (
+    <AbsoluteFill>
+      <DarkBg base={base} />
+      <svg width={1920} height={1080} style={{position: 'absolute'}}>
+        <circle cx={cx} cy={cy} r={D / 2 + 26} fill="none" stroke={G2} strokeWidth={6} strokeDasharray={`${Math.PI * (D + 52) * ring} 9999`} transform={`rotate(-90 ${cx} ${cy})`} style={{filter: 'drop-shadow(0 0 14px rgba(34,179,87,.8))'}} />
+        <circle cx={cx} cy={cy} r={D / 2 + 60} fill="none" stroke="rgba(255,255,255,.25)" strokeWidth={2} strokeDasharray="6 14" transform={`rotate(${spin} ${cx} ${cy})`} />
+      </svg>
+      <div style={{position: 'absolute', left: cx - D / 2, top: cy - D / 2, width: D, height: D, borderRadius: '50%', overflow: 'hidden', border: '6px solid #fff', boxShadow: '0 24px 70px rgba(0,0,0,.6)'}}>
+        <div style={{position: 'absolute', left: D / 2 - 6 - fx * s, top: D / 2 - 6 - fy * s, width: 1920 * s, height: 1080 * s}}>
+          <OffthreadVideo src={staticFile('base.mp4')} startFrom={base} muted style={{width: '100%', height: '100%'}} />
+        </div>
+      </div>
+      {chip('Founder · Review Harvest', 51.75, 300, 300)}
+      {chip('Reviews · Websites · Google Profiles', 52.10, 1250, 560)}
+      <div style={{position: 'absolute', left: 0, right: 0, top: cy + D / 2 + 60, textAlign: 'center', color: '#fff', fontSize: 72, fontWeight: 700}}>
+        <Words base={base} ws={[{t: 'Clay', at: 51.45}, {t: 'Lawrence', at: 51.60}]} />
+      </div>
+    </AbsoluteFill>
+  );
+};
 
 // [start, end, component] on the edited timeline
 const BEATS: [number, number, React.FC<{base: number}>][] = [
   [0.00, 4.34, B01], [4.34, 7.92, B02], [7.92, 11.02, B03], [11.02, 13.00, B04],
-  [13.00, 15.06, TH], [15.06, 18.90, B06], [18.90, 21.34, B07], [21.34, 32.63, B08],
+  [13.00, 15.06, B05], [15.06, 18.90, B06], [18.90, 21.34, B07], [21.34, 32.63, B08],
   [32.63, 38.60, B09], [38.60, 39.83, B10], [39.83, 44.85, B11], [44.85, 47.69, B12],
-  [47.69, 50.20, B13], [50.20, 53.61, B14], [53.61, 59.31, B15], [59.31, 64.43, B16],
+  [47.69, 50.20, B13], [50.20, 53.61, IntroBadge], [53.61, 59.31, B15], [59.31, 64.43, B16],
 ];
 
 export const Edit: React.FC = () => {
