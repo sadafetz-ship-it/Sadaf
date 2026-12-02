@@ -59,7 +59,7 @@ ticks = ''.join(f'<line x1="{540+255*math.cos(a):.0f}" y1="{700+255*math.sin(a):
 dots = ''.join(f'<circle cx="{540+r*math.cos(a):.0f}" cy="{700+r*math.sin(a):.0f}" r="4" fill="{LILAC}"/>' for r in (370, 400) for a in [k * 2 * math.pi / 60 for k in range(60)])
 dial = (f'<svg class="abs" style="left:0;top:0" width="1080" height="1920"><circle cx="540" cy="700" r="240" fill="rgba(128,80,232,.35)"/>'
         f'<g style="filter:drop-shadow(0 0 10px {VIOLET})">{ticks}</g>{dots}</svg>')
-box_label = (f'<div class="abs" style="left:40px;top:1050px"><div style="font:300 54px \'Inter Display\';color:{CREAM};letter-spacing:-1.5px;margin:0 0 10px 6px">I\'ve edited more than</div>'
+box_label = (f'<div class="abs" style="left:40px;top:1120px"><div style="font:300 54px \'Inter Display\';color:{CREAM};letter-spacing:-1.5px;margin:0 0 10px 6px">I\'ve edited more than</div>'
          f'<div style="display:inline-block;background:linear-gradient(90deg,rgba(128,80,232,.95),rgba(198,91,242,.9));padding:10px 34px 18px;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.35)">'
          f'<span class="serif" style="font-size:150px;color:{INK};line-height:1">200 videos</span></div>'
          f'<div style="font:400 26px Inter;color:{CREAM};opacity:.8;margin:12px 0 0 6px">and counting</div></div>')
