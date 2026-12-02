@@ -102,14 +102,41 @@ const FaceCam: React.FC<{base: number; x?: number; y?: number; w?: number; h?: n
 };
 
 // Card that fades in empty first, then its content pops (both references)
-const Card: React.FC<{base: number; at: number; style: React.CSSProperties; dark?: boolean; children: React.ReactNode}> = ({base, at, style, dark, children}) => {
+const Card: React.FC<{base: number; at: number; style: React.CSSProperties; dark?: boolean; glass?: boolean; children: React.ReactNode}> = ({base, at, style, dark, glass, children}) => {
   const p = fade(useT(base), at, 6);
   return (
-    <div style={{position: 'absolute', borderRadius: 30, background: 'rgba(30,32,30,.94)', border: '1px solid rgba(255,255,255,.08)', boxShadow: '0 24px 70px rgba(0,0,0,.6)', opacity: p, transform: `scale(${0.96 + 0.04 * p})`, ...style}}>
+    <div style={{position: 'absolute', ...(glass ? glassStyle(40) : {borderRadius: 30, background: 'rgba(30,32,30,.94)', border: '1px solid rgba(255,255,255,.08)', boxShadow: '0 24px 70px rgba(0,0,0,.6)'}), opacity: p, transform: `scale(${0.96 + 0.04 * p})`, ...style}}>
       {children}
     </div>
   );
 };
+
+// ---- liquid glass (user's reference): refracted + frosted backdrop, bright rim, edge highlights ----
+const GlassDefs: React.FC = () => (
+  <svg width={0} height={0} style={{position: 'absolute'}}>
+    <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves={2} seed={4} result="n" />
+      <feGaussianBlur in="n" stdDeviation={3} result="nb" />
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale={46} xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+);
+const glassStyle = (r: number, tint = 'rgba(255,255,255,.10)'): React.CSSProperties => ({
+  borderRadius: r,
+  background: `linear-gradient(160deg, rgba(255,255,255,.22) 0%, ${tint} 38%, rgba(255,255,255,.03) 100%)`,
+  backdropFilter: 'url(#liquid) blur(16px) saturate(170%) brightness(1.12)',
+  WebkitBackdropFilter: 'blur(16px) saturate(170%) brightness(1.12)',
+  border: '1.5px solid rgba(255,255,255,.38)',
+  boxShadow: ['inset 0 2px 0 rgba(255,255,255,.65)', 'inset 0 -2px 0 rgba(255,255,255,.12)', 'inset 2px 0 18px rgba(255,255,255,.14)', 'inset -2px 0 18px rgba(255,255,255,.10)', 'inset 0 -18px 40px rgba(0,0,0,.18)', '0 30px 80px rgba(0,0,0,.45)'].join(','),
+});
+// live footage behind the glass so it has something to bend (dimmed, slight green cast)
+const GlassBg: React.FC<{base: number}> = ({base}) => (
+  <AbsoluteFill>
+    <OffthreadVideo src={staticFile('base.mp4')} startFrom={base} muted style={{width: 1920, height: 1080, filter: 'brightness(.55) saturate(1.1)'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.05), rgba(0,0,0,.55) 85%)'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(circle at 12% 88%, rgba(34,179,87,.22), transparent 40%)'}} />
+  </AbsoluteFill>
+);
 
 // ---- beats -------------------------------------------------------------------
 
@@ -194,7 +221,7 @@ const B04: React.FC<{base: number}> = ({base}) => {
 const Box: React.FC<{base: number; at: number; x: number; y: number; w: number; children: React.ReactNode; accent?: boolean}> = ({base, at, x, y, w, children, accent}) => {
   const p = fade(useT(base), at, 6);
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, height: 150, borderRadius: 26, background: 'rgba(38,40,38,.95)', border: accent ? `3px solid ${G2}` : '2px solid rgba(255,255,255,.08)', boxShadow: accent ? `0 0 50px rgba(34,179,87,.35)` : '0 20px 60px rgba(0,0,0,.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', color: '#fff', fontSize: 44, fontWeight: 600, lineHeight: 1.15, opacity: p, transform: `scale(${0.94 + 0.06 * p})`}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: 150, ...glassStyle(34, accent ? 'rgba(34,179,87,.22)' : undefined), ...(accent ? {border: `2px solid ${G2}`, boxShadow: glassStyle(34).boxShadow + `, 0 0 50px rgba(34,179,87,.45)`} : {}), textShadow: '0 2px 10px rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', color: '#fff', fontSize: 44, fontWeight: 600, lineHeight: 1.15, opacity: p, transform: `scale(${0.94 + 0.06 * p})`}}>
       {children}
     </div>
   );
@@ -212,7 +239,7 @@ const B06: React.FC<{base: number}> = ({base}) => {
   const lab = fade(useT(base), 18.2, 6);
   return (
     <AbsoluteFill>
-      <DarkBg base={base} />
+      <GlassBg base={base} />
       <Box base={base} at={15.10} x={160} y={420} w={360}>AI</Box>
       <Dash base={base} at={15.32} x1={545} x2={705} y={495} />
       <Box base={base} at={15.50} x={730} y={420} w={460}>Does the work<br />faster</Box>
@@ -276,9 +303,9 @@ const Tile: React.FC<{value: number; prefix?: string; suffix?: string; label: st
   const o = fade(f, at, 5);
   const n = Math.round(interpolate(f, [F(at), F(at) + 16], [0, value], {...clamp, easing: Easing.out(Easing.cubic)}));
   return (
-    <div style={{position: 'relative', flex: 1, background: 'rgba(255,255,255,.05)', borderRadius: 24, padding: '34px 32px', borderBottom: `8px solid ${G2}`, opacity: o, transform: `translateY(${(1 - o) * 16}px)`}}>
-      <div style={{fontSize: 96, fontWeight: 700, lineHeight: 1, color: green ? G2 : '#fff'}}>{prefix}{n}{suffix}</div>
-      <div style={{fontSize: 29, color: '#aaa', marginTop: 14, fontWeight: 500}}>{label}</div>
+    <div style={{position: 'relative', flex: 1, ...glassStyle(28, green ? 'rgba(34,179,87,.18)' : 'rgba(255,255,255,.06)'), padding: '34px 32px', borderBottom: `6px solid ${G2}`, opacity: o, transform: `translateY(${(1 - o) * 16}px)`}}>
+      <div style={{fontSize: 96, fontWeight: 700, lineHeight: 1, color: green ? '#7fe39b' : '#fff', textShadow: '0 2px 12px rgba(0,0,0,.35)'}}>{prefix}{n}{suffix}</div>
+      <div style={{fontSize: 29, color: 'rgba(255,255,255,.8)', marginTop: 14, fontWeight: 500}}>{label}</div>
     {select !== undefined && (() => {
         const q = interpolate(f, [F(select), F(select) + 3], [0, 1], {...clamp, easing: ease});
         const hd = (l: string, t: string) => <div style={{position: 'absolute', [l]: -18, [t]: -18, width: 14, height: 14, background: G2, opacity: q}} />;
@@ -289,11 +316,11 @@ const Tile: React.FC<{value: number; prefix?: string; suffix?: string; label: st
 };
 const B08: React.FC<{base: number}> = ({base}) => (
   <AbsoluteFill>
-    <DarkBg base={base} />
-    <Card base={base} at={21.36} style={{left: 150, top: 140, width: 1500, height: 720, padding: '58px 66px 0'}}>
-      <div style={{fontSize: 28, fontWeight: 600, color: '#9a9a9a', letterSpacing: 2}}><Words base={base} ws={pop('CLIENT RESULT', 21.42)} /></div>
+    <GlassBg base={base} />
+    <Card base={base} at={21.36} glass style={{left: 210, top: 180, width: 1500, height: 720, padding: '58px 66px 0'}}>
+      <div style={{fontSize: 28, fontWeight: 600, color: 'rgba(255,255,255,.75)', letterSpacing: 2}}><Words base={base} ws={pop('CLIENT RESULT', 21.42)} /></div>
       <div style={{fontSize: 72, fontWeight: 700, marginBottom: 44, color: '#fff'}}>
-        <Words base={base} ws={[{t: 'MaidMe', at: 22.50}]} /> <span style={{fontSize: 40, color: '#9a9a9a', fontWeight: 500}}><Words base={base} ws={pop('· first 90 days', 22.66)} /></span>
+        <Words base={base} ws={[{t: 'MaidMe', at: 22.50}]} /> <span style={{fontSize: 40, color: 'rgba(255,255,255,.75)', fontWeight: 500}}><Words base={base} ws={pop('· first 90 days', 22.66)} /></span>
       </div>
       <div style={{display: 'flex', gap: 28}}>
         <Tile base={base} value={50} suffix="+" label="organic calls" at={23.66} />
@@ -301,9 +328,8 @@ const B08: React.FC<{base: number}> = ({base}) => (
         <Tile base={base} value={90} label="days" at={30.12} />
         <Tile base={base} value={0} prefix="$" label="paid ads" at={31.26} green select={31.70} />
       </div>
-      <div style={{fontSize: 24, color: '#9a9a9a', marginTop: 42}}>One client's result. Results vary and are not guaranteed.</div>
+      <div style={{fontSize: 24, color: 'rgba(255,255,255,.75)', marginTop: 42}}>One client's result. Results vary and are not guaranteed.</div>
     </Card>
-    <FaceCam base={base} x={1560} y={700} w={290} h={320} />
   </AbsoluteFill>
 );
 
@@ -562,6 +588,7 @@ export const Edit: React.FC = () => {
   return (
     <AbsoluteFill style={{fontFamily: 'P, sans-serif', background: '#000'}}>
       <style>{fontCss}</style>
+      <GlassDefs />
       {BEATS.map(([s, e, C], i) => {
         const from = F(s);
         const to = i === BEATS.length - 1 ? durationInFrames : F(e);
