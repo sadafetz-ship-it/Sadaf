@@ -93,3 +93,6 @@ Used on S10 (player), S20 (comment bar), S21 (message card), replacing the v13 f
 
 ## v16: F6 (S10, “…that I discovered this.”) = the gold-card board
 User: “I want this for the sound design boards F6” (the v9 cream board with two gold “SFX · 0200” cards). The same board, words changed to F6’s: “that I discovered / this. / [sound design]”. Source: `tools/V16_V7_F6.html`. The liquid-glass player that was on this beat is off the board; it can go on another beat if wanted. S15 (Figma AI objects) stays locked.
+
+## v16: F6 (S10, “…that I discovered this.”) = the gold-card board with real assets
+User: “I want this for the sound design boards F6”, then “the assets 😭” (the flat drawn cards looked bad). So F6 uses the cream gold-card board layout with **two Figma AI 3D brushed-gold cards** (chip + engraved sound wave / equalizer bars) instead of the drawn ones. Words: “that I discovered / this. / [sound design]”. Card cut-outs: `figma_ai_assets/gold_card1.png`, `gold_card2.png`. Source: `tools/V17_V7_F6.html`. The liquid-glass player is off this beat (it can go elsewhere). S15 stays locked.

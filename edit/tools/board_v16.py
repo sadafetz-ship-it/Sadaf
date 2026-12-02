@@ -13,7 +13,7 @@ def board(rows, out, part):
     .t{{font-size:17px;margin:10px 0 4px;color:#FFB36B}} .t b{{color:#fff}} .w{{font:600 19px 'Inter Display';margin-bottom:6px}}
     .nw{{background:#FFD000;color:#141005;font:800 13px Inter;padding:2px 8px;border-radius:6px;margin-left:4px}}
     .m{{font-size:15px;line-height:1.38;color:#E6DCCF}} .s{{font-size:14px;color:#FF9FD5;margin-top:6px}}</style></head><body>
-    <h1>“Sound design” reel: storyboard v16 · F6 gold-card board ({part}/3)</h1><div class="sub">9:16 · 30 fps · Tempting-style script + Inter · sunset blend · 21 beats · circled styles + v10 updates (yellow border) · not built yet, awaiting approval</div>
+    <h1>“Sound design” reel: storyboard v16 · F6 Figma AI gold cards ({part}/3)</h1><div class="sub">9:16 · 30 fps · Tempting-style script + Inter · sunset blend · 21 beats · circled styles + v10 updates (yellow border) · not built yet, awaiting approval</div>
     <div class="g">{cards}</div></body></html>'''
     open(f'{W}/frames/{out}.html', 'w').write(html)
 board(SB[:7], 'board_v16_1', 1); board(SB[7:14], 'board_v16_2', 2); board(SB[14:], 'board_v16_3', 3)
