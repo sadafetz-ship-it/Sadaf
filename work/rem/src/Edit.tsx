@@ -218,16 +218,51 @@ const B06: React.FC<{base: number}> = ({base}) => {
       <Box base={base} at={15.50} x={730} y={420} w={460}>Does the work<br />faster</Box>
       <Dash base={base} at={15.80} x1={1215} x2={1375} y={495} />
       <Box base={base} at={16.12} x={1400} y={420} w={360} accent>More<br />customers</Box>
+      {(() => {
+        const f = useT(base);
+        const mv = interpolate(f, [F(16.6), F(17.3)], [0, 1], {...clamp, easing: ease});
+        const click = interpolate(f, [F(17.3), F(17.3) + 3, F(17.3) + 8], [0, 1, 0], clamp);
+        const lit = fade(f, 17.3, 4);
+        const x = 1250 + (1600 - 1250) * mv, y = 780 + (520 - 780) * mv;
+        return <>
+          <div style={{position: 'absolute', left: 1400, top: 420, width: 360, height: 150, borderRadius: 26, background: `rgba(34,179,87,${0.28 * lit})`, boxShadow: `0 0 ${60 * lit}px rgba(34,179,87,${0.6 * lit})`}} />
+          <div style={{position: 'absolute', left: x - 40, top: y - 40, width: 80, height: 80, borderRadius: 40, border: `3px solid ${G2}`, opacity: click, transform: `scale(${0.5 + click})`}} />
+          <svg width={46} height={56} viewBox="0 0 23 28" style={{position: 'absolute', left: x, top: y, opacity: fade(f, 16.5, 4), transform: `scale(${1 - 0.15 * click})`, filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.6))'}}>
+            <path d="M1 1 L1 22 L7 17 L11 26 L15 24 L11 16 L19 16 Z" fill="#fff" stroke="#111" strokeWidth={1.5} strokeLinejoin="round" />
+          </svg>
+        </>;
+      })()}
       <div style={{position: 'absolute', left: 1400, width: 360, top: 600, textAlign: 'center', fontSize: 40, fontWeight: 700, color: G2, opacity: lab, transform: `translateY(${(1 - lab) * 12}px)`}}>= what you sell</div>
     </AbsoluteFill>
   );
 };
 
 const B07: React.FC<{base: number}> = ({base}) => {
-  const o = fade(useT(base), 19.58, 6);
+  const f = useT(base);
+  const o = fade(f, 19.58, 6);
+  const ring = fade(f, 18.95, 8);
+  const cx = 950, cy = 560, rx = 600, ry = 120;              // tilted orbit around the chest, in source coords
+  const chips = ['Reviews', 'Websites', 'Google Profile'];
+  const items = chips.map((t, i) => {
+    const ang = (f - base) * 0.022 + i * (2 * Math.PI / 3) + 0.6;
+    const x = cx + rx * Math.cos(ang), y = cy + ry * Math.sin(ang);
+    const front = Math.sin(ang) > 0;
+    const sc = 0.82 + 0.18 * (Math.sin(ang) + 1) / 2;
+    const app = fade(f, 19.1 + i * 0.1, 6);                  // staggered cascade, 3 f apart
+    return {front, el: <div key={t} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${sc * (0.7 + 0.3 * app)})`, opacity: app * (front ? 1 : 0.75),
+      background: 'rgba(20,22,20,.92)', border: `2px solid ${G2}`, color: '#fff', fontSize: 30, fontWeight: 600, padding: '10px 22px', borderRadius: 999, whiteSpace: 'nowrap', boxShadow: '0 10px 30px rgba(0,0,0,.45)'}}>{t}</div>};
+  });
   return (
     <AbsoluteFill>
-      <Footage base={base} scale={1.12} />
+      <AbsoluteFill style={{transform: 'scale(1.12)', transformOrigin: '950px 120px'}}>
+        <OffthreadVideo src={staticFile('base.mp4')} startFrom={base} muted style={{width: 1920, height: 1080}} />
+        <svg width={1920} height={1080} style={{position: 'absolute'}}>
+          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={G2} strokeWidth={3} opacity={0.7 * ring} strokeDasharray={`${2 * Math.PI * rx * ring} 9999`} style={{filter: 'drop-shadow(0 0 8px rgba(34,179,87,.8))'}} />
+        </svg>
+        {items.filter((c) => !c.front).map((c) => c.el)}
+        <OffthreadVideo src={staticFile('cut_b07.webm')} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
+        {items.filter((c) => c.front).map((c) => c.el)}
+      </AbsoluteFill>
       <div style={{position: 'absolute', left: 90, bottom: 110, background: 'rgba(20,22,20,.92)', borderRadius: 18, padding: '20px 34px', boxShadow: '0 14px 40px rgba(0,0,0,.45)', display: 'flex', gap: 18, alignItems: 'center', opacity: o, transform: `translateY(${(1 - o) * 14}px)`}}>
         <div style={{width: 10, height: 56, background: G2, borderRadius: 6}} />
         <div><div style={{fontSize: 40, fontWeight: 700, color: '#fff'}}>Review Harvest</div><div style={{fontSize: 26, color: '#aaa', fontStyle: 'italic'}}>my agency</div></div>
@@ -236,15 +271,19 @@ const B07: React.FC<{base: number}> = ({base}) => {
   );
 };
 
-// 08 · MaidMe client result — tiles count up as each number is spoken
-const Tile: React.FC<{value: number; prefix?: string; suffix?: string; label: string; at: number; base: number; green?: boolean}> = ({value, prefix = '', suffix = '', label, at, base, green}) => {
+const Tile: React.FC<{value: number; prefix?: string; suffix?: string; label: string; at: number; base: number; green?: boolean; select?: number}> = ({value, prefix = '', suffix = '', label, at, base, green, select}) => {
   const f = useT(base);
   const o = fade(f, at, 5);
   const n = Math.round(interpolate(f, [F(at), F(at) + 16], [0, value], {...clamp, easing: Easing.out(Easing.cubic)}));
   return (
-    <div style={{flex: 1, background: 'rgba(255,255,255,.05)', borderRadius: 24, padding: '34px 32px', borderBottom: `8px solid ${G2}`, opacity: o, transform: `translateY(${(1 - o) * 16}px)`}}>
+    <div style={{position: 'relative', flex: 1, background: 'rgba(255,255,255,.05)', borderRadius: 24, padding: '34px 32px', borderBottom: `8px solid ${G2}`, opacity: o, transform: `translateY(${(1 - o) * 16}px)`}}>
       <div style={{fontSize: 96, fontWeight: 700, lineHeight: 1, color: green ? G2 : '#fff'}}>{prefix}{n}{suffix}</div>
       <div style={{fontSize: 29, color: '#aaa', marginTop: 14, fontWeight: 500}}>{label}</div>
+    {select !== undefined && (() => {
+        const q = interpolate(f, [F(select), F(select) + 3], [0, 1], {...clamp, easing: ease});
+        const hd = (l: string, t: string) => <div style={{position: 'absolute', [l]: -18, [t]: -18, width: 14, height: 14, background: G2, opacity: q}} />;
+        return <div style={{position: 'absolute', inset: -12, border: `3px dashed ${G2}`, borderRadius: 30, opacity: q, clipPath: `inset(0 ${100 - 100 * q}% 0 0)`}}>{hd('left', 'top')}{hd('right', 'top')}{hd('left', 'bottom')}{hd('right', 'bottom')}</div>;
+      })()}
     </div>
   );
 };
@@ -260,7 +299,7 @@ const B08: React.FC<{base: number}> = ({base}) => (
         <Tile base={base} value={50} suffix="+" label="organic calls" at={23.66} />
         <Tile base={base} value={74} label="high-intent form submissions" at={26.22} />
         <Tile base={base} value={90} label="days" at={30.12} />
-        <Tile base={base} value={0} prefix="$" label="paid ads" at={31.26} green />
+        <Tile base={base} value={0} prefix="$" label="paid ads" at={31.26} green select={31.70} />
       </div>
       <div style={{fontSize: 24, color: '#9a9a9a', marginTop: 42}}>One client's result. Results vary and are not guaranteed.</div>
     </Card>
@@ -414,6 +453,13 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
             })}
           </div>
         ))}
+        {[[0, 1], [1, 1], [1, 0], [2, 1], [2, 2], [3, 2]].map(([cx, cy], n) => {
+          // green pixel cascade: blocks pop 1 f apart just before the hero, then dissolve (study: V05 'DENIED', 6 f)
+          const t0 = F(wordAt) - 5 + n;
+          const v = interpolate(f, [t0, t0 + 2, t0 + 7, t0 + 10], [0, 1, 1, 0], clamp);
+          const bx = 950 - gap / 2 - size * 1.05 + cx * 46, by = top + size * 0.72 + cy * 46;
+          return <div key={n} style={{position: 'absolute', left: bx, top: by, width: 42, height: 42, background: G2, opacity: v * 0.9, transform: `scale(${v})`, boxShadow: '0 0 18px rgba(34,179,87,.8)'}} />;
+        })}
         <OffthreadVideo src={staticFile(cut)} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
         {brackets && (() => {
           // viewfinder corners around the face (study: V05 "HELP"), drawn on in 3 f just before the hero lands
