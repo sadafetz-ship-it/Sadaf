@@ -41,7 +41,7 @@ V['V7_F8'] = (18.6, 'curved words over a glass lens', 'Your circled V03 “AND W
 # S08 “I've edited more than 200 videos” — words curve over the head along the sunburst dial
 dial_body = g9['V']['V7_F5'][3].replace("I\\'ve edited more than", '').replace("I've edited more than", '')
 V['V7_F5'] = (11.6, 'curved words along the dial', '“I’VE EDITED · MORE · THAN” curves over your head along the top of the sunburst dial (cream / deep red / cream), the same style as your circled “AND WHAT THAT”. Under it, bottom-left, the serif “200 videos” box. The curved words sit behind your head, so nothing covers your face.',
-              talk(5, behind=g9['dial'] + curve(540, 700, 395, [("I'VE EDITED", CREAM), ('MORE', RED), ('THAN', CREAM)], 92, 210, 120, 'c08'), over=g9['label'].replace("I\\'ve edited more than", '').replace("I've edited more than", ''), cap=''))
+              talk(5, behind=g9['dial'] + curve(540, 700, 395, [("I'VE EDITED", CREAM), ('MORE', RED), ('THAN', CREAM)], 92, 210, 120, 'c08'), over=g9['box_label'].replace("I\\'ve edited more than", '').replace("I've edited more than", ''), cap=''))
 
 # S18 “the exact same video” — phone arc restyled per word
 V['V7_F11'] = (24.4, 'curved words over the phone', '“THE EXACT · SAME · VIDEO” curves over the phone in the circled style (cream / deep red / cream), as if wrapped around an invisible circle the phone sits in.',

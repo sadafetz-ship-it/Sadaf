@@ -41,29 +41,31 @@ def vcard(x, y, w, h, bg, label, img, dark=False, extra=''):
       <img src="{PH}/{img}.jpg" style="position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;{fade}">
       <div class="abs" style="left:38px;top:30px;font:600 58px 'Inter Display';letter-spacing:-1.5px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)">{label}</div>
       <div class="abs" style="left:38px;bottom:28px;display:flex;align-items:center;gap:10px;font:500 24px Inter;color:rgba(255,255,255,.85)">
-        <span style="width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:20px">↗</span>Learn more</div></div>'''
+        <span style="width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:18px">✕</span>missing</div></div>'''
 tint = f'<div class="abs" style="inset:0;backdrop-filter:blur(14px) brightness(.5);background:radial-gradient(70% 50% at 50% 50%,rgba(128,80,232,.35),rgba(25,13,50,.55))"></div>'
 streak = f'<div class="abs" style="left:800px;top:1180px;width:10px;height:150px;border-radius:5px;background:linear-gradient({CREAM},{VIOLET});box-shadow:0 0 22px {VIOLET},0 0 50px {VIOLET}"></div>'
 cards = (vcard(170, 420, 680, 280, 'linear-gradient(135deg,#4a4a4a,#141414 55%,#2c2c2c)', 'Clients', 'handshake') +
          vcard(180, 760, 660, 280, f'linear-gradient(135deg,{LILAC},{VIOLET})', 'Better videos', 'camera') +
          vcard(250, 1100, 500, 240, f'linear-gradient(135deg,{ORANGE},{MAG})', 'Opportunities', 'door'))
 V['V7_F3'] = ('stacked product cards (Car/Home/Credit-card style)', "you're missing clients, better videos and so many opportunities.",
-              'The frame blurs and darkens with a warm tint. Three glossy cards drop in one by one on their spoken words, each a different material like your circled V05 Car / Home / Credit card: dark graphite “Clients”, glossy yellow “Better videos”, orange → pink “Opportunities” (smaller, inset). The photo fades in on the right of each card, with an “↗ Learn more” link bottom-left. A glowing light streak flicks beside the last card.',
+              'The frame blurs and darkens with a warm tint. Three glossy cards drop in one by one on their spoken words, each a different material like your circled V05 Car / Home / Credit card: dark graphite “Clients”, glossy yellow “Better videos”, orange → pink “Opportunities” (smaller, inset). The photo fades in on the right of each card, with a “✕ missing” tag bottom-left (style of the reference’s “Learn more” link, content from your script). A glowing light streak flicks beside the last card.',
               talk(3, over=tint + cards + streak, cap=caption('better videos and so many', heavy='opportunities.', bottom=300)))
 
 # ③ V02 “Money can buy Happiness” sunburst + box label → S08 “I've edited more than 200 videos”
-ticks = ''.join(f'<line x1="{540+260*math.cos(a):.0f}" y1="{700+260*math.sin(a):.0f}" x2="{540+(330 if i%2 else 300)*math.cos(a):.0f}" y2="{700+(330 if i%2 else 300)*math.sin(a):.0f}" stroke="{VIOLET}" stroke-width="6" stroke-linecap="round"/>'
-                for i, a in enumerate([k * 2 * math.pi / 72 for k in range(72)]))
+_rr = random.Random(7)
+_spec = [0.35 + 0.65 * abs(math.sin(k * 0.21) * math.cos(k * 0.07)) * _rr.uniform(.6, 1.0) for k in range(72)]
+ticks = ''.join(f'<line x1="{540+255*math.cos(a):.0f}" y1="{700+255*math.sin(a):.0f}" x2="{540+(255+150*_spec[i])*math.cos(a):.0f}" y2="{700+(255+150*_spec[i])*math.sin(a):.0f}" stroke="{VIOLET}" stroke-width="9" stroke-linecap="round"/>'
+                for i, a in enumerate([k * 2 * math.pi / 72 for k in range(72)]))  # radial audio-spectrum bars (subject: sound)
 dots = ''.join(f'<circle cx="{540+r*math.cos(a):.0f}" cy="{700+r*math.sin(a):.0f}" r="4" fill="{LILAC}"/>' for r in (370, 400) for a in [k * 2 * math.pi / 60 for k in range(60)])
 dial = (f'<svg class="abs" style="left:0;top:0" width="1080" height="1920"><circle cx="540" cy="700" r="240" fill="rgba(128,80,232,.35)"/>'
         f'<g style="filter:drop-shadow(0 0 10px {VIOLET})">{ticks}</g>{dots}</svg>')
-label = (f'<div class="abs" style="left:40px;top:1050px"><div style="font:300 54px \'Inter Display\';color:{CREAM};letter-spacing:-1.5px;margin:0 0 10px 6px">I\'ve edited more than</div>'
+box_label = (f'<div class="abs" style="left:40px;top:1050px"><div style="font:300 54px \'Inter Display\';color:{CREAM};letter-spacing:-1.5px;margin:0 0 10px 6px">I\'ve edited more than</div>'
          f'<div style="display:inline-block;background:linear-gradient(90deg,rgba(128,80,232,.95),rgba(198,91,242,.9));padding:10px 34px 18px;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.35)">'
          f'<span class="serif" style="font-size:150px;color:{INK};line-height:1">200 videos</span></div>'
          f'<div style="font:400 26px Inter;color:{CREAM};opacity:.8;margin:12px 0 0 6px">and counting</div></div>')
 V['V7_F5'] = ('sunburst dial + box label', "I've edited more than 200 videos",
-              'A glowing sunburst dial (72 ticks + dotted rings) turns slowly behind your head (your circled V02 “Money can buy Happiness”). Bottom-left: small “I’ve edited more than” over a solid colour box that wipes in left → right (8 f) holding bold serif italic “200 videos”, with a tiny “and counting” under it.',
-              talk(5, behind=dial, over=label, cap=''))
+              'A round audio visualiser (72 spectrum bars of varying length, pulsing to the voice, + dotted rings) glows behind your head, the sunburst style of (your circled V02 “Money can buy Happiness”). Bottom-left: small “I’ve edited more than” over a solid colour box that wipes in left → right (8 f) holding bold serif italic “200 videos”, with a tiny “and counting” under it.',
+              talk(5, behind=dial, over=box_label, cap=''))
 
 # ④ V04 3D room “EDITED by Claude” → S07 “I've edited more than…”
 ribs = 'repeating-linear-gradient(90deg,#141414 0 18px,#3a3a3a 18px 26px,#1c1c1c 26px 44px)'

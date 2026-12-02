@@ -1,8 +1,8 @@
-# Storyboard v10 (curved text + mockup-only S07, 21 beats): “sound design” reel
+# Storyboard v11 (reference styles, your subject, 21 beats): “sound design” reel
 
 House style (video-motion-study skill), **yellow-led gradient blend** (user: “blend, not separate colours”). Every element is one gradient that starts in yellow and melts into orange and pink: `#FFD000` (yellow holds ~40–60 %) → `#FF9A3C` → `#FF4D8D`. This covers titles, the script pill, heavy-word fill, highlight bars, card borders, buttons, the light ribbon, waveform, meter bars, pixel clusters and the explainer light pools. Dark berry-ink `#170A12` / `#34142A` for card bodies and the explainer world, text `#FFFBEA`. Other blends are compared in `accents/yellow_gradient_blends.jpg` (citrus, gold→sky). Format stays **9:16, 1080×1920**. Face box measured with U²-Net on every still: head at y ≈ 470–990. Titles go in the top zone behind the head, cards on the chest (y 1010–1380), captions in the lower third (bottom edge 270 px up).
 
-Preview stills: `storyboard_v10_curved_text/S01–S21.jpg`. Labelled boards: `storyboard_v10_curved_text/board_1.jpg`, `board_2.jpg`, `board_3.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`, v6 reference graphics in `storyboard_v6_reference_graphics/`.)
+Preview stills: `storyboard_v11_subject_match/S01–S21.jpg`. Labelled boards: `storyboard_v11_subject_match/board_1.jpg`, `board_2.jpg`, `board_3.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`, v6 reference graphics in `storyboard_v6_reference_graphics/`.)
 
 **v7 fonts** (user’s circled reference “Cinematic / DESIGN FOR ATTENTION.”, a Tempting + Inter pairing): Tempting is a paid font, so the stand-in is **Pinyon Script** (free, closest match; see `storyboard_v7_fonts/font_match_comparison.jpg`). It is paired with **Inter Bold caps** in a lockup: big script word, small tracked caps tucked under its right side. Used for hero titles (F1, F7, F13), the caption pill and “Skills” (F12). Inter replaces the condensed font everywhere else (giant/ghost words, two-tone letters, arc text). Swap in the real Tempting file if you own it: same layout, one font line.
 
@@ -61,3 +61,10 @@ Fonts inside these styles follow the references (condensed for VIDEOS / MORE THA
 ## v10 updates
 - **Curved text in your circled V03 “AND WHAT THAT” style** (condensed caps hugging a circle, one colour per word: cream / deep red / cream, soft shadow; the red word has a faint light edge): S08 “I’VE EDITED · MORE · THAN” over the head along the dial, S13 “IT’S · A WHOLE · NEW” over a glass lens window, S18 “THE EXACT · SAME · VIDEO” over the phone, S19 “HELPED ME · MASTER · THESE” over the Skills ellipse.
 - **S07, user: “I want the phone mockup not the background”**: the dark ribbed room is gone. Your real footage stays full-screen, and only the 3D mockup (screen with your clip, timeline floor, side panels) floats on the chest; chrome “MORE THAN” sits behind your head.
+
+## v11: style from the references, objects and colours from your video
+- **Rule (user):** “I want the style, not the exact elements. The elements should match the subject.” Every circled style keeps its look, but objects and words come from sound design and your script.
+- **Text takes the shade of the objects** (user): the curved words are coloured with shades sampled from the shot (`tools/shade.py` → `tools/shades.json`). In the console shot: LED red + fader-cap cream. In your room: door-wood copper + lit-wall cream (the wood is lifted a little so it reads on the dark frame).
+- **S15:** gold headphones, microphone, waveform coin and mixer knob replace the reference’s credit cards.
+- **S08:** the sunburst behind your head is now a round audio-spectrum visualiser.
+- **S05:** the “Learn more” links became “✕ missing” tags.

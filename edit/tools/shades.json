@@ -1,0 +1,33 @@
+{
+ "V7_F8": {
+  "accent": "#B72A06",
+  "light": "#E0DDD3",
+  "raw_accent": "#D83107",
+  "raw_light": "#D4D1C8",
+  "source": "console LEDs / fader caps"
+ },
+ "V7_F5": {
+  "accent": "#B75541",
+  "light": "#EDBC7C",
+  "raw_accent": "#2D1510",
+  "raw_light": "#715A3B",
+  "source": "doors (wood) / lit wall",
+  "note": "wood hue lifted to V .72 so it reads on the dark frame"
+ },
+ "V7_F11": {
+  "accent": "#B75B44",
+  "light": "#EDC282",
+  "raw_accent": "#301812",
+  "raw_light": "#735E3F",
+  "source": "doors (wood) / lit wall",
+  "note": "wood hue lifted to V .72 so it reads on the dark frame"
+ },
+ "V7_F12": {
+  "accent": "#B75B3F",
+  "light": "#EDBF7C",
+  "raw_accent": "#2E1710",
+  "raw_light": "#77603E",
+  "source": "doors (wood) / lit wall",
+  "note": "wood hue lifted to V .72 so it reads on the dark frame"
+ }
+}
