@@ -129,15 +129,24 @@ const glassStyle = (r: number, tint = 'rgba(255,255,255,.10)'): React.CSSPropert
   border: '1.5px solid rgba(255,255,255,.38)',
   boxShadow: ['inset 0 2px 0 rgba(255,255,255,.65)', 'inset 0 -2px 0 rgba(255,255,255,.12)', 'inset 2px 0 18px rgba(255,255,255,.14)', 'inset -2px 0 18px rgba(255,255,255,.10)', 'inset 0 -18px 40px rgba(0,0,0,.18)', '0 30px 80px rgba(0,0,0,.45)'].join(','),
 });
-// live footage behind the glass so it has something to bend (dimmed, slight green cast)
-const GlassBg: React.FC<{base: number}> = ({base}) => (
-  <AbsoluteFill>
-    <OffthreadVideo src={staticFile('base.mp4')} startFrom={base} muted style={{width: 1920, height: 1080, filter: 'brightness(.55) saturate(1.1)'}} />
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.05), rgba(0,0,0,.55) 85%)'}} />
-    <AbsoluteFill style={{background: 'radial-gradient(circle at 12% 88%, rgba(34,179,87,.22), transparent 40%)'}} />
-  </AbsoluteFill>
-);
-
+// black theme behind the glass: the usual dark background plus green light shapes that pass behind the panels,
+// so the glass has something to bend and frost (on pure black it would be invisible)
+const GlassBg: React.FC<{base: number}> = ({base}) => {
+  const f = useT(base);
+  const d = Math.sin((f - base) / 45) * 30;      // slow drift so the refraction moves
+  return (
+    <AbsoluteFill>
+      <DarkBg base={base} />
+      <svg width={1920} height={1080} style={{position: 'absolute'}}>
+        <defs><filter id="gl2"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+        <path d={`M -100 ${640 + d} C 400 ${380 + d}, 900 ${820 - d}, 2050 ${420 + d}`} stroke={G2} strokeWidth={14} fill="none" filter="url(#gl2)" opacity={0.9} />
+        <path d={`M -100 ${300 - d} C 600 ${520 - d}, 1300 ${120 + d}, 2050 ${360 - d}`} stroke="#7fe39b" strokeWidth={6} fill="none" filter="url(#gl2)" opacity={0.7} />
+        <path d={`M 300 1150 C 700 ${700 + d}, 1200 ${900 - d}, 1650 -50`} stroke={G2} strokeWidth={9} fill="none" filter="url(#gl2)" opacity={0.6} />
+      </svg>
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${30 + d / 10}% 45%, rgba(34,179,87,.30), transparent 22%), radial-gradient(circle at ${72 - d / 10}% 62%, rgba(127,227,155,.22), transparent 20%)`}} />
+    </AbsoluteFill>
+  );
+};
 // ---- beats -------------------------------------------------------------------
 
 const TH: React.FC<{base: number}> = ({base}) => <Footage base={base} />;
@@ -317,7 +326,7 @@ const Tile: React.FC<{value: number; prefix?: string; suffix?: string; label: st
 const B08: React.FC<{base: number}> = ({base}) => (
   <AbsoluteFill>
     <GlassBg base={base} />
-    <Card base={base} at={21.36} glass style={{left: 210, top: 180, width: 1500, height: 720, padding: '58px 66px 0'}}>
+    <Card base={base} at={21.36} glass style={{left: 150, top: 140, width: 1500, height: 720, padding: '58px 66px 0'}}>
       <div style={{fontSize: 28, fontWeight: 600, color: 'rgba(255,255,255,.75)', letterSpacing: 2}}><Words base={base} ws={pop('CLIENT RESULT', 21.42)} /></div>
       <div style={{fontSize: 72, fontWeight: 700, marginBottom: 44, color: '#fff'}}>
         <Words base={base} ws={[{t: 'MaidMe', at: 22.50}]} /> <span style={{fontSize: 40, color: 'rgba(255,255,255,.75)', fontWeight: 500}}><Words base={base} ws={pop('· first 90 days', 22.66)} /></span>
@@ -330,6 +339,7 @@ const B08: React.FC<{base: number}> = ({base}) => (
       </div>
       <div style={{fontSize: 24, color: 'rgba(255,255,255,.75)', marginTop: 42}}>One client's result. Results vary and are not guaranteed.</div>
     </Card>
+    <FaceCam base={base} x={1560} y={700} w={290} h={320} />
   </AbsoluteFill>
 );
 
