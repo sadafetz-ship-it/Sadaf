@@ -1,8 +1,8 @@
-# Storyboard v7 (your fonts + reference graphics, sunset blend): “sound design” reel
+# Storyboard v8 (more reference editing, 21 beats): “sound design” reel
 
 House style (video-motion-study skill), **yellow-led gradient blend** (user: “blend, not separate colours”). Every element is one gradient that starts in yellow and melts into orange and pink: `#FFD000` (yellow holds ~40–60 %) → `#FF9A3C` → `#FF4D8D`. This covers titles, the script pill, heavy-word fill, highlight bars, card borders, buttons, the light ribbon, waveform, meter bars, pixel clusters and the explainer light pools. Dark berry-ink `#170A12` / `#34142A` for card bodies and the explainer world, text `#FFFBEA`. Other blends are compared in `accents/yellow_gradient_blends.jpg` (citrus, gold→sky). Format stays **9:16, 1080×1920**. Face box measured with U²-Net on every still: head at y ≈ 470–990. Titles go in the top zone behind the head, cards on the chest (y 1010–1380), captions in the lower third (bottom edge 270 px up).
 
-Preview stills: `storyboard_v7_fonts/F01–F14.jpg`. Labelled boards: `storyboard_v7_fonts/board_A_F01-F07.jpg`, `board_B_F08-F14.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`, v6 reference graphics in `storyboard_v6_reference_graphics/`.)
+Preview stills: `storyboard_v8_more_editing/S01–S21.jpg`. Labelled boards: `storyboard_v8_more_editing/board_1.jpg`, `board_2.jpg`, `board_3.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`, v6 reference graphics in `storyboard_v6_reference_graphics/`.)
 
 **v7 fonts** (user’s circled reference “Cinematic / DESIGN FOR ATTENTION.”, a Tempting + Inter pairing): Tempting is a paid font, so the stand-in is **Pinyon Script** (free, closest match; see `storyboard_v7_fonts/font_match_comparison.jpg`). It is paired with **Inter Bold caps** in a lockup: big script word, small tracked caps tucked under its right side. Used for hero titles (F1, F7, F13), the caption pill and “Skills” (F12). Inter replaces the condensed font everywhere else (giant/ghost words, two-tone letters, arc text). Swap in the real Tempting file if you own it: same layout, one font line.
 
@@ -30,3 +30,17 @@ Preview stills: `storyboard_v7_fonts/F01–F14.jpg`. Labelled boards: `storyboar
 | F14 | 27.88–29.20 | END | and I send it to you right now. | Send button pressed → comment box turns into a “Sent to you ✓✓” DM card; paper-plane comet flies off top-right. Short fade to black from 29.2. Trim “Also, you know that.” (29.16–30.34, sounds like an outtake). | pop_ui on send, whoosh_air on the plane |
 
 Mode rhythm: title → card → row → caption-only → gauge → explainer ×2 → caption-only → card → card → CTA. That is a switch every ~1.3–2.5 s, and every graphic holds for at least 1.2 s.
+
+
+## v8: more editing from the Dec 2026 references
+7 new in-between beats (marked NEW / yellow border on the boards), 21 beats in total, all in time order in `tools/sb_v8.json`:
+
+| beat | time (s) | technique | reference |
+|---|---|---|---|
+| S01 | 0.00–0.26 | light-leak intro, footage settles from blur | V01 opening |
+| S04 | 4.58–5.54 | full-screen photo cutaway on “clients”, 3D text lying on the table, “missed” script write-on | V02 cutaways, V03 contract / ACCEPTED |
+| S07 | 9.58–10.72 | 3D tilted editing timeline behind the speaker | V04 tilted UI plane |
+| S09 | 12.98–13.88 | random-order letter reveal, mixed script + Inter | V03 “your own home inspector” |
+| S11 | 14.86–15.34 | ink/brush swipe transition into the explainer (replaces the light-beam sweep) | V01 swipe |
+| S15 | 20.50–21.90 | white chart explainer, bars + trend arrow + icons | V01 LOSSES / Expectations |
+| S17 | 22.40–24.06 | colour panel slides in behind the speaker, serif italic line | V02 teal panel |
