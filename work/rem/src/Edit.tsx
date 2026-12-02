@@ -320,7 +320,7 @@ const B13: React.FC<{base: number}> = ({base}) => (
     <Card base={base} at={47.71} dark style={{left: 410, top: 330, width: 1100, height: 400, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
       <div style={{fontSize: 80, fontWeight: 600, color: '#fff', lineHeight: 1.3, textAlign: 'center'}}>
         <Words base={base} ws={[{t: 'You', at: 47.75}, {t: 'can', at: 47.91}, {t: 'build', at: 48.19}, {t: 'this.', at: 48.53}]} /><br />
-        <Words base={base} ws={[{t: "It's", at: 48.83, c: G2}, {t: 'just', at: 49.09, c: G2}, {t: 'not', at: 49.21, c: G2}, {t: 'easy.', at: 49.73, c: G2}]} />
+        <span style={{fontFamily: 'S, serif', fontStyle: 'italic', fontWeight: 700, fontSize: 92}}><Words base={base} ws={[{t: "It's", at: 48.83, c: G2}, {t: 'just', at: 49.09, c: G2}, {t: 'not', at: 49.21, c: G2}, {t: 'easy.', at: 49.73, c: G2}]} /></span>
       </div>
     </Card>
   </AbsoluteFill>
@@ -392,9 +392,8 @@ const Caption: React.FC<{ws: W[]; base: number}> = ({ws, base}) => (
   </div>
 );
 // ---- big word behind the speaker (new reel references): footage, word, cut-out speaker, lead-in on top ----
-const Behind: React.FC<{base: number; cut: string; scale?: number; word: string; wordAt: number; size: number; top: number; gap?: number; lead: W[]; leadTop?: number; pill?: {t: string; at: number; x: number; y: number}}> = ({base, cut, scale = 1, word, wordAt, size, top, gap = 330, lead, leadTop = 40, pill}) => {
+const Behind: React.FC<{base: number; cut: string; scale?: number; word: string; wordAt: number; size: number; top: number; gap?: number; lead: W[]; leadTop?: number; pill?: {t: string; at: number; x: number; y: number}; brackets?: boolean | number}> = ({base, cut, scale = 1, word, wordAt, size, top, gap = 330, lead, leadTop = 40, pill, brackets}) => {
   const f = useT(base);
-  const p = fade(f, wordAt, 7);
   const po = pill ? fade(f, pill.at, 6) : 0;
   return (
     <AbsoluteFill>
@@ -404,14 +403,40 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
         {/* word split around the speaker's head so every letter stays readable */}
         {[word.slice(0, Math.ceil(word.length / 2)), word.slice(Math.ceil(word.length / 2))].map((part, i) => (
           <div key={i} style={{position: 'absolute', top, ...(i === 0 ? {right: 1920 - (950 - gap / 2), textAlign: 'right'} : {left: 950 + gap / 2, textAlign: 'left'}),
-            fontFamily: 'A, sans-serif', fontSize: size, lineHeight: 1, letterSpacing: 6,
-            backgroundImage: 'linear-gradient(180deg,#ffffff 35%,#7fe39b 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
-            opacity: p, transform: `translateX(${(i === 0 ? 1 : -1) * (1 - p) * 40}px)`, filter: 'drop-shadow(0 10px 30px rgba(0,0,0,.45))', whiteSpace: 'nowrap'}}>{part}</div>
+            fontFamily: 'A, sans-serif', fontSize: size, lineHeight: 1, letterSpacing: 6, whiteSpace: 'nowrap', filter: 'drop-shadow(0 10px 30px rgba(0,0,0,.45))'}}>
+            {part.split('').map((ch, j) => {
+              // per-letter stretch-rise: 1.5 f stagger, ~3 f per glyph, from the baseline (study §2.1); ghost-to-solid on the first frame
+              const k = (i === 0 ? 0 : Math.ceil(word.length / 2)) + j;
+              const t0 = F(wordAt) + k * 1.5;
+              const q = interpolate(f, [t0, t0 + 3], [0, 1], {...clamp, easing: ease});
+              return <span key={j} style={{display: 'inline-block', transformOrigin: '50% 100%', transform: `scaleY(${0.05 + 0.95 * q})`, opacity: q > 0 ? 0.4 + 0.6 * q : 0,
+                backgroundImage: 'linear-gradient(180deg,#ffffff 35%,#7fe39b 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{ch}</span>;
+            })}
+          </div>
         ))}
         <OffthreadVideo src={staticFile(cut)} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
+        {brackets && (() => {
+          // viewfinder corners around the face (study: V05 "HELP"), drawn on in 3 f just before the hero lands
+          const b = interpolate(f, [F(wordAt) - 6, F(wordAt) - 3], [0, 1], {...clamp, easing: ease});
+          const dx = typeof brackets === 'number' ? brackets : 0;
+          const [x0, y0, x1, y1, L] = [770 + dx, 150, 1140 + dx, 560, 50 * b];
+          const st = {position: 'absolute' as const, width: L, height: L, borderColor: '#ffffff', borderStyle: 'solid', opacity: b * 0.9};
+          return <>
+            <div style={{...st, left: x0, top: y0, borderWidth: '5px 0 0 5px'}} />
+            <div style={{...st, left: x1 - L, top: y0, borderWidth: '5px 5px 0 0'}} />
+            <div style={{...st, left: x0, top: y1 - L, borderWidth: '0 0 5px 5px'}} />
+            <div style={{...st, left: x1 - L, top: y1 - L, borderWidth: '0 5px 5px 0'}} />
+          </>;
+        })()}
       </AbsoluteFill>
       <div style={{position: 'absolute', left: 0, right: 0, top: leadTop, textAlign: 'center', color: '#fff', fontSize: 46, fontWeight: 600, textShadow: shadow}}><Words ws={lead} base={base} /></div>
-      {pill && <div style={{position: 'absolute', left: pill.x, top: pill.y, opacity: po, transform: `scale(${0.9 + 0.1 * po})`, background: G, color: '#fff', fontSize: 44, fontWeight: 700, padding: '10px 30px', borderRadius: 14, boxShadow: '0 12px 34px rgba(0,0,0,.4)'}}>{pill.t}</div>}
+      {pill && (() => {
+        const w = interpolate(f, [F(pill.at), F(pill.at) + 6], [0, 100], {...clamp, easing: ease});
+        const n = Math.round(interpolate(f, [F(pill.at) + 2, F(pill.at) + 10], [0, pill.t.length], clamp));
+        return <div style={{position: 'absolute', left: pill.x, top: pill.y, background: G, color: '#fff', fontSize: 44, fontWeight: 700, padding: '10px 30px', borderRadius: 14, boxShadow: '0 12px 34px rgba(0,0,0,.4)', clipPath: `inset(0 ${100 - w}% 0 0 round 14px)`, opacity: po > 0 ? 1 : 0, whiteSpace: 'nowrap'}}>
+          <span style={{visibility: 'hidden'}}>{pill.t}</span><span style={{position: 'absolute', left: 30, top: 10}}>{pill.t.slice(0, n)}</span>
+        </div>;
+      })()}
     </AbsoluteFill>
   );
 };
@@ -421,11 +446,11 @@ const B01: React.FC<{base: number}> = ({base}) => (
     pill={{t: 'IN 2026', at: 3.14, x: 1200, y: 560}} />
 );
 const B05: React.FC<{base: number}> = ({base}) => (
-  <Behind base={base} cut="cut_b05.webm" word="FASTER" wordAt={14.50} size={360} top={115} gap={340}
+  <Behind base={base} cut="cut_b05.webm" word="FASTER" wordAt={14.50} size={360} top={115} gap={340} brackets={-100}
     lead={[{t: 'AI', at: 13.32}, {t: 'helps', at: 13.48}, {t: 'you', at: 13.72}, {t: 'do', at: 14.06}, {t: 'the', at: 14.18}, {t: 'work', at: 14.30}]} />
 );
 const B12: React.FC<{base: number}> = ({base}) => (
-  <Behind base={base} cut="cut_b12.webm" scale={1.12} word="TIMELINE" wordAt={46.93} size={300} top={120} gap={420}
+  <Behind base={base} cut="cut_b12.webm" scale={1.12} word="TIMELINE" wordAt={46.93} size={300} top={120} gap={420} brackets
     lead={[{t: "I'll", at: 45.77}, {t: 'be', at: 46.07}, {t: 'honest', at: 46.17}, {t: 'about', at: 46.51}, {t: 'the', at: 46.77}]} />
 );
 // mixed type caption (bold sans + italic serif accent), from reel 2
@@ -479,6 +504,13 @@ const BEATS: [number, number, React.FC<{base: number}>][] = [
   [47.69, 50.20, B13], [50.20, 53.61, IntroBadge], [53.61, 59.31, B15], [59.31, 64.43, B16],
 ];
 
+const DefocusIn: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const fr = useCurrentFrame();
+  const q = interpolate(fr, [0, 5], [0, 1], {...clamp, easing: ease});
+  return <AbsoluteFill style={{filter: q < 1 ? `blur(${12 * (1 - q)}px)` : undefined, transform: `scale(${1.06 - 0.06 * q})`}}>{children}</AbsoluteFill>;
+};
+const GFX = new Set<React.FC<{base: number}>>([B02, B04, B06, B08, B09, B10, B11, B13, B15, B16, IntroBadge]);
+
 export const Edit: React.FC = () => {
   const {durationInFrames} = useVideoConfig();
   return (
@@ -487,7 +519,7 @@ export const Edit: React.FC = () => {
       {BEATS.map(([s, e, C], i) => {
         const from = F(s);
         const to = i === BEATS.length - 1 ? durationInFrames : F(e);
-        return <Sequence key={i} from={from} durationInFrames={to - from}><C base={from} /></Sequence>;
+        return <Sequence key={i} from={from} durationInFrames={to - from}>{GFX.has(C) ? <DefocusIn><C base={from} /></DefocusIn> : <C base={from} />}</Sequence>;
       })}
     </AbsoluteFill>
   );
