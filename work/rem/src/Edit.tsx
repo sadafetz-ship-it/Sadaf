@@ -549,29 +549,29 @@ const B03: React.FC<{base: number}> = ({base}) => {
       <AbsoluteFill style={{transform: 'scale(1.12)', transformOrigin: '950px 120px'}}>
         <OffthreadVideo src={staticFile('base.mp4')} startFrom={base} muted style={{width: 1920, height: 1080}} />
         {/* green band, wipes in from the left */}
-        <div style={{position: 'absolute', left: -40, top: 250, width: 1420, height: 400, borderRadius: '0 36px 36px 0', clipPath: `inset(0 ${100 - 100 * band}% 0 0)`,
-          background: 'linear-gradient(100deg, rgba(8,58,26,.96) 0%, rgba(15,120,43,.92) 70%, rgba(34,179,87,.85) 100%)', boxShadow: '0 30px 80px rgba(0,0,0,.45)'}}>
+        <div style={{position: 'absolute', left: -40, top: 270, width: 1360, height: 420, borderRadius: '0 36px 36px 0', clipPath: `inset(0 ${100 - 100 * band}% 0 0)`,
+          background: 'linear-gradient(100deg, #062d14 0%, #0b5a22 55%, #0F782B 100%)', boxShadow: '0 30px 80px rgba(0,0,0,.45)'}}>
           <div style={{position: 'absolute', inset: 0, borderRadius: 'inherit', backgroundImage: 'linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)', backgroundSize: '34px 34px'}} />
         </div>
         {/* glowing dial behind the head */}
         <svg width={1920} height={1080} style={{position: 'absolute', opacity: dial}}>
           <defs><radialGradient id="dialg"><stop offset="0" stopColor="#7fe39b" stopOpacity=".55" /><stop offset="1" stopColor="#22b357" stopOpacity="0" /></radialGradient></defs>
-          <circle cx={1010} cy={360} r={330} fill="url(#dialg)" />
-          <g transform={`rotate(${spin} 1010 360)`} style={{filter: 'drop-shadow(0 0 10px rgba(127,227,155,.9))'}}>
-            <circle cx={1010} cy={360} r={265} fill="none" stroke="#7fe39b" strokeWidth={6} opacity={0.9} />
-            <circle cx={1010} cy={360} r={225} fill="none" stroke="#7fe39b" strokeWidth={2} strokeDasharray="4 10" opacity={0.8} />
+          <circle cx={1000} cy={470} r={300} fill="url(#dialg)" />
+          <g transform={`rotate(${spin} 1000 470)`} style={{filter: 'drop-shadow(0 0 10px rgba(127,227,155,.9))'}}>
+            <circle cx={1000} cy={470} r={235} fill="none" stroke="#7fe39b" strokeWidth={6} opacity={0.9} />
+            <circle cx={1000} cy={470} r={200} fill="none" stroke="#7fe39b" strokeWidth={2} strokeDasharray="4 10" opacity={0.8} />
             {Array.from({length: 48}).map((_, i) => {
-              const a = (i / 48) * 2 * Math.PI, r1 = 270, r2 = i % 4 === 0 ? 310 : 292;
-              return <line key={i} x1={1010 + r1 * Math.cos(a)} y1={360 + r1 * Math.sin(a)} x2={1010 + r2 * Math.cos(a)} y2={360 + r2 * Math.sin(a)} stroke="#7fe39b" strokeWidth={i % 4 === 0 ? 5 : 3} />;
+              const a = (i / 48) * 2 * Math.PI, r1 = 240, r2 = i % 4 === 0 ? 276 : 260;
+              return <line key={i} x1={1000 + r1 * Math.cos(a)} y1={470 + r1 * Math.sin(a)} x2={1000 + r2 * Math.cos(a)} y2={470 + r2 * Math.sin(a)} stroke="#7fe39b" strokeWidth={i % 4 === 0 ? 5 : 3} />;
             })}
           </g>
         </svg>
         <OffthreadVideo src={staticFile('cut_b03.webm')} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
       </AbsoluteFill>
       {/* text on the band, in front so it stays readable */}
-      <div style={{position: 'absolute', left: 70, top: 330, color: '#fff', textShadow: '0 3px 14px rgba(0,0,0,.45)'}}>
+      <div style={{position: 'absolute', left: 70, top: 300, color: '#fff', textShadow: '0 3px 14px rgba(0,0,0,.45)'}}>
         <div style={{fontSize: 56, fontWeight: 500, ...slide(9.44)}}>something they</div>
-        <div style={{fontFamily: 'S, serif', fontStyle: 'italic', fontWeight: 700, fontSize: 130, lineHeight: 1.02, marginTop: 4}}>
+        <div style={{fontFamily: 'S, serif', fontStyle: 'italic', fontWeight: 700, fontSize: 118, lineHeight: 1.0, marginTop: 4}}>
           <span style={{display: 'inline-block', ...slide(9.90)}}>already</span><br />
           <span style={{display: 'inline-block', color: '#c9f5d6', ...slide(10.24)}}>pay for</span>
         </div>
