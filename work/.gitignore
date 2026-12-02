@@ -19,3 +19,4 @@ __pycache__/
 rem/node_modules
 models/
 *.webm
+rem/public/br_*.mp4

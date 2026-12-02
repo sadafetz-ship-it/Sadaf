@@ -147,6 +147,42 @@ const GlassBg: React.FC<{base: number}> = ({base}) => {
     </AbsoluteFill>
   );
 };
+
+// ---- from the motion study in the user's skill (study/STUDY.md) ----
+// Scramble / decode: random glyphs cycle every ~2 f, resolving L→R into the word (~0.5 s)
+const Scramble: React.FC<{text: string; at: number; base: number; dur?: number}> = ({text, at, base, dur = 0.5}) => {
+  const f = useT(base);
+  const t = (f - F(at)) / (dur * FPS);
+  if (t < 0) return <span style={{opacity: 0}}>{text}</span>;
+  const G_ = 'ABCDEFGHJKLMNPQRSTUVWXYZ#$%&*0123456789';
+  const step = Math.floor(f / 2);
+  const out = text.split('').map((ch, i) => {
+    if (ch === ' ' || t >= (i + 1) / text.length) return ch;
+    return G_[(step * 7 + i * 13) % G_.length];
+  }).join('');
+  return <span style={{opacity: Math.min(1, t * 4)}}>{out}</span>;
+};
+// Typewriter with a glowing caret block
+const TypeOn: React.FC<{text: string; at: number; base: number; cps?: number}> = ({text, at, base, cps = 30}) => {
+  const f = useT(base);
+  const n = Math.max(0, Math.min(text.length, Math.floor((f - F(at)) * cps / FPS)));
+  const done = n >= text.length;
+  const blink = done ? (Math.floor(f / 8) % 2 === 0 ? 1 : 0) : 1;
+  return <span>{text.slice(0, n)}<span style={{display: 'inline-block', width: 4, height: '1em', marginLeft: 3, verticalAlign: '-0.12em', background: G2, boxShadow: '0 0 12px rgba(34,179,87,.95)', opacity: f >= F(at) ? blink : 0}} /></span>;
+};
+// B-roll insert: graded stock clip with a small label chip
+const BRoll: React.FC<{src: string; label?: string; labelAt?: number; base: number}> = ({src, label, labelAt = 0, base}) => {
+  const f = useT(base);
+  const lo = label ? fade(f, labelAt, 6) : 0;
+  const push = interpolate(useCurrentFrame(), [0, 60], [1.0, 1.04], clamp);   // slow push-in (idle motion)
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{transform: `scale(${push})`}}><OffthreadVideo src={staticFile(src)} muted style={{width: 1920, height: 1080}} /></AbsoluteFill>
+      {label && <div style={{position: 'absolute', left: 90, bottom: 100, opacity: lo, transform: `translateY(${(1 - lo) * 14}px)`, background: 'rgba(20,22,20,.88)', border: `2px solid ${G2}`, color: '#fff', fontSize: 40, fontWeight: 600, padding: '12px 30px', borderRadius: 999, boxShadow: '0 12px 34px rgba(0,0,0,.45)'}}>{label}</div>}
+    </AbsoluteFill>
+  );
+};
+
 // ---- beats -------------------------------------------------------------------
 
 const TH: React.FC<{base: number}> = ({base}) => <Footage base={base} />;
@@ -216,7 +252,7 @@ const B04: React.FC<{base: number}> = ({base}) => {
         <Words base={base} ws={[{t: 'More', at: 11.10}, {t: 'customers', at: 11.40}, {t: 'from', at: 12.16}, {t: 'Google', at: 12.50, c: G2}]} />
       </div>
       <Card base={base} at={11.04} style={{left: 340, top: 250, width: 1240, padding: '32px 38px'}}>
-        <div style={{border: '2px solid rgba(255,255,255,.18)', borderRadius: 999, padding: '16px 32px', fontSize: 29, color: '#ddd', marginBottom: 20}}>🔍&nbsp; house cleaner near me</div>
+        <div style={{border: '2px solid rgba(255,255,255,.18)', borderRadius: 999, padding: '16px 32px', fontSize: 29, color: '#ddd', marginBottom: 20}}>🔍&nbsp; <TypeOn text="house cleaner near me" at={11.05} base={base} cps={34} /></div>
         <Listing name="Sparkle Home Cleaning" rating="4.9" rev="212" hi={hi} />
         <Listing name="Bright Maids Co." rating="4.6" rev="87" />
         <Listing name="City Clean Pros" rating="4.3" rev="41" />
@@ -326,10 +362,10 @@ const Tile: React.FC<{value: number; prefix?: string; suffix?: string; label: st
 const B08: React.FC<{base: number}> = ({base}) => (
   <AbsoluteFill>
     <GlassBg base={base} />
-    <Card base={base} at={21.36} glass style={{left: 150, top: 140, width: 1500, height: 720, padding: '58px 66px 0'}}>
-      <div style={{fontSize: 28, fontWeight: 600, color: 'rgba(255,255,255,.75)', letterSpacing: 2}}><Words base={base} ws={pop('CLIENT RESULT', 21.42)} /></div>
+    <Card base={base} at={23.40} glass style={{left: 150, top: 140, width: 1500, height: 720, padding: '58px 66px 0'}}>
+      <div style={{fontSize: 28, fontWeight: 600, color: 'rgba(255,255,255,.75)', letterSpacing: 2}}><Words base={base} ws={pop('CLIENT RESULT', 23.44)} /></div>
       <div style={{fontSize: 72, fontWeight: 700, marginBottom: 44, color: '#fff'}}>
-        <Words base={base} ws={[{t: 'MaidMe', at: 22.50}]} /> <span style={{fontSize: 40, color: 'rgba(255,255,255,.75)', fontWeight: 500}}><Words base={base} ws={pop('· first 90 days', 22.66)} /></span>
+        <Scramble text="MaidMe" at={23.48} base={base} dur={0.45} /> <span style={{fontSize: 40, color: 'rgba(255,255,255,.75)', fontWeight: 500}}><Words base={base} ws={pop('· first 90 days', 23.58)} /></span>
       </div>
       <div style={{display: 'flex', gap: 28}}>
         <Tile base={base} value={50} suffix="+" label="organic calls" at={23.66} />
@@ -339,7 +375,8 @@ const B08: React.FC<{base: number}> = ({base}) => (
       </div>
       <div style={{fontSize: 24, color: 'rgba(255,255,255,.75)', marginTop: 42}}>One client's result. Results vary and are not guaranteed.</div>
     </Card>
-    <FaceCam base={base} x={1560} y={700} w={290} h={320} />
+    <Sequence from={F(23.40) - F(21.34)}><FaceCam base={base} x={1560} y={700} w={290} h={320} /></Sequence>
+    <Sequence durationInFrames={F(23.40) - F(21.34)}><BRoll src="br_clean.mp4" base={base} label="MaidMe · home cleaning" labelAt={22.40} /></Sequence>
   </AbsoluteFill>
 );
 
@@ -450,6 +487,12 @@ const Stripe: React.FC<{base: number; img: string; value: number; countAt: numbe
       </div>
       <div style={{position: 'absolute', left: CX, top: CY - 74, opacity: chipO, background: G, color: '#fff', borderRadius: 14, padding: '10px 24px', fontSize: 32, fontWeight: 600}}>{chip}</div>
       {pill && <div style={{position: 'absolute', left: CX + 420, top: CY + 640, opacity: po, transform: `scale(${0.9 + 0.1 * po})`, background: 'rgba(20,22,20,.95)', color: G2, border: `4px solid ${G2}`, fontSize: 50, fontWeight: 700, padding: '14px 38px', borderRadius: 999, boxShadow: '0 14px 40px rgba(0,0,0,.45)'}}>{pill.t}</div>}
+      {pill && (() => {
+        const q = interpolate(f, [F(pill.at) + 8, F(pill.at) + 18], [0, 1], {...clamp, easing: ease});
+        const x = CX + 400, y = CY + 625;   // hand-drawn loop around the pill
+        const d = `M ${x + 20} ${y + 5} C ${x + 200} ${y - 45}, ${x + 560} ${y - 40}, ${x + 615} ${y + 45} C ${x + 660} ${y + 130}, ${x + 240} ${y + 150}, ${x + 20} ${y + 115} C ${x - 80} ${y + 95}, ${x - 50} ${y + 5}, ${x + 130} ${y - 18}`;
+        return <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}><path d={d} fill="none" stroke={G2} strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={`${q} 1`} style={{filter: 'drop-shadow(0 0 8px rgba(34,179,87,.8))'}} /></svg>;
+      })()}
       <div style={{position: 'absolute', left: CX, top: CY + CH + 18, fontSize: 22, color: '#a0a0a0', fontWeight: 500}}>Results not typical or guaranteed.</div>
     </AbsoluteFill>
   );
@@ -540,8 +583,8 @@ const B12: React.FC<{base: number}> = ({base}) => (
 // small setup line + big italic serif hero on the band, both sliding in from the left inside a mask
 const B03: React.FC<{base: number}> = ({base}) => {
   const f = useT(base);
-  const band = interpolate(f, [F(7.95), F(7.95) + 8], [0, 1], {...clamp, easing: ease});
-  const dial = fade(f, 8.05, 8);
+  const band = interpolate(f, [F(9.40), F(9.40) + 8], [0, 1], {...clamp, easing: ease});
+  const dial = fade(f, 9.45, 8);
   const spin = (f - base) * 0.25;
   const slide = (at: number) => { const q = interpolate(f, [F(at), F(at) + 7], [0, 1], {...clamp, easing: ease}); return {opacity: q, transform: `translateX(${(1 - q) * -60}px)`}; };
   return (
@@ -576,6 +619,7 @@ const B03: React.FC<{base: number}> = ({base}) => {
           <span style={{display: 'inline-block', color: '#c9f5d6', ...slide(10.24)}}>pay for</span>
         </div>
       </div>
+      <Sequence durationInFrames={F(9.40) - F(7.92)}><BRoll src="br_local.mp4" base={base} label="local business owners" labelAt={8.62} /></Sequence>
     </AbsoluteFill>
   );
 };
