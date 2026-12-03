@@ -109,6 +109,7 @@ const Card: React.FC<{base: number; at: number; style: React.CSSProperties; dark
   const p = fade(useT(base), at, 6);
   return (
     <div style={{position: 'absolute', ...(glass ? glassStyle(40) : {borderRadius: 30, background: 'rgba(30,32,30,.94)', border: '1px solid rgba(255,255,255,.08)', boxShadow: '0 24px 70px rgba(0,0,0,.6)'}), opacity: p, transform: `scale(${0.96 + 0.04 * p})`, ...style}}>
+      {glass && <Rim r={40} />}
       {children}
     </div>
   );
@@ -131,9 +132,20 @@ const glassStyle = (r: number, _tint?: string): React.CSSProperties => ({
   background: 'radial-gradient(ellipse 55% 42% at 50% 0%, rgba(211,255,107,.30), transparent 72%), linear-gradient(180deg, rgba(36,44,18,.60) 0%, rgba(16,20,8,.72) 100%)',
   backdropFilter: 'blur(10px) saturate(120%)',
   WebkitBackdropFilter: 'blur(10px) saturate(120%)',
-  border: '3px solid #B5FF02',
-  boxShadow: ['0 0 26px rgba(181,255,2,.55)', 'inset 0 0 18px rgba(181,255,2,.16)', '0 30px 80px rgba(0,0,0,.55)'].join(','),
+  border: '1.5px solid rgba(181,255,2,.18)',          // faint full outline; the bright edge is drawn only at hot spots by <Rim>
+  boxShadow: ['inset 0 0 18px rgba(181,255,2,.10)', '0 30px 80px rgba(0,0,0,.55)'].join(','),
 });
+// Bright rim only at a couple of hot spots (top-left and bottom-right), fading out along the edges; a blurred copy gives
+// the glow in the same places only
+const RIM_GRAD = 'conic-gradient(from 225deg, #B5FF02 0deg, rgba(181,255,2,0) 55deg, rgba(181,255,2,0) 150deg, #D3FF6B 180deg, rgba(181,255,2,0) 215deg, rgba(181,255,2,0) 320deg, #B5FF02 360deg)';
+const Rim: React.FC<{r: number; w?: number}> = ({r, w = 3}) => {
+  const ring: React.CSSProperties = {position: 'absolute', inset: -1.5, borderRadius: r, padding: w, background: RIM_GRAD,
+    WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)', WebkitMaskComposite: 'xor', maskComposite: 'exclude', pointerEvents: 'none'};
+  return <>
+    <div style={{...ring, filter: 'blur(9px)', opacity: 0.9, padding: w + 3}} />
+    <div style={ring} />
+  </>;
+};
 // black theme behind the glass: the usual dark background plus green light shapes that pass behind the panels,
 // so the glass has something to bend and frost (on pure black it would be invisible)
 const GlassBg: React.FC<{base: number}> = ({base}) => {
@@ -294,6 +306,7 @@ const Box: React.FC<{base: number; at: number; x: number; y: number; w: number; 
   const p = fade(useT(base), at, 6);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, height: 150, ...(accent ? {borderRadius: 34, background: '#B5FF02', color: '#0b1600', boxShadow: '0 0 34px rgba(181,255,2,.75), 0 20px 50px rgba(0,0,0,.5)'} : glassStyle(34)), textShadow: accent ? 'none' : '0 2px 10px rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', color: accent ? '#0b1600' : '#fff', fontSize: 44, fontWeight: 600, lineHeight: 1.15, opacity: p, transform: `scale(${0.94 + 0.06 * p})`}}>
+      {!accent && <Rim r={34} />}
       {children}
     </div>
   );
