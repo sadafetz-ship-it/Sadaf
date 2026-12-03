@@ -136,3 +136,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **F1 (S02) and F17 (S07)** now use the F4 look (user: “F1 and F17 like F4”): huge condensed solid-yellow word in a measured dashed selection box with stickers and the Scripts trail. S02 “Not focusing on this · ONE THING” 🙈 🎯; S07 “I’ve · EDITED · more than…” ✂️ 🎬 (`tools/gen28.py`).
 
 **Emoji stickers removed** (user): the 8 stickers on S02, S03, S06 and S07 are gone; the words, selection boxes and Scripts effects stay. No emoji stickers on these lockups from now on.
+
+**S10 reverted** (user: “previous was better”): the cream gold-card board is back to its clean version, with no Scripts trail or pixels on “this.”. Rule: keep the Scripts effect off the clean cream boards (S10, S15).
