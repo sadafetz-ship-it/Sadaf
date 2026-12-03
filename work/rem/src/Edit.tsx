@@ -20,6 +20,7 @@ const G = '#1EED98';        // 'Fresh Green' palette (user's reference): mint
 const LIME = '#B5FF02';     // lime
 const PALE = '#D3FF6B';     // pale lime
 const INKD = '#0b1600';     // dark text on lime/mint fills
+const FRESH = (deg = 90) => `linear-gradient(${deg}deg, #B5FF02 0%, #D3FF6B 50%, #1EED98 100%)`;   // blend of the three palette colours
 const G2 = '#B5FF02';       // lime — main accent on black
 const INK = '#141414';
 const F = (s: number) => Math.round(s * FPS);
@@ -279,13 +280,13 @@ const B04: React.FC<{base: number}> = ({base}) => {
   return (
     <AbsoluteFill>
       <DarkBg base={base} />
-      <FlyCard base={base} at={11.05} from={-700} rot={-10} x={600} y={390} w={400} h={400} style={{background: `linear-gradient(150deg, #2fd16b, ${G} 75%)`, border: '3px solid rgba(255,255,255,.22)'}}>
-        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 300, fontWeight: 700, color: '#fff', textShadow: '0 12px 40px rgba(0,0,0,.35)', paddingBottom: 30}}>?</div>
-        <div style={{position: 'absolute', left: 30, bottom: 28, background: 'rgba(255,255,255,.95)', color: G, fontSize: 24, fontWeight: 700, padding: '6px 18px', borderRadius: 999}}>AI tool?</div>
+      <FlyCard base={base} at={11.05} from={-700} rot={-10} x={600} y={390} w={400} h={400} style={{background: FRESH(150), border: '3px solid rgba(255,255,255,.35)'}}>
+        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 300, fontWeight: 700, color: INKD, textShadow: '0 10px 30px rgba(255,255,255,.25)', paddingBottom: 30}}>?</div>
+        <div style={{position: 'absolute', left: 30, bottom: 28, background: 'rgba(255,255,255,.95)', color: INKD, fontSize: 24, fontWeight: 700, padding: '6px 18px', borderRadius: 999}}>AI tool?</div>
       </FlyCard>
       <FlyCard base={base} at={11.32} from={700} rot={5} x={890} y={170} w={560} h={640} style={{border: '3px solid rgba(190,255,170,.35)', boxShadow: '0 0 40px rgba(181,255,2,.25), 0 40px 90px rgba(0,0,0,.6)'}}>
         <Img src={staticFile('card_photo.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(.35) brightness(.55) contrast(1.1)'}} />
-        <AbsoluteFill style={{background: 'linear-gradient(160deg, rgba(20,110,45,.55) 0%, rgba(6,50,22,.70) 55%, rgba(3,24,10,.92) 100%)', mixBlendMode: 'normal'}} />
+        <AbsoluteFill style={{background: 'linear-gradient(160deg, rgba(181,255,2,.38) 0%, rgba(30,237,152,.30) 40%, rgba(4,30,18,.80) 70%, rgba(2,14,8,.94) 100%)', mixBlendMode: 'normal'}} />
         <div style={{position: 'absolute', left: 44, top: 160, textAlign: 'left', color: '#fff', lineHeight: 1.02, textShadow: '0 4px 20px rgba(0,0,0,.45)'}}>
           <div style={{fontSize: 56, fontWeight: 600}}><Words base={base} ws={pop('they pay for', 11.38, undefined, 0.1)} /></div>
           <div style={{fontSize: 56, fontWeight: 600}}><Words base={base} ws={[{t: 'more', at: 11.40}]} /></div>
@@ -293,9 +294,9 @@ const B04: React.FC<{base: number}> = ({base}) => {
         </div>
         <div style={{position: 'absolute', left: '50%', bottom: 46, transform: `translateX(-50%) scale(${0.85 + 0.15 * pillO})`, opacity: pillO, background: 'rgba(0,0,0,.55)', border: '1px solid rgba(255,255,255,.18)', color: '#fff', fontSize: 30, fontWeight: 600, padding: '10px 30px', borderRadius: 999, whiteSpace: 'nowrap'}}>from <span style={{color: '#D3FF6B'}}>Google</span></div>
       </FlyCard>
-      <div style={{position: 'absolute', left: 840, top: 205, transform: `rotate(-14deg) scale(${0.6 + 0.4 * chip})`, opacity: chip, background: G2, color: INKD, fontSize: 30, fontWeight: 700, padding: '10px 24px', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.5)', border: '2px solid rgba(255,255,255,.3)'}}>Review Harvest</div>
-      <div style={{position: 'absolute', left: 1418, top: 250, width: 92, height: 92, borderRadius: 26, background: G2, border: '3px solid rgba(255,255,255,.3)', transform: `rotate(6deg) scale(${0.5 + 0.5 * badge})`, opacity: badge, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 14px 34px rgba(0,0,0,.5)'}}>
-        <svg width={56} height={56} viewBox="0 0 24 24"><path d="M12 2.5l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.7 2.6.7 2.6-2.3 1.4-.9 2.6-2.7-.2L12 18.9l-2.2-1.6-2.7.2-.9-2.6-2.3-1.4.7-2.6-.7-2.6 2.3-1.4.9-2.6 2.7.2z" fill="rgba(255,255,255,.18)" /><path d="M8 10.8l2.7 2.7L16.2 8" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <div style={{position: 'absolute', left: 840, top: 205, transform: `rotate(-14deg) scale(${0.6 + 0.4 * chip})`, opacity: chip, background: FRESH(), color: INKD, fontSize: 30, fontWeight: 700, padding: '10px 24px', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.5)', border: '2px solid rgba(255,255,255,.3)'}}>Review Harvest</div>
+      <div style={{position: 'absolute', left: 1418, top: 250, width: 92, height: 92, borderRadius: 26, background: FRESH(135), border: '3px solid rgba(255,255,255,.3)', transform: `rotate(6deg) scale(${0.5 + 0.5 * badge})`, opacity: badge, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 14px 34px rgba(0,0,0,.5)'}}>
+        <svg width={56} height={56} viewBox="0 0 24 24"><path d="M12 2.5l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.7 2.6.7 2.6-2.3 1.4-.9 2.6-2.7-.2L12 18.9l-2.2-1.6-2.7.2-.9-2.6-2.3-1.4.7-2.6-.7-2.6 2.3-1.4.9-2.6 2.7.2z" fill="rgba(255,255,255,.18)" /><path d="M8 10.8l2.7 2.7L16.2 8" fill="none" stroke="#0b1600" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
       </div>
     </AbsoluteFill>
   );
@@ -459,7 +460,7 @@ const B10: React.FC<{base: number}> = ({base}) => {
         <OffthreadVideo src={staticFile('teaser.mp4')} muted style={{width: 1920, height: 1080}} />
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'rgba(0,0,0,.45)'}} />
-      <div style={{position: 'absolute', left: '50%', bottom: 90, transform: `translateX(-50%) scale(${0.9 + 0.1 * pill})`, opacity: pill, background: G, color: INKD, fontSize: 64, fontWeight: 700, padding: '16px 48px', borderRadius: 18, boxShadow: '0 16px 44px rgba(30,237,152,.45)', whiteSpace: 'nowrap'}}>LATER IN THIS VIDEO</div>
+      <div style={{position: 'absolute', left: '50%', bottom: 90, transform: `translateX(-50%) scale(${0.9 + 0.1 * pill})`, opacity: pill, background: FRESH(), color: INKD, fontSize: 64, fontWeight: 700, padding: '16px 48px', borderRadius: 18, boxShadow: '0 16px 44px rgba(30,237,152,.45)', whiteSpace: 'nowrap'}}>LATER IN THIS VIDEO</div>
       <FaceCam base={base} x={1560} y={700} w={290} h={320} />
     </AbsoluteFill>
   );
@@ -511,7 +512,7 @@ const Stripe: React.FC<{base: number; img: string; value: number; countAt: numbe
       <Img src={staticFile(img)} style={{width: '100%', height: '100%', display: 'block', filter: 'invert(1) hue-rotate(180deg) brightness(.92) contrast(.95)'}} />
       {/* live counter painted over the real figure; green marker sweeps in behind it */}
       <div style={{position: 'absolute', left: (px - 6) * S, top: (py - 6) * S, width: (pw + 10) * S, height: (ph + 12) * S, background: '#000'}} />
-      <div style={{position: 'absolute', left: (px - 6) * S, top: (py - 8) * S, display: 'inline-block', padding: `0 ${6 * S}px`, borderRadius: 8 * S, fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 47 * S, lineHeight: `${(ph + 16) * S}px`, letterSpacing: -0.6 * S, whiteSpace: 'nowrap', color: mark >= 1 ? INKD : '#e4e7ee', background: `linear-gradient(90deg, ${G} ${mark * 100}%, transparent ${mark * 100}%)`}}>{money(n)}</div>
+      <div style={{position: 'absolute', left: (px - 6) * S, top: (py - 8) * S, display: 'inline-block', padding: `0 ${6 * S}px`, borderRadius: 8 * S, fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 47 * S, lineHeight: `${(ph + 16) * S}px`, letterSpacing: -0.6 * S, whiteSpace: 'nowrap', color: mark >= 1 ? INKD : '#e4e7ee', backgroundImage: FRESH(), backgroundSize: `${mark * 100}% 100%`, backgroundRepeat: 'no-repeat'}}>{money(n)}</div>
     </div>
   );
   return (
@@ -525,13 +526,13 @@ const Stripe: React.FC<{base: number; img: string; value: number; countAt: numbe
         </AbsoluteFill>
         <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 68% at ${sx}px ${sy}px, transparent 62%, rgba(0,0,0,.85) 100%)`}} />
       </div>
-      <div style={{position: 'absolute', left: CX, top: CY - 74, opacity: chipO, background: G, color: INKD, borderRadius: 14, padding: '10px 24px', fontSize: 32, fontWeight: 600}}>{chip}</div>
-      {pill && <div style={{position: 'absolute', left: CX + 420, top: CY + 640, opacity: po, transform: `scale(${0.9 + 0.1 * po})`, background: 'rgba(20,22,20,.95)', color: G2, border: `4px solid ${G2}`, fontSize: 50, fontWeight: 700, padding: '14px 38px', borderRadius: 999, boxShadow: '0 14px 40px rgba(0,0,0,.45)'}}>{pill.t}</div>}
+      <div style={{position: 'absolute', left: CX, top: CY - 74, opacity: chipO, background: FRESH(), color: INKD, borderRadius: 14, padding: '10px 24px', fontSize: 32, fontWeight: 600}}>{chip}</div>
+      {pill && <div style={{position: 'absolute', left: CX + 420, top: CY + 640, opacity: po, transform: `scale(${0.9 + 0.1 * po})`, background: FRESH(), color: INKD, border: '3px solid rgba(255,255,255,.35)', fontSize: 50, fontWeight: 700, padding: '14px 38px', borderRadius: 999, boxShadow: '0 14px 40px rgba(0,0,0,.45)'}}>{pill.t}</div>}
       {pill && (() => {
         const q = interpolate(f, [F(pill.at) + 8, F(pill.at) + 18], [0, 1], {...clamp, easing: ease});
         const x = CX + 400, y = CY + 625;   // hand-drawn loop around the pill
         const d = `M ${x + 20} ${y + 5} C ${x + 200} ${y - 45}, ${x + 560} ${y - 40}, ${x + 615} ${y + 45} C ${x + 660} ${y + 130}, ${x + 240} ${y + 150}, ${x + 20} ${y + 115} C ${x - 80} ${y + 95}, ${x - 50} ${y + 5}, ${x + 130} ${y - 18}`;
-        return <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}><path d={d} fill="none" stroke={G2} strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={`${q} 1`} style={{filter: 'drop-shadow(0 0 8px rgba(181,255,2,.8))'}} /></svg>;
+        return <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}><defs><linearGradient id="freshStroke" x1="0" x2="1"><stop offset="0" stopColor="#B5FF02" /><stop offset=".5" stopColor="#D3FF6B" /><stop offset="1" stopColor="#1EED98" /></linearGradient></defs><path d={d} fill="none" stroke="url(#freshStroke)" strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={`${q} 1`} style={{filter: 'drop-shadow(0 0 8px rgba(181,255,2,.8))'}} /></svg>;
       })()}
       <div style={{position: 'absolute', left: CX, top: CY + CH + 18, fontSize: 22, color: '#a0a0a0', fontWeight: 500}}>Results not typical or guaranteed.</div>
     </AbsoluteFill>
