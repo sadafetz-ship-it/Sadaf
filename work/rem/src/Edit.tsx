@@ -255,27 +255,31 @@ const FlyCard: React.FC<{base: number; at: number; from: number; rot: number; x:
     filter: q < 0.85 ? `blur(${(1 - q) * 10}px)` : undefined, boxShadow: '0 40px 90px rgba(0,0,0,.6)', ...style}}>{children}</div>;
 };
 const B04: React.FC<{base: number}> = ({base}) => {
+  // matches the user's red-card reference ('they care / what it / fixes.') in Clay's green:
+  // small square '?' card behind (tilted left, lower), tall tinted photo card in front (tilted right) with right-aligned
+  // three-line text whose last line is huge, a dark pill at the bottom, a chip across the seam and a badge on the right edge
   const f = useT(base);
-  const chip = fade(f, 11.90, 5), badge = fade(f, 12.56, 5);
+  const chip = fade(f, 11.90, 5), badge = fade(f, 12.56, 5), pillO = fade(f, 12.16, 5);
   return (
     <AbsoluteFill>
       <DarkBg base={base} />
-      <FlyCard base={base} at={11.05} from={-700} rot={-9} x={470} y={250} w={460} h={520} style={{background: `linear-gradient(150deg, #22b357, ${G} 70%)`}}>
-        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 330, fontWeight: 700, color: '#fff', textShadow: '0 12px 40px rgba(0,0,0,.35)'}}>?</div>
-        <div style={{position: 'absolute', left: 34, bottom: 34, background: 'rgba(255,255,255,.92)', color: G, fontSize: 26, fontWeight: 700, padding: '6px 18px', borderRadius: 999}}>AI tool?</div>
+      <FlyCard base={base} at={11.05} from={-700} rot={-10} x={600} y={390} w={400} h={400} style={{background: `linear-gradient(150deg, #2fd16b, ${G} 75%)`, border: '3px solid rgba(255,255,255,.22)'}}>
+        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 300, fontWeight: 700, color: '#fff', textShadow: '0 12px 40px rgba(0,0,0,.35)', paddingBottom: 30}}>?</div>
+        <div style={{position: 'absolute', left: 30, bottom: 28, background: 'rgba(255,255,255,.95)', color: G, fontSize: 24, fontWeight: 700, padding: '6px 18px', borderRadius: 999}}>AI tool?</div>
       </FlyCard>
-      <FlyCard base={base} at={11.32} from={700} rot={6} x={820} y={190} w={600} h={680}>
-        <Img src={staticFile('card_photo.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(.62)'}} />
-        <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.05) 25%, rgba(6,45,20,.85) 100%)'}} />
-        <div style={{position: 'absolute', left: 46, right: 30, bottom: 70, color: '#fff', lineHeight: 1.0, textShadow: '0 4px 20px rgba(0,0,0,.5)'}}>
-          <div style={{fontSize: 44, fontWeight: 500}}><Words base={base} ws={pop('they pay for', 11.38)} /></div>
-          <div style={{fontSize: 92, fontWeight: 700, letterSpacing: -2}}><Words base={base} ws={[{t: 'more', at: 11.38}, {t: 'customers', at: 11.68}]} /></div>
-          <div style={{fontSize: 70, fontWeight: 700, marginTop: 6}}><Words base={base} ws={[{t: 'from', at: 12.16}, {t: 'Google.', at: 12.50, c: '#7fe39b'}]} /></div>
+      <FlyCard base={base} at={11.32} from={700} rot={5} x={890} y={170} w={560} h={640} style={{border: '3px solid rgba(190,255,170,.35)', boxShadow: '0 0 40px rgba(47,224,112,.25), 0 40px 90px rgba(0,0,0,.6)'}}>
+        <Img src={staticFile('card_photo.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(.35) brightness(.55) contrast(1.1)'}} />
+        <AbsoluteFill style={{background: 'linear-gradient(160deg, rgba(20,110,45,.55) 0%, rgba(6,50,22,.70) 55%, rgba(3,24,10,.92) 100%)', mixBlendMode: 'normal'}} />
+        <div style={{position: 'absolute', left: 44, top: 160, textAlign: 'left', color: '#fff', lineHeight: 1.02, textShadow: '0 4px 20px rgba(0,0,0,.45)'}}>
+          <div style={{fontSize: 56, fontWeight: 600}}><Words base={base} ws={pop('they pay for', 11.38, undefined, 0.1)} /></div>
+          <div style={{fontSize: 56, fontWeight: 600}}><Words base={base} ws={[{t: 'more', at: 11.40}]} /></div>
+          <div style={{fontSize: 84, fontWeight: 700, letterSpacing: -2, marginTop: 6}}><Words base={base} ws={[{t: 'customers.', at: 11.68}]} /></div>
         </div>
+        <div style={{position: 'absolute', left: '50%', bottom: 46, transform: `translateX(-50%) scale(${0.85 + 0.15 * pillO})`, opacity: pillO, background: 'rgba(0,0,0,.55)', border: '1px solid rgba(255,255,255,.18)', color: '#fff', fontSize: 30, fontWeight: 600, padding: '10px 30px', borderRadius: 999, whiteSpace: 'nowrap'}}>from <span style={{color: '#7fe39b'}}>Google</span></div>
       </FlyCard>
-      <div style={{position: 'absolute', left: 760, top: 170, transform: `rotate(-10deg) scale(${0.6 + 0.4 * chip})`, opacity: chip, background: G2, color: '#fff', fontSize: 30, fontWeight: 700, padding: '10px 24px', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.5)'}}>Review Harvest</div>
-      <div style={{position: 'absolute', left: 1360, top: 260, width: 96, height: 96, borderRadius: 26, background: G2, transform: `rotate(8deg) scale(${0.5 + 0.5 * badge})`, opacity: badge, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 14px 34px rgba(0,0,0,.5)'}}>
-        <svg width={52} height={52} viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <div style={{position: 'absolute', left: 840, top: 205, transform: `rotate(-14deg) scale(${0.6 + 0.4 * chip})`, opacity: chip, background: G2, color: '#fff', fontSize: 30, fontWeight: 700, padding: '10px 24px', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.5)', border: '2px solid rgba(255,255,255,.3)'}}>Review Harvest</div>
+      <div style={{position: 'absolute', left: 1418, top: 250, width: 92, height: 92, borderRadius: 26, background: G2, border: '3px solid rgba(255,255,255,.3)', transform: `rotate(6deg) scale(${0.5 + 0.5 * badge})`, opacity: badge, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 14px 34px rgba(0,0,0,.5)'}}>
+        <svg width={56} height={56} viewBox="0 0 24 24"><path d="M12 2.5l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.7 2.6.7 2.6-2.3 1.4-.9 2.6-2.7-.2L12 18.9l-2.2-1.6-2.7.2-.9-2.6-2.3-1.4.7-2.6-.7-2.6 2.3-1.4.9-2.6 2.7.2z" fill="rgba(255,255,255,.18)" /><path d="M8 10.8l2.7 2.7L16.2 8" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
       </div>
     </AbsoluteFill>
   );
