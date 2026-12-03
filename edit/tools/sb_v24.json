@@ -157,14 +157,14 @@
 "src": "V7_F8",
 "t": 18.6,
 "range": "17.24–18.70",
-"mode": "curved words, scene colours",
+"mode": "cream gold-card board (like F6)",
 "words": "it's a whole new world.",
-"motion": "Glass lens window into the mixing-desk scene with “IT’S · A WHOLE · NEW” curving over it and “WORLD” below. The text colours are picked from the objects in the shot, like your reference: LED red #B72A06 for “A WHOLE”, fader-cap cream #E0DDD3 for the rest. Big word in your circled red “Make better Scripts” style: a motion-blur trail streaking right, chunky stair-step pixel clusters at its corners that blink out, and small outline squares at its sides.",
-"sfx": "ripple swell (short), impact on “world”",
+"motion": "Same board as F6: clean cream background with the two stylised gold cards (Figma AI) tilted off the top-left and bottom-right corners, flying in diagonally. Text: small “it’s a whole new”, a heavy solid “world.”, and a gold pill “of sound” that pops 6 f after “world”. Replaces the mixing-desk circle and curved text.",
+"sfx": "whoosh_air as the cards fly in, soft impact on “world”",
 "new": false,
 "s": 12,
 "circled": true,
-"img": "V24_V7_F8_S",
+"img": "V30_V7_F8_S",
 "curved": true
 },
 {

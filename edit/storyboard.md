@@ -142,3 +142,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 ## v24: Trial-edit glass, 20 beats
 - **Ink-swipe transition removed** (user: “remove this”). The reel now has 20 beats (S01–S20); the explainer is entered by a straight cut.
 - **Glass matched to the circled “Trial edit” card** (`tools/gen29.py`, class `.tg2`): a soft yellow light behind each card that the frosted glass picks up (radial glow, blur 40), a dark tinted frosted body (backdrop blur 26, saturate 1.7), a thin light border and top highlight, and a handle + ×. Layout: centred app icon, small yellow tag, centred title, inner rounded row (icon, two lines, tag), and a dark pill + bright glowing pill. Used on the message card (now S20), the comment card (now S19) and the calendar (S09).
+
+**“It’s a whole new world.”** now uses the F6 cream gold-card board (user: “this should look like F6”): “it’s a whole new / world. / [of sound]” with the two stylised gold cards. The mixing-desk circle and curved text are removed from this beat.
