@@ -65,7 +65,7 @@ phone = f'''<div class="abs" style="left:380px;top:1135px;width:320px;height:620
     <div style="position:absolute;left:22px;right:22px;top:80%;height:6px;border-radius:3px;background:rgba(255,255,255,.2)"><div style="width:6%;height:100%;border-radius:3px;background:#FFD000"></div></div>
   </div></div>'''
 c = sh['V7_F11']
-page('V31_V7_F11_S', talk(11, over=glass_circle(cx, cy, r) + phone + curve(cx, cy, r + 40, [('THE EXACT', c['light']), ('SAME', c['accent']), ('VIDEO', c['light'])], 80, 207, 126, 'c17'), cap=''),
+page('V31_V7_F11_S', talk(11, over=glass_circle(cx, cy, r) + phone + curve(cx, cy, r + 40, [('THE EXACT', '#FFD000'), ('SAME', '#FFD000'), ('VIDEO', '#FFD000')], 80, 207, 126, 'c17'), cap=''),
      'F11 · 24.40s · phone in glowing glass circle')
 
 # ---------- S18 “…helped me master these skills.” ----------
@@ -74,6 +74,6 @@ c = sh['V7_F12']
 chips = ''.join(f'<div class="tg3" style="left:{x}px;top:{y}px;padding:12px 22px;border-radius:999px;font:600 26px Inter;color:#fff;white-space:nowrap">{t}</div>'
                 for x, y, t in [(30, 1300, 'Risers'), (850, 1300, 'Foley'), (40, 1560, 'Whooshes'), (840, 1560, 'Mixing')])
 skills = f'<div class="abs" style="left:0;right:0;top:{cy-130}px;text-align:center"><span class="ttl" style="position:relative;font-family:Pinyon;font-weight:400;letter-spacing:0;line-height:1.2;font-size:200px;padding:0 50px">Skills</span></div>'
-page('V31_V7_F12_S', talk(12, over=glass_circle(cx, cy, r) + skills + chips + curve(cx, cy, r + 40, [('HELPED ME', c['light']), ('MASTER', c['accent']), ('THESE', c['light'])], 66, 192, 156, 'c18'), cap=''),
+page('V31_V7_F12_S', talk(12, over=glass_circle(cx, cy, r) + skills + chips + curve(cx, cy, r + 40, [('HELPED ME', '#FFD000'), ('MASTER', '#FFD000'), ('THESE', '#FFD000')], 66, 192, 156, 'c18'), cap=''),
      'F12 · 26.30s · Skills in glowing glass circle + skill chips')
 print('ok')
