@@ -16,8 +16,11 @@ import {
 
 export const DURATION = Math.round(64.43 * 30);
 const FPS = 30;
-const G = '#0F782B';        // Clay's brand green (only hex supplied)
-const G2 = '#22b357';       // brighter tint of the brand green for dark backgrounds
+const G = '#1EED98';        // 'Fresh Green' palette (user's reference): mint
+const LIME = '#B5FF02';     // lime
+const PALE = '#D3FF6B';     // pale lime
+const INKD = '#0b1600';     // dark text on lime/mint fills
+const G2 = '#B5FF02';       // lime — main accent on black
 const INK = '#141414';
 const F = (s: number) => Math.round(s * FPS);
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -55,8 +58,8 @@ const LightBg: React.FC<{base: number}> = ({base}) => {
   const d = Math.sin(f / 90) * 40;            // very slow drift of the glows
   return (
     <AbsoluteFill style={{background: '#f4f6f4'}}>
-      <AbsoluteFill style={{background: `radial-gradient(circle at ${12 + d / 20}% ${85 - d / 30}%, rgba(34,179,87,.45), transparent 38%)`, filter: 'blur(30px)'}} />
-      <AbsoluteFill style={{background: `radial-gradient(circle at ${88 - d / 25}% ${14 + d / 30}%, rgba(15,120,43,.30), transparent 36%)`, filter: 'blur(30px)'}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${12 + d / 20}% ${85 - d / 30}%, rgba(181,255,2,.45), transparent 38%)`, filter: 'blur(30px)'}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${88 - d / 25}% ${14 + d / 30}%, rgba(30,237,152,.30), transparent 36%)`, filter: 'blur(30px)'}} />
       <AbsoluteFill style={{background: `radial-gradient(circle at 92% 88%, rgba(180,235,200,.70), transparent 30%)`, filter: 'blur(30px)'}} />
     </AbsoluteFill>
   );
@@ -68,9 +71,9 @@ const DarkBg: React.FC<{base: number}> = ({base}) => {
   return (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, #1a1c1a, #070807 75%)'}}>
       {/* soft green haze, slowly drifting (same glows as the light theme, on black) */}
-      <AbsoluteFill style={{background: `radial-gradient(circle at ${12 + Math.sin(f / 90) * 2}% ${86 - Math.sin(f / 90) * 1.5}%, rgba(34,179,87,.16), transparent 34%)`, filter: 'blur(40px)'}} />
-      <AbsoluteFill style={{background: `radial-gradient(circle at ${88 - Math.sin(f / 90) * 1.6}% ${14 + Math.sin(f / 90) * 1.3}%, rgba(34,179,87,.11), transparent 32%)`, filter: 'blur(40px)'}} />
-      <AbsoluteFill style={{background: 'radial-gradient(circle at 92% 90%, rgba(127,227,155,.06), transparent 26%)', filter: 'blur(40px)'}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${12 + Math.sin(f / 90) * 2}% ${86 - Math.sin(f / 90) * 1.5}%, rgba(181,255,2,.16), transparent 34%)`, filter: 'blur(40px)'}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${88 - Math.sin(f / 90) * 1.6}% ${14 + Math.sin(f / 90) * 1.3}%, rgba(181,255,2,.11), transparent 32%)`, filter: 'blur(40px)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(circle at 92% 90%, rgba(211,255,107,.06), transparent 26%)', filter: 'blur(40px)'}} />
       <svg width={1920} height={1080} style={{position: 'absolute', transform: `scale(${s})`, transformOrigin: '50% 50%'}}>
         <defs><filter id="glow"><feGaussianBlur stdDeviation="6" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
         {[
@@ -125,11 +128,11 @@ const glassStyle = (r: number, _tint?: string): React.CSSProperties => ({
   // matches the user's 'Trial-edit glass v4' reference in Clay's green: thick glowing accent rim, spotlight glow from the
   // top centre, dark see-through tint with light frosting
   borderRadius: r,
-  background: 'radial-gradient(ellipse 55% 42% at 50% 0%, rgba(214,255,120,.30), transparent 72%), linear-gradient(180deg, rgba(36,44,18,.60) 0%, rgba(16,20,8,.72) 100%)',
+  background: 'radial-gradient(ellipse 55% 42% at 50% 0%, rgba(211,255,107,.30), transparent 72%), linear-gradient(180deg, rgba(36,44,18,.60) 0%, rgba(16,20,8,.72) 100%)',
   backdropFilter: 'blur(10px) saturate(120%)',
   WebkitBackdropFilter: 'blur(10px) saturate(120%)',
-  border: '3px solid #c6ff3d',
-  boxShadow: ['0 0 26px rgba(198,255,61,.55)', 'inset 0 0 18px rgba(198,255,61,.16)', '0 30px 80px rgba(0,0,0,.55)'].join(','),
+  border: '3px solid #B5FF02',
+  boxShadow: ['0 0 26px rgba(181,255,2,.55)', 'inset 0 0 18px rgba(181,255,2,.16)', '0 30px 80px rgba(0,0,0,.55)'].join(','),
 });
 // black theme behind the glass: the usual dark background plus green light shapes that pass behind the panels,
 // so the glass has something to bend and frost (on pure black it would be invisible)
@@ -142,10 +145,10 @@ const GlassBg: React.FC<{base: number}> = ({base}) => {
       <svg width={1920} height={1080} style={{position: 'absolute'}}>
         <defs><filter id="gl2"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
         <path d={`M -100 ${640 + d} C 400 ${380 + d}, 900 ${820 - d}, 2050 ${420 + d}`} stroke={G2} strokeWidth={14} fill="none" filter="url(#gl2)" opacity={0.9} />
-        <path d={`M -100 ${300 - d} C 600 ${520 - d}, 1300 ${120 + d}, 2050 ${360 - d}`} stroke="#7fe39b" strokeWidth={6} fill="none" filter="url(#gl2)" opacity={0.7} />
+        <path d={`M -100 ${300 - d} C 600 ${520 - d}, 1300 ${120 + d}, 2050 ${360 - d}`} stroke="#D3FF6B" strokeWidth={6} fill="none" filter="url(#gl2)" opacity={0.7} />
         <path d={`M 300 1150 C 700 ${700 + d}, 1200 ${900 - d}, 1650 -50`} stroke={G2} strokeWidth={9} fill="none" filter="url(#gl2)" opacity={0.6} />
       </svg>
-      <AbsoluteFill style={{background: `radial-gradient(circle at ${30 + d / 10}% 45%, rgba(34,179,87,.30), transparent 22%), radial-gradient(circle at ${72 - d / 10}% 62%, rgba(127,227,155,.22), transparent 20%)`}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${30 + d / 10}% 45%, rgba(181,255,2,.30), transparent 22%), radial-gradient(circle at ${72 - d / 10}% 62%, rgba(211,255,107,.22), transparent 20%)`}} />
     </AbsoluteFill>
   );
 };
@@ -170,7 +173,7 @@ const TypeOn: React.FC<{text: string; at: number; base: number; cps?: number}> =
   const n = Math.max(0, Math.min(text.length, Math.floor((f - F(at)) * cps / FPS)));
   const done = n >= text.length;
   const blink = done ? (Math.floor(f / 8) % 2 === 0 ? 1 : 0) : 1;
-  return <span>{text.slice(0, n)}<span style={{display: 'inline-block', width: 4, height: '1em', marginLeft: 3, verticalAlign: '-0.12em', background: G2, boxShadow: '0 0 12px rgba(34,179,87,.95)', opacity: f >= F(at) ? blink : 0}} /></span>;
+  return <span>{text.slice(0, n)}<span style={{display: 'inline-block', width: 4, height: '1em', marginLeft: 3, verticalAlign: '-0.12em', background: G2, boxShadow: '0 0 12px rgba(181,255,2,.95)', opacity: f >= F(at) ? blink : 0}} /></span>;
 };
 // B-roll insert: graded stock clip with a small label chip
 const BRoll: React.FC<{src: string; label?: string; labelAt?: number; base: number}> = ({src, label, labelAt = 0, base}) => {
@@ -216,7 +219,7 @@ const B02: React.FC<{base: number}> = ({base}) => {
       </Card>
       <Window x={290} title="AI Tool" at={5.72} dimAt={7.28} base={base}>
         <div style={{display: 'flex', flexDirection: 'column', gap: 18, fontSize: 26}}>
-          <div style={{alignSelf: 'flex-end', background: G, color: '#fff', borderRadius: 18, padding: '14px 20px'}}>Write 5 review replies for my client</div>
+          <div style={{alignSelf: 'flex-end', background: G, color: INKD, borderRadius: 18, padding: '14px 20px'}}>Write 5 review replies for my client</div>
           <div style={{background: '#eef0f2', borderRadius: 18, padding: '14px 20px', width: '80%'}}>Sure! Here are five replies…</div>
           <div style={{background: '#eef0f2', borderRadius: 18, height: 52, width: '60%'}} />
         </div>
@@ -236,7 +239,7 @@ const B02: React.FC<{base: number}> = ({base}) => {
 
 // 04 · "which is more customers from Google." (illustrative local search)
 const Listing: React.FC<{name: string; rating: string; rev: string; hi?: number}> = ({name, rating, rev, hi = 0}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: 26, padding: '22px 30px', borderRadius: 20, outline: `5px solid rgba(34,179,87,${hi})`, background: `rgba(34,179,87,${hi * 0.12})`, color: '#fff'}}>
+  <div style={{display: 'flex', alignItems: 'center', gap: 26, padding: '22px 30px', borderRadius: 20, outline: `5px solid rgba(181,255,2,${hi})`, background: `rgba(181,255,2,${hi * 0.12})`, color: '#fff'}}>
     <div style={{width: 90, height: 90, borderRadius: 16, background: 'linear-gradient(135deg,#2c3a30,#1d2a22)'}} />
     <div style={{flex: 1}}>
       <div style={{fontSize: 32, fontWeight: 600}}>{name}</div>
@@ -268,7 +271,7 @@ const B04: React.FC<{base: number}> = ({base}) => {
         <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 300, fontWeight: 700, color: '#fff', textShadow: '0 12px 40px rgba(0,0,0,.35)', paddingBottom: 30}}>?</div>
         <div style={{position: 'absolute', left: 30, bottom: 28, background: 'rgba(255,255,255,.95)', color: G, fontSize: 24, fontWeight: 700, padding: '6px 18px', borderRadius: 999}}>AI tool?</div>
       </FlyCard>
-      <FlyCard base={base} at={11.32} from={700} rot={5} x={890} y={170} w={560} h={640} style={{border: '3px solid rgba(190,255,170,.35)', boxShadow: '0 0 40px rgba(47,224,112,.25), 0 40px 90px rgba(0,0,0,.6)'}}>
+      <FlyCard base={base} at={11.32} from={700} rot={5} x={890} y={170} w={560} h={640} style={{border: '3px solid rgba(190,255,170,.35)', boxShadow: '0 0 40px rgba(181,255,2,.25), 0 40px 90px rgba(0,0,0,.6)'}}>
         <Img src={staticFile('card_photo.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(.35) brightness(.55) contrast(1.1)'}} />
         <AbsoluteFill style={{background: 'linear-gradient(160deg, rgba(20,110,45,.55) 0%, rgba(6,50,22,.70) 55%, rgba(3,24,10,.92) 100%)', mixBlendMode: 'normal'}} />
         <div style={{position: 'absolute', left: 44, top: 160, textAlign: 'left', color: '#fff', lineHeight: 1.02, textShadow: '0 4px 20px rgba(0,0,0,.45)'}}>
@@ -276,9 +279,9 @@ const B04: React.FC<{base: number}> = ({base}) => {
           <div style={{fontSize: 56, fontWeight: 600}}><Words base={base} ws={[{t: 'more', at: 11.40}]} /></div>
           <div style={{fontSize: 84, fontWeight: 700, letterSpacing: -2, marginTop: 6}}><Words base={base} ws={[{t: 'customers.', at: 11.68}]} /></div>
         </div>
-        <div style={{position: 'absolute', left: '50%', bottom: 46, transform: `translateX(-50%) scale(${0.85 + 0.15 * pillO})`, opacity: pillO, background: 'rgba(0,0,0,.55)', border: '1px solid rgba(255,255,255,.18)', color: '#fff', fontSize: 30, fontWeight: 600, padding: '10px 30px', borderRadius: 999, whiteSpace: 'nowrap'}}>from <span style={{color: '#7fe39b'}}>Google</span></div>
+        <div style={{position: 'absolute', left: '50%', bottom: 46, transform: `translateX(-50%) scale(${0.85 + 0.15 * pillO})`, opacity: pillO, background: 'rgba(0,0,0,.55)', border: '1px solid rgba(255,255,255,.18)', color: '#fff', fontSize: 30, fontWeight: 600, padding: '10px 30px', borderRadius: 999, whiteSpace: 'nowrap'}}>from <span style={{color: '#D3FF6B'}}>Google</span></div>
       </FlyCard>
-      <div style={{position: 'absolute', left: 840, top: 205, transform: `rotate(-14deg) scale(${0.6 + 0.4 * chip})`, opacity: chip, background: G2, color: '#fff', fontSize: 30, fontWeight: 700, padding: '10px 24px', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.5)', border: '2px solid rgba(255,255,255,.3)'}}>Review Harvest</div>
+      <div style={{position: 'absolute', left: 840, top: 205, transform: `rotate(-14deg) scale(${0.6 + 0.4 * chip})`, opacity: chip, background: G2, color: INKD, fontSize: 30, fontWeight: 700, padding: '10px 24px', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.5)', border: '2px solid rgba(255,255,255,.3)'}}>Review Harvest</div>
       <div style={{position: 'absolute', left: 1418, top: 250, width: 92, height: 92, borderRadius: 26, background: G2, border: '3px solid rgba(255,255,255,.3)', transform: `rotate(6deg) scale(${0.5 + 0.5 * badge})`, opacity: badge, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 14px 34px rgba(0,0,0,.5)'}}>
         <svg width={56} height={56} viewBox="0 0 24 24"><path d="M12 2.5l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.7 2.6.7 2.6-2.3 1.4-.9 2.6-2.7-.2L12 18.9l-2.2-1.6-2.7.2-.9-2.6-2.3-1.4.7-2.6-.7-2.6 2.3-1.4.9-2.6 2.7.2z" fill="rgba(255,255,255,.18)" /><path d="M8 10.8l2.7 2.7L16.2 8" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
       </div>
@@ -290,7 +293,7 @@ const B04: React.FC<{base: number}> = ({base}) => {
 const Box: React.FC<{base: number; at: number; x: number; y: number; w: number; children: React.ReactNode; accent?: boolean}> = ({base, at, x, y, w, children, accent}) => {
   const p = fade(useT(base), at, 6);
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, height: 150, ...(accent ? {borderRadius: 34, background: '#c6ff3d', color: '#1a2400', boxShadow: '0 0 34px rgba(198,255,61,.75), 0 20px 50px rgba(0,0,0,.5)'} : glassStyle(34)), textShadow: accent ? 'none' : '0 2px 10px rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', color: accent ? '#1a2400' : '#fff', fontSize: 44, fontWeight: 600, lineHeight: 1.15, opacity: p, transform: `scale(${0.94 + 0.06 * p})`}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: 150, ...(accent ? {borderRadius: 34, background: '#B5FF02', color: '#0b1600', boxShadow: '0 0 34px rgba(181,255,2,.75), 0 20px 50px rgba(0,0,0,.5)'} : glassStyle(34)), textShadow: accent ? 'none' : '0 2px 10px rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', color: accent ? '#0b1600' : '#fff', fontSize: 44, fontWeight: 600, lineHeight: 1.15, opacity: p, transform: `scale(${0.94 + 0.06 * p})`}}>
       {children}
     </div>
   );
@@ -321,7 +324,7 @@ const B06: React.FC<{base: number}> = ({base}) => {
         const lit = fade(f, 17.3, 4);
         const x = 1250 + (1600 - 1250) * mv, y = 780 + (520 - 780) * mv;
         return <>
-          <div style={{position: 'absolute', left: 1400, top: 420, width: 360, height: 150, borderRadius: 26, background: `rgba(255,255,255,${0.18 * lit})`, boxShadow: `0 0 ${70 * lit}px rgba(198,255,61,${0.7 * lit})`}} />
+          <div style={{position: 'absolute', left: 1400, top: 420, width: 360, height: 150, borderRadius: 26, background: `rgba(255,255,255,${0.18 * lit})`, boxShadow: `0 0 ${70 * lit}px rgba(181,255,2,${0.7 * lit})`}} />
           <div style={{position: 'absolute', left: x - 40, top: y - 40, width: 80, height: 80, borderRadius: 40, border: `3px solid ${G2}`, opacity: click, transform: `scale(${0.5 + click})`}} />
           <svg width={46} height={56} viewBox="0 0 23 28" style={{position: 'absolute', left: x, top: y, opacity: fade(f, 16.5, 4), transform: `scale(${1 - 0.15 * click})`, filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.6))'}}>
             <path d="M1 1 L1 22 L7 17 L11 26 L15 24 L11 16 L19 16 Z" fill="#fff" stroke="#111" strokeWidth={1.5} strokeLinejoin="round" />
@@ -353,7 +356,7 @@ const B07: React.FC<{base: number}> = ({base}) => {
       <AbsoluteFill style={{transform: 'scale(1.12)', transformOrigin: '950px 120px'}}>
         <OffthreadVideo src={staticFile('base.mp4')} startFrom={base} muted style={{width: 1920, height: 1080}} />
         <svg width={1920} height={1080} style={{position: 'absolute'}}>
-          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={G2} strokeWidth={3} opacity={0.7 * ring} strokeDasharray={`${2 * Math.PI * rx * ring} 9999`} style={{filter: 'drop-shadow(0 0 8px rgba(34,179,87,.8))'}} />
+          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={G2} strokeWidth={3} opacity={0.7 * ring} strokeDasharray={`${2 * Math.PI * rx * ring} 9999`} style={{filter: 'drop-shadow(0 0 8px rgba(181,255,2,.8))'}} />
         </svg>
         {items.filter((c) => !c.front).map((c) => c.el)}
         <OffthreadVideo src={staticFile('cut_b07.webm')} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
@@ -372,13 +375,13 @@ const Tile: React.FC<{value: number; prefix?: string; suffix?: string; label: st
   const o = fade(f, at, 5);
   const n = Math.round(interpolate(f, [F(at), F(at) + 16], [0, value], {...clamp, easing: Easing.out(Easing.cubic)}));
   return (
-    <div style={{position: 'relative', flex: 1, borderRadius: 26, background: green ? 'rgba(198,255,61,.16)' : 'rgba(0,0,0,.42)', border: green ? '2px solid rgba(198,255,61,.75)' : '1px solid rgba(255,255,255,.10)', padding: '34px 32px', opacity: o, transform: `translateY(${(1 - o) * 16}px)`}}>
-      <div style={{fontSize: 96, fontWeight: 700, lineHeight: 1, color: green ? '#c6ff3d' : '#fff', textShadow: '0 2px 12px rgba(0,0,0,.35)'}}>{prefix}{n}{suffix}</div>
+    <div style={{position: 'relative', flex: 1, borderRadius: 26, background: green ? 'rgba(181,255,2,.16)' : 'rgba(0,0,0,.42)', border: green ? '2px solid rgba(181,255,2,.75)' : '1px solid rgba(255,255,255,.10)', padding: '34px 32px', opacity: o, transform: `translateY(${(1 - o) * 16}px)`}}>
+      <div style={{fontSize: 96, fontWeight: 700, lineHeight: 1, color: green ? '#B5FF02' : '#fff', textShadow: '0 2px 12px rgba(0,0,0,.35)'}}>{prefix}{n}{suffix}</div>
       <div style={{fontSize: 29, color: 'rgba(255,255,255,.8)', marginTop: 14, fontWeight: 500}}>{label}</div>
     {select !== undefined && (() => {
         const q = interpolate(f, [F(select), F(select) + 3], [0, 1], {...clamp, easing: ease});
-        const hd = (l: string, t: string) => <div style={{position: 'absolute', [l]: -18, [t]: -18, width: 14, height: 14, background: '#c6ff3d', opacity: q}} />;
-        return <div style={{position: 'absolute', inset: -12, border: `3px dashed #c6ff3d`, borderRadius: 30, opacity: q, clipPath: `inset(0 ${100 - 100 * q}% 0 0)`}}>{hd('left', 'top')}{hd('right', 'top')}{hd('left', 'bottom')}{hd('right', 'bottom')}</div>;
+        const hd = (l: string, t: string) => <div style={{position: 'absolute', [l]: -18, [t]: -18, width: 14, height: 14, background: '#B5FF02', opacity: q}} />;
+        return <div style={{position: 'absolute', inset: -12, border: `3px dashed #B5FF02`, borderRadius: 30, opacity: q, clipPath: `inset(0 ${100 - 100 * q}% 0 0)`}}>{hd('left', 'top')}{hd('right', 'top')}{hd('left', 'bottom')}{hd('right', 'bottom')}</div>;
       })()}
     </div>
   );
@@ -443,7 +446,7 @@ const B10: React.FC<{base: number}> = ({base}) => {
         <OffthreadVideo src={staticFile('teaser.mp4')} muted style={{width: 1920, height: 1080}} />
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'rgba(0,0,0,.45)'}} />
-      <div style={{position: 'absolute', left: '50%', bottom: 90, transform: `translateX(-50%) scale(${0.9 + 0.1 * pill})`, opacity: pill, background: G, color: '#fff', fontSize: 64, fontWeight: 700, padding: '16px 48px', borderRadius: 18, boxShadow: '0 16px 44px rgba(15,120,43,.45)', whiteSpace: 'nowrap'}}>LATER IN THIS VIDEO</div>
+      <div style={{position: 'absolute', left: '50%', bottom: 90, transform: `translateX(-50%) scale(${0.9 + 0.1 * pill})`, opacity: pill, background: G, color: INKD, fontSize: 64, fontWeight: 700, padding: '16px 48px', borderRadius: 18, boxShadow: '0 16px 44px rgba(30,237,152,.45)', whiteSpace: 'nowrap'}}>LATER IN THIS VIDEO</div>
       <FaceCam base={base} x={1560} y={700} w={290} h={320} />
     </AbsoluteFill>
   );
@@ -495,27 +498,27 @@ const Stripe: React.FC<{base: number; img: string; value: number; countAt: numbe
       <Img src={staticFile(img)} style={{width: '100%', height: '100%', display: 'block', filter: 'invert(1) hue-rotate(180deg) brightness(.92) contrast(.95)'}} />
       {/* live counter painted over the real figure; green marker sweeps in behind it */}
       <div style={{position: 'absolute', left: (px - 6) * S, top: (py - 6) * S, width: (pw + 10) * S, height: (ph + 12) * S, background: '#000'}} />
-      <div style={{position: 'absolute', left: (px - 6) * S, top: (py - 8) * S, display: 'inline-block', padding: `0 ${6 * S}px`, borderRadius: 8 * S, fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 47 * S, lineHeight: `${(ph + 16) * S}px`, letterSpacing: -0.6 * S, whiteSpace: 'nowrap', color: mark >= 1 ? '#fff' : '#e4e7ee', background: `linear-gradient(90deg, ${G} ${mark * 100}%, transparent ${mark * 100}%)`}}>{money(n)}</div>
+      <div style={{position: 'absolute', left: (px - 6) * S, top: (py - 8) * S, display: 'inline-block', padding: `0 ${6 * S}px`, borderRadius: 8 * S, fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 47 * S, lineHeight: `${(ph + 16) * S}px`, letterSpacing: -0.6 * S, whiteSpace: 'nowrap', color: mark >= 1 ? INKD : '#e4e7ee', background: `linear-gradient(90deg, ${G} ${mark * 100}%, transparent ${mark * 100}%)`}}>{money(n)}</div>
     </div>
   );
   return (
     <AbsoluteFill>
       <DarkBg base={base} />
       {/* the dashboard sits in a rounded window on the dark background */}
-      <div style={{position: 'absolute', left: CX, top: CY, width: CW, height: CH, borderRadius: 28, overflow: 'hidden', background: '#000', boxShadow: '0 30px 90px rgba(0,0,0,.65), 0 0 30px rgba(34,179,87,.18)', border: '1.5px solid rgba(170,255,140,.30)'}}>
+      <div style={{position: 'absolute', left: CX, top: CY, width: CW, height: CH, borderRadius: 28, overflow: 'hidden', background: '#000', boxShadow: '0 30px 90px rgba(0,0,0,.65), 0 0 30px rgba(181,255,2,.18)', border: '1.5px solid rgba(170,255,140,.30)'}}>
         {layer(true)}
         <AbsoluteFill style={{WebkitMaskImage: `radial-gradient(ellipse 55% 52% at ${sx}px ${sy}px, black 58%, transparent 100%)`, maskImage: `radial-gradient(ellipse 55% 52% at ${sx}px ${sy}px, black 58%, transparent 100%)`}}>
           {layer(false)}
         </AbsoluteFill>
         <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 68% at ${sx}px ${sy}px, transparent 62%, rgba(0,0,0,.85) 100%)`}} />
       </div>
-      <div style={{position: 'absolute', left: CX, top: CY - 74, opacity: chipO, background: G, color: '#fff', borderRadius: 14, padding: '10px 24px', fontSize: 32, fontWeight: 600}}>{chip}</div>
+      <div style={{position: 'absolute', left: CX, top: CY - 74, opacity: chipO, background: G, color: INKD, borderRadius: 14, padding: '10px 24px', fontSize: 32, fontWeight: 600}}>{chip}</div>
       {pill && <div style={{position: 'absolute', left: CX + 420, top: CY + 640, opacity: po, transform: `scale(${0.9 + 0.1 * po})`, background: 'rgba(20,22,20,.95)', color: G2, border: `4px solid ${G2}`, fontSize: 50, fontWeight: 700, padding: '14px 38px', borderRadius: 999, boxShadow: '0 14px 40px rgba(0,0,0,.45)'}}>{pill.t}</div>}
       {pill && (() => {
         const q = interpolate(f, [F(pill.at) + 8, F(pill.at) + 18], [0, 1], {...clamp, easing: ease});
         const x = CX + 400, y = CY + 625;   // hand-drawn loop around the pill
         const d = `M ${x + 20} ${y + 5} C ${x + 200} ${y - 45}, ${x + 560} ${y - 40}, ${x + 615} ${y + 45} C ${x + 660} ${y + 130}, ${x + 240} ${y + 150}, ${x + 20} ${y + 115} C ${x - 80} ${y + 95}, ${x - 50} ${y + 5}, ${x + 130} ${y - 18}`;
-        return <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}><path d={d} fill="none" stroke={G2} strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={`${q} 1`} style={{filter: 'drop-shadow(0 0 8px rgba(34,179,87,.8))'}} /></svg>;
+        return <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}><path d={d} fill="none" stroke={G2} strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={`${q} 1`} style={{filter: 'drop-shadow(0 0 8px rgba(181,255,2,.8))'}} /></svg>;
       })()}
       <div style={{position: 'absolute', left: CX, top: CY + CH + 18, fontSize: 22, color: '#a0a0a0', fontWeight: 500}}>Results not typical or guaranteed.</div>
     </AbsoluteFill>
@@ -526,7 +529,7 @@ const B16: React.FC<{base: number}> = ({base}) => <Stripe base={base} img="strip
 
 
 // ---- captions on talking-head shots (key phrases, green accent) ---------------
-const LG = '#7fe39b';
+const LG = '#D3FF6B';
 const shadow = '0 4px 18px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5)';
 const Caption: React.FC<{ws: W[]; base: number}> = ({ws, base}) => (
   <div style={{position: 'absolute', left: 0, right: 0, bottom: 95, textAlign: 'center', color: '#fff', fontSize: 62, fontWeight: 700, textShadow: shadow}}>
@@ -555,14 +558,14 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
         <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.40), transparent 55%)'}} />
         {parts.map((part, i) => (
           <div key={i} style={{position: 'absolute', top, ...(i === 0 ? {right: 1920 - (cx - gap / 2), textAlign: 'right'} : {left: cx + gap / 2, textAlign: 'left'}),
-            fontFamily: 'A, sans-serif', fontSize: size, lineHeight: 1, letterSpacing: 6, whiteSpace: 'nowrap', color: '#2fe070',
-            opacity: h, filter: `blur(${(1 - h) * 18}px)`, transform: `scale(${1.12 - 0.12 * h})`, transformOrigin: i === 0 ? '100% 50%' : '0% 50%',
-            textShadow: '0 0 30px rgba(47,224,112,.65), 0 0 2px rgba(0,0,0,.4), 0 12px 34px rgba(0,0,0,.55)'}}>{part}</div>
+            fontFamily: 'A, sans-serif', fontSize: size, lineHeight: 1, letterSpacing: 6, whiteSpace: 'nowrap', color: 'transparent', backgroundImage: `linear-gradient(90deg, ${LIME} 0%, ${PALE} 45%, ${G} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text',
+            opacity: h, filter: `blur(${(1 - h) * 18}px) drop-shadow(0 0 22px rgba(181,255,2,.55)) drop-shadow(0 10px 24px rgba(0,0,0,.5))`, transform: `scale(${1.12 - 0.12 * h})`, transformOrigin: i === 0 ? '100% 50%' : '0% 50%',
+            textShadow: 'none'}}>{part}</div>
         ))}
         {blocks.map(([x, y, k], i) => {
           const t0 = F(wordAt) - 4 + k * 2;
           const v = interpolate(f, [t0, t0 + 2, t0 + 14, t0 + 20], [0, 1, 1, 0.35], clamp);
-          return <div key={i} style={{position: 'absolute', left: x, top: y, width: 32, height: 32, background: i % 2 ? G2 : '#7fe39b', opacity: v * 0.9, transform: `scale(${v})`}} />;
+          return <div key={i} style={{position: 'absolute', left: x, top: y, width: 32, height: 32, background: i % 2 ? G2 : '#D3FF6B', opacity: v * 0.9, transform: `scale(${v})`}} />;
         })}
         <OffthreadVideo src={staticFile(cut)} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
       </AbsoluteFill>
@@ -571,7 +574,7 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
       {pill && (() => {
         const w = interpolate(f, [F(pill.at), F(pill.at) + 6], [0, 100], {...clamp, easing: ease});
         const n = Math.round(interpolate(f, [F(pill.at) + 2, F(pill.at) + 10], [0, pill.t.length], clamp));
-        return <div style={{position: 'absolute', left: pill.x, top: pill.y, background: G, color: '#fff', fontSize: 44, fontWeight: 700, padding: '10px 30px', borderRadius: 14, boxShadow: '0 12px 34px rgba(0,0,0,.4)', clipPath: `inset(0 ${100 - w}% 0 0 round 14px)`, opacity: po > 0 ? 1 : 0, whiteSpace: 'nowrap'}}>
+        return <div style={{position: 'absolute', left: pill.x, top: pill.y, background: G, color: INKD, fontSize: 44, fontWeight: 700, padding: '10px 30px', borderRadius: 14, boxShadow: '0 12px 34px rgba(0,0,0,.4)', clipPath: `inset(0 ${100 - w}% 0 0 round 14px)`, opacity: po > 0 ? 1 : 0, whiteSpace: 'nowrap'}}>
           <span style={{visibility: 'hidden'}}>{pill.t}</span><span style={{position: 'absolute', left: 30, top: 10}}>{pill.t.slice(0, n)}</span>
         </div>;
       })()}
@@ -606,19 +609,19 @@ const B03: React.FC<{base: number}> = ({base}) => {
         <OffthreadVideo src={staticFile('base.mp4')} startFrom={base} muted style={{width: 1920, height: 1080}} />
         {/* green band, wipes in from the left */}
         <div style={{position: 'absolute', left: -40, top: 270, width: 1360, height: 420, borderRadius: '0 36px 36px 0', clipPath: `inset(0 ${100 - 100 * band}% 0 0)`,
-          background: 'linear-gradient(100deg, #062d14 0%, #0b5a22 55%, #0F782B 100%)', boxShadow: '0 30px 80px rgba(0,0,0,.45)'}}>
+          background: 'linear-gradient(100deg, #061402 0%, #183a00 55%, #2f6a00 100%)', boxShadow: '0 30px 80px rgba(0,0,0,.45)'}}>
           <div style={{position: 'absolute', inset: 0, borderRadius: 'inherit', backgroundImage: 'linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)', backgroundSize: '34px 34px'}} />
         </div>
         {/* glowing dial behind the head */}
         <svg width={1920} height={1080} style={{position: 'absolute', opacity: dial}}>
-          <defs><radialGradient id="dialg"><stop offset="0" stopColor="#7fe39b" stopOpacity=".55" /><stop offset="1" stopColor="#22b357" stopOpacity="0" /></radialGradient></defs>
+          <defs><radialGradient id="dialg"><stop offset="0" stopColor="#D3FF6B" stopOpacity=".55" /><stop offset="1" stopColor="#B5FF02" stopOpacity="0" /></radialGradient></defs>
           <circle cx={1000} cy={470} r={300} fill="url(#dialg)" />
-          <g transform={`rotate(${spin} 1000 470)`} style={{filter: 'drop-shadow(0 0 10px rgba(127,227,155,.9))'}}>
-            <circle cx={1000} cy={470} r={235} fill="none" stroke="#7fe39b" strokeWidth={6} opacity={0.9} />
-            <circle cx={1000} cy={470} r={200} fill="none" stroke="#7fe39b" strokeWidth={2} strokeDasharray="4 10" opacity={0.8} />
+          <g transform={`rotate(${spin} 1000 470)`} style={{filter: 'drop-shadow(0 0 10px rgba(211,255,107,.9))'}}>
+            <circle cx={1000} cy={470} r={235} fill="none" stroke="#D3FF6B" strokeWidth={6} opacity={0.9} />
+            <circle cx={1000} cy={470} r={200} fill="none" stroke="#D3FF6B" strokeWidth={2} strokeDasharray="4 10" opacity={0.8} />
             {Array.from({length: 48}).map((_, i) => {
               const a = (i / 48) * 2 * Math.PI, r1 = 240, r2 = i % 4 === 0 ? 276 : 260;
-              return <line key={i} x1={1000 + r1 * Math.cos(a)} y1={470 + r1 * Math.sin(a)} x2={1000 + r2 * Math.cos(a)} y2={470 + r2 * Math.sin(a)} stroke="#7fe39b" strokeWidth={i % 4 === 0 ? 5 : 3} />;
+              return <line key={i} x1={1000 + r1 * Math.cos(a)} y1={470 + r1 * Math.sin(a)} x2={1000 + r2 * Math.cos(a)} y2={470 + r2 * Math.sin(a)} stroke="#D3FF6B" strokeWidth={i % 4 === 0 ? 5 : 3} />;
             })}
           </g>
         </svg>
@@ -629,7 +632,7 @@ const B03: React.FC<{base: number}> = ({base}) => {
         <div style={{fontSize: 56, fontWeight: 500, ...slide(9.44)}}>something they</div>
         <div style={{fontFamily: 'S, serif', fontStyle: 'italic', fontWeight: 700, fontSize: 118, lineHeight: 1.0, marginTop: 4}}>
           <span style={{display: 'inline-block', ...slide(9.90)}}>already</span><br />
-          <span style={{display: 'inline-block', color: '#c9f5d6', ...slide(10.24)}}>pay for</span>
+          <span style={{display: 'inline-block', color: '#D3FF6B', ...slide(10.24)}}>pay for</span>
         </div>
       </div>
       <Sequence durationInFrames={F(9.40) - F(7.92)}><BRoll src="br_local.mp4" base={base} label="local business owners" labelAt={8.62} /></Sequence>
@@ -652,7 +655,7 @@ const IntroBadge: React.FC<{base: number}> = ({base}) => {
     <AbsoluteFill>
       <DarkBg base={base} />
       <svg width={1920} height={1080} style={{position: 'absolute'}}>
-        <circle cx={cx} cy={cy} r={D / 2 + 26} fill="none" stroke={G2} strokeWidth={6} strokeDasharray={`${Math.PI * (D + 52) * ring} 9999`} transform={`rotate(-90 ${cx} ${cy})`} style={{filter: 'drop-shadow(0 0 14px rgba(34,179,87,.8))'}} />
+        <circle cx={cx} cy={cy} r={D / 2 + 26} fill="none" stroke={G2} strokeWidth={6} strokeDasharray={`${Math.PI * (D + 52) * ring} 9999`} transform={`rotate(-90 ${cx} ${cy})`} style={{filter: 'drop-shadow(0 0 14px rgba(181,255,2,.8))'}} />
         <circle cx={cx} cy={cy} r={D / 2 + 60} fill="none" stroke="rgba(255,255,255,.25)" strokeWidth={2} strokeDasharray="6 14" transform={`rotate(${spin} ${cx} ${cy})`} />
       </svg>
       <div style={{position: 'absolute', left: cx - D / 2, top: cy - D / 2, width: D, height: D, borderRadius: '50%', overflow: 'hidden', border: '6px solid #fff', boxShadow: '0 24px 70px rgba(0,0,0,.6)'}}>
