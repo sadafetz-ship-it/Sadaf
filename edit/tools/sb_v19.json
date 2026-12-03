@@ -73,15 +73,15 @@
 "src": "V7_F4",
 "t": 9.45,
 "range": "8.38–9.50",
-"mode": "band behind the head (V02 “Happiness”)",
+"mode": "ghost word + highlight pill",
 "words": "Just because one thing,",
-"motion": "Your circled V02 “Money can buy Happiness” look: small “Just because” over a see-through band that wipes in from the left edge behind your head (8 f), coloured with your door wood (#6C3226). Big white serif “one thing” sits in it, its last letter tucked behind your head just like “Happines”. A dial of ticks rings your head and turns slowly; a small “sound design” line sits under the band. No separate caption.",
-"sfx": "soft paper_slide on the band wipe",
+"motion": "A giant outlined ghost “ONE THING” sits across the chest, with a yellow highlight pill “just because” over it (ref V01 REASONS + “three most common”). Heavy caption below.",
+"sfx": "none (captions stay silent)",
 "new": false,
 "s": 6,
-"circled": true,
-"img": "V21_V7_F4",
-"curved": true
+"circled": false,
+"img": "V7_F4",
+"curved": false
 },
 {
 "src": "V8_F17",
