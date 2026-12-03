@@ -121,13 +121,14 @@ const GlassDefs: React.FC = () => (
     </filter>
   </svg>
 );
-const glassStyle = (r: number, tint = 'rgba(255,255,255,.10)'): React.CSSProperties => ({
+const glassStyle = (r: number, tint = 'rgba(70,160,60,.16)'): React.CSSProperties => ({
+  // dark tinted glass with a green cast, frosted (not warped), glowing bright edge and a soft inner glow — matches the user's 'Trial edit' card
   borderRadius: r,
-  background: `linear-gradient(160deg, rgba(255,255,255,.22) 0%, ${tint} 38%, rgba(255,255,255,.03) 100%)`,
-  backdropFilter: 'url(#liquid) blur(16px) saturate(170%) brightness(1.12)',
-  WebkitBackdropFilter: 'blur(16px) saturate(170%) brightness(1.12)',
-  border: '1.5px solid rgba(255,255,255,.38)',
-  boxShadow: ['inset 0 2px 0 rgba(255,255,255,.65)', 'inset 0 -2px 0 rgba(255,255,255,.12)', 'inset 2px 0 18px rgba(255,255,255,.14)', 'inset -2px 0 18px rgba(255,255,255,.10)', 'inset 0 -18px 40px rgba(0,0,0,.18)', '0 30px 80px rgba(0,0,0,.45)'].join(','),
+  background: `linear-gradient(180deg, rgba(150,235,110,.20) 0%, ${tint} 22%, rgba(16,30,16,.58) 60%, rgba(8,16,8,.68) 100%)`,
+  backdropFilter: 'blur(24px) saturate(140%)',
+  WebkitBackdropFilter: 'blur(24px) saturate(140%)',
+  border: '1.5px solid rgba(170,255,140,.50)',
+  boxShadow: ['inset 0 1.5px 0 rgba(225,255,205,.75)', 'inset 0 0 46px rgba(130,235,100,.14)', 'inset 0 -24px 50px rgba(0,0,0,.30)', '0 0 34px rgba(120,230,90,.28)', '0 30px 80px rgba(0,0,0,.55)'].join(','),
 });
 // black theme behind the glass: the usual dark background plus green light shapes that pass behind the panels,
 // so the glass has something to bend and frost (on pure black it would be invisible)
@@ -460,46 +461,17 @@ const B10: React.FC<{base: number}> = ({base}) => {
 };
 
 // 13 · dark title card, words pop (ref 2)
-// quest card (user's reference 'Trial edit / Reward / Deny–Accept'): glass card on black, shape-morphs from a pill,
-// rows build per spoken phrase, 'Hard' tag lands on 'easy', cursor clicks Accept
-const B13: React.FC<{base: number}> = ({base}) => {
-  const f = useT(base);
-  const m = interpolate(f, [F(47.70), F(47.70) + 8], [0, 1], {...clamp, easing: ease});         // pill → card
-  const row = fade(f, 48.50, 6), tag = fade(f, 49.73, 5), btn = fade(f, 49.10, 6);
-  const mv = interpolate(f, [F(49.35), F(49.85)], [0, 1], {...clamp, easing: ease});
-  const click = interpolate(f, [F(49.90), F(49.90) + 3, F(49.90) + 9], [0, 1, 0], clamp);
-  const acc = fade(f, 49.90, 3);
-  const W = 420 + 520 * m, H = 90 + 560 * m;
-  const cx = 960 + (1 - mv) * 260 + mv * 175, cy = 900 - mv * 130;
-  return (
-    <AbsoluteFill>
-      <GlassBg base={base} />
-      <div style={{position: 'absolute', left: 960 - W / 2, top: 540 - H / 2, width: W, height: H, ...glassStyle(46 - 10 * m, 'rgba(34,179,87,.12)'), overflow: 'hidden'}}>
-        <div style={{opacity: Math.max(0, m * 1.4 - 0.4), padding: '34px 46px', color: '#fff'}}>
-          <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
-            <div style={{width: 76, height: 76, borderRadius: 20, background: `linear-gradient(150deg,#22b357,${G})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 38, fontWeight: 700, boxShadow: '0 0 30px rgba(34,179,87,.6)'}}>RH</div>
-            <div style={{background: '#c8f06a', color: '#0b2a14', fontSize: 20, fontWeight: 700, padding: '4px 14px', borderRadius: 8, letterSpacing: 1}}>QUEST</div>
-          </div>
-          <div style={{fontSize: 64, fontWeight: 700, marginTop: 18}}><Words base={base} ws={[{t: 'Build', at: 48.19}, {t: 'your', at: 48.27}, {t: 'agency', at: 48.35}]} /></div>
-          <div style={{fontFamily: 'S, serif', fontStyle: 'italic', fontWeight: 700, fontSize: 46, color: '#7fe39b', marginTop: 2}}><Words base={base} ws={[{t: "It's", at: 48.83}, {t: 'just', at: 49.09}, {t: 'not', at: 49.21}, {t: 'easy.', at: 49.73}]} /></div>
-          <div style={{display: 'flex', alignItems: 'center', gap: 20, marginTop: 26, padding: '18px 22px', borderRadius: 22, background: 'rgba(255,255,255,.07)', border: '1px solid rgba(255,255,255,.14)', opacity: row, transform: `translateY(${(1 - row) * 12}px)`}}>
-            <div style={{width: 56, height: 56, borderRadius: 14, background: 'rgba(34,179,87,.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30}}>★</div>
-            <div style={{flex: 1}}><div style={{fontSize: 30, fontWeight: 600}}>Reward</div><div style={{fontSize: 24, color: 'rgba(255,255,255,.72)'}}>Recurring clients from a simple service</div></div>
-            <div style={{background: '#f5b942', color: '#2a1a00', fontSize: 22, fontWeight: 700, padding: '6px 16px', borderRadius: 8, opacity: tag, transform: `scale(${0.6 + 0.4 * tag})`}}>Hard</div>
-          </div>
-          <div style={{display: 'flex', gap: 22, marginTop: 30, opacity: btn}}>
-            <div style={{flex: 1, textAlign: 'center', padding: '18px 0', borderRadius: 18, background: 'rgba(0,0,0,.45)', fontSize: 30, fontWeight: 600, color: 'rgba(255,255,255,.75)'}}>Deny</div>
-            <div style={{flex: 1, textAlign: 'center', padding: '18px 0', borderRadius: 18, background: acc > 0 ? '#22b357' : '#1d8c43', boxShadow: `0 0 ${20 + 40 * acc}px rgba(34,179,87,${0.4 + 0.4 * acc})`, fontSize: 30, fontWeight: 700, color: '#fff'}}>{acc > 0.5 ? 'Accepted ✓' : 'Accept'}</div>
-          </div>
-        </div>
+const B13: React.FC<{base: number}> = ({base}) => (
+  <AbsoluteFill>
+    <DarkBg base={base} />
+    <Card base={base} at={47.71} dark style={{left: 410, top: 330, width: 1100, height: 400, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{fontSize: 80, fontWeight: 600, color: '#fff', lineHeight: 1.3, textAlign: 'center'}}>
+        <Words base={base} ws={[{t: 'You', at: 47.75}, {t: 'can', at: 47.91}, {t: 'build', at: 48.19}, {t: 'this.', at: 48.53}]} /><br />
+        <span style={{fontFamily: 'S, serif', fontStyle: 'italic', fontWeight: 700, fontSize: 92}}><Words base={base} ws={[{t: "It's", at: 48.83, c: G2}, {t: 'just', at: 49.09, c: G2}, {t: 'not', at: 49.21, c: G2}, {t: 'easy.', at: 49.73, c: G2}]} /></span>
       </div>
-      <div style={{position: 'absolute', left: cx - 40, top: cy - 40, width: 80, height: 80, borderRadius: 40, border: `3px solid ${G2}`, opacity: click, transform: `scale(${0.5 + click})`}} />
-      <svg width={46} height={56} viewBox="0 0 23 28" style={{position: 'absolute', left: cx, top: cy, opacity: fade(f, 49.30, 4), transform: `scale(${1 - 0.15 * click})`, filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.6))'}}>
-        <path d="M1 1 L1 22 L7 17 L11 26 L15 24 L11 16 L19 16 Z" fill="#fff" stroke="#111" strokeWidth={1.5} strokeLinejoin="round" />
-      </svg>
-    </AbsoluteFill>
-  );
-};
+    </Card>
+  </AbsoluteFill>
+);
 
 const B14: React.FC<{base: number}> = ({base}) => {
   const f = useT(base);
