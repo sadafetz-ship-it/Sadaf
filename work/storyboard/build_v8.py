@@ -79,7 +79,7 @@ BEATS = [
   "The green ring draws around the circle as the beat starts; the name pops on 'Clay Lawrence'; the chips pop in and drift gently.", "Pop per chip."),
  ("00:53.6 – 00:59.3", "REAL PROOF · STRIPE (AUGUST)",
   "You can see last month we did over $60,000 just helping local business owners get more customers from Google.",
-  "Clay's real Stripe dashboard (Aug 1–31, 2026) in a rounded window on the black background; cropped so no account ID, URL or tabs show. Chip: <b>Last month · Stripe, August 2026</b>. Compliance line under the window.",
+  "Clay's real Stripe dashboard (Aug 1–31, 2026), shown in a <b>dark-mode</b> version (colours inverted, figures unchanged) in a rounded window with a soft green rim on the black background; cropped so no account ID, URL or tabs show. Chip: <b>Last month · Stripe, August 2026</b>. Compliance line under the window.",
   "Cuts in with a 5-frame zoom/defocus entry, then a slow push-in with the edges softly blurred; the real Gross volume figure counts up to <b>$60,498.87</b>, then a green marker sweeps in behind it.",
   "Soft swipe in, fast ticks while counting, click when the marker lands."),
  ("00:59.3 – 01:04.4", "REAL PROOF · STRIPE (THIS MONTH)",
