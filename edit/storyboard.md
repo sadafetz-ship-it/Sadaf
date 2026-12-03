@@ -150,3 +150,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **Glass rim** (user: “the glow at border is not everywhere and it should be yellow”): an even yellow neon border all the way round (2 px yellow line, 8/24/50 px outer glow, 10/26 px inner glow); the bottom-only emphasis is removed.
 
 **Glass rim, fixed for every side** (user: “not everywhere”): the glow faded where the card sat over bright areas (face, wall). The rim is now a 3 px solid yellow line with a thin dark keyline outside, a bright inner keyline, a strong inner glow (14 / 34 px) and an outer glow (10 / 26 / 54 px), so it reads evenly on all four sides over any background.
+
+**S15–S18 improved** (`tools/gen31.py`): S15 lockup “new level / YOUR VIDEOS GET TO A” + glass level-up card (progress to 100%); S16 solid yellow panel with Inter caps + script; S17 phone mockup in a glowing glass circle with curved text; S18 “Skills” in a glowing glass circle with skill chips (Risers, Foley, Whooshes, Mixing). Repeated captions and the glow-block/cursor repeat were removed.
