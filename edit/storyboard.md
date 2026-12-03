@@ -2,7 +2,7 @@
 
 House style (video-motion-study skill), **yellow-led gradient blend** (user: “blend, not separate colours”). Every element is one gradient that starts in yellow and melts into orange and pink: `#FFD000` (yellow holds ~40–60 %) → `#FF9A3C` → `#FF4D8D`. This covers titles, the script pill, heavy-word fill, highlight bars, card borders, buttons, the light ribbon, waveform, meter bars, pixel clusters and the explainer light pools. Dark berry-ink `#170A12` / `#34142A` for card bodies and the explainer world, text `#FFFBEA`. Other blends are compared in `accents/yellow_gradient_blends.jpg` (citrus, gold→sky). Format stays **9:16, 1080×1920**. Face box measured with U²-Net on every still: head at y ≈ 470–990. Titles go in the top zone behind the head, cards on the chest (y 1010–1380), captions in the lower third (bottom edge 270 px up).
 
-Preview stills: `storyboard_v17_rewind_calendar/S01–S21.jpg`. Labelled boards: `storyboard_v17_rewind_calendar/board_1.jpg`, `board_2.jpg`, `board_3.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`, v6 reference graphics in `storyboard_v6_reference_graphics/`.)
+Preview stills: `storyboard_v18_liquid_glass_v3/S01–S21.jpg`. Labelled boards: `storyboard_v18_liquid_glass_v3/board_1.jpg`, `board_2.jpg`, `board_3.jpg`. (Earlier versions are kept for comparison: v1 purple in `storyboard_v1/`, v2 yellow-only in `storyboard_v2_yellow/`, v3 yellow + separate blue in `storyboard_v3_yellow_blue/`, v4 sunset blend without photos in `storyboard_v4_yellow_sunset_blend/`, v5 photos in `storyboard_v5_sunset_photos/`, v6 reference graphics in `storyboard_v6_reference_graphics/`.)
 
 **v7 fonts** (user’s circled reference “Cinematic / DESIGN FOR ATTENTION.”, a Tempting + Inter pairing): Tempting is a paid font, so the stand-in is **Pinyon Script** (free, closest match; see `storyboard_v7_fonts/font_match_comparison.jpg`). It is paired with **Inter Bold caps** in a lockup: big script word, small tracked caps tucked under its right side. Used for hero titles (F1, F7, F13), the caption pill and “Skills” (F12). Inter replaces the condensed font everywhere else (giant/ghost words, two-tone letters, arc text). Swap in the real Tempting file if you own it: same layout, one font line.
 
@@ -103,3 +103,11 @@ The random-letter version is replaced by a time-rewind beat (`tools/gen19.py`):
 - a November 2026 calendar in the new liquid glass, laid out with the real weekdays: today (26) glows, a dashed arrow sweeps back to a hand-circled 5th (exactly 3 weeks earlier) and a “3 weeks ago” tag pops;
 - tear-off day pages (25 → 22) peel off and fly out beside the head with motion blur.
 SFX: reversed whoosh (tape rewind) + paper flicks.
+
+## v18: liquid glass v3 (user: “not looking like the glass I sent”)
+`tools/lg3.py` replaces the v15 magnify-only glass on every glass panel (S09 calendar, S20 comment bar, S21 message card):
+- **Edge refraction:** an SVG `feDisplacementMap` driven by a map computed from each panel’s rounded-rect shape. Inside an 80 px rim band, pixels are sampled up to ~130 px outside the panel, so the surroundings bend in around the edge like a thick lens. The middle is enlarged ~13 %.
+- **Chromatic fringe:** R/G/B are displaced at 0.91 / 1.0 / 1.09 × strength.
+- **Rim light:** bright 2.5 px top highlight, softer side and bottom rims, a 3 px faint inner band, a top sheen, a soft drop shadow, and no dark tint.
+
+The build uses the same map on the live footage. Reference vs ours: `storyboard_v18_liquid_glass_v3/compare_reference_vs_ours.jpg`.
