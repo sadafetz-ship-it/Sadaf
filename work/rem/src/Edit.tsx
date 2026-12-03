@@ -195,7 +195,7 @@ const Window: React.FC<{x: number; title: string; at: number; dimAt: number; bas
   const o = fade(f, at, 6);
   const dim = interpolate(f, [F(dimAt), F(dimAt) + 6], [1, 0.45], clamp);
   return (
-    <div style={{position: 'absolute', left: x, top: 380, width: 620, height: 420, opacity: o * dim, transform: `translateY(${(1 - o) * 20}px) scale(${0.96 + 0.04 * o})`, background: '#fff', borderRadius: 22, overflow: 'hidden', boxShadow: '0 30px 70px rgba(0,0,0,.6)'}}>
+    <div style={{position: 'absolute', left: x, top: 330, width: 620, height: 420, opacity: o * dim, transform: `translateY(${(1 - o) * 20}px) scale(${0.96 + 0.04 * o})`, background: '#fff', borderRadius: 22, overflow: 'hidden', boxShadow: '0 30px 70px rgba(0,0,0,.6)'}}>
       <div style={{height: 52, background: '#f1f1f1', display: 'flex', alignItems: 'center', gap: 10, padding: '0 22px'}}>
         {['#ff5f57', '#febc2e', '#28c840'].map((c) => <i key={c} style={{width: 14, height: 14, borderRadius: 7, background: c, display: 'inline-block'}} />)}
         <span style={{marginLeft: 14, fontSize: 24, fontWeight: 600, color: '#444'}}>{title}</span>
@@ -210,25 +210,9 @@ const B02: React.FC<{base: number}> = ({base}) => {
   return (
     <AbsoluteFill>
       <DarkBg base={base} />
-      {/* 'Make better Scripts' (user's reference): setup words split left/right, hero blurs in sharp on the spoken word,
-          accent pixel blocks pop around it, small square handles on both sides */}
-      {(() => {
-        const h = interpolate(f, [F(5.30), F(5.30) + 7], [0, 1], {...clamp, easing: ease});
-        const hd = fade(f, 5.20, 4);
-        const px = [[500, 150, 0], [536, 150, 1], [536, 186, 2], [1380, 130, 1], [1416, 166, 2], [1380, 166, 3], [620, 272, 2], [1290, 262, 3]];
-        return <>
-          <div style={{position: 'absolute', left: 600, top: 70, fontSize: 40, fontWeight: 500, color: 'rgba(255,255,255,.85)'}}><Words base={base} ws={pop("I wouldn't start", 4.40)} /></div>
-          <div style={{position: 'absolute', right: 560, top: 70, fontSize: 40, fontWeight: 500, color: 'rgba(255,255,255,.85)'}}><Words base={base} ws={pop('by', 5.08)} /></div>
-          <div style={{position: 'absolute', left: 0, right: 0, top: 110, textAlign: 'center', fontSize: 150, fontWeight: 700, letterSpacing: -3, color: G2,
-            opacity: h, filter: `blur(${(1 - h) * 18}px)`, transform: `scale(${1.12 - 0.12 * h})`, textShadow: '0 0 40px rgba(34,179,87,.45)'}}>building</div>
-          {[560, 1340].map((x) => <div key={x} style={{position: 'absolute', left: x, top: 182, width: 22, height: 22, border: '3px solid rgba(255,255,255,.8)', borderRadius: 5, opacity: hd}} />)}
-          {px.map(([x, y, k], i) => {
-            const t0 = F(5.30) - 4 + k * 2;
-            const v = interpolate(f, [t0, t0 + 2, t0 + 14, t0 + 20], [0, 1, 1, 0.35], clamp);
-            return <div key={i} style={{position: 'absolute', left: x, top: y, width: 34, height: 34, background: i % 2 ? G2 : '#7fe39b', opacity: v * 0.9, transform: `scale(${v})`}} />;
-          })}
-        </>;
-      })()}
+      <Card base={base} at={4.36} dark style={{left: 560, top: 120, width: 800, height: 130, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <div style={{fontSize: 56, fontWeight: 600, color: '#fff'}}><Words base={base} ws={[...pop("What I wouldn't", 4.46), ...pop('start with', 4.76, G2)]} /></div>
+      </Card>
       <Window x={290} title="AI Tool" at={5.72} dimAt={7.28} base={base}>
         <div style={{display: 'flex', flexDirection: 'column', gap: 18, fontSize: 26}}>
           <div style={{alignSelf: 'flex-end', background: G, color: '#fff', borderRadius: 18, padding: '14px 20px'}}>Write 5 review replies for my client</div>
@@ -244,7 +228,7 @@ const B02: React.FC<{base: number}> = ({base}) => {
 });
 // 6 months of building…`}</pre>
       </Window>
-      <div style={{position: 'absolute', left: 240, top: 595, width: 1440 * strike, height: 10, background: '#ff4d4d', borderRadius: 6, transform: 'rotate(-5deg)', transformOrigin: 'left center', boxShadow: '0 0 30px rgba(255,77,77,.6)'}} />
+      <div style={{position: 'absolute', left: 240, top: 545, width: 1440 * strike, height: 10, background: '#ff4d4d', borderRadius: 6, transform: 'rotate(-5deg)', transformOrigin: 'left center', boxShadow: '0 0 30px rgba(255,77,77,.6)'}} />
     </AbsoluteFill>
   );
 };
@@ -545,51 +529,41 @@ const Caption: React.FC<{ws: W[]; base: number}> = ({ws, base}) => (
   </div>
 );
 // ---- big word behind the speaker (new reel references): footage, word, cut-out speaker, lead-in on top ----
-const Behind: React.FC<{base: number; cut: string; scale?: number; word: string; wordAt: number; size: number; top: number; gap?: number; lead: W[]; leadTop?: number; pill?: {t: string; at: number; x: number; y: number}; brackets?: boolean | number}> = ({base, cut, scale = 1, word, wordAt, size, top, gap = 330, lead, leadTop = 40, pill, brackets}) => {
+const Behind: React.FC<{base: number; cut: string; scale?: number; word: string; wordAt: number; size: number; top: number; gap?: number; lead: W[]; split?: number; leadTop?: number; pill?: {t: string; at: number; x: number; y: number}}> = ({base, cut, scale = 1, word, wordAt, size, top, gap = 330, lead, split, leadTop = 40, pill}) => {
+  // 'Make better Scripts' (user's reference): setup words split left/right above the hero, hero blurs in sharp on the spoken word
+  // in the accent colour with a glow, small square handles at both ends, accent pixel blocks pop around it; speaker cut out in front
   const f = useT(base);
   const po = pill ? fade(f, pill.at, 6) : 0;
+  const h = interpolate(f, [F(wordAt), F(wordAt) + 7], [0, 1], {...clamp, easing: ease});
+  const half = Math.ceil(word.length / 2);
+  const parts = [word.slice(0, half), word.slice(half)];
+  const wL = parts[0].length * size * 0.47, wR = parts[1].length * size * 0.47;   // approx. Anton advance width
+  const xL = 950 - gap / 2 - wL, xR = 950 + gap / 2 + wR;                          // outer ends of the hero
+  const mid = top + size * 0.5;
+  const sp = split ?? Math.ceil(lead.length / 2);
+  const hd = fade(f, wordAt - 0.12, 4);
+  const blocks: [number, number, number][] = [[xL - 70, top - 10, 0], [xL - 34, top - 10, 1], [xL - 34, top + 26, 2], [xR + 10, top + size * 0.62, 1], [xR + 46, top + size * 0.62, 2], [xR + 10, top + size * 0.62 + 36, 3], [xL + 40, top + size * 0.98, 2], [xR - 90, top - 30, 3]];
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: '950px 120px'}}>
         <OffthreadVideo src={staticFile('base.mp4')} startFrom={base} muted style={{width: 1920, height: 1080}} />
-        <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.35), transparent 55%)'}} />
-        {/* word split around the speaker's head so every letter stays readable */}
-        {[word.slice(0, Math.ceil(word.length / 2)), word.slice(Math.ceil(word.length / 2))].map((part, i) => (
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.40), transparent 55%)'}} />
+        {parts.map((part, i) => (
           <div key={i} style={{position: 'absolute', top, ...(i === 0 ? {right: 1920 - (950 - gap / 2), textAlign: 'right'} : {left: 950 + gap / 2, textAlign: 'left'}),
-            fontFamily: 'A, sans-serif', fontSize: size, lineHeight: 1, letterSpacing: 6, whiteSpace: 'nowrap', filter: 'drop-shadow(0 10px 30px rgba(0,0,0,.45))'}}>
-            {part.split('').map((ch, j) => {
-              // per-letter stretch-rise: 1.5 f stagger, ~3 f per glyph, from the baseline (study §2.1); ghost-to-solid on the first frame
-              const k = (i === 0 ? 0 : Math.ceil(word.length / 2)) + j;
-              const t0 = F(wordAt) + k * 1.5;
-              const q = interpolate(f, [t0, t0 + 3], [0, 1], {...clamp, easing: ease});
-              return <span key={j} style={{display: 'inline-block', transformOrigin: '50% 100%', transform: `scaleY(${0.05 + 0.95 * q})`, opacity: q > 0 ? 0.4 + 0.6 * q : 0,
-                backgroundImage: 'linear-gradient(180deg,#ffffff 35%,#7fe39b 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{ch}</span>;
-            })}
-          </div>
+            fontFamily: 'A, sans-serif', fontSize: size, lineHeight: 1, letterSpacing: 6, whiteSpace: 'nowrap', color: '#2fe070',
+            opacity: h, filter: `blur(${(1 - h) * 18}px)`, transform: `scale(${1.12 - 0.12 * h})`, transformOrigin: i === 0 ? '100% 50%' : '0% 50%',
+            textShadow: '0 0 30px rgba(47,224,112,.65), 0 0 2px rgba(0,0,0,.4), 0 12px 34px rgba(0,0,0,.55)'}}>{part}</div>
         ))}
-        {[[0, 1], [1, 1], [1, 0], [2, 1], [2, 2], [3, 2]].map(([cx, cy], n) => {
-          // green pixel cascade: blocks pop 1 f apart just before the hero, then dissolve (study: V05 'DENIED', 6 f)
-          const t0 = F(wordAt) - 5 + n;
-          const v = interpolate(f, [t0, t0 + 2, t0 + 7, t0 + 10], [0, 1, 1, 0], clamp);
-          const bx = 950 - gap / 2 - size * 1.05 + cx * 46, by = top + size * 0.72 + cy * 46;
-          return <div key={n} style={{position: 'absolute', left: bx, top: by, width: 42, height: 42, background: G2, opacity: v * 0.9, transform: `scale(${v})`, boxShadow: '0 0 18px rgba(34,179,87,.8)'}} />;
+        {blocks.map(([x, y, k], i) => {
+          const t0 = F(wordAt) - 4 + k * 2;
+          const v = interpolate(f, [t0, t0 + 2, t0 + 14, t0 + 20], [0, 1, 1, 0.35], clamp);
+          return <div key={i} style={{position: 'absolute', left: x, top: y, width: 32, height: 32, background: i % 2 ? G2 : '#7fe39b', opacity: v * 0.9, transform: `scale(${v})`}} />;
         })}
         <OffthreadVideo src={staticFile(cut)} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
-        {brackets && (() => {
-          // viewfinder corners around the face (study: V05 "HELP"), drawn on in 3 f just before the hero lands
-          const b = interpolate(f, [F(wordAt) - 6, F(wordAt) - 3], [0, 1], {...clamp, easing: ease});
-          const dx = typeof brackets === 'number' ? brackets : 0;
-          const [x0, y0, x1, y1, L] = [770 + dx, 150, 1140 + dx, 560, 50 * b];
-          const st = {position: 'absolute' as const, width: L, height: L, borderColor: '#ffffff', borderStyle: 'solid', opacity: b * 0.9};
-          return <>
-            <div style={{...st, left: x0, top: y0, borderWidth: '5px 0 0 5px'}} />
-            <div style={{...st, left: x1 - L, top: y0, borderWidth: '5px 5px 0 0'}} />
-            <div style={{...st, left: x0, top: y1 - L, borderWidth: '0 0 5px 5px'}} />
-            <div style={{...st, left: x1 - L, top: y1 - L, borderWidth: '0 5px 5px 0'}} />
-          </>;
-        })()}
       </AbsoluteFill>
-      <div style={{position: 'absolute', left: 0, right: 0, top: leadTop, textAlign: 'center', color: '#fff', fontSize: 46, fontWeight: 600, textShadow: shadow}}><Words ws={lead} base={base} /></div>
+      {[xL - 46, xR + 22].map((x, i) => <div key={i} style={{position: 'absolute', left: (x - 950) * scale + 950, top: (mid - 120) * scale + 120 - 12, width: 24, height: 24, border: '3px solid rgba(255,255,255,.85)', borderRadius: 5, opacity: hd}} />)}
+      <div style={{position: 'absolute', left: Math.max(40, (xL - 950) * scale + 950), top: leadTop, color: 'rgba(255,255,255,.92)', fontSize: 44, fontWeight: 500, textShadow: shadow}}><Words ws={lead.slice(0, sp)} base={base} /></div>
+      <div style={{position: 'absolute', right: Math.max(40, 1920 - ((xR - 950) * scale + 950)), top: leadTop, color: 'rgba(255,255,255,.92)', fontSize: 44, fontWeight: 500, textShadow: shadow, textAlign: 'right'}}><Words ws={lead.slice(sp)} base={base} /></div>
       {pill && (() => {
         const w = interpolate(f, [F(pill.at), F(pill.at) + 6], [0, 100], {...clamp, easing: ease});
         const n = Math.round(interpolate(f, [F(pill.at) + 2, F(pill.at) + 10], [0, pill.t.length], clamp));
@@ -601,16 +575,16 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
   );
 };
 const B01: React.FC<{base: number}> = ({base}) => (
-  <Behind base={base} cut="cut_b01.webm" word="ZERO" wordAt={2.42} size={430} top={110} gap={330}
+  <Behind base={base} cut="cut_b01.webm" word="ZERO" wordAt={2.42} size={430} top={110} gap={330} split={5}
     lead={[{t: 'If', at: 0.0}, {t: 'I', at: 0.24}, {t: 'started', at: 0.38}, {t: 'an', at: 0.70}, {t: 'AI', at: 0.92}, {t: 'marketing', at: 1.18}, {t: 'agency', at: 1.46}, {t: 'from', at: 2.04}]}
     pill={{t: 'IN 2026', at: 3.14, x: 1200, y: 560}} />
 );
 const B05: React.FC<{base: number}> = ({base}) => (
-  <Behind base={base} cut="cut_b05.webm" word="FASTER" wordAt={14.50} size={360} top={115} gap={340} brackets={-100}
+  <Behind base={base} cut="cut_b05.webm" word="FASTER" wordAt={14.50} size={360} top={115} gap={340} split={3}
     lead={[{t: 'AI', at: 13.32}, {t: 'helps', at: 13.48}, {t: 'you', at: 13.72}, {t: 'do', at: 14.06}, {t: 'the', at: 14.18}, {t: 'work', at: 14.30}]} />
 );
 const B12: React.FC<{base: number}> = ({base}) => (
-  <Behind base={base} cut="cut_b12.webm" scale={1.12} word="TIMELINE" wordAt={46.93} size={300} top={120} gap={420} brackets
+  <Behind base={base} cut="cut_b12.webm" scale={1.12} word="TIMELINE" wordAt={46.93} size={300} top={120} gap={420} split={3}
     lead={[{t: "I'll", at: 45.77}, {t: 'be', at: 46.07}, {t: 'honest', at: 46.17}, {t: 'about', at: 46.51}, {t: 'the', at: 46.77}]} />
 );
 // mixed type caption (bold sans + italic serif accent), from reel 2
