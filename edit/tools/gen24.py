@@ -85,3 +85,17 @@ body = (f'<div class="abs" style="inset:0;background:radial-gradient(80% 60% at 
 html = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{CSS6}</style></head><body>{body}<div class="tag">F7 · 16.90s · “This one tip” style + Scripts effect</div></body></html>'
 open(f'{W}/frames/V24_V7_F7.html', 'w').write(add_sx(html))
 print('ok')
+
+# ---- S12 v2 (user: “with the room background”): same layout on the real footage; “design” behind the head via the cut-out ----
+talk = g7['talk']
+bub2 = ''.join(f'<div class="abs" style="left:{x}px;top:{y}px;width:{d}px;height:{d}px;border-radius:50%;border:3px solid rgba(244,238,255,.85);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))"></div>' for x, y, d in [(110, 310, 16), (86, 350, 26), (106, 400, 40)])
+front = (f'<div class="abs" style="left:170px;top:210px;padding:8px 36px 12px;border-radius:999px;background:linear-gradient(90deg,{LILAC},{VIOLET});'
+         f'font:600 52px Inter;letter-spacing:-2px;color:{INK};box-shadow:0 10px 24px rgba(0,0,0,.35)">The importance of</div>'
+         f'<div class="abs" style="left:250px;top:300px;font:500 64px Inter;letter-spacing:-2.5px;color:#FFF4DE;text-shadow:0 2px 12px rgba(0,0,0,.55)">sound</div>' + bub2)
+word = (f'<div class="abs" data-sx="#FF5A3C" style="left:160px;top:350px;font:800 250px Inter;letter-spacing:-13px;line-height:1;'
+        f'background:linear-gradient(90deg,{VIOLET} 0%,#FF9A3C 55%,{MAG} 100%);-webkit-background-clip:text;color:transparent;'
+        f'filter:drop-shadow(0 6px 20px rgba(0,0,0,.35))">design</div>')
+body2 = talk(7, behind=word, over=front, cap='')
+html2 = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{CSS6}</style></head><body>{body2}<div class="tag">F7 · 16.90s · “This one tip” style on the room + Scripts effect</div></body></html>'
+open(f'{W}/frames/V25_V7_F7.html', 'w').write(add_sx(html2))
+print('S12 room ok')
