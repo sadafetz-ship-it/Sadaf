@@ -491,22 +491,22 @@ const Stripe: React.FC<{base: number; img: string; value: number; countAt: numbe
   const po = pill ? fade(f, pill.at, 6) : 0;
   const layer = (blur: boolean) => (
     <div style={{position: 'absolute', left: sx - fx * S, top: sy - fy * S, width: 2772 * S, height: 1150 * S, filter: blur ? 'blur(7px)' : undefined}}>
-      <Img src={staticFile(img)} style={{width: '100%', height: '100%', display: 'block'}} />
+      <Img src={staticFile(img)} style={{width: '100%', height: '100%', display: 'block', filter: 'invert(1) hue-rotate(180deg) brightness(.92) contrast(.95)'}} />
       {/* live counter painted over the real figure; green marker sweeps in behind it */}
-      <div style={{position: 'absolute', left: (px - 6) * S, top: (py - 6) * S, width: (pw + 10) * S, height: (ph + 12) * S, background: '#fff'}} />
-      <div style={{position: 'absolute', left: (px - 6) * S, top: (py - 8) * S, display: 'inline-block', padding: `0 ${6 * S}px`, borderRadius: 8 * S, fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 47 * S, lineHeight: `${(ph + 16) * S}px`, letterSpacing: -0.6 * S, whiteSpace: 'nowrap', color: mark >= 1 ? '#fff' : '#3c4150', background: `linear-gradient(90deg, ${G} ${mark * 100}%, transparent ${mark * 100}%)`}}>{money(n)}</div>
+      <div style={{position: 'absolute', left: (px - 6) * S, top: (py - 6) * S, width: (pw + 10) * S, height: (ph + 12) * S, background: '#000'}} />
+      <div style={{position: 'absolute', left: (px - 6) * S, top: (py - 8) * S, display: 'inline-block', padding: `0 ${6 * S}px`, borderRadius: 8 * S, fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 47 * S, lineHeight: `${(ph + 16) * S}px`, letterSpacing: -0.6 * S, whiteSpace: 'nowrap', color: mark >= 1 ? '#fff' : '#e4e7ee', background: `linear-gradient(90deg, ${G} ${mark * 100}%, transparent ${mark * 100}%)`}}>{money(n)}</div>
     </div>
   );
   return (
     <AbsoluteFill>
       <DarkBg base={base} />
       {/* the dashboard sits in a rounded window on the dark background */}
-      <div style={{position: 'absolute', left: CX, top: CY, width: CW, height: CH, borderRadius: 28, overflow: 'hidden', background: '#fff', boxShadow: '0 30px 90px rgba(0,0,0,.65)', border: '1px solid rgba(255,255,255,.12)'}}>
+      <div style={{position: 'absolute', left: CX, top: CY, width: CW, height: CH, borderRadius: 28, overflow: 'hidden', background: '#000', boxShadow: '0 30px 90px rgba(0,0,0,.65), 0 0 30px rgba(34,179,87,.18)', border: '1.5px solid rgba(170,255,140,.30)'}}>
         {layer(true)}
         <AbsoluteFill style={{WebkitMaskImage: `radial-gradient(ellipse 55% 52% at ${sx}px ${sy}px, black 58%, transparent 100%)`, maskImage: `radial-gradient(ellipse 55% 52% at ${sx}px ${sy}px, black 58%, transparent 100%)`}}>
           {layer(false)}
         </AbsoluteFill>
-        <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 68% at ${sx}px ${sy}px, transparent 62%, rgba(255,255,255,.8) 100%)`}} />
+        <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 68% at ${sx}px ${sy}px, transparent 62%, rgba(0,0,0,.85) 100%)`}} />
       </div>
       <div style={{position: 'absolute', left: CX, top: CY - 74, opacity: chipO, background: G, color: '#fff', borderRadius: 14, padding: '10px 24px', fontSize: 32, fontWeight: 600}}>{chip}</div>
       {pill && <div style={{position: 'absolute', left: CX + 420, top: CY + 640, opacity: po, transform: `scale(${0.9 + 0.1 * po})`, background: 'rgba(20,22,20,.95)', color: G2, border: `4px solid ${G2}`, fontSize: 50, fontWeight: 700, padding: '14px 38px', borderRadius: 999, boxShadow: '0 14px 40px rgba(0,0,0,.45)'}}>{pill.t}</div>}
@@ -566,8 +566,7 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
         <OffthreadVideo src={staticFile(cut)} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
       </AbsoluteFill>
       {[xL - 46, xR + 22].map((x, i) => <div key={i} style={{position: 'absolute', left: (x - 950) * scale + 950, top: (mid - 120) * scale + 120 - 12, width: 24, height: 24, border: '3px solid rgba(255,255,255,.85)', borderRadius: 5, opacity: hd}} />)}
-      <div style={{position: 'absolute', left: Math.max(40, (xL - 950) * scale + 950), top: leadTop, color: 'rgba(255,255,255,.92)', fontSize: 44, fontWeight: 500, textShadow: shadow}}><Words ws={lead.slice(0, sp)} base={base} /></div>
-      <div style={{position: 'absolute', right: Math.max(40, 1920 - ((xR - 950) * scale + 950)), top: leadTop, color: 'rgba(255,255,255,.92)', fontSize: 44, fontWeight: 500, textShadow: shadow, textAlign: 'right'}}><Words ws={lead.slice(sp)} base={base} /></div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: leadTop, textAlign: 'center', color: 'rgba(255,255,255,.92)', fontSize: 46, fontWeight: 500, textShadow: shadow}}><Words ws={lead} base={base} /></div>
       {pill && (() => {
         const w = interpolate(f, [F(pill.at), F(pill.at) + 6], [0, 100], {...clamp, easing: ease});
         const n = Math.round(interpolate(f, [F(pill.at) + 2, F(pill.at) + 10], [0, pill.t.length], clamp));
