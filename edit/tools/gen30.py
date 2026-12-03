@@ -14,8 +14,8 @@ def tg3_css(A):
     a = lambda o: f'rgba({r},{g},{b},{o})'
     return f"""
 .tg3{{position:absolute;overflow:hidden;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
-  background:linear-gradient(180deg,{a(.10)},{a(.24)}),linear-gradient(180deg,rgba(18,20,8,.30),rgba(8,10,4,.38));border:2px solid {a(.9)};
-  box-shadow:0 0 8px {a(.85)},0 0 24px {a(.5)},0 0 50px {a(.25)},inset 0 0 10px {a(.6)},inset 0 0 26px {a(.25)},0 24px 50px rgba(0,0,0,.35)}}
+  background:linear-gradient(180deg,{a(.10)},{a(.24)}),linear-gradient(180deg,rgba(18,20,8,.30),rgba(8,10,4,.38));border:3px solid {a(1)};
+  box-shadow:0 0 0 1px rgba(80,50,0,.55),0 0 10px {a(1)},0 0 26px {a(.7)},0 0 54px {a(.35)},inset 0 0 0 1px rgba(255,250,200,.6),inset 0 0 14px {a(.9)},inset 0 0 34px {a(.45)},0 24px 50px rgba(0,0,0,.35)}}
 .tg3::before{{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:none}}
 .tg3 .hd{{position:absolute;left:50%;top:14px;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:rgba(255,255,255,.75)}}

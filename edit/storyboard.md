@@ -148,3 +148,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **Glass v4** (user: “it should look like that exactly”), `tools/gen30.py`, class `.tg3`: copies the Trial-edit card. See-through body lit with the accent, an even yellow neon glow all around the border, handle + ×, dark icon tile + small tag, softly glowing title, a row with a glowing-outlined icon tile and tag, slim buttons (dark + solid glowing). Yellow is used; a lime version for comparison is in `storyboard_v24_trial_glass/glass_reference_vs_yellow_vs_lime.jpg`.
 
 **Glass rim** (user: “the glow at border is not everywhere and it should be yellow”): an even yellow neon border all the way round (2 px yellow line, 8/24/50 px outer glow, 10/26 px inner glow); the bottom-only emphasis is removed.
+
+**Glass rim, fixed for every side** (user: “not everywhere”): the glow faded where the card sat over bright areas (face, wall). The rim is now a 3 px solid yellow line with a thin dark keyline outside, a bright inner keyline, a strong inner glow (14 / 34 px) and an outer glow (10 / 26 / 54 px), so it reads evenly on all four sides over any background.
