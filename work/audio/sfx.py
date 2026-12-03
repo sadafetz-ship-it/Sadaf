@@ -22,6 +22,15 @@ for t0,d in ((23.66,.5),(26.22,.5),(30.12,.5),(54.65,1.0),(59.59,1.0)):
     while k<d: put(t0+k,'tick',-31+(-4*k/d)); k+=0.055
 for t in (55.74,60.69): put(t,'click',-24)        # green marker lands
 put(31.26,'ding',-27)                              # "$0 paid ads"
+# added for storyboard v5–v9 elements
+for t in (7.92,9.40,23.40): put(t-0.06,'whoosh',-28)           # b-roll in / back to Clay / b-roll -> result card
+for t in (11.30,): put(t-0.05,'whoosh',-28)                     # second card flies in
+for t in (11.90,8.62,22.40,23.48): put(t,'pop',-27)             # Review Harvest chip, b-roll label chips, MaidMe decode
+for t in (2.42,14.50,46.93): put(t-0.05,'whoosh',-29)           # big-word blur-ins
+for t in (19.10,19.20,19.30): put(t,'tick',-30)                 # orbit chips cascade
+put(17.30,'click',-24)                                          # cursor clicks 'More customers'
+put(31.70,'click',-26)                                          # selection box on $0
+put(63.25,'whoosh',-31)                                         # circle draws on
 out=out[:int(SR*DUR)]
 print("peak dBFS",round(20*np.log10(np.abs(out).max()),1))
 w=wave.open('sfx.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(out,-1,1)*32767).astype(np.int16).tobytes());w.close()
