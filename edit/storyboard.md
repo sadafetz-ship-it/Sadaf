@@ -145,4 +145,6 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 
 **“It’s a whole new world.”** now uses the F6 cream gold-card board (user: “this should look like F6”): “it’s a whole new / world. / [of sound]” with the two stylised gold cards. The mixing-desk circle and curved text are removed from this beat.
 
-**Glass v4** (user: “it should look like that exactly”), `tools/gen30.py`, class `.tg3`: copies the Trial-edit card. See-through body lit with the accent, a soft neon edge glow brightest along the bottom, handle + ×, dark icon tile + small tag, softly glowing title, a row with a glowing-outlined icon tile and tag, slim buttons (dark + solid glowing). Yellow is used; a lime version for comparison is in `storyboard_v24_trial_glass/glass_reference_vs_yellow_vs_lime.jpg`.
+**Glass v4** (user: “it should look like that exactly”), `tools/gen30.py`, class `.tg3`: copies the Trial-edit card. See-through body lit with the accent, an even yellow neon glow all around the border, handle + ×, dark icon tile + small tag, softly glowing title, a row with a glowing-outlined icon tile and tag, slim buttons (dark + solid glowing). Yellow is used; a lime version for comparison is in `storyboard_v24_trial_glass/glass_reference_vs_yellow_vs_lime.jpg`.
+
+**Glass rim** (user: “the glow at border is not everywhere and it should be yellow”): an even yellow neon border all the way round (2 px yellow line, 8/24/50 px outer glow, 10/26 px inner glow); the bottom-only emphasis is removed.

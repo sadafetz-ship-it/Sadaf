@@ -14,10 +14,10 @@ def tg3_css(A):
     a = lambda o: f'rgba({r},{g},{b},{o})'
     return f"""
 .tg3{{position:absolute;overflow:hidden;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
-  background:linear-gradient(180deg,{a(.10)},{a(.24)}),linear-gradient(180deg,rgba(18,20,8,.30),rgba(8,10,4,.38));border:1.5px solid {a(.5)};
-  box-shadow:0 0 6px {a(.45)},0 0 22px {a(.28)},inset 0 0 8px {a(.35)},inset 0 -14px 30px -10px {a(.55)},inset 0 1px 0 rgba(255,255,255,.25),0 24px 50px rgba(0,0,0,.35)}}
+  background:linear-gradient(180deg,{a(.10)},{a(.24)}),linear-gradient(180deg,rgba(18,20,8,.30),rgba(8,10,4,.38));border:2px solid {a(.9)};
+  box-shadow:0 0 8px {a(.85)},0 0 24px {a(.5)},0 0 50px {a(.25)},inset 0 0 10px {a(.6)},inset 0 0 26px {a(.25)},0 24px 50px rgba(0,0,0,.35)}}
 .tg3::before{{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(75% 30% at 50% 104%,{a(.45)},transparent 70%),radial-gradient(40% 30% at 0% 100%,{a(.22)},transparent 70%),radial-gradient(40% 30% at 100% 100%,{a(.22)},transparent 70%)}}
+  background:none}}
 .tg3 .hd{{position:absolute;left:50%;top:14px;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:rgba(255,255,255,.75)}}
 .tg3 .x{{position:absolute;right:22px;top:8px;font:200 34px Inter;color:rgba(255,255,255,.75)}}
 .tg3 .tile{{position:absolute;border-radius:18px;background:linear-gradient(160deg,#2b2b2b,#0b0b0b);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;overflow:hidden}}
