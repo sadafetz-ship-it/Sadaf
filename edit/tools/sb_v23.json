@@ -3,15 +3,15 @@
 "src": "V8_F15",
 "t": 0.1,
 "range": "0.00–0.26",
-"mode": "light-leak intro",
+"mode": "intro: colour wash + glow blocks + cursor (like F5)",
 "words": "Not…",
-"motion": "The reel opens on a warm light leak (white core → yellow → pink) sweeping in from the left while the footage settles from blur 6 px and scale 1.08 → sharp over 9 f. Checker pixels blink at two corners. The first word blurs in. (ref V01 opening flash)",
-"sfx": "whoosh_air + light-reveal shimmer (no riser: no name lands here)",
+"motion": "The reel opens in the same look as F5 (your circled V05 14 s moment): the whole shot washed in palette yellow, big glowing checker blocks flashing on the left edge and fading over 10 f, and a cursor drifting in from below. The first word “Not” lands in the caption. Replaces the light-leak intro.",
+"sfx": "digital burst (soft) on the wash, ref_click when the cursor arrives",
 "new": true,
 "s": 1,
 "circled": false,
-"img": "V8_F15_S",
-"curved": false
+"img": "V26_V8_F15_S",
+"curved": true
 },
 {
 "src": "V7_F1",

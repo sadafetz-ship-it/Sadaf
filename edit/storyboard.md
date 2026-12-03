@@ -128,3 +128,5 @@ User: “Use this for F5”. A full-frame colour wash (palette yellow; `mix-blen
 
 ## v23: no colour mixtures inside text (user rule: “Not mixture of colour for text”)
 Every word is one solid colour. Script / title words (One thing, Effects, CLIENTS, Skills, design, VIDEOS, THING) are solid yellow `#FFD000`; heavy caption words are solid white; chrome MORE THAN is solid light grey `#EDEDED`; the WORLD letters are console cream `#E0DDD3` and the NEW LEVEL letters cream. Gradients stay only on backgrounds, pills, cards and glows, never on letters. Tools: `tools/solidify.py` (inline gradient text → first stop colour) and `tools/gradblend_solid.py` (.ttl / .heavy solid). The curved text keeps one colour per word (cream / copper), as in your “AND WHAT THAT” reference. S15 is untouched (locked).
+
+**S01 (intro, “Not…”)** now uses the F5 look (user: “this like F5”): yellow colour wash over the whole shot, glowing blocks on the left edge, cursor, caption “Not”. Replaces the light-leak intro (`tools/gen26.py`).
