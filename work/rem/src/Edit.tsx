@@ -533,7 +533,7 @@ const Caption: React.FC<{ws: W[]; base: number}> = ({ws, base}) => (
   </div>
 );
 // ---- big word behind the speaker (new reel references): footage, word, cut-out speaker, lead-in on top ----
-const Behind: React.FC<{base: number; cut: string; scale?: number; word: string; wordAt: number; size: number; top: number; gap?: number; lead: W[]; split?: number; leadTop?: number; pill?: {t: string; at: number; x: number; y: number}}> = ({base, cut, scale = 1, word, wordAt, size, top, gap = 330, lead, split, leadTop = 40, pill}) => {
+const Behind: React.FC<{base: number; cut: string; scale?: number; word: string; wordAt: number; size: number; top: number; gap?: number; lead: W[]; split?: number; cx?: number; leadTop?: number; pill?: {t: string; at: number; x: number; y: number}}> = ({base, cut, scale = 1, word, wordAt, size, top, gap = 330, lead, split, cx = 950, leadTop = 40, pill}) => {
   // 'Make better Scripts' (user's reference): setup words split left/right above the hero, hero blurs in sharp on the spoken word
   // in the accent colour with a glow, small square handles at both ends, accent pixel blocks pop around it; speaker cut out in front
   const f = useT(base);
@@ -542,7 +542,7 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
   const half = Math.ceil(word.length / 2);
   const parts = [word.slice(0, half), word.slice(half)];
   const wL = parts[0].length * size * 0.47, wR = parts[1].length * size * 0.47;   // approx. Anton advance width
-  const xL = 950 - gap / 2 - wL, xR = 950 + gap / 2 + wR;                          // outer ends of the hero
+  const xL = cx - gap / 2 - wL, xR = cx + gap / 2 + wR;   // split centred on the speaker's measured head                          // outer ends of the hero
   const mid = top + size * 0.5;
   const sp = split ?? Math.ceil(lead.length / 2);
   const hd = fade(f, wordAt - 0.12, 4);
@@ -553,7 +553,7 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
         <OffthreadVideo src={staticFile('base.mp4')} startFrom={base} muted style={{width: 1920, height: 1080}} />
         <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.40), transparent 55%)'}} />
         {parts.map((part, i) => (
-          <div key={i} style={{position: 'absolute', top, ...(i === 0 ? {right: 1920 - (950 - gap / 2), textAlign: 'right'} : {left: 950 + gap / 2, textAlign: 'left'}),
+          <div key={i} style={{position: 'absolute', top, ...(i === 0 ? {right: 1920 - (cx - gap / 2), textAlign: 'right'} : {left: cx + gap / 2, textAlign: 'left'}),
             fontFamily: 'A, sans-serif', fontSize: size, lineHeight: 1, letterSpacing: 6, whiteSpace: 'nowrap', color: '#2fe070',
             opacity: h, filter: `blur(${(1 - h) * 18}px)`, transform: `scale(${1.12 - 0.12 * h})`, transformOrigin: i === 0 ? '100% 50%' : '0% 50%',
             textShadow: '0 0 30px rgba(47,224,112,.65), 0 0 2px rgba(0,0,0,.4), 0 12px 34px rgba(0,0,0,.55)'}}>{part}</div>
@@ -578,16 +578,16 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
   );
 };
 const B01: React.FC<{base: number}> = ({base}) => (
-  <Behind base={base} cut="cut_b01.webm" word="ZERO" wordAt={2.42} size={430} top={110} gap={330} split={5}
+  <Behind base={base} cut="cut_b01.webm" word="ZERO" wordAt={2.42} size={430} top={110} gap={225} cx={976} split={5}
     lead={[{t: 'If', at: 0.0}, {t: 'I', at: 0.24}, {t: 'started', at: 0.38}, {t: 'an', at: 0.70}, {t: 'AI', at: 0.92}, {t: 'marketing', at: 1.18}, {t: 'agency', at: 1.46}, {t: 'from', at: 2.04}]}
     pill={{t: 'IN 2026', at: 3.14, x: 1200, y: 560}} />
 );
 const B05: React.FC<{base: number}> = ({base}) => (
-  <Behind base={base} cut="cut_b05.webm" word="FASTER" wordAt={14.50} size={360} top={115} gap={340} split={3}
+  <Behind base={base} cut="cut_b05.webm" word="FASTER" wordAt={14.50} size={360} top={115} gap={276} cx={880} split={3}
     lead={[{t: 'AI', at: 13.32}, {t: 'helps', at: 13.48}, {t: 'you', at: 13.72}, {t: 'do', at: 14.06}, {t: 'the', at: 14.18}, {t: 'work', at: 14.30}]} />
 );
 const B12: React.FC<{base: number}> = ({base}) => (
-  <Behind base={base} cut="cut_b12.webm" scale={1.12} word="TIMELINE" wordAt={46.93} size={300} top={120} gap={420} split={3}
+  <Behind base={base} cut="cut_b12.webm" scale={1.12} word="TIMELINE" wordAt={46.93} size={300} top={120} gap={225} cx={962} split={3}
     lead={[{t: "I'll", at: 45.77}, {t: 'be', at: 46.07}, {t: 'honest', at: 46.17}, {t: 'about', at: 46.51}, {t: 'the', at: 46.77}]} />
 );
 // mixed type caption (bold sans + italic serif accent), from reel 2
