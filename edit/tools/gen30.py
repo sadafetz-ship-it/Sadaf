@@ -14,8 +14,8 @@ def tg3_css(A):
     a = lambda o: f'rgba({r},{g},{b},{o})'
     return f"""
 .tg3{{position:absolute;overflow:hidden;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
-  background:linear-gradient(180deg,{a(.10)},{a(.24)}),linear-gradient(180deg,rgba(18,20,8,.30),rgba(8,10,4,.38));border:3px solid {a(1)};
-  box-shadow:0 0 0 1px rgba(80,50,0,.55),0 0 10px {a(1)},0 0 26px {a(.7)},0 0 54px {a(.35)},inset 0 0 0 1px rgba(255,250,200,.6),inset 0 0 14px {a(.9)},inset 0 0 34px {a(.45)},0 24px 50px rgba(0,0,0,.35)}}
+  background:linear-gradient(180deg,{a(.10)},{a(.24)}),linear-gradient(180deg,rgba(18,20,8,.30),rgba(8,10,4,.38));border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 50px rgba(0,0,0,.35)}}
 .tg3::before{{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:none}}
 .tg3 .hd{{position:absolute;left:50%;top:14px;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:rgba(255,255,255,.75)}}
@@ -39,7 +39,16 @@ def card(x, y, w, h, icon, tag, title, row_icon, l1, l2, rtag, no, yes):
             f'<div style="position:absolute;left:134px;top:260px;font:400 19px Inter;color:rgba(255,255,255,.62)">{l2}</div>'
             f'<div class="chip3" style="right:40px;top:242px">{rtag}</div>'
             f'<div class="b3 no3" style="left:40px;top:{h-80}px;width:{int((w-96)*0.44)}px">{no}</div>'
-            f'<div class="b3 yes3" style="right:40px;top:{h-80}px;width:{int((w-96)*0.56)}px">{yes}</div></div>')
+            f'<div class="b3 yes3" style="right:40px;top:{h-80}px;width:{int((w-96)*0.56)}px">{yes}</div></div>' + hotrim(x, y, w, h, 34))
+
+HOT = ('conic-gradient(from 0deg,rgba(255,208,0,0) 0deg,rgba(255,208,0,.55) 48deg,rgba(255,208,0,0) 80deg,rgba(255,208,0,0) 135deg,'
+       'rgba(255,208,0,1) 165deg,rgba(255,230,90,1) 190deg,rgba(255,208,0,.9) 232deg,rgba(255,208,0,0) 262deg,rgba(255,208,0,0) 292deg,'
+       'rgba(255,208,0,.6) 312deg,rgba(255,208,0,0) 336deg)')
+def hotrim(x, y, w, h, r):
+    ring = (f'<div style="position:absolute;inset:0;border-radius:{r}px;padding:3px;background:{HOT};'
+            f'-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude"></div>')
+    box = f'position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{r}px;pointer-events:none'
+    return (f'<div style="{box};filter:blur(14px);opacity:.95">{ring}</div><div style="{box};filter:blur(5px)">{ring}</div><div style="{box}">{ring}</div>')
 
 thumb = lambda n, s: f'<img src="{PH}/{n}.jpg" style="width:{s}px;height:{s}px;object-fit:cover">'
 caret = '<span style="display:inline-block;width:4px;height:40px;background:#fff;margin-left:5px;vertical-align:-5px;box-shadow:0 0 8px #fff"></span>'
@@ -62,6 +71,7 @@ MAG = re.compile(r'<div style="position:absolute;inset:0;border-radius:inherit;o
                  r'<div style="position:absolute;inset:0;border-radius:inherit;background:linear-gradient\(180deg,rgba\(18,10,6.*?</div>', re.S)
 s = MAG.sub('', s).replace('<div class="lg2" style="left:170px;top:1060px;width:740px;height:430px;border-radius:48px">',
                            '<div class="tg3" style="left:170px;top:1060px;width:740px;height:430px;border-radius:34px"><div class="hd"></div><div class="x">×</div>', 1)
+s = s.replace('<div class="tag">', hotrim(170, 1060, 740, 430, 34) + '<div class="tag">', 1)
 s = s.replace('</style>', tg3_css(YEL) + '</style>', 1)
 open(f'{W}/frames/V30_V8_F18_S.html', 'w').write(s)
 print('ok')
