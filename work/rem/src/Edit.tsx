@@ -121,14 +121,15 @@ const GlassDefs: React.FC = () => (
     </filter>
   </svg>
 );
-const glassStyle = (r: number, tint = 'rgba(70,160,60,.16)'): React.CSSProperties => ({
-  // dark tinted glass with a green cast, frosted (not warped), glowing bright edge and a soft inner glow — matches the user's 'Trial edit' card
+const glassStyle = (r: number, _tint?: string): React.CSSProperties => ({
+  // matches the user's 'Trial-edit glass v4' reference in Clay's green: thick glowing accent rim, spotlight glow from the
+  // top centre, dark see-through tint with light frosting
   borderRadius: r,
-  background: `linear-gradient(180deg, rgba(150,235,110,.20) 0%, ${tint} 22%, rgba(16,30,16,.58) 60%, rgba(8,16,8,.68) 100%)`,
-  backdropFilter: 'blur(24px) saturate(140%)',
-  WebkitBackdropFilter: 'blur(24px) saturate(140%)',
-  border: '1.5px solid rgba(170,255,140,.50)',
-  boxShadow: ['inset 0 1.5px 0 rgba(225,255,205,.75)', 'inset 0 0 46px rgba(130,235,100,.14)', 'inset 0 -24px 50px rgba(0,0,0,.30)', '0 0 34px rgba(120,230,90,.28)', '0 30px 80px rgba(0,0,0,.55)'].join(','),
+  background: 'radial-gradient(ellipse 55% 42% at 50% 0%, rgba(120,255,160,.30), transparent 72%), linear-gradient(180deg, rgba(26,44,26,.60) 0%, rgba(12,22,12,.72) 100%)',
+  backdropFilter: 'blur(10px) saturate(120%)',
+  WebkitBackdropFilter: 'blur(10px) saturate(120%)',
+  border: '3px solid #2fe070',
+  boxShadow: ['0 0 26px rgba(47,224,112,.55)', 'inset 0 0 18px rgba(47,224,112,.16)', '0 30px 80px rgba(0,0,0,.55)'].join(','),
 });
 // black theme behind the glass: the usual dark background plus green light shapes that pass behind the panels,
 // so the glass has something to bend and frost (on pure black it would be invisible)
@@ -289,7 +290,7 @@ const B04: React.FC<{base: number}> = ({base}) => {
 const Box: React.FC<{base: number; at: number; x: number; y: number; w: number; children: React.ReactNode; accent?: boolean}> = ({base, at, x, y, w, children, accent}) => {
   const p = fade(useT(base), at, 6);
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, height: 150, ...glassStyle(34, accent ? 'rgba(34,179,87,.22)' : undefined), ...(accent ? {border: `2px solid ${G2}`, boxShadow: glassStyle(34).boxShadow + `, 0 0 50px rgba(34,179,87,.45)`} : {}), textShadow: '0 2px 10px rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', color: '#fff', fontSize: 44, fontWeight: 600, lineHeight: 1.15, opacity: p, transform: `scale(${0.94 + 0.06 * p})`}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: 150, ...(accent ? {borderRadius: 34, background: '#2fe070', color: '#06210f', boxShadow: '0 0 34px rgba(47,224,112,.75), 0 20px 50px rgba(0,0,0,.5)'} : glassStyle(34)), textShadow: accent ? 'none' : '0 2px 10px rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', color: accent ? '#06210f' : '#fff', fontSize: 44, fontWeight: 600, lineHeight: 1.15, opacity: p, transform: `scale(${0.94 + 0.06 * p})`}}>
       {children}
     </div>
   );
@@ -320,7 +321,7 @@ const B06: React.FC<{base: number}> = ({base}) => {
         const lit = fade(f, 17.3, 4);
         const x = 1250 + (1600 - 1250) * mv, y = 780 + (520 - 780) * mv;
         return <>
-          <div style={{position: 'absolute', left: 1400, top: 420, width: 360, height: 150, borderRadius: 26, background: `rgba(34,179,87,${0.28 * lit})`, boxShadow: `0 0 ${60 * lit}px rgba(34,179,87,${0.6 * lit})`}} />
+          <div style={{position: 'absolute', left: 1400, top: 420, width: 360, height: 150, borderRadius: 26, background: `rgba(255,255,255,${0.18 * lit})`, boxShadow: `0 0 ${70 * lit}px rgba(47,224,112,${0.7 * lit})`}} />
           <div style={{position: 'absolute', left: x - 40, top: y - 40, width: 80, height: 80, borderRadius: 40, border: `3px solid ${G2}`, opacity: click, transform: `scale(${0.5 + click})`}} />
           <svg width={46} height={56} viewBox="0 0 23 28" style={{position: 'absolute', left: x, top: y, opacity: fade(f, 16.5, 4), transform: `scale(${1 - 0.15 * click})`, filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.6))'}}>
             <path d="M1 1 L1 22 L7 17 L11 26 L15 24 L11 16 L19 16 Z" fill="#fff" stroke="#111" strokeWidth={1.5} strokeLinejoin="round" />
@@ -371,7 +372,7 @@ const Tile: React.FC<{value: number; prefix?: string; suffix?: string; label: st
   const o = fade(f, at, 5);
   const n = Math.round(interpolate(f, [F(at), F(at) + 16], [0, value], {...clamp, easing: Easing.out(Easing.cubic)}));
   return (
-    <div style={{position: 'relative', flex: 1, ...glassStyle(28, green ? 'rgba(34,179,87,.18)' : 'rgba(255,255,255,.06)'), padding: '34px 32px', borderBottom: `6px solid ${G2}`, opacity: o, transform: `translateY(${(1 - o) * 16}px)`}}>
+    <div style={{position: 'relative', flex: 1, borderRadius: 26, background: green ? 'rgba(47,224,112,.16)' : 'rgba(0,0,0,.42)', border: green ? '2px solid rgba(47,224,112,.7)' : '1px solid rgba(255,255,255,.10)', padding: '34px 32px', opacity: o, transform: `translateY(${(1 - o) * 16}px)`}}>
       <div style={{fontSize: 96, fontWeight: 700, lineHeight: 1, color: green ? '#7fe39b' : '#fff', textShadow: '0 2px 12px rgba(0,0,0,.35)'}}>{prefix}{n}{suffix}</div>
       <div style={{fontSize: 29, color: 'rgba(255,255,255,.8)', marginTop: 14, fontWeight: 500}}>{label}</div>
     {select !== undefined && (() => {
