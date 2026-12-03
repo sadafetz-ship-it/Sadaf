@@ -132,3 +132,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **S01 (intro, “Not…”)** now uses the F5 look (user: “this like F5”): yellow colour wash over the whole shot, glowing blocks on the left edge, cursor, caption “Not”. Replaces the light-leak intro (`tools/gen26.py`).
 
 **S07 (“I’ve edited more than…”)** now uses the F1 look (user: “this like F1”): script “I’ve edited” + Inter caps “MORE THAN” behind the head on a clean shot. Replaces the 3D mockup (`tools/gen27.py`).
+
+**F1 (S02) and F17 (S07)** now use the F4 look (user: “F1 and F17 like F4”): huge condensed solid-yellow word in a measured dashed selection box with stickers and the Scripts trail. S02 “Not focusing on this · ONE THING” 🙈 🎯; S07 “I’ve · EDITED · more than…” ✂️ 🎬 (`tools/gen28.py`).
