@@ -185,3 +185,8 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 - Every big word on the footage beats now blends from yellow (left) to warm white (right), like the DENIED reference: S02, S03, S04, S05, S06, S07, S08, S09, S11, S15, S16, S18, S19, S20.
 - The cream boards (S10, S12, S14) are unchanged.
 - tools/blend40.py measures each word in the page so the blend spans the word itself, not the whole layout box.
+
+## Update: S09
+- The title now uses the DENIED fonts: a small light “until a few”, a big condensed “WEEKS” in the yellow-to-white blend, and a small “ago” under it.
+- The title sits above the colour grade so it stays crisp.
+- The calendar and the tear-off pages are unchanged.

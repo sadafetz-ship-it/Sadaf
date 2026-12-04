@@ -115,14 +115,14 @@
   "src": "V8_F18",
   "t": 13.4,
   "range": "12.98–13.88",
-  "mode": "rewind calendar (new glass)",
+  "mode": "DENIED-font title + rewind calendar (glass)",
   "words": "…until a few weeks ago",
-  "motion": "A “rewinding time” beat. Behind your head, the script + Inter lockup “a few weeks / AGO · REWIND”. On your chest, a November calendar in liquid glass: today, the 26th, glows, then a dashed arrow sweeps back and a hand-drawn yellow ring circles the 5th, three weeks earlier, with a “3 weeks ago” glass tag. Tear-off day pages (25, 24, 23, 22) peel off and fly out on both sides of your head with motion blur, like days rewinding. Glass v4 copied from your circled “Trial edit” card: see-through body lit with the accent colour, a thin subtle border with yellow glow only at some spots (brightest along the bottom and lower-left corner, faint near the top corners), a handle and ×, a dark icon tile with a small tag, a softly glowing title, a row with a glowing-outlined icon tile and tag, and slim buttons (dark “no” + solid glowing “yes”). Big word: yellow-to-white colour blend (left → right).",
+  "motion": "Title in the same DENIED fonts as the other beats: a small light Inter line “until a few”, a huge condensed (Antonio) “WEEKS” in the yellow-to-white blend, and a small “ago” under it. A “rewinding time” beat. On your chest, a November calendar in liquid glass: today, the 26th, glows, then a dashed arrow sweeps back and a hand-drawn yellow ring circles the 5th, three weeks earlier, with a “3 weeks ago” glass tag. Tear-off day pages (25, 24, 23, 22) peel off and fly out on both sides of your head with motion blur, like days rewinding. Glass v4 copied from your circled “Trial edit” card: see-through body lit with the accent colour, a thin subtle border with yellow glow only at some spots (brightest along the bottom and lower-left corner, faint near the top corners), a handle and ×, a dark icon tile with a small tag, a softly glowing title, a row with a glowing-outlined icon tile and tag, and slim buttons (dark “no” + solid glowing “yes”).",
   "sfx": "tape-rewind whoosh (reversed whoosh_air) + paper_slide flicks for the pages",
   "new": false,
   "s": 9,
   "circled": false,
-  "img": "V40_V8_F18_S",
+  "img": "V41_V8_F18_S",
   "curved": true
  },
  {
