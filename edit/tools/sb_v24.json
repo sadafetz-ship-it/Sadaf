@@ -213,14 +213,14 @@
 "src": "V8_F21",
 "t": 23.4,
 "range": "22.40–24.06",
-"mode": "solid yellow panel + font pair",
+"mode": "DENIED-font title, no panel",
 "words": "I want to share with you the exact same…",
-"motion": "A solid yellow panel (one colour, no blend) wipes in from the top behind you, its bottom edge skewed. On it, in ink: Inter Bold caps “I WANT TO SHARE WITH YOU” and the formal script “the exact same”. Checker pixels blink.",
-"sfx": "paper_slide on the panel wipe",
+"motion": "No panel: your real footage, with the title in the DENIED fonts above your head. A light Inter Display line “I want to share with you” and big condensed (Antonio) solid-yellow “THE EXACT SAME”. Just the fonts: no box or effect.",
+"sfx": "soft whoosh as the title lands",
 "new": true,
 "s": 16,
 "circled": false,
-"img": "V31_V8_F21_S",
+"img": "V32_V8_F21_S",
 "curved": true
 },
 {

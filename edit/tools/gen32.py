@@ -38,3 +38,7 @@ _p = f'{W}/frames/V32_V7_F12_S.html'; _s = open(_p).read()
 _s = _s.replace('z-index:30', 'z-index:60').replace('z-index:25', 'z-index:60')
 open(_p, 'w').write(_s)
 print('S18 ok')
+
+# S16 — no yellow panel; DENIED fonts only (light setup + condensed solid-yellow words) above the head
+page('V32_V8_F21_S', talk(21, behind=title('I want to share with you', 'THE EXACT SAME', 165, 150), cap=''), 'F21 · 23.40s · DENIED-font title, no panel')
+print('S16 ok')
