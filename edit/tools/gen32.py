@@ -31,8 +31,8 @@ glass = g31['glass_circle'](cx, cy, r).replace('style="left:', 'style="z-index:4
 glass = glass.replace('pointer-events:none"', 'pointer-events:none;z-index:41"')
 top = (f'<div style="position:absolute;inset:0;z-index:50">' + g31['chips'] +
        curve(cx, cy, r + 40, [('HELPED ME', '#FFD000'), ('MASTER', '#FFD000'), ('THESE', '#FFD000')], 66, 192, 156, 'c18') + '</div>')
-body = talk(12, over=skills + glass + top, cap='')
-page('V32_V7_F12_S', body, 'F12 · 26.30s · SKILLS under the glass, its effect on top')
+body = talk(12, over=glass + '<div style="position:absolute;inset:0;z-index:50">' + skills + '</div>' + top, cap='')  # word ON the glass, sharp
+page('V32_V7_F12_S', body, 'F12 · 26.30s · SKILLS on the glass, sharp')
 # effect (selection box + handles + pixel clusters, added in-page) sits ABOVE the glass (z 60); the word itself stays under it
 _p = f'{W}/frames/V32_V7_F12_S.html'; _s = open(_p).read()
 _s = _s.replace('z-index:30', 'z-index:60').replace('z-index:25', 'z-index:60')

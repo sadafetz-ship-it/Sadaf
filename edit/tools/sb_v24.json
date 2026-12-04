@@ -243,7 +243,7 @@
 "range": "24.44–26.36",
 "mode": "SKILLS (DENIED style) in a glowing glass circle + skill chips",
 "words": "that helped me master these skills.",
-"motion": "A huge condensed solid-yellow “SKILLS” in the DENIED style, with a dashed selection rectangle and yellow corner handles (drawn on 6 f after the word lands) and the Scripts trail and pixel clusters. It sits UNDER the clear glass circle: the glass lies on top, so the part of the word inside the circle is softened and tinted by the glass while the parts outside stay sharp. Its effect (dashed selection rectangle, yellow handles, pixel clusters) sits ON TOP of the glass, crisp (yellow glow spots on the rim), with “HELPED ME · MASTER · THESE” curving over it in solid yellow. Four glass chips pop around it, one by one: Risers, Foley, Whooshes, Mixing. No caption.",
+"motion": "A huge condensed solid-yellow “SKILLS” in the DENIED style, with a dashed selection rectangle and yellow corner handles (drawn on 6 f after the word lands) and the Scripts trail and pixel clusters. It sits ON TOP of the clear glass circle, fully sharp, with its rectangle and pixels on top too (yellow glow spots on the rim), with “HELPED ME · MASTER · THESE” curving over it in solid yellow. Four glass chips pop around it, one by one: Risers, Foley, Whooshes, Mixing. No caption.",
 "sfx": "pop_ui on each chip (vol 0.5)",
 "new": false,
 "s": 18,
