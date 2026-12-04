@@ -158,3 +158,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **S15 and S19 titles** (user: “like this in the circled fonts”): the DENIED lettering (light Inter Display setup + huge condensed Antonio solid-yellow word in a selection box), placed above the head: “your videos get to a / NEW LEVEL” and “Just comment some / EFFECTS” (`tools/gen32.py`).
 
 **S18**: “SKILLS” in the DENIED style (condensed solid-yellow word + dashed selection rectangle with yellow handles) inside the glass circle (user request).
+
+**S15 and S19**: titles keep only the DENIED fonts (light setup + condensed solid-yellow word), with no selection box and no trail or pixels (user). **S18** keeps the box and effect.

@@ -11,7 +11,7 @@ CSS, CSS6, talk, tg3_css, YEL = g7['CSS'], g7['CSS6'], g7['talk'], g30['tg3_css'
 BOX_JS, add_sx = g28['BOX_JS'], g28['add_sx']
 def title(setup, word, size, top):
     return (f'<div class="abs" style="left:0;right:0;top:{top}px;text-align:center"><div class="setup" style="font-size:54px">{setup}</div>'
-            f'<div data-box="1" data-sx="#FFB000" data-sxnosq="1" style="display:inline-block;font-family:Antonio;font-weight:700;font-size:{size}px;line-height:.9;letter-spacing:-4px;'
+            f'<div style="display:inline-block;font-family:Antonio;font-weight:700;font-size:{size}px;line-height:.9;letter-spacing:-4px;'
             f'color:#FFD000;filter:drop-shadow(0 6px 24px rgba(0,0,0,.45))">{word}</div></div>')
 def page(name, body, label):
     html = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{CSS6}{tg3_css(YEL)}</style></head><body>{body}<div class="tag">{label}</div>{BOX_JS}</body></html>'
