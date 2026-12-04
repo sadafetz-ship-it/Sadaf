@@ -166,3 +166,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **S18**: the word sits under the glass, and its effect (selection rectangle, handles, pixel clusters) sits on top of the glass (user).
 
 **S18 final**: “SKILLS” sits on top of the glass circle, fully sharp, with its rectangle and pixels on top (user chose “word on top, sharp”).
+
+**S18**: “SKILLS” resized (160 px) so the word, its rectangle and its pixels stay inside the glass circle (user: “should not cross the line”).

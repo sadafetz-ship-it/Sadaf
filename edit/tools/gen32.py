@@ -22,8 +22,8 @@ print('ok')
 
 # S18 — “SKILLS” in the DENIED style (condensed solid-yellow word + dashed selection box) inside the glass circle
 cx, cy, r = 540, 1360, 270
-skills = (f'<div class="abs" style="left:0;right:0;top:{cy-120}px;text-align:center">'
-          f'<div data-box="1" data-sx="#FFB000" data-sxnosq="1" style="display:inline-block;font-family:Antonio;font-weight:700;font-size:250px;line-height:.9;letter-spacing:-4px;'
+skills = (f'<div class="abs" style="left:0;right:0;top:{cy-78}px;text-align:center">'
+          f'<div data-box="1" data-sx="#FFB000" data-sxnosq="1" style="display:inline-block;font-family:Antonio;font-weight:700;font-size:160px;line-height:.9;letter-spacing:-2px;'
           f'color:#FFD000;filter:drop-shadow(0 6px 24px rgba(0,0,0,.45))">SKILLS</div></div>')
 curve = g31['curve']
 # glass ON TOP of the word: word + its box/pixels (z ≤ 30) sit under the glass disc (z 40); light 3 px blur so the word reads through it
