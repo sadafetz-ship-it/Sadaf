@@ -176,3 +176,7 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **S12 assets** (user: “looking very cheap”, then “no cards”, then “reduce the realism”): semi-stylised satin-gold globe with sound-wave rings + studio speaker (Figma AI), big and bleeding off the corners like the level-up board (`figma_ai_assets/gold_globe2_satin.png`, `gold_speaker2_satin.png`).
 
 **S12 stays on the satin-gold globe + speaker**: a flat 2D version was tried and rejected (user: “the previous ones were better”).
+
+## Update: S03 / S06
+- Removed the Scripts text effect (motion trail + pixel clusters) and the dashed selection box with its corner handles.
+- “VIDEOS” and “THING” now use a colour blend, following the “Tired of getting DENIED” reference: solid yellow on the left fades into warm white on the right.
