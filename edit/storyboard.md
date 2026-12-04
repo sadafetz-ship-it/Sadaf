@@ -162,3 +162,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **S15 and S19**: titles keep only the DENIED fonts (light setup + condensed solid-yellow word), with no selection box and no trail or pixels (user). **S18** keeps the box and effect.
 
 **S18**: “SKILLS” now sits under the glass circle (glass on top with a 3 px blur, the rim glow above it), so the word shows through the glass.
+
+**S18**: the word sits under the glass, and its effect (selection rectangle, handles, pixel clusters) sits on top of the glass (user).
