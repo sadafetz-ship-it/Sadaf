@@ -156,3 +156,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **Curved text on S17/S18** (user): solid yellow #FFD000 for every word, matching the other text (the room-colour cream/copper is dropped).
 
 **S15 and S19 titles** (user: “like this in the circled fonts”): the DENIED lettering (light Inter Display setup + huge condensed Antonio solid-yellow word in a selection box), placed above the head: “your videos get to a / NEW LEVEL” and “Just comment some / EFFECTS” (`tools/gen32.py`).
+
+**S18**: “SKILLS” in the DENIED style (condensed solid-yellow word + dashed selection rectangle with yellow handles) inside the glass circle (user request).

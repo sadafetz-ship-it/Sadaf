@@ -19,3 +19,14 @@ def page(name, body, label):
 page('V32_V7_F10_S', talk(10, behind=title('your videos get to a', 'NEW LEVEL', 230, 120), over=g31['lvl'], cap=''), 'F10 · 22.30s · DENIED-font title + level-up glass card')
 page('V32_V7_F13_S', talk(13, behind=title('Just comment some', 'EFFECTS', 260, 110) + g7['orbitsvg'], over=g7['icons'] + g30['c19'], cap=''), 'F13 · 27.60s · DENIED-font title + glass comment card')
 print('ok')
+
+# S18 — “SKILLS” in the DENIED style (condensed solid-yellow word + dashed selection box) inside the glass circle
+cx, cy, r = 540, 1360, 270
+skills = (f'<div class="abs" style="left:0;right:0;top:{cy-120}px;text-align:center">'
+          f'<div data-box="1" data-sx="#FFB000" data-sxnosq="1" style="display:inline-block;font-family:Antonio;font-weight:700;font-size:250px;line-height:.9;letter-spacing:-4px;'
+          f'color:#FFD000;filter:drop-shadow(0 6px 24px rgba(0,0,0,.45))">SKILLS</div></div>')
+curve = g31['curve']
+body = talk(12, over=g31['glass_circle'](cx, cy, r) + skills + g31['chips'] +
+            curve(cx, cy, r + 40, [('HELPED ME', '#FFD000'), ('MASTER', '#FFD000'), ('THESE', '#FFD000')], 66, 192, 156, 'c18'), cap='')
+page('V32_V7_F12_S', body, 'F12 · 26.30s · SKILLS in DENIED style inside the glass circle')
+print('S18 ok')
