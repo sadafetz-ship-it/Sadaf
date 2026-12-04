@@ -26,10 +26,37 @@ for(const [s,a,b] of TL){ if(only && !only.split(',').includes(String(s))) conti
   const base=firstText<99?Math.max(0,firstText-0.12):0.05;
   const tagI=kids.findIndex(e=>e.classList.contains('tag'));const isFx=e=>tagI>=0&&kids.indexOf(e)>tagI;const slams=[];const fxEls=[];
   anim.forEach(el=>{if(isFx(el)){fxEls.push(el);return}
-   if(!foot&&el.tagName==='IMG'){const r=el.getBoundingClientRect();const dx=(r.left+r.width/2)<540?-1:1,dy=(r.top+r.height/2)<960?-1:1;el.animate([{opacity:0,translate:`${dx*150}px ${dy*150}px`,scale:'0.94'},{opacity:1,offset:.45},{opacity:1,translate:'0 0',scale:'1'}],{duration:700,delay:0,fill:'both',easing:'cubic-bezier(.16,1,.3,1)'});el.animate([{rotate:'0deg'},{rotate:`${dx*dy*1.5}deg`}],{duration:dur*1000,fill:'both',composite:"add"});ends.push(dur*1000);return}let d=el.classList.contains('tg3')?null:wt(el.innerText||el.textContent);d=d===null?Math.min(base+0.05*(k++),dur-0.5):Math.max(0,d-0.12);d=Math.max(0,Math.min(d,dur-0.35));pop(el,d,false);
-    // big words slam in on their own spoken word
-    el.querySelectorAll('*').forEach(c=>{if(c.closest('svg'))return;const fs=parseFloat(getComputedStyle(c).fontSize);const own=[...c.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
-      if(fs>=120&&own){let t=wt(c.innerText||c.textContent);if(t!==null&&t>d+0.1){pop(c,Math.min(t,dur-0.3),true);slams.push(Math.min(t,dur-0.3))}}});});
+   if(!foot&&el.tagName==='IMG'){const r=el.getBoundingClientRect();const dx=(r.left+r.width/2)<540?-1:1,dy=(r.top+r.height/2)<960?-1:1;el.animate([{opacity:0,translate:`${dx*150}px ${dy*150}px`,scale:'0.94'},{opacity:1,offset:.45},{opacity:1,translate:'0 0',scale:'1'}],{duration:700,delay:0,fill:'both',easing:'cubic-bezier(.16,1,.3,1)'});el.animate([{rotate:'0deg'},{rotate:`${dx*dy*1.5}deg`}],{duration:dur*1000,fill:'both',composite:"add"});ends.push(dur*1000);return}let d=el.classList.contains('tg3')?null:wt(el.innerText||el.textContent);d=d===null?Math.min(base+0.05*(k++),dur-0.5):Math.max(0,d-0.12);d=Math.max(0,Math.min(d,dur-0.35));
+    // slide-up text (ref “Money can buy Happiness”): letters rise from a mask line, ~1 f apart, each word on its spoken word
+    const hasBox=e=>{const cs=getComputedStyle(e);const clipT=cs.webkitBackgroundClip==='text'||cs.backgroundClip==='text';
+      return (cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')||(cs.backgroundImage!=='none'&&!clipT)||parseFloat(cs.borderTopWidth)>0||parseFloat(cs.borderBottomWidth)>0||['IMG','SVG','svg','CANVAS'].includes(e.tagName)||e.classList.contains('tg3')};
+    const chain=(c)=>{for(let x=c;x;x=x.parentElement){if(x!==c&&hasBox(x))return false;if(x===c&&(hasBox(x)&&!(getComputedStyle(x).backgroundClip==='text'||getComputedStyle(x).webkitBackgroundClip==='text')))return false;if(x===el)return true}return true};
+    const leaves=(el.closest('svg')||el.tagName.toLowerCase()==='svg')?[]:[el,...el.querySelectorAll('*')].filter(c=>!c.closest('svg')&&[...c.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&parseFloat(getComputedStyle(c).fontSize)>=30&&chain(c));
+    if(!leaves.length){pop(el,d,false);return}
+    // everything visual in the container that is not slide text pops in as before
+    const vis=[...el.querySelectorAll('*')].filter(c=>hasBox(c)&&!leaves.some(l=>l.contains(c)||c.contains(l)));
+    vis.filter(c=>!vis.some(o=>o!==c&&o.contains(c))).forEach(c=>pop(c,d,false));
+    if(hasBox(el)&&!leaves.includes(el)){pop(el,d,false);return}
+    let ptr=0;
+    leaves.forEach(leaf=>{const cs=getComputedStyle(leaf);const clipT=(cs.webkitBackgroundClip==='text'||cs.backgroundClip==='text')&&cs.backgroundImage!=='none';
+      const rg=document.createRange();rg.selectNodeContents(leaf);const q=rg.getBoundingClientRect();const gimg=cs.backgroundImage;
+      let t0=wt(leaf.innerText||leaf.textContent);t0=t0===null?d:Math.max(d,t0-0.05);let prev=t0-0.07;
+      const big=parseFloat(cs.fontSize)>=120;const chars=[];
+      [...leaf.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).forEach(tn=>{const frag=document.createDocumentFragment();
+        tn.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(w));return}
+          const nw=norm(w)[0];let tw=null;if(nw){for(let i=ptr;i<bw.length;i++){const b=bw[i].w;if(b===nw||(nw.length>=4&&b.startsWith(nw))){if(bw[i].t>=t0-0.3){tw=bw[i].t;ptr=i+1;break}}}}
+          tw=tw===null?prev+0.07:Math.max(prev+0.04,tw-0.05);tw=Math.max(0,Math.min(tw,dur-0.3));prev=tw;
+          const wrap=document.createElement('span');wrap.style.cssText='display:inline-block;clip-path:inset(-80% -40% -0.06em -40%);white-space:pre';
+          const st=Math.min(33,300/w.length);[...w].forEach((ch,j)=>{const s=document.createElement('span');s.textContent=ch;s.style.display='inline-block';wrap.appendChild(s);chars.push([s,tw+j*st/1000])});
+          frag.appendChild(wrap);if(big)slams.push(tw)});
+        tn.replaceWith(frag)});
+      chars.forEach(([s,t])=>{if(clipT){const r=s.getBoundingClientRect();const P=(k,v)=>s.style.setProperty(k,v,'important');P('background-image',gimg);P('background-repeat','no-repeat');
+          P('background-size',`${q.width}px ${q.height}px`);P('background-position',`${q.left-r.left}px ${q.top-r.top}px`);P('-webkit-background-clip','text');P('background-clip','text');P('color','transparent');P('-webkit-text-fill-color','transparent')}});
+      if(clipT){leaf.style.setProperty('background-image','none','important')}
+      chars.forEach(([s,t])=>{s.animate([{translate:'0 115%'},{translate:'0 0'}],{duration:330,delay:t*1000,fill:'both',easing:'cubic-bezier(.16,1,.3,1)'});ends.push(t*1000+330)});
+      // extra bits inside the line (e.g. the orange full stop) land after the last letter
+      const lastT=chars.length?chars[chars.length-1][1]:t0;[...leaf.children].filter(c=>!c.querySelector('span[style*="inline-block"]')&&c.style.display!=='inline-block').forEach(c=>pop(c,lastT+0.05,false));
+    });});
   const fxT=slams.length?Math.max(...slams)+0.2:base+0.1;fxEls.forEach((el,i)=>pop(el,Math.min(fxT+0.02*i,dur-0.3),false));
   // layer membership
   const idx=cut?kids.indexOf(cut):kids.length;

@@ -1,0 +1,17 @@
+{
+ "ref3_riser": 0.824,
+ "ref3_riser_short": 0.776,
+ "ref3_whoosh_impact": 0.279,
+ "ref3_swish": 0.046,
+ "ref3_whoosh_low": 0.045,
+ "ref3_impact_boom": 0.588,
+ "ref3_impact_boom2": 0.157,
+ "ref3_hit": 0.314,
+ "ref3_hit2": 0.211,
+ "ref3_text_write": 0.284,
+ "ref3_text_write2": 0.355,
+ "ref3_typing": 0.116,
+ "ref3_pop": 0.237,
+ "ref3_click_pop": 0.07,
+ "ref3_outro_hit": 0.489
+}
