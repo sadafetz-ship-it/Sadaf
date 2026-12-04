@@ -205,3 +205,4 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
   - The reference effects were re-cut with a stronger music mask, tonal content removed and a 30 dB gate.
   - The reference "riser" and "pop" turned out to be notes of the backing music, so the riser and pop now come from the user's own library (`lib_riser`, `lib_pop`).
   - Text-writing sounds now play only on the main title lines.
+- v5 sound (`tools/mix5.py`, 66 cues): every asset entrance gets riser → whoosh → impact. The riser builds into the settle, the whoosh peaks 0.18 s into the motion, and the impact lands at +0.43 s when the asset settles. This covers the cards (S05), calendar and pages (S09), cream-board objects (S10, S12, S14), paper tags (S13), level-up card (S15), phone (S17), glass circle and chips (S18), comment card (S19) and message card (S20). Where an asset lands next to a big word, the two share one combo. The separate word hits on the cream boards were removed.
