@@ -201,6 +201,51 @@ const BRoll: React.FC<{src: string; label?: string; labelAt?: number; base: numb
   );
 };
 
+
+// ======== glow + pixel kit (user's 'CLIENTS / 2026 / WELL' reference) ========
+// Soft glowing pixels: blurred squares in small tetris stacks that twinkle and drift for the whole shot
+type Cluster = [number, number, number];   // x, y, shape (0 = vertical 3, 1 = L, 2 = pair, 3 = single)
+const SHAPES: [number, number][][] = [[[0, 0], [0, 1], [0, 2]], [[0, 0], [0, 1], [1, 1]], [[0, 0], [1, 0]], [[0, 0]]];
+const SoftPixels: React.FC<{base: number; at: number; clusters: Cluster[]; size?: number; until?: number}> = ({base, at, clusters, size = 26, until}) => {
+  const f = useT(base);
+  const out = until !== undefined ? interpolate(f, [F(until) - 6, F(until)], [1, 0], clamp) : 1;
+  return <>{clusters.map(([x, y, k], ci) => SHAPES[k].map(([dx, dy], si) => {
+    const t0 = F(at) + ci * 2 + si;                                    // cascade in, 1–2 f apart
+    const inn = interpolate(f, [t0, t0 + 3], [0, 1], clamp);
+    const tw = 0.45 + 0.55 * Math.abs(Math.sin((f + ci * 11 + si * 5) / 7));   // twinkle
+    const drift = Math.sin((f + ci * 17) / 40) * 6;
+    const c = (ci + si) % 3 === 0 ? '#D3FF6B' : (ci + si) % 3 === 1 ? '#B5FF02' : '#1EED98';
+    return <div key={ci + '-' + si} style={{position: 'absolute', left: x + dx * (size + 3), top: y + dy * (size + 3) + drift, width: size, height: size, background: c,
+      opacity: inn * tw * out * 0.85, filter: 'blur(2.2px)', boxShadow: `0 0 18px ${c}`, transform: `scale(${0.6 + 0.4 * inn})`}} />;
+  }))}</>;
+};
+// Light arc: a thin glowing stroke sweeps along an elliptical arc (head bright, tail fading), then trims off
+const LightArc: React.FC<{base: number; at: number; cx: number; cy: number; rx: number; ry: number; from?: number; to?: number; dur?: number}> = ({base, at, cx, cy, rx, ry, from = 200, to = 340, dur = 0.7}) => {
+  const f = useT(base);
+  const t = (f - F(at)) / (dur * FPS);
+  if (t < 0 || t > 1.2) return null;
+  const head = Math.min(1, t * 1.25), tail = Math.max(0, t * 1.25 - 0.45);
+  const pt = (u: number) => { const a = ((from + (to - from) * u) * Math.PI) / 180; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; };
+  const pts = Array.from({length: 40}, (_, i) => pt(tail + (head - tail) * (i / 39)));
+  const d = 'M ' + pts.map((q) => q.join(' ')).join(' L ');
+  const [hx, hy] = pt(head);
+  return <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+    <defs><linearGradient id={`arc${at}`} gradientUnits="userSpaceOnUse" x1={pts[0][0]} y1={pts[0][1]} x2={hx} y2={hy}><stop offset="0" stopColor="#1EED98" stopOpacity="0" /><stop offset=".6" stopColor="#B5FF02" stopOpacity=".8" /><stop offset="1" stopColor="#F4FFD6" /></linearGradient></defs>
+    <path d={d} fill="none" stroke={`url(#arc${at})`} strokeWidth={6} strokeLinecap="round" style={{filter: 'drop-shadow(0 0 8px #B5FF02) drop-shadow(0 0 20px rgba(181,255,2,.7))'}} />
+    <circle cx={hx} cy={hy} r={7} fill="#F4FFD6" style={{filter: 'drop-shadow(0 0 12px #B5FF02)'}} opacity={t < 1 ? 1 : 0} />
+  </svg>;
+};
+// Light flare: a bright soft bloom that streaks across into a target
+const Flare: React.FC<{base: number; at: number; x0: number; x1: number; y: number}> = ({base, at, x0, x1, y}) => {
+  const f = useT(base);
+  const t = interpolate(f, [F(at), F(at) + 7], [0, 1], {...clamp, easing: ease});
+  const o = interpolate(f, [F(at), F(at) + 2, F(at) + 7, F(at) + 11], [0, 1, 0.9, 0], clamp);
+  return <div style={{position: 'absolute', left: x0 + (x1 - x0) * t - 60, top: y - 45, width: 120, height: 90, borderRadius: 18, background: 'radial-gradient(circle, #ffffff 0%, #F4FFD6 30%, rgba(181,255,2,.6) 55%, transparent 75%)', filter: 'blur(4px)', opacity: o, mixBlendMode: 'screen'}} />;
+};
+// Neon glow stack for big text (white-hot edge, tight lime glow, wide bloom, mint halo)
+const NEON = (h: number) => `blur(${(1 - h) * 18}px) drop-shadow(0 0 2px rgba(255,255,255,.75)) drop-shadow(0 0 10px rgba(181,255,2,.95)) drop-shadow(0 0 34px rgba(181,255,2,.65)) drop-shadow(0 0 80px rgba(30,237,152,.45))`;
+const HALO = '0 0 0 1px rgba(255,255,255,.35) inset, 0 2px 0 rgba(255,255,255,.7) inset, 0 0 22px rgba(181,255,2,.85), 0 0 60px rgba(181,255,2,.45), 0 12px 34px rgba(0,0,0,.45)';
+
 // ---- beats -------------------------------------------------------------------
 
 const TH: React.FC<{base: number}> = ({base}) => <Footage base={base} />;
@@ -294,7 +339,7 @@ const B04: React.FC<{base: number}> = ({base}) => {
         </div>
         <div style={{position: 'absolute', left: '50%', bottom: 46, transform: `translateX(-50%) scale(${0.85 + 0.15 * pillO})`, opacity: pillO, background: 'rgba(0,0,0,.55)', border: '1px solid rgba(255,255,255,.18)', color: '#fff', fontSize: 30, fontWeight: 600, padding: '10px 30px', borderRadius: 999, whiteSpace: 'nowrap'}}>from <span style={{color: '#D3FF6B'}}>Google</span></div>
       </FlyCard>
-      <div style={{position: 'absolute', left: 840, top: 205, transform: `rotate(-14deg) scale(${0.6 + 0.4 * chip})`, opacity: chip, background: FRESH(), color: INKD, fontSize: 30, fontWeight: 700, padding: '10px 24px', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.5)', border: '2px solid rgba(255,255,255,.3)'}}>Review Harvest</div>
+      <div style={{position: 'absolute', left: 840, top: 205, transform: `rotate(-14deg) scale(${0.6 + 0.4 * chip})`, opacity: chip, background: FRESH(), color: INKD, fontSize: 30, fontWeight: 700, padding: '10px 24px', borderRadius: 999, boxShadow: HALO, border: '2px solid rgba(255,255,255,.3)'}}>Review Harvest</div>
       <div style={{position: 'absolute', left: 1418, top: 250, width: 92, height: 92, borderRadius: 26, background: FRESH(135), border: '3px solid rgba(255,255,255,.3)', transform: `rotate(6deg) scale(${0.5 + 0.5 * badge})`, opacity: badge, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 14px 34px rgba(0,0,0,.5)'}}>
         <svg width={56} height={56} viewBox="0 0 24 24"><path d="M12 2.5l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.7 2.6.7 2.6-2.3 1.4-.9 2.6-2.7-.2L12 18.9l-2.2-1.6-2.7.2-.9-2.6-2.3-1.4.7-2.6-.7-2.6 2.3-1.4.9-2.6 2.7.2z" fill="rgba(255,255,255,.18)" /><path d="M8 10.8l2.7 2.7L16.2 8" fill="none" stroke="#0b1600" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
       </div>
@@ -460,7 +505,9 @@ const B10: React.FC<{base: number}> = ({base}) => {
         <OffthreadVideo src={staticFile('teaser.mp4')} muted style={{width: 1920, height: 1080}} />
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'rgba(0,0,0,.45)'}} />
-      <div style={{position: 'absolute', left: '50%', bottom: 90, transform: `translateX(-50%) scale(${0.9 + 0.1 * pill})`, opacity: pill, background: FRESH(), color: INKD, fontSize: 64, fontWeight: 700, padding: '16px 48px', borderRadius: 18, boxShadow: '0 16px 44px rgba(30,237,152,.45)', whiteSpace: 'nowrap'}}>LATER IN THIS VIDEO</div>
+      <div style={{position: 'absolute', left: '50%', bottom: 90, transform: `translateX(-50%) scale(${0.9 + 0.1 * pill})`, opacity: pill, background: FRESH(), color: INKD, fontSize: 64, fontWeight: 700, padding: '16px 48px', borderRadius: 999, boxShadow: HALO, whiteSpace: 'nowrap'}}>LATER IN THIS VIDEO</div>
+      <SoftPixels base={base} at={38.70} clusters={[[640, 900, 0], [1250, 930, 1], [700, 1000, 3]]} />
+      <LightArc base={base} at={38.75} cx={960} cy={960} rx={330} ry={70} from={200} to={340} dur={0.6} />
       <FaceCam base={base} x={1560} y={700} w={290} h={320} />
     </AbsoluteFill>
   );
@@ -476,6 +523,7 @@ const B13: React.FC<{base: number}> = ({base}) => (
         <span style={{fontFamily: 'S, serif', fontStyle: 'italic', fontWeight: 700, fontSize: 92}}><Words base={base} ws={[{t: "It's", at: 48.83, c: G2}, {t: 'just', at: 49.09, c: G2}, {t: 'not', at: 49.21, c: G2}, {t: 'easy.', at: 49.73, c: G2}]} /></span>
       </div>
     </Card>
+    <SoftPixels base={base} at={47.75} clusters={[[360, 300, 0], [1500, 640, 1], [1540, 300, 3], [400, 700, 2]]} />
   </AbsoluteFill>
 );
 
@@ -526,8 +574,8 @@ const Stripe: React.FC<{base: number; img: string; value: number; countAt: numbe
         </AbsoluteFill>
         <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 68% at ${sx}px ${sy}px, transparent 62%, rgba(0,0,0,.85) 100%)`}} />
       </div>
-      <div style={{position: 'absolute', left: CX, top: CY - 74, opacity: chipO, background: FRESH(), color: INKD, borderRadius: 14, padding: '10px 24px', fontSize: 32, fontWeight: 600}}>{chip}</div>
-      {pill && <div style={{position: 'absolute', left: CX + 420, top: CY + 640, opacity: po, transform: `scale(${0.9 + 0.1 * po})`, background: FRESH(), color: INKD, border: '3px solid rgba(255,255,255,.35)', fontSize: 50, fontWeight: 700, padding: '14px 38px', borderRadius: 999, boxShadow: '0 14px 40px rgba(0,0,0,.45)'}}>{pill.t}</div>}
+      <div style={{position: 'absolute', left: CX, top: CY - 74, opacity: chipO, background: FRESH(), color: INKD, boxShadow: HALO, borderRadius: 14, padding: '10px 24px', fontSize: 32, fontWeight: 600}}>{chip}</div>
+      {pill && <div style={{position: 'absolute', left: CX + 420, top: CY + 640, opacity: po, transform: `scale(${0.9 + 0.1 * po})`, background: FRESH(), color: INKD, border: '3px solid rgba(255,255,255,.35)', fontSize: 50, fontWeight: 700, padding: '14px 38px', borderRadius: 999, boxShadow: HALO}}>{pill.t}</div>}
       {pill && (() => {
         const q = interpolate(f, [F(pill.at) + 8, F(pill.at) + 18], [0, 1], {...clamp, easing: ease});
         const x = CX + 400, y = CY + 625;   // hand-drawn loop around the pill
@@ -572,25 +620,33 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
         <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.40), transparent 55%)'}} />
         {parts.map((part, i) => (
           <div key={i} style={{position: 'absolute', top, ...(i === 0 ? {right: 1920 - (cx - gap / 2), textAlign: 'right'} : {left: cx + gap / 2, textAlign: 'left'}),
-            fontFamily: 'A, sans-serif', fontSize: size, lineHeight: 1, letterSpacing: 6, whiteSpace: 'nowrap', color: 'transparent', backgroundImage: `linear-gradient(90deg, ${LIME} 0%, ${PALE} 45%, ${G} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text',
-            opacity: h, filter: `blur(${(1 - h) * 18}px) drop-shadow(0 0 22px rgba(181,255,2,.55)) drop-shadow(0 10px 24px rgba(0,0,0,.5))`, transform: `scale(${1.12 - 0.12 * h})`, transformOrigin: i === 0 ? '100% 50%' : '0% 50%',
+            fontFamily: 'A, sans-serif', fontSize: size, lineHeight: 1, letterSpacing: 6, whiteSpace: 'nowrap', color: 'transparent', backgroundImage: `linear-gradient(180deg, #F6FFE2 0%, ${PALE} 30%, ${LIME} 62%, ${G} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text',
+            opacity: h, filter: NEON(h), transform: `scale(${1.12 - 0.12 * h})`, transformOrigin: i === 0 ? '100% 50%' : '0% 50%',
             textShadow: 'none'}}>{part}</div>
         ))}
-        {blocks.map(([x, y, k], i) => {
-          const t0 = F(wordAt) - 4 + k * 2;
-          const v = interpolate(f, [t0, t0 + 2, t0 + 14, t0 + 20], [0, 1, 1, 0.35], clamp);
-          return <div key={i} style={{position: 'absolute', left: x, top: y, width: 32, height: 32, background: i % 2 ? G2 : '#D3FF6B', opacity: v * 0.9, transform: `scale(${v})`}} />;
-        })}
+        <SoftPixels base={base} at={wordAt - 0.1} clusters={[[xL - 90, top - 20, 0], [xL + 30, top + size * 0.95, 2], [xR + 20, top + size * 0.55, 1], [xR - 120, top - 50, 3], [xL - 40, top + size * 0.6, 3]]} />
         <OffthreadVideo src={staticFile(cut)} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
+        <AbsoluteFill style={{background: `radial-gradient(ellipse 520px 260px at ${cx}px ${mid + size * 0.35}px, rgba(181,255,2,${0.22 * h}), transparent 70%)`, mixBlendMode: 'screen'}} />
+        <LightArc base={base} at={wordAt + 0.35} cx={cx} cy={mid + size * 0.05} rx={gap / 2 + Math.max(wL, wR) * 0.95} ry={size * 0.62} from={160} to={20} dur={0.8} />
       </AbsoluteFill>
       {[xL - 46, xR + 22].map((x, i) => <div key={i} style={{position: 'absolute', left: (x - 950) * scale + 950, top: (mid - 120) * scale + 120 - 12, width: 24, height: 24, border: '3px solid rgba(255,255,255,.85)', borderRadius: 5, opacity: hd}} />)}
       <div style={{position: 'absolute', left: 0, right: 0, top: leadTop, textAlign: 'center', color: 'rgba(255,255,255,.92)', fontSize: 46, fontWeight: 500, textShadow: shadow}}><Words ws={lead} base={base} /></div>
       {pill && (() => {
-        const w = interpolate(f, [F(pill.at), F(pill.at) + 6], [0, 100], {...clamp, easing: ease});
-        const n = Math.round(interpolate(f, [F(pill.at) + 2, F(pill.at) + 10], [0, pill.t.length], clamp));
-        return <div style={{position: 'absolute', left: pill.x, top: pill.y, background: G, color: INKD, fontSize: 44, fontWeight: 700, padding: '10px 30px', borderRadius: 14, boxShadow: '0 12px 34px rgba(0,0,0,.4)', clipPath: `inset(0 ${100 - w}% 0 0 round 14px)`, opacity: po > 0 ? 1 : 0, whiteSpace: 'nowrap'}}>
-          <span style={{visibility: 'hidden'}}>{pill.t}</span><span style={{position: 'absolute', left: 30, top: 10}}>{pill.t.slice(0, n)}</span>
-        </div>;
+        const PW = 300, PH = 78, B = 26;                                  // pill size, block size
+        const done = fade(f, pill.at + 0.30, 5);
+        const blocksIn = Array.from({length: Math.ceil(PW / B) * Math.ceil(PH / B)}, (_, i) => {
+          const bx = (i % Math.ceil(PW / B)) * B, by = Math.floor(i / Math.ceil(PW / B)) * B;
+          const t0 = F(pill.at) - 3 + ((i * 7) % 11);                   // pseudo-random assembly order over ~11 f
+          const v = interpolate(f, [t0, t0 + 2], [0, 1], clamp) * (1 - done);
+          const c = i % 3 === 0 ? '#D3FF6B' : i % 3 === 1 ? '#B5FF02' : '#1EED98';
+          return <div key={i} style={{position: 'absolute', left: bx, top: by, width: B - 2, height: B - 2, background: c, opacity: v * 0.9, boxShadow: `0 0 12px ${c}`, filter: 'blur(1px)'}} />;
+        });
+        return <>
+          <Flare base={base} at={pill.at - 0.2} x0={pill.x - 420} x1={pill.x + PW / 2} y={pill.y + PH / 2} />
+          <div style={{position: 'absolute', left: pill.x, top: pill.y, width: PW, height: PH}}>{blocksIn}</div>
+          <div style={{position: 'absolute', left: pill.x, top: pill.y, width: PW, height: PH, display: 'flex', alignItems: 'center', justifyContent: 'center', background: FRESH(), color: INKD, fontSize: 46, fontWeight: 700, borderRadius: 999, boxShadow: HALO, opacity: done, transform: `scale(${0.9 + 0.1 * done})`, whiteSpace: 'nowrap'}}>{pill.t}</div>
+          <SoftPixels base={base} at={pill.at + 0.3} clusters={[[pill.x - 50, pill.y - 10, 0], [pill.x + PW + 18, pill.y + 20, 1]]} />
+        </>;
       })()}
     </AbsoluteFill>
   );
@@ -649,6 +705,7 @@ const B03: React.FC<{base: number}> = ({base}) => {
           <span style={{display: 'inline-block', color: '#D3FF6B', ...slide(10.24)}}>pay for</span>
         </div>
       </div>
+      <SoftPixels base={base} at={9.95} clusters={[[40, 380, 0], [600, 470, 1], [560, 330, 3]]} until={11.0} />
       <Sequence durationInFrames={F(9.40) - F(7.92)}><BRoll src="br_local.mp4" base={base} label="local business owners" labelAt={8.62} /></Sequence>
     </AbsoluteFill>
   );

@@ -89,6 +89,37 @@ riser(55.74,1.1,-23); hit(55.74,'impact_1',-16,length=2.0); hit(55.80,'cash_0',-
 riser(60.69,0.9,-25); hit(60.75,'cash_1',-20)
 # triumph: 'On pace for $75K+'
 hit(62.97,'impact_0',-20,length=1.8); hit(63.00,'shimmer_0',-24,align='start',length=1.45)
+
+# ======================= glow + pixel layer (user's 'CLIENTS/2026/WELL' reference) =======================
+rngb=np.random.default_rng(11)
+def addsig(t,x,db):
+    i=int(t*SR); out[i:i+len(x)]+=x[:max(0,len(out)-i)]*10**(db/20)
+def blip(t,db,f0=None):
+    """digital pixel blip: short square-ish tone, fast decay, slight pitch drop"""
+    f0=f0 or rngb.uniform(1400,2600); n=int(0.045*SR); tt=np.arange(n)/SR
+    ph=2*np.pi*np.cumsum(f0*(1-0.25*tt/tt[-1]))/SR
+    x=np.sign(np.sin(ph))*0.6+np.sin(2*ph)*0.3; x*=np.exp(-tt/0.012); addsig(t,x,db)
+def zap(t,db):
+    """neon light-up: filtered sawtooth buzz with flicker, ~0.28 s"""
+    n=int(0.28*SR); tt=np.arange(n)/SR
+    saw=2*((tt*118)%1)-1; buzz=saw+0.5*(2*((tt*236)%1)-1)
+    flick=(0.55+0.45*np.sign(np.sin(2*np.pi*31*tt)))*np.exp(-tt/0.11)
+    X=np.fft.rfft(buzz*flick); fr=np.fft.rfftfreq(n,1/SR); X[fr>3500]*=0.15; x=np.fft.irfft(X,n)
+    addsig(t,x/np.abs(x).max(),db)
+def thump(t,db):
+    n=int(0.16*SR); tt=np.arange(n)/SR; x=np.sin(2*np.pi*np.cumsum(90*np.exp(-tt/0.05)+45)/SR)*np.exp(-tt/0.045); addsig(t,x,db)
+def blips(t0,t1,count,db):
+    for k in range(count): blip(t0+(t1-t0)*k/max(1,count-1),db+rngb.uniform(-3,0))
+
+# big neon words: zap on light-up, pixel blips as clusters cascade, swish with the light arc
+for w,db in ((2.42,-27),(14.50,-27),(46.93,-30)):
+    zap(w-0.02,db); blips(w-0.08,w+0.22,5,-30); put(w+0.35,'strike',-32)
+# IN 2026: flare whoosh, rapid assembly blips, thump + pop when the glowing pill lands
+put(2.94,'whoosh',-29); blips(3.06,3.42,8,-28); thump(3.44,-22); put(3.44,'pop',-28)
+# LATER IN THIS VIDEO: thump + pixels + arc swish
+thump(38.66,-24); blips(38.70,38.95,4,-31); put(38.78,'strike',-32)
+# green panel pixels, text-card pixels (quiet)
+blips(9.95,10.15,3,-33); blips(47.75,48.0,4,-33)
 out=out[:int(SR*DUR)]
 print("peak dBFS",round(20*np.log10(np.abs(out).max()),1))
 w=wave.open('sfx.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(out,-1,1)*32767).astype(np.int16).tobytes());w.close()
