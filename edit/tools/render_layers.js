@@ -21,12 +21,12 @@ for(const [s,a,b] of TL){ if(only && !only.split(',').includes(String(s))) conti
   const isBg=e=>{if(foot)return false;const r=e.getBoundingClientRect();return r.width>=1000&&r.height>=1700&&r.left<=40&&r.top<=40};
   const anim=kids.filter(e=>!skip(e)&&!isBg(e));let ends=[0];let k=0;
   const pop=(el,d,big)=>{const kf=big?[{opacity:0,scale:'1.35'},{opacity:1,scale:'0.97',offset:.6},{opacity:1,scale:'1'}]:[{opacity:0,scale:'0.86',translate:'0 36px'},{opacity:1,scale:'1.03',translate:'0 0',offset:.7},{opacity:1,scale:'1',translate:'0 0'}];
-    const du=big?240:340;el.animate(kf,{duration:du,delay:d*1000,fill:'both',easing:'cubic-bezier(.2,.8,.2,1)'});ends.push(d*1000+du)};
+    const du=big?420:620;el.animate(kf,{duration:du,delay:d*1000,fill:'both',easing:'cubic-bezier(.2,.8,.2,1)'});ends.push(d*1000+du)};
   const firstText=Math.min(...anim.map(e=>wt(e.innerText||e.textContent)).filter(x=>x!==null),99);
   const base=firstText<99?Math.max(0,firstText-0.12):0.05;
   const tagI=kids.findIndex(e=>e.classList.contains('tag'));const isFx=e=>tagI>=0&&kids.indexOf(e)>tagI;const slams=[];const fxEls=[];
   anim.forEach(el=>{if(isFx(el)){fxEls.push(el);return}
-   if(!foot&&el.tagName==='IMG'){const r=el.getBoundingClientRect();const dx=(r.left+r.width/2)<540?-1:1,dy=(r.top+r.height/2)<960?-1:1;el.animate([{opacity:0,translate:`${dx*150}px ${dy*150}px`,scale:'0.94'},{opacity:1,offset:.45},{opacity:1,translate:'0 0',scale:'1'}],{duration:700,delay:0,fill:'both',easing:'cubic-bezier(.16,1,.3,1)'});el.animate([{rotate:'0deg'},{rotate:`${dx*dy*1.5}deg`}],{duration:dur*1000,fill:'both',composite:"add"});ends.push(dur*1000);return}let d=el.classList.contains('tg3')?null:wt(el.innerText||el.textContent);d=d===null?Math.min(base+0.05*(k++),dur-0.5):Math.max(0,d-0.12);d=Math.max(0,Math.min(d,dur-0.35));
+   if(!foot&&el.tagName==='IMG'){const r=el.getBoundingClientRect();const dx=(r.left+r.width/2)<540?-1:1,dy=(r.top+r.height/2)<960?-1:1;el.animate([{opacity:0,translate:`${dx*150}px ${dy*150}px`,scale:'0.94'},{opacity:1,offset:.45},{opacity:1,translate:'0 0',scale:'1'}],{duration:1200,delay:0,fill:'both',easing:'cubic-bezier(.16,1,.3,1)'});el.animate([{rotate:'0deg'},{rotate:`${dx*dy*1.5}deg`}],{duration:dur*1000,fill:'both',composite:"add"});ends.push(dur*1000);return}let d=el.classList.contains('tg3')?null:wt(el.innerText||el.textContent);d=d===null?Math.min(base+0.09*(k++),dur-0.7):Math.max(0,d-0.12);d=Math.max(0,Math.min(d,dur-0.35));
     // slide-up text (ref “Money can buy Happiness”): letters rise from a mask line, ~1 f apart, each word on its spoken word
     const hasBox=e=>{const cs=getComputedStyle(e);const clipT=cs.webkitBackgroundClip==='text'||cs.backgroundClip==='text';
       return (cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')||(cs.backgroundImage!=='none'&&!clipT)||parseFloat(cs.borderTopWidth)>0||parseFloat(cs.borderBottomWidth)>0||['IMG','SVG','svg','CANVAS'].includes(e.tagName)||e.classList.contains('tg3')};
@@ -45,19 +45,19 @@ for(const [s,a,b] of TL){ if(only && !only.split(',').includes(String(s))) conti
       [...leaf.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).forEach(tn=>{const frag=document.createDocumentFragment();
         tn.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(w));return}
           const nw=norm(w)[0];let tw=null;if(nw){for(let i=ptr;i<bw.length;i++){const b=bw[i].w;if(b===nw||(nw.length>=4&&b.startsWith(nw))){if(bw[i].t>=t0-0.3){tw=bw[i].t;ptr=i+1;break}}}}
-          tw=tw===null?prev+0.07:Math.max(prev+0.04,tw-0.05);tw=Math.max(0,Math.min(tw,dur-0.3));prev=tw;
+          tw=tw===null?prev+0.07:Math.max(prev+0.04,tw-0.05);const stw=Math.min(60,520/w.length)*w.length/1000;tw=Math.max(0,Math.min(tw,dur-0.62-stw-0.05));prev=tw;
           const wrap=document.createElement('span');wrap.style.cssText='display:inline-block;clip-path:inset(-80% -40% -0.06em -40%);white-space:pre';
-          const st=Math.min(33,300/w.length);[...w].forEach((ch,j)=>{const s=document.createElement('span');s.textContent=ch;s.style.display='inline-block';wrap.appendChild(s);chars.push([s,tw+j*st/1000])});
+          const st=Math.min(60,520/w.length);[...w].forEach((ch,j)=>{const s=document.createElement('span');s.textContent=ch;s.style.display='inline-block';wrap.appendChild(s);chars.push([s,tw+j*st/1000])});
           frag.appendChild(wrap);if(big)slams.push(tw)});
         tn.replaceWith(frag)});
       chars.forEach(([s,t])=>{if(clipT){const r=s.getBoundingClientRect();const P=(k,v)=>s.style.setProperty(k,v,'important');P('background-image',gimg);P('background-repeat','no-repeat');
           P('background-size',`${q.width}px ${q.height}px`);P('background-position',`${q.left-r.left}px ${q.top-r.top}px`);P('-webkit-background-clip','text');P('background-clip','text');P('color','transparent');P('-webkit-text-fill-color','transparent')}});
       if(clipT){leaf.style.setProperty('background-image','none','important')}
-      chars.forEach(([s,t])=>{s.animate([{translate:'0 115%'},{translate:'0 0'}],{duration:330,delay:t*1000,fill:'both',easing:'cubic-bezier(.16,1,.3,1)'});ends.push(t*1000+330)});
+      chars.forEach(([s,t])=>{s.animate([{translate:'0 115%'},{translate:'0 0'}],{duration:620,delay:t*1000,fill:'both',easing:'cubic-bezier(.16,1,.3,1)'});ends.push(t*1000+620)});
       // extra bits inside the line (e.g. the orange full stop) land after the last letter
       const lastT=chars.length?chars[chars.length-1][1]:t0;[...leaf.children].filter(c=>!c.querySelector('span[style*="inline-block"]')&&c.style.display!=='inline-block').forEach(c=>pop(c,lastT+0.05,false));
     });});
-  const fxT=slams.length?Math.max(...slams)+0.2:base+0.1;fxEls.forEach((el,i)=>pop(el,Math.min(fxT+0.02*i,dur-0.3),false));
+  const fxT=slams.length?Math.max(...slams)+0.2:base+0.1;fxEls.forEach((el,i)=>pop(el,Math.min(fxT+0.03*i,dur-0.5),false));
   // layer membership
   const idx=cut?kids.indexOf(cut):kids.length;
   kids.forEach((e,i)=>{e.dataset.layer=i<idx?'A':'B'});

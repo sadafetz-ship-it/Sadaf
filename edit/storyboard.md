@@ -200,3 +200,8 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 - v2: on the cream boards (S10, S12, S14) the objects emerge from their own corners. Each fades in from about 150 px outside the corner, eases into place over 0.7 s, then slowly tilts about 1.5° for the rest of the beat.
 - v3: all text uses the slide-up from the “Money can buy Happiness” reference. Letters rise from a hidden line about 1 frame apart, each taking 330 ms with an expo ease-out, and each word starts on its spoken word. The yellow-to-white blend is carried across the split letters. Cards, pills, chips and the curved text keep their own animations.
 - v3 sound: every effect is now cut from the user's reference video (see `sfx_from_reference/`), 74 cues placed by `tools/mix3.py`. Text-writing sounds play on the slide-ups; risers and impacts land on the big words; whooshes and swishes cover the cuts; pops and clicks go on cards, chips and boxes; typing goes under “effects”; the outro hit plays at the end. Peak 0.81, no clipping.
+- v4, slower animation: letters rise over 620 ms (was 330 ms), up to 60 ms apart (was 33 ms). Cards and boxes pop over 620 ms (was 340 ms). Cream-board objects emerge over 1.2 s (was 0.7 s). Each word is started early enough to finish before its beat cuts.
+- v4, cleaner sound (`sfx_from_reference_v2/`, `tools/mix4.py`, 48 cues instead of 74):
+  - The reference effects were re-cut with a stronger music mask, tonal content removed and a 30 dB gate.
+  - The reference "riser" and "pop" turned out to be notes of the backing music, so the riser and pop now come from the user's own library (`lib_riser`, `lib_pop`).
+  - Text-writing sounds now play only on the main title lines.
