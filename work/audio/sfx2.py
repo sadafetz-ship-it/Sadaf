@@ -120,6 +120,11 @@ put(2.94,'whoosh',-29); blips(3.06,3.42,8,-28); thump(3.44,-22); put(3.44,'pop',
 thump(38.66,-24); blips(38.70,38.95,4,-31); put(38.78,'strike',-32)
 # green panel pixels, text-card pixels (quiet)
 blips(9.95,10.15,3,-33); blips(47.75,48.0,4,-33)
+
+# exact-reference additions: cards fanning in (soft swishes), card glints, 2026 pixel assembly, brush pill
+for k in range(4): put(3.30+k*0.1-0.04,'whoosh',-33)
+blips(3.10,3.45,9,-29)
+put(9.90-0.05,'whoosh',-30)
 out=out[:int(SR*DUR)]
 print("peak dBFS",round(20*np.log10(np.abs(out).max()),1))
 w=wave.open('sfx.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(out,-1,1)*32767).astype(np.int16).tobytes());w.close()

@@ -34,6 +34,7 @@ const fontCss = `
 @font-face{font-family:P;src:url(${staticFile('fonts/poppins-latin-700-normal.woff2')});font-weight:700}
 @font-face{font-family:P;src:url(${staticFile('fonts/poppins-latin-500-italic.woff2')});font-weight:500;font-style:italic}
 @font-face{font-family:A;src:url(${staticFile('fonts/anton-latin-400-normal.woff2')})}
+@font-face{font-family:M;src:url(${staticFile('fonts/permanent-marker-latin-400-normal.woff2')})}
 @font-face{font-family:S;src:url(${staticFile('fonts/playfair-display-latin-700-italic.woff2')});font-weight:700;font-style:italic}
 `;
 
@@ -42,10 +43,10 @@ const useT = (base: number) => useCurrentFrame() + base;
 const fade = (f: number, at: number, len = 6) => interpolate(f, [F(at), F(at) + len], [0, 1], {...clamp, easing: ease});
 
 // ---- word pop (fade + small rise), as in both references --------------------
-type W = {t: string; at: number; c?: string};
+type W = {t: string; at: number; c?: string; b?: boolean};
 const Word: React.FC<{w: W; base: number}> = ({w, base}) => {
   const p = fade(useT(base), w.at, 5);
-  return <span style={{display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 12}px)`, color: w.c, whiteSpace: 'pre'}}>{w.t}</span>;
+  return <span style={{display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 12}px)`, color: w.c, whiteSpace: 'pre', ...(w.b ? {fontWeight: 800, color: w.c ?? '#ffffff'} : {})}}>{w.t}</span>;
 };
 const Words: React.FC<{ws: W[]; base: number}> = ({ws, base}) => (
   <>{ws.map((w, i) => <React.Fragment key={i}><Word w={w} base={base} />{i < ws.length - 1 ? ' ' : ''}</React.Fragment>)}</>
@@ -245,6 +246,60 @@ const Flare: React.FC<{base: number; at: number; x0: number; x1: number; y: numb
 // Neon glow stack for big text (white-hot edge, tight lime glow, wide bloom, mint halo)
 const NEON = (h: number) => `blur(${(1 - h) * 18}px) drop-shadow(0 0 2px rgba(255,255,255,.75)) drop-shadow(0 0 10px rgba(181,255,2,.95)) drop-shadow(0 0 34px rgba(181,255,2,.65)) drop-shadow(0 0 80px rgba(30,237,152,.45))`;
 const HALO = '0 0 0 1px rgba(255,255,255,.35) inset, 0 2px 0 rgba(255,255,255,.7) inset, 0 0 22px rgba(181,255,2,.85), 0 0 60px rgba(181,255,2,.45), 0 12px 34px rgba(0,0,0,.45)';
+
+
+// ======== reference kit, part 2 (user's 'CLIENTS / 2026 / WELL' reference) ========
+// Pixel-assembled neon number (like '2026'): revealed column by column with glowing blocks riding the edge; small label beside
+const PixelNumber: React.FC<{base: number; at: number; text: string; label: string; x: number; y: number; size: number}> = ({base, at, text, label, x, y, size}) => {
+  const f = useT(base);
+  const W_ = text.length * size * 0.62, H_ = size * 1.05, B = Math.round(size / 6);
+  const cols = Math.ceil(W_ / B);
+  const rev = Math.floor(interpolate(f, [F(at), F(at) + 10], [0, cols], clamp));   // columns revealed (stepped)
+  const lab = fade(f, at - 0.05, 5);
+  const blocks = [];
+  for (let c = Math.max(0, rev - 2); c < Math.min(cols, rev + 2); c++) for (let r = 0; r < Math.ceil(H_ / B); r++) {
+    if (((c * 7 + r * 3 + f) % 5) > 1) continue;                     // sparse, flickering
+    const col = (c + r) % 3 === 0 ? '#F4FFD6' : (c + r) % 3 === 1 ? '#B5FF02' : '#1EED98';
+    blocks.push(<div key={c + '-' + r} style={{position: 'absolute', left: c * B, top: r * B, width: B - 2, height: B - 2, background: col, opacity: rev >= cols ? 0 : 0.85, filter: 'blur(1.2px)', boxShadow: `0 0 12px ${col}`}} />);
+  }
+  return <div style={{position: 'absolute', left: x, top: y}}>
+    <div style={{position: 'absolute', left: -size * 0.42, top: H_ * 0.52, fontSize: size * 0.26, fontWeight: 800, color: '#F4FFD6', opacity: lab, filter: 'drop-shadow(0 0 8px rgba(181,255,2,.9))'}}>{label}</div>
+    <div style={{position: 'relative', width: W_, height: H_, fontSize: size, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, whiteSpace: 'nowrap',
+      color: 'transparent', backgroundImage: 'linear-gradient(180deg,#F6FFE2 0%, #D3FF6B 35%, #B5FF02 65%, #1EED98 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text',
+      clipPath: `inset(-40px ${100 - (rev / cols) * 100}% -40px -40px)`, filter: NEON(1)}}>{text}</div>
+    <div style={{position: 'absolute', left: 0, top: 0}}>{blocks}</div>
+  </div>;
+};
+// Fanned thumbnail cards behind the speaker, each with a light glint sweeping across (reference frames 70–97)
+const FanCards: React.FC<{base: number; at: number; cards: {src: string; x: number; y: number; r: number; blur?: boolean}[]}> = ({base, at, cards}) => {
+  const f = useT(base);
+  return <>{cards.map((c, i) => {
+    const t0 = F(at) + i * 3;
+    const q = interpolate(f, [t0, t0 + 7], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.3))});
+    const glint = interpolate(f, [t0 + 6, t0 + 20], [-60, 160], clamp);
+    return <div key={i} style={{position: 'absolute', left: c.x, top: c.y, width: 210, height: 280, borderRadius: 24, overflow: 'hidden', opacity: Math.min(1, q * 1.5),
+      transform: `translateY(${(1 - q) * 60}px) rotate(${c.r * q}deg) scale(${0.85 + 0.15 * q})`, boxShadow: '0 20px 50px rgba(0,0,0,.55), 0 0 0 2px rgba(211,255,107,.35)', background: '#111'}}>
+      <Img src={staticFile(c.src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: c.blur ? 'blur(3px)' : undefined}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.45))'}} />
+      <AbsoluteFill style={{background: `linear-gradient(115deg, transparent ${glint - 18}%, rgba(255,255,255,.55) ${glint}%, transparent ${glint + 18}%)`, mixBlendMode: 'screen'}} />
+    </div>;
+  })}</>;
+};
+// Glowing brush-script capsule (reference 'as a Video Editors' / 'Editors')
+const BrushPill: React.FC<{base: number; at: number; text: string; x: number; y: number; size?: number}> = ({base, at, text, x, y, size = 64}) => {
+  const f = useT(base);
+  const q = interpolate(f, [F(at), F(at) + 7], [0, 1], {...clamp, easing: ease});
+  return <div style={{position: 'absolute', left: x, top: y, transform: `scale(${1.1 - 0.1 * q})`, transformOrigin: '0 50%', opacity: q, filter: `blur(${(1 - q) * 10}px)`}}>
+    <div style={{display: 'inline-block', padding: `${size * 0.1}px ${size * 0.45}px ${size * 0.16}px`, borderRadius: 999, background: 'linear-gradient(180deg, #F4FFD6 0%, #D3FF6B 55%, #B5FF02 100%)', boxShadow: HALO,
+      fontFamily: 'M, cursive', fontSize: size, lineHeight: 1.1, color: '#0b1600', whiteSpace: 'nowrap', textTransform: 'none'}}>{text}</div>
+  </div>;
+};
+// Short zoom-blur on talking-head cuts (reference frames 66/136/166), kept to 4 frames
+const ZoomIn: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const fr = useCurrentFrame();
+  const q = interpolate(fr, [0, 4], [0, 1], {...clamp, easing: ease});
+  return <AbsoluteFill style={{filter: q < 1 ? `blur(${8 * (1 - q)}px)` : undefined, transform: `scale(${1.05 - 0.05 * q})`}}>{children}</AbsoluteFill>;
+};
 
 // ---- beats -------------------------------------------------------------------
 
@@ -599,7 +654,7 @@ const Caption: React.FC<{ws: W[]; base: number}> = ({ws, base}) => (
   </div>
 );
 // ---- big word behind the speaker (new reel references): footage, word, cut-out speaker, lead-in on top ----
-const Behind: React.FC<{base: number; cut: string; scale?: number; word: string; wordAt: number; size: number; top: number; gap?: number; lead: W[]; split?: number; cx?: number; leadTop?: number; pill?: {t: string; at: number; x: number; y: number}}> = ({base, cut, scale = 1, word, wordAt, size, top, gap = 330, lead, split, cx = 950, leadTop = 40, pill}) => {
+const Behind: React.FC<{base: number; cut: string; scale?: number; word: string; wordAt: number; size: number; top: number; gap?: number; lead: W[]; split?: number; cx?: number; leadTop?: number; pill?: {t: string; at: number; x: number; y: number}; year?: {at: number; text: string; label: string; x: number; y: number; size: number}; cards?: {at: number; list: {src: string; x: number; y: number; r: number; blur?: boolean}[]}}> = ({base, cut, scale = 1, word, wordAt, size, top, gap = 330, lead, split, cx = 950, leadTop = 40, pill, year, cards}) => {
   // 'Make better Scripts' (user's reference): setup words split left/right above the hero, hero blurs in sharp on the spoken word
   // in the accent colour with a glow, small square handles at both ends, accent pixel blocks pop around it; speaker cut out in front
   const f = useT(base);
@@ -625,12 +680,15 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
             textShadow: 'none'}}>{part}</div>
         ))}
         <SoftPixels base={base} at={wordAt - 0.1} clusters={[[xL - 90, top - 20, 0], [xL + 30, top + size * 0.95, 2], [xR + 20, top + size * 0.55, 1], [xR - 120, top - 50, 3], [xL - 40, top + size * 0.6, 3]]} />
+        {cards && <FanCards base={base} at={cards.at} cards={cards.list} />}
         <OffthreadVideo src={staticFile(cut)} transparent muted style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
         <AbsoluteFill style={{background: `radial-gradient(ellipse 520px 260px at ${cx}px ${mid + size * 0.35}px, rgba(181,255,2,${0.22 * h}), transparent 70%)`, mixBlendMode: 'screen'}} />
         <LightArc base={base} at={wordAt + 0.35} cx={cx} cy={mid + size * 0.05} rx={gap / 2 + Math.max(wL, wR) * 0.95} ry={size * 0.62} from={160} to={20} dur={0.8} />
       </AbsoluteFill>
       {[xL - 46, xR + 22].map((x, i) => <div key={i} style={{position: 'absolute', left: (x - 950) * scale + 950, top: (mid - 120) * scale + 120 - 12, width: 24, height: 24, border: '3px solid rgba(255,255,255,.85)', borderRadius: 5, opacity: hd}} />)}
-      <div style={{position: 'absolute', left: 0, right: 0, top: leadTop, textAlign: 'center', color: 'rgba(255,255,255,.92)', fontSize: 46, fontWeight: 500, textShadow: shadow}}><Words ws={lead} base={base} /></div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: leadTop, textAlign: 'center', color: 'rgba(255,255,255,.88)', fontSize: 46, fontWeight: 400, textShadow: shadow}}><Words ws={lead} base={base} /></div>
+      {year && <PixelNumber base={base} at={year.at} text={year.text} label={year.label} x={year.x} y={year.y} size={year.size} />}
+      {year && <SoftPixels base={base} at={year.at + 0.35} clusters={[[year.x - 120, year.y - 20, 0], [year.x + year.text.length * year.size * 0.62 + 20, year.y + 30, 1]]} />}
       {pill && (() => {
         const PW = 300, PH = 78, B = 26;                                  // pill size, block size
         const done = fade(f, pill.at + 0.30, 5);
@@ -653,16 +711,17 @@ const Behind: React.FC<{base: number; cut: string; scale?: number; word: string;
 };
 const B01: React.FC<{base: number}> = ({base}) => (
   <Behind base={base} cut="cut_b01.webm" word="ZERO" wordAt={2.42} size={430} top={110} gap={225} cx={976} split={5}
-    lead={[{t: 'If', at: 0.0}, {t: 'I', at: 0.24}, {t: 'started', at: 0.38}, {t: 'an', at: 0.70}, {t: 'AI', at: 0.92}, {t: 'marketing', at: 1.18}, {t: 'agency', at: 1.46}, {t: 'from', at: 2.04}]}
-    pill={{t: 'IN 2026', at: 3.14, x: 1200, y: 560}} />
+    lead={[{t: 'If', at: 0.0}, {t: 'I', at: 0.24}, {t: 'started', at: 0.38}, {t: 'an', at: 0.70}, {t: 'AI', at: 0.92, b: true}, {t: 'marketing', at: 1.18, b: true}, {t: 'agency', at: 1.46, b: true}, {t: 'from', at: 2.04}]}
+    year={{at: 3.10, text: '2026', label: 'IN', x: 780, y: 690, size: 190}}
+    cards={{at: 3.30, list: [{src: 'cards/hs_2800.jpg', x: 330, y: 560, r: -12}, {src: 'cards/br_49023.jpg', x: 530, y: 610, r: -5}, {src: 'cards/hs_2925.jpg', x: 1170, y: 600, r: 6}, {src: 'cards/br_21927.jpg', x: 1370, y: 560, r: 12}]}} />
 );
 const B05: React.FC<{base: number}> = ({base}) => (
   <Behind base={base} cut="cut_b05.webm" word="FASTER" wordAt={14.50} size={360} top={115} gap={276} cx={880} split={3}
-    lead={[{t: 'AI', at: 13.32}, {t: 'helps', at: 13.48}, {t: 'you', at: 13.72}, {t: 'do', at: 14.06}, {t: 'the', at: 14.18}, {t: 'work', at: 14.30}]} />
+    lead={[{t: 'AI', at: 13.32, b: true}, {t: 'helps', at: 13.48}, {t: 'you', at: 13.72}, {t: 'do', at: 14.06}, {t: 'the', at: 14.18}, {t: 'work', at: 14.30}]} />
 );
 const B12: React.FC<{base: number}> = ({base}) => (
   <Behind base={base} cut="cut_b12.webm" scale={1.12} word="TIMELINE" wordAt={46.93} size={300} top={120} gap={225} cx={962} split={3}
-    lead={[{t: "I'll", at: 45.77}, {t: 'be', at: 46.07}, {t: 'honest', at: 46.17}, {t: 'about', at: 46.51}, {t: 'the', at: 46.77}]} />
+    lead={[{t: "I'll", at: 45.77}, {t: 'be', at: 46.07}, {t: 'honest', at: 46.17, b: true}, {t: 'about', at: 46.51}, {t: 'the', at: 46.77}]} />
 );
 // mixed type caption (bold sans + italic serif accent), from reel 2
 // brand panel behind the speaker (reel 2 'Money can buy / Happiness'): green band + glowing dial behind the head, speaker cut out in front,
@@ -700,10 +759,7 @@ const B03: React.FC<{base: number}> = ({base}) => {
       {/* text on the band, in front so it stays readable */}
       <div style={{position: 'absolute', left: 70, top: 300, color: '#fff', textShadow: '0 3px 14px rgba(0,0,0,.45)'}}>
         <div style={{fontSize: 56, fontWeight: 500, ...slide(9.44)}}>something they</div>
-        <div style={{fontFamily: 'S, serif', fontStyle: 'italic', fontWeight: 700, fontSize: 118, lineHeight: 1.0, marginTop: 4}}>
-          <span style={{display: 'inline-block', ...slide(9.90)}}>already</span><br />
-          <span style={{display: 'inline-block', color: '#D3FF6B', ...slide(10.24)}}>pay for</span>
-        </div>
+        <div style={{position: 'relative', height: 140}}><BrushPill base={base} at={9.90} text="already pay for" x={-6} y={12} size={72} /></div>
       </div>
       <SoftPixels base={base} at={9.95} clusters={[[40, 380, 0], [600, 470, 1], [560, 330, 3]]} until={11.0} />
       <Sequence durationInFrames={F(9.40) - F(7.92)}><BRoll src="br_local.mp4" base={base} label="local business owners" labelAt={8.62} /></Sequence>
@@ -767,7 +823,7 @@ export const Edit: React.FC = () => {
       {BEATS.map(([s, e, C], i) => {
         const from = F(s);
         const to = i === BEATS.length - 1 ? durationInFrames : F(e);
-        return <Sequence key={i} from={from} durationInFrames={to - from}>{GFX.has(C) ? <DefocusIn><C base={from} /></DefocusIn> : <C base={from} />}</Sequence>;
+        return <Sequence key={i} from={from} durationInFrames={to - from}>{GFX.has(C) ? <DefocusIn><C base={from} /></DefocusIn> : i === 0 ? <C base={from} /> : <ZoomIn><C base={from} /></ZoomIn>}</Sequence>;
       })}
     </AbsoluteFill>
   );
