@@ -190,3 +190,4 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 - The title now uses the DENIED fonts: a small light “until a few”, a big condensed “WEEKS” in the yellow-to-white blend, and a small “ago” under it.
 - The title sits above the colour grade so it stays crisp.
 - The calendar and the tear-off pages are unchanged.
+- S09 layout: “until a few” sits top left and “ago” bottom right of WEEKS. The “25” page moved to the left wall so it no longer covers “ago”.
