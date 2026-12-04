@@ -174,3 +174,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **S16**: yellow panel removed; title in the DENIED fonts above the head (“I want to share with you / THE EXACT SAME”), fonts only.
 
 **S12 assets** (user: “looking very cheap”, then “no cards”, then “reduce the realism”): semi-stylised satin-gold globe with sound-wave rings + studio speaker (Figma AI), big and bleeding off the corners like the level-up board (`figma_ai_assets/gold_globe2_satin.png`, `gold_speaker2_satin.png`).
+
+**S12 stays on the satin-gold globe + speaker**: a flat 2D version was tried and rejected (user: “the previous ones were better”).
