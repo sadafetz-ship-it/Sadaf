@@ -168,3 +168,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **S18 final**: “SKILLS” sits on top of the glass circle, fully sharp, with its rectangle and pixels on top (user chose “word on top, sharp”).
 
 **S18**: “SKILLS” resized (160 px) so the word, its rectangle and its pixels stay inside the glass circle (user: “should not cross the line”).
+
+**S11**: the Scripts trail, pixels and pill are now the theme yellow. **S12**: the bank cards are replaced by Figma AI stylised gold assets that match “a whole new world”: a globe ringed with sound waves and a speaker sending out waves (`figma_ai_assets/gold_globe.png`, `gold_speaker.png`).
