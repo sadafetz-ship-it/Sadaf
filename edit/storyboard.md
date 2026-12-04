@@ -191,3 +191,9 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 - The title sits above the colour grade so it stays crisp.
 - The calendar and the tear-off pages are unchanged.
 - S09 layout: “until a few” sits top left and “ago” bottom right of WEEKS. The “25” page moved to the left wall so it no longer covers “ago”.
+
+## Build v1 (render/sound_design_v1.mp4, 1080×1920, 30 fps, 30.57 s)
+- **Source:** the approved storyboard pages, animated directly. Each element pops in on its spoken word (`tools/render_layers.js`). Big words (≥120 px) slam in on their own word. Selection boxes and pixel bits draw on just after the word lands. Glass cards arrive together with their glow.
+- **Speaker cut-out:** done for every frame with U²-Net (`tools/cut_video.py`), so text behind the head stays behind it the whole time.
+- **Compositing:** footage → layer under the speaker → speaker cut-out → layer over the speaker (`tools/composite.py`). Beat times are in `tools/timeline.json`.
+- **Sound:** 45 SFX cues from the house library, each landed on its animation (`tools/mix.py`). Voice at 0.88, limiter at 0.85, no clipping.
