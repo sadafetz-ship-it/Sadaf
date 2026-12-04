@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""S15 + S19 titles in the circled “Tired of getting DENIED” fonts: light setup line + huge condensed solid-yellow word
+in a measured dashed selection box with yellow handles, Scripts trail; placed above the head (the glass cards stay on the chest)."""
+import runpy, sys
+W = sys.argv[1]
+sys.argv = ['gen31.py', W]
+g31 = runpy.run_path(f'{W}/tools/gen31.py'); g30 = g31['g30']; g7 = g31['g7']
+sys.argv = ['gen28.py', W]
+g28 = runpy.run_path(f'{W}/tools/gen28.py')
+CSS, CSS6, talk, tg3_css, YEL = g7['CSS'], g7['CSS6'], g7['talk'], g30['tg3_css'], g30['YEL']
+BOX_JS, add_sx = g28['BOX_JS'], g28['add_sx']
+def title(setup, word, size, top):
+    return (f'<div class="abs" style="left:0;right:0;top:{top}px;text-align:center"><div class="setup" style="font-size:54px">{setup}</div>'
+            f'<div data-box="1" data-sx="#FFB000" data-sxnosq="1" style="display:inline-block;font-family:Antonio;font-weight:700;font-size:{size}px;line-height:.9;letter-spacing:-4px;'
+            f'color:#FFD000;filter:drop-shadow(0 6px 24px rgba(0,0,0,.45))">{word}</div></div>')
+def page(name, body, label):
+    html = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{CSS6}{tg3_css(YEL)}</style></head><body>{body}<div class="tag">{label}</div>{BOX_JS}</body></html>'
+    open(f'{W}/frames/{name}.html', 'w').write(add_sx(html))
+page('V32_V7_F10_S', talk(10, behind=title('your videos get to a', 'NEW LEVEL', 230, 120), over=g31['lvl'], cap=''), 'F10 · 22.30s · DENIED-font title + level-up glass card')
+page('V32_V7_F13_S', talk(13, behind=title('Just comment some', 'EFFECTS', 260, 110) + g7['orbitsvg'], over=g7['icons'] + g30['c19'], cap=''), 'F13 · 27.60s · DENIED-font title + glass comment card')
+print('ok')

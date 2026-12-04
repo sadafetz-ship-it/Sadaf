@@ -154,3 +154,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **S15–S18 improved** (`tools/gen31.py`): S15 lockup “new level / YOUR VIDEOS GET TO A” + glass level-up card (progress to 100%); S16 solid yellow panel with Inter caps + script; S17 phone mockup in a glowing glass circle with curved text; S18 “Skills” in a glowing glass circle with skill chips (Risers, Foley, Whooshes, Mixing). Repeated captions and the glow-block/cursor repeat were removed.
 
 **Curved text on S17/S18** (user): solid yellow #FFD000 for every word, matching the other text (the room-colour cream/copper is dropped).
+
+**S15 and S19 titles** (user: “like this in the circled fonts”): the DENIED lettering (light Inter Display setup + huge condensed Antonio solid-yellow word in a selection box), placed above the head: “your videos get to a / NEW LEVEL” and “Just comment some / EFFECTS” (`tools/gen32.py`).
