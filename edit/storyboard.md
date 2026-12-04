@@ -160,3 +160,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **S18**: “SKILLS” in the DENIED style (condensed solid-yellow word + dashed selection rectangle with yellow handles) inside the glass circle (user request).
 
 **S15 and S19**: titles keep only the DENIED fonts (light setup + condensed solid-yellow word), with no selection box and no trail or pixels (user). **S18** keeps the box and effect.
+
+**S18**: “SKILLS” now sits under the glass circle (glass on top with a 3 px blur, the rim glow above it), so the word shows through the glass.

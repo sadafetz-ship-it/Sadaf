@@ -26,7 +26,11 @@ skills = (f'<div class="abs" style="left:0;right:0;top:{cy-120}px;text-align:cen
           f'<div data-box="1" data-sx="#FFB000" data-sxnosq="1" style="display:inline-block;font-family:Antonio;font-weight:700;font-size:250px;line-height:.9;letter-spacing:-4px;'
           f'color:#FFD000;filter:drop-shadow(0 6px 24px rgba(0,0,0,.45))">SKILLS</div></div>')
 curve = g31['curve']
-body = talk(12, over=g31['glass_circle'](cx, cy, r) + skills + g31['chips'] +
-            curve(cx, cy, r + 40, [('HELPED ME', '#FFD000'), ('MASTER', '#FFD000'), ('THESE', '#FFD000')], 66, 192, 156, 'c18'), cap='')
+# glass ON TOP of the word: word + its box/pixels (z ≤ 30) sit under the glass disc (z 40); light 3 px blur so the word reads through it
+glass = g31['glass_circle'](cx, cy, r).replace('style="left:', 'style="z-index:40;-webkit-backdrop-filter:blur(3px) saturate(1.25);backdrop-filter:blur(3px) saturate(1.25);left:', 1)
+glass = glass.replace('pointer-events:none"', 'pointer-events:none;z-index:41"')
+top = (f'<div style="position:absolute;inset:0;z-index:50">' + g31['chips'] +
+       curve(cx, cy, r + 40, [('HELPED ME', '#FFD000'), ('MASTER', '#FFD000'), ('THESE', '#FFD000')], 66, 192, 156, 'c18') + '</div>')
+body = talk(12, over=skills + glass + top, cap='')
 page('V32_V7_F12_S', body, 'F12 · 26.30s · SKILLS in DENIED style inside the glass circle')
 print('S18 ok')
