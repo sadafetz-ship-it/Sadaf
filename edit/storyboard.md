@@ -172,3 +172,5 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 **S11**: the Scripts trail, pixels and pill are now the theme yellow. **S12**: the bank cards are replaced by Figma AI stylised gold assets that match “a whole new world”: a globe ringed with sound waves and a speaker sending out waves (`figma_ai_assets/gold_globe.png`, `gold_speaker.png`).
 
 **S16**: yellow panel removed; title in the DENIED fonts above the head (“I want to share with you / THE EXACT SAME”), fonts only.
+
+**S12 assets** (user: “looking very cheap”, then “no cards”, then “reduce the realism”): semi-stylised satin-gold globe with sound-wave rings + studio speaker (Figma AI), big and bleeding off the corners like the level-up board (`figma_ai_assets/gold_globe2_satin.png`, `gold_speaker2_satin.png`).

@@ -157,14 +157,14 @@
 "src": "V7_F8",
 "t": 18.6,
 "range": "17.24–18.70",
-"mode": "cream board, gold globe + speaker",
+"mode": "cream board, satin-gold globe + speaker",
 "words": "it's a whole new world.",
-"motion": "The F6 cream-board layout with assets made for this line (Figma AI, stylised gold): a gold globe ringed with sound waves tilted off the top-left corner, and a gold speaker sending out waves off the bottom-right corner (slight motion blur). They fly in diagonally. Text: small “it’s a whole new”, a heavy solid “world.”, and a gold pill “of sound”.",
+"motion": "The cream-board layout (same family as the locked “level up” board), with semi-stylised satin-gold assets made in Figma AI: a gold globe circled by sound-wave rings, big and bleeding off the top-left corner, and a gold studio speaker off the bottom-right corner with slight motion blur. Both fly in diagonally. Text: small “it’s a whole new”, a heavy solid “world.”, and a gold pill “of sound”.",
 "sfx": "whoosh_air as the cards fly in, soft impact on “world”",
 "new": false,
 "s": 12,
 "circled": true,
-"img": "V33_V7_F8_S",
+"img": "V35_V7_F8_S",
 "curved": true
 },
 {
