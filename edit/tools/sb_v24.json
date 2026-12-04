@@ -19,12 +19,12 @@
   "range": "0.00–2.02",
   "mode": "F4-style word + selection box",
   "words": "Not focusing on this ONE THING",
-  "motion": "Hook: small “Not focusing on this” over a huge “ONE THING”. Same look as F4 (your circled V05 “DENIED”): a huge condensed solid-yellow word in a dashed selection box with corner handles, sized to the word, which draws on 6 f after it lands. The word has the Scripts motion-blur trail and pixel clusters. No separate caption. (No emoji stickers.)",
+  "motion": "Hook: small “Not focusing on this” over a huge “ONE THING”. Same look as F4 (your circled V05 “DENIED”): a huge condensed word in a dashed selection box with corner handles, sized to the word, which draws on 6 f after it lands. The word has the Scripts motion-blur trail and pixel clusters. No separate caption. (No emoji stickers.) Big word: yellow-to-white colour blend (left → right).",
   "sfx": "riser (ends on “one”) → air whoosh → impact on ONE THING",
   "new": false,
   "s": 2,
   "circled": false,
-  "img": "V28_V7_F1_S",
+  "img": "V40_V7_F1_S",
   "curved": true
  },
  {
@@ -38,7 +38,7 @@
   "new": false,
   "s": 3,
   "circled": true,
-  "img": "V39_V7_F2_S",
+  "img": "V40_V7_F2_S",
   "curved": true
  },
  {
@@ -47,12 +47,12 @@
   "range": "4.58–5.54",
   "mode": "3D-tracked text on the surface",
   "words": "you’re missing clients,",
-  "motion": "Full-screen photo cutaway. The words lie flat on the table in perspective and track with the slow push-in, like your circled V03 contract: “YOU’RE MISSING” inside an outlined pill, “CLIENTS” big below it, and a red-pink script “missed” writing on beside them. No separate caption: the text on the surface is the caption.",
+  "motion": "Full-screen photo cutaway. The words lie flat on the table in perspective and track with the slow push-in, like your circled V03 contract: “YOU’RE MISSING” inside an outlined pill, “CLIENTS” big below it, and a red-pink script “missed” writing on beside them. No separate caption: the text on the surface is the caption. Big word: yellow-to-white colour blend (left → right).",
   "sfx": "paper_slide on the cut, soft impact on CLIENTS",
   "new": true,
   "s": 4,
   "circled": true,
-  "img": "V9_V8_F16_S",
+  "img": "V40_V8_F16_S",
   "curved": false
  },
  {
@@ -61,12 +61,12 @@
   "range": "3.72–8.00",
   "mode": "stacked product cards (Car/Home/Credit-card style)",
   "words": "you're missing clients, better videos and so many opportunities.",
-  "motion": "The frame blurs and darkens with a warm tint. Three glossy cards drop in one by one on their spoken words, each a different material like your circled V05 Car / Home / Credit card: dark graphite “Clients”, glossy yellow “Better videos”, orange → pink “Opportunities” (smaller, inset). The photo fades in on the right of each card, with a “✕ missing” tag bottom-left (style of the reference’s “Learn more” link, content from your script). A glowing light streak flicks beside the last card.",
+  "motion": "The frame blurs and darkens with a warm tint. Three glossy cards drop in one by one on their spoken words, each a different material like your circled V05 Car / Home / Credit card: dark graphite “Clients”, glossy yellow “Better videos”, orange → pink “Opportunities” (smaller, inset). The photo fades in on the right of each card, with a “✕ missing” tag bottom-left (style of the reference’s “Learn more” link, content from your script). A glowing light streak flicks beside the last card. Big word: yellow-to-white colour blend (left → right).",
   "sfx": "pop_media ×3 (one per tile), comet whoosh on first",
   "new": false,
   "s": 5,
   "circled": true,
-  "img": "V9_V7_F3_S",
+  "img": "V40_V7_F3_S",
   "curved": true
  },
  {
@@ -80,7 +80,7 @@
   "new": false,
   "s": 6,
   "circled": true,
-  "img": "V39_V7_F4_S",
+  "img": "V40_V7_F4_S",
   "curved": true
  },
  {
@@ -89,12 +89,12 @@
   "range": "9.58–10.72",
   "mode": "F4-style word + selection box",
   "words": "I’ve edited more than…",
-  "motion": "Small “I’ve” over a huge “EDITED”, with a small “more than…” under the box (S08 answers “200 videos.”). Same look as F4 (your circled V05 “DENIED”): a huge condensed solid-yellow word in a dashed selection box with corner handles, sized to the word, which draws on 6 f after it lands. The word has the Scripts motion-blur trail and pixel clusters. No separate caption. (No emoji stickers.)",
+  "motion": "Small “I’ve” over a huge “EDITED”, with a small “more than…” under the box (S08 answers “200 videos.”). Same look as F4 (your circled V05 “DENIED”): a huge condensed word in a dashed selection box with corner handles, sized to the word, which draws on 6 f after it lands. The word has the Scripts motion-blur trail and pixel clusters. No separate caption. (No emoji stickers.) Big word: yellow-to-white colour blend (left → right).",
   "sfx": "impact on EDITED",
   "new": true,
   "s": 7,
   "circled": false,
-  "img": "V28_V8_F17_S",
+  "img": "V40_V8_F17_S",
   "curved": true
  },
  {
@@ -103,12 +103,12 @@
   "range": "9.58–11.84",
   "mode": "colour wash + glow blocks + cursor",
   "words": "I've edited more than 200 videos",
-  "motion": "Your circled V05 moment at 14 s: the whole shot is washed in one strong colour (palette yellow instead of the reference lime) for the length of the line. Big glowing checker blocks flash on the left edge and fade over 10 f, and a cursor drifts in from below. Caption: “I’ve edited more than / 200 videos.”. Replaces the curved text, glass circle and audio halo on this beat (those stay on S13, S18, S19).",
+  "motion": "Your circled V05 moment at 14 s: the whole shot is washed in one strong colour (palette yellow instead of the reference lime) for the length of the line. Big glowing checker blocks flash on the left edge and fade over 10 f, and a cursor drifts in from below. Caption: “I’ve edited more than / 200 videos.”. Replaces the curved text, glass circle and audio halo on this beat (those stay on S13, S18, S19). Big word: yellow-to-white colour blend (left → right).",
   "sfx": "digital burst (soft) on the wash, ref_click when the cursor arrives",
   "new": false,
   "s": 8,
   "circled": true,
-  "img": "V23_V7_F5_S",
+  "img": "V40_V7_F5_S",
   "curved": true
  },
  {
@@ -117,12 +117,12 @@
   "range": "12.98–13.88",
   "mode": "rewind calendar (new glass)",
   "words": "…until a few weeks ago",
-  "motion": "A “rewinding time” beat. Behind your head, the script + Inter lockup “a few weeks / AGO · REWIND”. On your chest, a November calendar in liquid glass: today, the 26th, glows, then a dashed arrow sweeps back and a hand-drawn yellow ring circles the 5th, three weeks earlier, with a “3 weeks ago” glass tag. Tear-off day pages (25, 24, 23, 22) peel off and fly out on both sides of your head with motion blur, like days rewinding. Glass v4 copied from your circled “Trial edit” card: see-through body lit with the accent colour, a thin subtle border with yellow glow only at some spots (brightest along the bottom and lower-left corner, faint near the top corners), a handle and ×, a dark icon tile with a small tag, a softly glowing title, a row with a glowing-outlined icon tile and tag, and slim buttons (dark “no” + solid glowing “yes”).",
+  "motion": "A “rewinding time” beat. Behind your head, the script + Inter lockup “a few weeks / AGO · REWIND”. On your chest, a November calendar in liquid glass: today, the 26th, glows, then a dashed arrow sweeps back and a hand-drawn yellow ring circles the 5th, three weeks earlier, with a “3 weeks ago” glass tag. Tear-off day pages (25, 24, 23, 22) peel off and fly out on both sides of your head with motion blur, like days rewinding. Glass v4 copied from your circled “Trial edit” card: see-through body lit with the accent colour, a thin subtle border with yellow glow only at some spots (brightest along the bottom and lower-left corner, faint near the top corners), a handle and ×, a dark icon tile with a small tag, a softly glowing title, a row with a glowing-outlined icon tile and tag, and slim buttons (dark “no” + solid glowing “yes”). Big word: yellow-to-white colour blend (left → right).",
   "sfx": "tape-rewind whoosh (reversed whoosh_air) + paper_slide flicks for the pages",
   "new": false,
   "s": 9,
   "circled": false,
-  "img": "V30_V8_F18_S",
+  "img": "V40_V8_F18_S",
   "curved": true
  },
  {
@@ -145,12 +145,12 @@
   "range": "15.34–17.00",
   "mode": "“This one tip” style + Scripts word",
   "words": "The importance of sound designing,",
-  "motion": "Your circled “This one tip / Will change your / Life” look on your real room footage: a solid-yellow pill “The importance of”, a light “sound” line, little outline bubbles, and a huge “design” (solid yellow) behind your head; your hair overlaps its bottom edge through the speaker cut-out. Big word in your circled red “Make better Scripts” style: a motion-blur trail streaking right, chunky stair-step pixel clusters at its corners that blink out, and small outline squares at its sides. All in the theme yellow, trail and pixels included.",
+  "motion": "Your circled “This one tip / Will change your / Life” look on your real room footage: a pill “The importance of”, a light “sound” line, little outline bubbles, and a huge “design” (solid yellow) behind your head; your hair overlaps its bottom edge through the speaker cut-out. Big word in your circled red “Make better Scripts” style: a motion-blur trail streaking right, chunky stair-step pixel clusters at its corners that blink out, and small outline squares at its sides. All in the theme yellow, trail and pixels included. Big word: yellow-to-white colour blend (left → right).",
   "sfx": "light reveal + soft impact on “design”",
   "new": false,
   "s": 11,
   "circled": true,
-  "img": "V33_V7_F7_S",
+  "img": "V40_V7_F7_S",
   "curved": true
  },
  {
@@ -201,12 +201,12 @@
   "range": "20.50–22.34",
   "mode": "DENIED-font title + level-up glass card",
   "words": "but your videos get to a new level.",
-  "motion": "Title in your circled “Tired of getting DENIED” fonts, above your head: a light Inter Display setup line and a huge condensed (Antonio) solid-yellow word. Just the font: no selection box, no trail or pixels. Words: “your videos get to a / NEW LEVEL”. On your chest, the glass “Level up” card with its progress bar filling to 100 % on “level”, and Later / Claim buttons.",
+  "motion": "Title in your circled “Tired of getting DENIED” fonts, above your head: a light Inter Display setup line and a huge condensed (Antonio) word. Just the font: no selection box, no trail or pixels. Words: “your videos get to a / NEW LEVEL”. On your chest, the glass “Level up” card with its progress bar filling to 100 % on “level”, and Later / Claim buttons. Big word: yellow-to-white colour blend (left → right).",
   "sfx": "riser into “level”, ref_ding when the bar hits 100 %",
   "new": false,
   "s": 15,
   "circled": true,
-  "img": "V32_V7_F10_S",
+  "img": "V40_V7_F10_S",
   "curved": true
  },
  {
@@ -215,12 +215,12 @@
   "range": "22.40–24.06",
   "mode": "DENIED-font title, no panel",
   "words": "I want to share with you the exact same…",
-  "motion": "No panel: your real footage, with the title in the DENIED fonts above your head. A light Inter Display line “I want to share with you” and big condensed (Antonio) solid-yellow “THE EXACT SAME”. Just the fonts: no box or effect.",
+  "motion": "No panel: your real footage, with the title in the DENIED fonts above your head. A light Inter Display line “I want to share with you” and big condensed (Antonio) “THE EXACT SAME”. Just the fonts: no box or effect. Big word: yellow-to-white colour blend (left → right).",
   "sfx": "soft whoosh as the title lands",
   "new": true,
   "s": 16,
   "circled": false,
-  "img": "V32_V8_F21_S",
+  "img": "V40_V8_F21_S",
   "curved": true
  },
  {
@@ -243,12 +243,12 @@
   "range": "24.44–26.36",
   "mode": "SKILLS (DENIED style) in a glowing glass circle + skill chips",
   "words": "that helped me master these skills.",
-  "motion": "A huge condensed solid-yellow “SKILLS” in the DENIED style, with a dashed selection rectangle and yellow corner handles (drawn on 6 f after the word lands) and the Scripts trail and pixel clusters. It sits ON TOP of the clear glass circle, fully sharp, with its rectangle and pixels on top too (yellow glow spots on the rim), with “HELPED ME · MASTER · THESE” curving over it in solid yellow. Four glass chips pop around it, one by one: Risers, Foley, Whooshes, Mixing. No caption.",
+  "motion": "A huge condensed “SKILLS” in the DENIED style, with a dashed selection rectangle and yellow corner handles (drawn on 6 f after the word lands) and the Scripts trail and pixel clusters. It sits ON TOP of the clear glass circle, fully sharp, with its rectangle and pixels on top too (yellow glow spots on the rim), with “HELPED ME · MASTER · THESE” curving over it in solid yellow. Four glass chips pop around it, one by one: Risers, Foley, Whooshes, Mixing. No caption. Big word: yellow-to-white colour blend (left → right).",
   "sfx": "pop_ui on each chip (vol 0.5)",
   "new": false,
   "s": 18,
   "circled": false,
-  "img": "V32_V7_F12_S",
+  "img": "V40_V7_F12_S",
   "curved": true
  },
  {
@@ -257,12 +257,12 @@
   "range": "26.40–27.88",
   "mode": "DENIED-font title + glass comment card",
   "words": "Just comment some EFFECTS",
-  "motion": "Title in your circled “Tired of getting DENIED” fonts, above your head: a light Inter Display setup line and a huge condensed (Antonio) solid-yellow word. Just the font: no selection box, no trail or pixels. Words: “Just comment some / EFFECTS”. App icons orbit behind your head. On your chest, the glass comment card with “effects” typing, the row “Get the video”, and Skip / Send buttons.",
+  "motion": "Title in your circled “Tired of getting DENIED” fonts, above your head: a light Inter Display setup line and a huge condensed (Antonio) word. Just the font: no selection box, no trail or pixels. Words: “Just comment some / EFFECTS”. App icons orbit behind your head. On your chest, the glass comment card with “effects” typing, the row “Get the video”, and Skip / Send buttons. Big word: yellow-to-white colour blend (left → right).",
   "sfx": "riser → whoosh → impact on EFFECTS; ref_typing_b low (0.18)",
   "new": false,
   "s": 19,
   "circled": false,
-  "img": "V32_V7_F13_S",
+  "img": "V40_V7_F13_S",
   "curved": true
  },
  {
@@ -271,12 +271,12 @@
   "range": "27.88–29.20",
   "mode": "Trial-edit glass message card",
   "words": "and I send it to you right now.",
-  "motion": "A message card in the exact “Trial edit” layout: headphones app icon with a “NEW” tag, title “The exact video”, an inner row “Sound design · sent to you · watch now” with a “FREE” tag, and a dark “Later” + bright glowing “Watch” button. It pops up from below (12 f), and “Watch” glows on “now”. Glass v4 copied from your circled “Trial edit” card: see-through body lit with the accent colour, a thin subtle border with yellow glow only at some spots (brightest along the bottom and lower-left corner, faint near the top corners), a handle and ×, a dark icon tile with a small tag, a softly glowing title, a row with a glowing-outlined icon tile and tag, and slim buttons (dark “no” + solid glowing “yes”).",
+  "motion": "A message card in the exact “Trial edit” layout: headphones app icon with a “NEW” tag, title “The exact video”, an inner row “Sound design · sent to you · watch now” with a “FREE” tag, and a dark “Later” + bright glowing “Watch” button. It pops up from below (12 f), and “Watch” glows on “now”. Glass v4 copied from your circled “Trial edit” card: see-through body lit with the accent colour, a thin subtle border with yellow glow only at some spots (brightest along the bottom and lower-left corner, faint near the top corners), a handle and ×, a dark icon tile with a small tag, a softly glowing title, a row with a glowing-outlined icon tile and tag, and slim buttons (dark “no” + solid glowing “yes”). Big word: yellow-to-white colour blend (left → right).",
   "sfx": "pop_ui on send, whoosh_air on the plane",
   "new": false,
   "s": 20,
   "circled": false,
-  "img": "V30_V7_F14_S",
+  "img": "V40_V7_F14_S",
   "curved": true
  }
 ]

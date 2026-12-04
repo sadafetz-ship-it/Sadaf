@@ -180,3 +180,8 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 ## Update: S03 / S06
 - Removed the Scripts text effect (motion trail + pixel clusters) and the dashed selection box with its corner handles.
 - “VIDEOS” and “THING” now use a colour blend, following the “Tired of getting DENIED” reference: solid yellow on the left fades into warm white on the right.
+
+## Update: colour blend on all big words
+- Every big word on the footage beats now blends from yellow (left) to warm white (right), like the DENIED reference: S02, S03, S04, S05, S06, S07, S08, S09, S11, S15, S16, S18, S19, S20.
+- The cream boards (S10, S12, S14) are unchanged.
+- tools/blend40.py measures each word in the page so the blend spans the word itself, not the whole layout box.
