@@ -25,7 +25,8 @@ for(const [s,a,b] of TL){ if(only && !only.split(',').includes(String(s))) conti
   const firstText=Math.min(...anim.map(e=>wt(e.innerText||e.textContent)).filter(x=>x!==null),99);
   const base=firstText<99?Math.max(0,firstText-0.12):0.05;
   const tagI=kids.findIndex(e=>e.classList.contains('tag'));const isFx=e=>tagI>=0&&kids.indexOf(e)>tagI;const slams=[];const fxEls=[];
-  anim.forEach(el=>{if(isFx(el)){fxEls.push(el);return}let d=el.classList.contains('tg3')?null:wt(el.innerText||el.textContent);d=d===null?Math.min(base+0.05*(k++),dur-0.5):Math.max(0,d-0.12);d=Math.max(0,Math.min(d,dur-0.35));pop(el,d,false);
+  anim.forEach(el=>{if(isFx(el)){fxEls.push(el);return}
+   if(!foot&&el.tagName==='IMG'){const r=el.getBoundingClientRect();const dx=(r.left+r.width/2)<540?-1:1,dy=(r.top+r.height/2)<960?-1:1;el.animate([{opacity:0,translate:`${dx*150}px ${dy*150}px`,scale:'0.94'},{opacity:1,offset:.45},{opacity:1,translate:'0 0',scale:'1'}],{duration:700,delay:0,fill:'both',easing:'cubic-bezier(.16,1,.3,1)'});el.animate([{rotate:'0deg'},{rotate:`${dx*dy*1.5}deg`}],{duration:dur*1000,fill:'both',composite:"add"});ends.push(dur*1000);return}let d=el.classList.contains('tg3')?null:wt(el.innerText||el.textContent);d=d===null?Math.min(base+0.05*(k++),dur-0.5):Math.max(0,d-0.12);d=Math.max(0,Math.min(d,dur-0.35));pop(el,d,false);
     // big words slam in on their own spoken word
     el.querySelectorAll('*').forEach(c=>{if(c.closest('svg'))return;const fs=parseFloat(getComputedStyle(c).fontSize);const own=[...c.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
       if(fs>=120&&own){let t=wt(c.innerText||c.textContent);if(t!==null&&t>d+0.1){pop(c,Math.min(t,dur-0.3),true);slams.push(Math.min(t,dur-0.3))}}});});

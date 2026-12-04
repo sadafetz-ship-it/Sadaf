@@ -197,3 +197,4 @@ Every word is one solid colour. Script / title words (One thing, Effects, CLIENT
 - **Speaker cut-out:** done for every frame with U²-Net (`tools/cut_video.py`), so text behind the head stays behind it the whole time.
 - **Compositing:** footage → layer under the speaker → speaker cut-out → layer over the speaker (`tools/composite.py`). Beat times are in `tools/timeline.json`.
 - **Sound:** 45 SFX cues from the house library, each landed on its animation (`tools/mix.py`). Voice at 0.88, limiter at 0.85, no clipping.
+- v2: on the cream boards (S10, S12, S14) the objects emerge from their own corners. Each fades in from about 150 px outside the corner, eases into place over 0.7 s, then slowly tilts about 1.5° for the rest of the beat.
