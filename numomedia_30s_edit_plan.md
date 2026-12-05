@@ -40,3 +40,29 @@ The arc is hook → premise → small win (password) → panic → big fail. Eac
 - Loudness: voice peaks around –6 dB, with the limiter at –1 dB on the master. SFX shouldn't drown out words.
 - Check that captions are synced word by word and that no caption covers the facecam box or game subtitles.
 - Watch it once with the sound off (are the captions and visuals readable?) and once with your eyes closed (does the audio flow?).
+
+## v3 additions (see `numomedia_storyboard.jpg`)
+
+### Cold open (0:00–0:02)
+1. **0:00–0:01:** flash the ending first. Use the grayscale belt moment (source 691.8–695.5 s, about 1 s of it): "…beating me with a belt", with the suspicion meter at **MAX**. Add a bass hit and cut the BRUH short.
+2. **0:01–0:02:** VHS rewind. Use chromatic split, scanlines and a "◀◀ REWIND" label, with **"HOW DID WE / GET HERE?"** in gradient text. Add a tape-rewind sound and a record scratch, then go straight into "All right boys…".
+3. To stay at about 30 s, trim each later beat by about 0.1–0.2 s. The intro and Cheetos beats have the most room.
+
+### Suspicion meter (gameplay section, top-right)
+- **Style:** a dark rounded box with a white outline and the label "SUSPICION". The bar fills green → yellow → red, with the % shown beside it.
+- **Values:**
+
+  | Beat | Meter |
+  |---|---|
+  | escape | 10% |
+  | not get caught | 20% |
+  | password | 20% |
+  | wrong password | 30% |
+  | footsteps | 65% |
+  | "I'm studying" | 45% (drops: he fooled them) |
+  | suspicious | 80% |
+  | mop the floor | 95% |
+  | belt | MAX |
+
+- **Animation:** animate the bar's width between values over 6–8 frames with easing, and add a tick SFX (`sfx/generic/icon_01.wav`) on each rise. At MAX, flash the box red and shake it.
+- **How to build it in Premiere:** two rectangles in Essential Graphics. The fill uses a gradient, with a crop or mask on its width that you keyframe. The % is a text layer that you change at each beat.
