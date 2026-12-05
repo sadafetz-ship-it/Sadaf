@@ -22,6 +22,7 @@ for cut in [5.80, 11.84, 20.40, 27.88]:
 for t, g in [(6.00, .30),   # S05 cards slide in
              (12.78, .26),  # S09 calendar pages fly in
              (14.55, .30),  # S10 gold cards from the corners
+             (17.35, .30),  # S12 "it's a whole new world" board emerges
              (20.65, .30),  # S14 headphones + mic emerge
              (24.24, .26),  # S17 phone in the glass circle
              (26.99, .28)]: # S19 comment card
