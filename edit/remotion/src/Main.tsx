@@ -1,20 +1,18 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
-import {YellowLight} from './YellowLight';
 
 export const TOTAL = 917; // 30.57 s at 30 fps
-// Colour-wash scenes, by absolute frame (from tools/timeline.json): S01 0.00–0.26 s, S08 10.72–11.84 s
+// Scenes rebuilt without the yellow light (removed at the user's request; YellowLight.tsx is kept but unused), by absolute frame (from tools/timeline.json): S01 0.00–0.26 s, S08 10.72–11.84 s
 const LIGHT = [
   {s: 1, from: 0, len: 8},
   {s: 8, from: 322, len: 33},
 ];
 const pad = (n: number) => String(n).padStart(3, '0');
 
-// under = footage + speaker cut-out, top = glow blocks, cursor and caption (both rendered without the light)
+// under = footage + speaker cut-out, top = glow blocks, cursor and caption
 const LightScene: React.FC<{s: number; f: number; d: number}> = ({s, f, d}) => (
   <AbsoluteFill>
     <Img src={staticFile(`S${s}/under_${pad(f)}.jpg`)} />
-    <YellowLight f={f} d={d} />
     <AbsoluteFill>
       <Img src={staticFile(`S${s}/top_${pad(f)}.png`)} />
     </AbsoluteFill>
