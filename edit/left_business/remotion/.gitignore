@@ -2,3 +2,5 @@ node_modules
 public/raw.mp4
 out
 public/music
+public/edit_final_video.mp4
+public/edit_final_audio.wav
