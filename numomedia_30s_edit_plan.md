@@ -73,3 +73,35 @@ The arc is hook → premise → small win (password) → panic → big fail. Eac
 - **Arrow: A4 Spotlight (panel 8).** Darken the gameplay to about 20% brightness except a soft oval on the right-hand window, which is the only one fully visible past the facecam box. In the 1280×720 frame, the oval is centred near x 815, y 215. A large pack arrow (`arrow red white stroke 2.png` with a white stroke and drop shadow), angled 40°, comes in from the lower left and stops with its tip on the window's lower-left corner. "THE WAY / **OUT!**" sits to the right. Animation: the spotlight closes in over 6 frames, then the arrow slides in and overshoots slightly.
 - **Cross: X2 "DENIED" stamp (panel 11).** A red double-border stamp with rough ink texture, rotated –12°. It slams down from 130% to 100% scale in 3 frames, with a stamp thud and the Windows XP error sound, plus a small shake.
 - **Hot Cheetos bag (panel 7):** pops in on the right, tilted about –10°, with a white outline. Use a real PNG in the edit.
+
+## Clean clip list (bad takes removed)
+These are the storyboard clips with restarts, false starts, fillers and pauses removed. Times are seconds into `facecam.MP4` / `gameplay.mp4`, which are in sync. They total about 35 s, so trim about 5 s in the final edit; "everybody and their grandma" and "does that work?" are the easiest to drop.
+
+| # | Source in → out (s) | Layout | Line |
+|---|---|---|---|
+| 1 | 693.06 → 694.45 | facecam full | Cold open: 'literally beating me with a belt' |
+| 2 | 4.14 → 7.98 | facecam full | All right boys, so in today's video we are gonna be going for a noob all the way to a pro |
+| 3 | 12.20 → 13.90 | facecam full | Everybody and their grandma has been playing this game |
+| 4 | 14.28 → 15.80 | facecam full | And I spent $6 on it |
+| 5 | 18.20 → 19.66 | facecam full | Bro, that is like two bags of hot Cheetos |
+| 6 | 33.46 → 34.90 | gameplay + facecam box | Basically we're inside of a house |
+| 7 | 36.44 → 38.20 | gameplay + facecam box | we need to escape outside |
+| 8 | 45.36 → 46.72 | gameplay + facecam box | So we can not get caught |
+| 9 | 110.08 → 111.10 | gameplay + facecam box | What is the password to this thing? |
+| 10 | 118.38 → 121.25 | gameplay + facecam box | Hint: Andrew plus year of birth |
+| 11 | 159.80 → 161.00 | gameplay + facecam box | So I'll start with 2000 |
+| 12 | 162.16 → 162.62 | gameplay + facecam box | Does that work? |
+| 13 | 163.12 → 163.95 | gameplay + facecam box | Okay, that did not work |
+| 14 | 164.78 → 166.05 | gameplay + facecam box | Let's do 2001 |
+| 15 | 169.60 → 170.62 | gameplay + facecam box | 2002? |
+| 16 | 170.62 → 172.00 | facecam full | Oh my gosh, I actually got in! |
+| 17 | 176.96 → 178.94 | facecam full | Wait, I hear footsteps. Oh my gosh, I need to go in my bed |
+| 18 | 179.30 → 180.16 | gameplay + facecam box | Okay there we go, I'm studying |
+| 19 | 617.62 → 619.05 | gameplay + facecam box | Oh no, my mom's suspicious |
+| 20 | 637.34 → 640.05 | gameplay + facecam box | You're telling me I gotta mop the floor now? |
+| 21 | 691.24 → 691.72 | facecam full | Bro, |
+| 22 | 692.56 → 695.25 | facecam full | why'd my dad is literally beating me with a belt. That is crazy. |
+
+**Removed takes:** first "All right boys"; "now listen to that" ×2; "But let's like two hot Cheetos out" (false start); first "and we need to,"; "Yup, wait a minute… did my mom hear?"; first "my mom thinks of it"; first "why'd my dad"; "okay?" fillers and pauses over about 0.3 s.
+
+**Premiere:** File → Import → `clean_rough_cut_premiere.xml`. When Premiere asks for the media, point it at `facecam.MP4` and `gameplay.mp4`. V1 is gameplay, V2 is facecam and A1 is the facecam mic.
