@@ -8,8 +8,12 @@ import subprocess, sys, json
 W = sys.argv[1]; S = f'{W}/build/sfx5'; PEAK = json.load(open(f'{S}/peaks.json'))
 VOICE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.88; OUT = sys.argv[3] if len(sys.argv) > 3 else f'{W}/build/mix9.wav'
 LIMIT = ',alimiter=limit=0.85:attack=2:release=40:level=false' if VOICE > 0 else ''
-G = dict(ref5_riser=.30, ref5_impact=.42, ref5_whoosh=.30, ref3_text_write=.30, ref3_text_write2=.30, ref3_typing=.28)
+G = dict(ref5_riser=.30, ref5_impact=.42, ref5_whoosh=.30, ref3_text_write=.30, ref3_text_write2=.30, ref3_typing=.28,
+         g_scan=.34, g_impact=.42)
 CUES = []
+# intro effect sounds, cut from the green reference's first second: a bright digital scan sweeps through the
+# bracket lock-on and comets, then a bassy slam lands on the glow burst / ONE THING (word "one" at 1.38 s)
+CUES += [(0.08, 'g_scan', None), (1.38, 'g_impact', None)]
 # riser -> impact on the big cuts (riser's end and the impact's hit both land on the cut frame)
 # riser -> impact kept only on the 4 biggest cuts (fewer, so they stay special)
 for cut in [5.80, 11.84, 20.40, 27.88]:
