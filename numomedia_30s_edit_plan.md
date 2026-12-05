@@ -1,0 +1,42 @@
+# NumoMedia Sample #1 – 30-second edit plan
+
+**Deadline:** 06/12/2026, 11:30 PM. **Submit at:** https://forms.gle/opPYFr4xQ9EZ9CBW6
+
+## Source
+- `raw/facecam.mp4` and `raw/gameplay.mp4` are both 1080p60 and about 34:50 long. **They're already in sync**, so the same timestamp works in both files.
+- The game is *Schoolboy Runaway*: sneak out of the house without your mom and dad catching you.
+- The facecam audio is the voice track. Mute the gameplay audio, or keep it very low for footsteps and ambience.
+
+## Style to match (from "MiniBloxia Sample V1")
+- **Captions:** 1–2 words at a time in **KOMIKA AXIS** (`Assets/font/KOMIKAX_.ttf`), white with a thick dark outline, bottom centre. Use a quick scale-pop on each word.
+- **Layout:** full-screen facecam for the hook and talking. During gameplay, use full-screen gameplay with the facecam in a **top-left box** (about 30% wide).
+- **Cuts:** every 0.5–1.5 s. Remove every breath, pause and "okay". Add punch-in zooms of 110–125% on the facecam at emphasis words.
+- **Meme inserts:** 0.5–1.5 s pop-ups (reaction faces, video clips) to land jokes. They can be full-screen or in a box on the gameplay side.
+- **Fail moments:** grayscale or red tint, freeze frame, record scratch.
+- **Transitions:** whip blur and white flash, with a whoosh SFX on every transition. Use a hard limiter on the master audio (`premiere presets/hard limiter presets`). The pack says the Malice Smooth Editing Pack presets are the important ones.
+
+## The 30 seconds: "Noob tries to escape the house"
+The arc is hook → premise → small win (password) → panic → big fail. Each beat below gives source in/out times in seconds.
+
+| # | Edit time | Source (s) | Line | Visual | SFX / extras |
+|---|---|---|---|---|---|
+| 1 | 0:00–0:04 | 3.5 – 8.2 | "All right boys, so in today's video we are gonna be going from a noob all the way to a pro" | Full facecam with a punch-in on "noob" and "pro". Flash cut to the game title screen (gameplay 0–5 s), plus a big **NOOB → PRO** title card in KOMIKA | `sfx/intro/Big Whoosh.wav`, `sfx/generic/Anime Shine Sound Effect.mp3` on the title |
+| 2 | 0:04–0:08 | 12.7 – 19.9 (cut "but let's like") | "everybody and their grandma… I spent $6 on it… that is like two bags of hot Cheetos" | Facecam, zoom on "$6". Hot Cheetos image pop on "Cheetos" | `sfx/meme type/cha ching-sound effect (download).m4a` on "$6", `sfx/generic/Pop Up 2.wav` on the image |
+| 3 | 0:08–0:12 | 33.5 – 39.6, then 45.4 – 49.4 | "we're inside a house and we need to escape… we can not get caught" | Gameplay full-screen (bedroom/window) with the facecam box. Red arrow (`media/arrow red white stroke 2.png`) at the window on "escape" | `sfx/generic/Boost.mp3`, then a low suspense hit on "caught" |
+| 4 | 0:12–0:19 | 110.2 – 111.9 → 118.6 – 121.9 → 159.8 – 164.2 → 169.5 – 172.8 | "What is the password?" → "Hint: Andrew plus year of birth" → "2000… did not work" → "2001… 2002… oh my gosh I actually got in" | Zoom into the login screen (the "Andrew" box is readable on screen). Speed-ramp the typing. Red X (`media/CROSS WRONG RED X.png`) on the failed try, then a white flash and full-screen facecam celebrating on "got in" | `sfx/meme type/Windows XP Error.m4a` on the fail, `sfx/generic/correct-answer-tone-2870.wav` and `sfx/generic/ANIME WOW.mp3` on success |
+| 5 | 0:19–0:23 | 175.2 – 180.7 | "Wait… I hear footsteps… I need to go in my bed… okay there we go, I'm studying" | Heavy zoom on the facecam and the screen darkens, then gameplay of him diving into bed. Hold 0.3 s on an innocent face for "I'm studying" | `sfx/meme type/Heart Beat [SOUND EFFECT].m4a` under "footsteps", `sfx/funny/- Vine boom sound effect.mp3` on "studying" |
+| 6 | 0:23–0:30 | 616.4 – 619.8 → 637.1 – 640.2 → 691.8 – 695.5 | "Oh no, my mom's suspicious" → "You're telling me I gotta mop the floor now?" → "Bro, my dad is literally beating me with a belt. That is crazy." | Show the game subtitles ("Was someone here?" ≈617 s, "…make sure the floor shines!" ≈640 s). On "belt", go grayscale, freeze frame, shake and zoom on his face. End on the face with the caption **"NOOB."** | `sfx/funny/record scratch stop.mp3` before the belt line, `sfx/meme type/BRUH - SOUND EFFECT.mp3` on the freeze, `sfx/meme music/naruto-sad-music-instant.mp3` for the last 2 s |
+
+**Music:** a "playful" or "good vibe" track at about –22 dB under the voice. Try `music/good vibe/ES_Sneaky Fingers - Håkan Eriksson.mp3`, which suits the sneaking theme. Cut the music dead at the record scratch in beat 6.
+
+## Backup lines if you need to swap a beat
+- **51.0 – 54.6:** "Wait, what the heck? Why do I hear people screaming? Is that my friend, bro?"
+- **298.2 – 316.2:** dad comes in. "Oh no bro, I'm gonna get cooked… my dad is actually trying to find me." On screen: "Why the heck is the door open?!" and "Drop what you're doing, our son is trying to escape again."
+- **1399.7 – 1414.7:** "I forgot to turn off the light… now we got to run three laps around the house."
+- **1855 – 1879:** "Who turned on the air conditioner? … I gotta do 20 squats."
+
+## Finishing checklist
+- Export 1920×1080 at 60 fps (H.264, 15–20 Mbps), about 30 s long.
+- Loudness: voice peaks around –6 dB, with the limiter at –1 dB on the master. SFX shouldn't drown out words.
+- Check that captions are synced word by word and that no caption covers the facecam box or game subtitles.
+- Watch it once with the sound off (are the captions and visuals readable?) and once with your eyes closed (does the audio flow?).
