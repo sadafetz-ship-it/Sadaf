@@ -105,3 +105,28 @@ These are the storyboard clips with restarts, false starts, fillers and pauses r
 **Removed takes:** first "All right boys"; "now listen to that" ×2; "But let's like two hot Cheetos out" (false start); first "and we need to,"; "Yup, wait a minute… did my mom hear?"; first "my mom thinks of it"; first "why'd my dad"; "okay?" fillers and pauses over about 0.3 s.
 
 **Premiere:** File → Import → `clean_rough_cut_premiere.xml`. When Premiere asks for the media, point it at `facecam.MP4` and `gameplay.mp4`. V1 is gameplay, V2 is facecam and A1 is the facecam mic.
+
+## v5: no cold open, lighter cuts (replaces the clip list above)
+The video now **starts on "All right boys"**. The cold-open belt flash and the rewind are removed, and the belt moment stays only as the ending. Only real bad takes are cut (restarts and false starts). Natural pauses and gameplay are left running, including about 2 s of password typing before "2002?", so it plays like a gaming video. **Length: about 39.7 s.**
+
+| # | Source in → out (s) | Layout | Line |
+|---|---|---|---|
+| 1 | 4.14 → 8.00 | facecam full | All right boys, so in today's video we are gonna be going for a noob all the way to a pro |
+| 2 | 12.20 → 15.85 | facecam full | Everybody and their grandma has been playing this game, okay? And I spent $6 on it |
+| 3 | 18.10 → 19.66 | facecam full | Bro, that is like two bags of hot Cheetos |
+| 4 | 33.40 → 34.95 | gameplay + facecam box | Basically we're inside of a house |
+| 5 | 36.40 → 38.25 | gameplay + facecam box | and we need to escape outside |
+| 6 | 45.30 → 46.75 | gameplay + facecam box | So we can not get caught |
+| 7 | 110.08 → 111.15 | gameplay + facecam box | What is the password to this thing? |
+| 8 | 118.30 → 121.30 | gameplay + facecam box | Hint: Andrew plus year of birth |
+| 9 | 159.70 → 167.00 | gameplay + facecam box | So I'll start with 2000, okay? Does that work? Okay, that did not work. Okay, let's do 2001… (typing) |
+| 10 | 169.30 → 170.62 | gameplay + facecam box | (typing) 2002? |
+| 11 | 170.62 → 172.00 | facecam full | Oh my gosh, I actually got in! |
+| 12 | 176.90 → 179.30 | facecam full | Wait, I hear footsteps. Oh my gosh, I need to go in my bed. |
+| 13 | 179.30 → 180.25 | gameplay + facecam box | Okay there we go, I'm studying. |
+| 14 | 617.55 → 619.05 | gameplay + facecam box | Oh no, my mom's suspicious |
+| 15 | 637.30 → 640.10 | gameplay + facecam box | You're telling me I gotta mop the floor now? |
+| 16 | 691.20 → 691.72 | facecam full | Bro, |
+| 17 | 692.56 → 695.25 | facecam full | why'd my dad is literally beating me with a belt. That is crazy. |
+
+If it needs to be closer to 30 s, drop these whole lines instead of tightening the gameplay: "Everybody and their grandma… okay?" (about 2 s), "Does that work?" (about 1 s), "Basically we're inside of a house" (about 1.5 s) and "Bro," before the belt line (about 0.5 s).
