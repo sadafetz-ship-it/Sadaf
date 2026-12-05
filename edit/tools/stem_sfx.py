@@ -24,8 +24,7 @@ CUES = [(t, f, None) for t, f in [
  (22.40,'ref3_swish'),(23.26+o,'ref3_hit2'),
  (26.04+o,'ref3_impact_boom'),
  (26.40,'ref3_swish'),(26.46,'ref3_text_write'),(26.95,'ref3_typing'),
- (28.70+o,'ref3_hit'),
- (30.04,'ref3_outro_hit')]]
+ (28.70+o,'ref3_hit')]]
 # assets coming in: riser + whoosh + impact
 CUES += combo(5.82, 'ref3_impact_boom2')                         # S05 Clients + Better videos cards
 CUES += combo(7.20, 'ref3_hit2', 'ref3_swish')                    # S05 Opportunities card (+ word "opportunities")
