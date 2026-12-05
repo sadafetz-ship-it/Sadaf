@@ -47,7 +47,8 @@ for(const [s,a,b] of TL){ if(only && !only.split(',').includes(String(s))) conti
       scr.after(sw);const sd=Math.min(760,D*0.95),s0=dur>0.6?330:0;
       sw.animate([{translate:'0 0',opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{translate:'2300px 0',opacity:0}],{duration:sd,delay:s0,fill:'both',easing:'cubic-bezier(.45,0,.25,1)'});}
     const blocks=anim.filter(e=>e.tagName==='DIV'&&e.offsetWidth===130&&!e.textContent.trim());
-    blocks.forEach((b,i)=>{const o=parseFloat(b.style.opacity||'1');const d0=(60+i*55)*K;
+    if(NOWASH){blocks.forEach(b=>b.style.visibility='hidden')}  // yellow pixel squares removed from S01/S08 at the user's request
+    else blocks.forEach((b,i)=>{const o=parseFloat(b.style.opacity||'1');const d0=(60+i*55)*K;
       b.animate([{opacity:0,translate:'-60px 0',scale:'.6'},{opacity:o,translate:'0 0',scale:'1.08',offset:.25},{opacity:o*.25,offset:.45},{opacity:o,offset:.6},{opacity:o*.45,offset:.8},{opacity:o,translate:'0 0',scale:'1'}],{duration:420*K,delay:d0,fill:'both',easing:'linear'});
       if(dur>0.6)b.animate([{opacity:o},{opacity:o*.55},{opacity:o}],{duration:760,delay:d0+420,iterations:Infinity,easing:'ease-in-out'});});
     const cur=anim.find(e=>e.tagName.toLowerCase()==='svg'&&e.querySelector('path')&&e.getAttribute('viewBox')==='0 0 24 28');
