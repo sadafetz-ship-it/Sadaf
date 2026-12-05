@@ -130,3 +130,15 @@ The video now **starts on "All right boys"**. The cold-open belt flash and the r
 | 17 | 692.56 → 695.25 | facecam full | why'd my dad is literally beating me with a belt. That is crazy. |
 
 If it needs to be closer to 30 s, drop these whole lines instead of tightening the gameplay: "Everybody and their grandma… okay?" (about 2 s), "Does that work?" (about 1 s), "Basically we're inside of a house" (about 1.5 s) and "Bro," before the belt line (about 0.5 s).
+
+## Extra SFX (`sfx_extra/`, cut from the reel you sent)
+| File | Length | Use it on |
+|---|---|---|
+| `bamboo_hit.wav` | 0.8 s | **"I'm studying"**: the awkward, innocent beat (replaces the vine boom) |
+| `bone_crack_1.wav` / `bone_crack_2.wav` | 0.6 s | **"beating me with a belt"**: land it right on "belt", under the record scratch |
+| `character_gone.wav` | 0.75 s | **"I need to go in my bed"**: as he dives into bed and vanishes from the door's view |
+| `critical_point.wav` | 2.1 s | **"Oh no, my mom's suspicious"**: under the suspicion meter jumping to 80% |
+| `done_bell.wav` | 1.7 s | Same as `sfx/funny/Done Bell.mp3` in the pack. Optional on **"I actually got in!"** |
+| `outro_hit.wav` | 1.8 s | Spare, for the final **"NOOB."** end card if the BRUH feels weak |
+
+These came from a screen-recorded reel, so they're slightly compressed. Keep them at about –6 dB under the voice.
