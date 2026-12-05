@@ -66,3 +66,10 @@ The arc is hook → premise → small win (password) → panic → big fail. Eac
 
 - **Animation:** animate the bar's width between values over 6–8 frames with easing, and add a tick SFX (`sfx/generic/icon_01.wav`) on each rise. At MAX, flash the box red and shake it.
 - **How to build it in Premiere:** two rectangles in Essential Graphics. The fill uses a gradient, with a crop or mask on its width that you keyframe. The % is a text layer that you change at each beat.
+
+## v4 decisions
+- **Captions:** each line has one key word in the yellow→orange gradient, and the other words are cyan→blue. **NOOB is always red.** Single-word captions became two words: TO **ESCAPE**, THE **PASSWORD?**, OR **2002?**, HEAR **FOOTSTEPS**, MOM'S **SUSPICIOUS**.
+- **Text behind the head:** "ALL RIGHT / **BOYS**" (panel 3) and red "NOOB" (panel 4). Scale the facecam to about 70–80% over a blurred, enlarged copy of the room so the words show around his head.
+- **Arrow: A4 Spotlight (panel 8).** Darken the gameplay to about 20% brightness except a soft oval on the right-hand window, which is the only one fully visible past the facecam box. In the 1280×720 frame, the oval is centred near x 815, y 215. A large pack arrow (`arrow red white stroke 2.png` with a white stroke and drop shadow), angled 40°, comes in from the lower left and stops with its tip on the window's lower-left corner. "THE WAY / **OUT!**" sits to the right. Animation: the spotlight closes in over 6 frames, then the arrow slides in and overshoots slightly.
+- **Cross: X2 "DENIED" stamp (panel 11).** A red double-border stamp with rough ink texture, rotated –12°. It slams down from 130% to 100% scale in 3 frames, with a stamp thud and the Windows XP error sound, plus a small shake.
+- **Hot Cheetos bag (panel 7):** pops in on the right, tilted about –10°, with a white outline. Use a real PNG in the edit.
