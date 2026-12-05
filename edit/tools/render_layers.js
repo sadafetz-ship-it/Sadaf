@@ -52,7 +52,8 @@ for(const [s,a,b] of TL){ if(only && !only.split(',').includes(String(s))) conti
       b.animate([{opacity:0,translate:'-60px 0',scale:'.6'},{opacity:o,translate:'0 0',scale:'1.08',offset:.25},{opacity:o*.25,offset:.45},{opacity:o,offset:.6},{opacity:o*.45,offset:.8},{opacity:o,translate:'0 0',scale:'1'}],{duration:420*K,delay:d0,fill:'both',easing:'linear'});
       if(dur>0.6)b.animate([{opacity:o},{opacity:o*.55},{opacity:o}],{duration:760,delay:d0+420,iterations:Infinity,easing:'ease-in-out'});});
     const cur=anim.find(e=>e.tagName.toLowerCase()==='svg'&&e.querySelector('path')&&e.getAttribute('viewBox')==='0 0 24 28');
-    if(cur){const arrive=(120+520)*K;const r=cur.getBoundingClientRect();
+    if(cur&&NOWASH){cur.style.visibility='hidden'}  // cursor removed from S01/S08 at the user's request
+    else if(cur){const arrive=(120+520)*K;const r=cur.getBoundingClientRect();
       cur.animate([{opacity:0,translate:'170px 460px',rotate:'12deg'},{opacity:1,offset:.3},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:520*K,delay:120*K,fill:'both',easing:'cubic-bezier(.2,.8,.2,1)'});
       cur.style.transformOrigin='6px 6px';
       cur.animate([{scale:'1'},{scale:'.78'},{scale:'1'}],{duration:200*K,delay:arrive+60*K,fill:'both',easing:'ease-in-out'});
