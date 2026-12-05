@@ -8,8 +8,9 @@ import {AbsoluteFill, interpolate, Easing, random} from 'remotion';
 //  f13-40 glints streak down the sides of the frame as lime comets (stretched to land on "one", 1.38 s)
 //  f41-46 lime glow burst behind the big word ONE THING
 //  f42-64 lime pixel blocks scatter around the edges, flicker and dissolve before the cut to S03 (f61)
-const LIME = '#D6F000';
-const LIME_L = '#EEFF4A';
+// Yellow palette, matching the rest of the reel (the intro was recoloured from the reference's lime to yellow at the user's request)
+const LIME = '#FFD000';
+const LIME_L = '#FFE866';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const FACE = {x0: 290, y0: 410, x1: 690, y1: 1000};
 const WORD = {cx: 540, cy: 1335, w: 880, h: 210};
@@ -26,7 +27,7 @@ const Glint: React.FC<{x: number; y: number; r: number; op: number; white?: numb
   <div
     style={{
       position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', opacity: op,
-      background: `radial-gradient(circle, rgba(255,255,255,${white}) 0%, ${LIME_L} 35%, rgba(214,240,0,0) 70%)`,
+      background: `radial-gradient(circle, rgba(255,255,255,${white}) 0%, ${LIME_L} 35%, rgba(255,208,0,0) 70%)`,
       boxShadow: `0 0 ${r}px ${LIME}`,
     }}
   />
@@ -46,15 +47,15 @@ const BLOCKS = new Array(70).fill(0).map((_, i) => {
   const zone = random(`z${i}`);
   const size = [28, 40, 56, 70][Math.floor(random(`s${i}`) * 4)];
   let x: number, y: number;
-  if (zone < 0.4) { x = random(`x${i}`) * 1080; y = 1450 + random(`y${i}`) * 470; }
-  else if (zone < 0.7) { x = random(`x${i}`) * 230; y = 250 + random(`y${i}`) * 1250; }
-  else if (zone < 0.95) { x = 850 + random(`x${i}`) * 230; y = 250 + random(`y${i}`) * 1250; }
-  else { x = random(`x${i}`) * 1080; y = random(`y${i}`) * 240; }
+  // left-side pixel blocks removed at the user's request: blocks live on the bottom, the right edge and the top only
+  if (zone < 0.55) { x = 250 + random(`x${i}`) * 830; y = 1450 + random(`y${i}`) * 470; }
+  else if (zone < 0.9) { x = 850 + random(`x${i}`) * 230; y = 250 + random(`y${i}`) * 1250; }
+  else { x = 300 + random(`x${i}`) * 780; y = random(`y${i}`) * 240; }
   // snap to a 14 px grid so they read as pixels
   x = Math.round(x / 14) * 14; y = Math.round(y / 14) * 14;
   const start = 42 + Math.floor(random(`a${i}`) * 7);
   const end = 52 + Math.floor(random(`b${i}`) * 9); // gone by the cut to S03 (f61)
-  const col = [LIME, LIME_L, '#A8C800'][Math.floor(random(`c${i}`) * 3)];
+  const col = [LIME, LIME_L, '#FFC400'][Math.floor(random(`c${i}`) * 3)];
   return {x, y, size, start, end: Math.min(60, Math.max(end, start + 6)), col, op: 0.55 + random(`o${i}`) * 0.4, i};
 });
 
@@ -107,8 +108,8 @@ export const GreenIntro: React.FC<{f: number}> = ({f}) => {
         <div
           style={{
             position: 'absolute', left: WORD.cx - WORD.w / 2, top: WORD.cy - WORD.h / 2, width: WORD.w, height: WORD.h, borderRadius: 30,
-            background: `radial-gradient(60% 70% at 50% 50%, rgba(240,255,120,.95), rgba(214,240,0,.75) 45%, rgba(214,240,0,0) 100%)`,
-            boxShadow: `0 0 120px 40px rgba(214,240,0,.6)`, filter: 'blur(10px)', opacity: burst, scale: String(burstScale), mixBlendMode: 'screen',
+            background: `radial-gradient(60% 70% at 50% 50%, rgba(255,240,150,.95), rgba(255,208,0,.75) 45%, rgba(255,208,0,0) 100%)`,
+            boxShadow: `0 0 120px 40px rgba(255,208,0,.6)`, filter: 'blur(10px)', opacity: burst, scale: String(burstScale), mixBlendMode: 'screen',
           }}
         />
       ) : null}
