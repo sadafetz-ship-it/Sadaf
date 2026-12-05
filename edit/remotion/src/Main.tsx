@@ -1,4 +1,5 @@
 import React from 'react';
+import {GreenIntro, GREEN_LEN} from './GreenIntro';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
 
 export const TOTAL = 917; // 30.57 s at 30 fps
@@ -26,6 +27,7 @@ export const Main: React.FC = () => {
     <AbsoluteFill style={{background: 'black'}}>
       <OffthreadVideo src={staticFile('base.mp4')} />
       {sc ? <LightScene s={sc.s} f={frame - sc.from} d={sc.len} /> : null}
+      {frame < GREEN_LEN ? <GreenIntro f={frame} /> : null}
       <Audio src={staticFile('audio.wav')} />
     </AbsoluteFill>
   );
