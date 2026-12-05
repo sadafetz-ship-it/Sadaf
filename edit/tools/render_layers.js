@@ -1,7 +1,7 @@
 // Animate each approved storyboard page and render it as layers per frame:
 // A = everything under the speaker (or the whole page for full-screen boards), B = everything over the speaker.
 const {chromium}=require('playwright');const fs=require('fs');
-const [W,only]=process.argv.slice(2);const OUT=W+'/build/L';
+const [W,only]=process.argv.slice(2);const NOWASH=!!process.env.NOWASH;const OUT=W+(NOWASH?'/build/Lnw':'/build/L');
 const sb=JSON.parse(fs.readFileSync(W+'/tools/sb_v24.json'));const TL=JSON.parse(fs.readFileSync(W+'/tools/timeline.json'));
 const words=JSON.parse(fs.readFileSync(W+'/words.json'));const FPS=30;
 (async()=>{const br=await chromium.launch();const pg=await br.newPage({viewport:{width:1080,height:1920}});
@@ -9,7 +9,7 @@ for(const [s,a,b] of TL){ if(only && !only.split(',').includes(String(s))) conti
  const r=sb.find(x=>x.s===s);const dir=`${OUT}/S${s}`;fs.mkdirSync(dir,{recursive:true});
  await pg.goto('file://'+W+'/frames/'+r.img+'_gsunset.html');await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(700);
  const bw=words.filter(w=>w.s>=a-0.05&&w.s<b).map(w=>({w:w.w.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]/g,''),t:w.s-a}));
- const meta=await pg.evaluate(({bw,dur})=>{
+ const meta=await pg.evaluate(({bw,dur,NOWASH})=>{
   const st=document.createElement('style');st.textContent='html,body{background:transparent!important}.tag{display:none!important}';document.head.appendChild(st);
   const kids=[...document.body.children];
   const cut=kids.find(e=>e.tagName==='IMG'&&/_cut\.png$/.test(e.getAttribute('src')||'')&&e.classList.contains('bg'));
@@ -27,7 +27,25 @@ for(const [s,a,b] of TL){ if(only && !only.split(',').includes(String(s))) conti
   // colour-wash beats (S01/S08): wash floods in, glow blocks flicker on and breathe, cursor drifts up and clicks with a ripple
   const washes=kids.filter(e=>e.classList.contains('abs')&&(e.style.mixBlendMode==='color'||e.style.mixBlendMode==='screen'));
   if(washes.length){const K=Math.min(1,dur/1.1);
-    washes.forEach(w=>w.animate([{opacity:0,filter:'brightness(1.8)'},{opacity:1,filter:'brightness(1.25)',offset:.5},{opacity:1,filter:'brightness(1)'}],{duration:260*K,fill:'both',easing:'ease-out'}));
+    // yellow light: colour wash floods in and gently pulses; the glow light flickers on like a lamp, breathes and drifts; a light sweep crosses the frame; both fade out at the end of S08
+    const D=dur*1000, out=dur>0.6?220:0;
+    const scr=washes.find(w=>w.style.mixBlendMode==='screen'), col=washes.find(w=>w.style.mixBlendMode==='color');
+    const kfT=(pts)=>pts.map(([t,o,b])=>({offset:Math.min(1,Math.max(0,t/D)),opacity:o,filter:`brightness(${b})`}));
+    if(NOWASH){washes.forEach(w=>w.style.visibility='hidden')}
+    if(col&&!NOWASH){const pts=[[0,0,1.8],[130*K,1,1.25],[260*K,1,1]];
+      if(dur>0.6){for(let t=260+380;t+380<D-out;t+=760)pts.push([t,.82,1],[t+380,1,1.08]);pts.push([D-out,1,1],[D,0,1])}
+      else pts.push([D,1,1]);
+      col.animate(kfT(pts),{duration:D,fill:'both',easing:'ease-in-out'});}
+    if(scr&&!NOWASH){const pts=[[0,0,2.2],[40*K,1,2],[80*K,.25,1.4],[125*K,1,1.6],[170*K,.45,1.2],[230*K,1,1.3],[300*K,1,1]];
+      if(dur>0.6){for(let t=300+330;t+330<D-out;t+=660)pts.push([t,.6,1],[t+330,1,1.2]);pts.push([D-out,1,1],[D,0,1])}
+      else pts.push([D,1,1]);
+      scr.animate(kfT(pts),{duration:D,fill:'both',easing:'ease-in-out'});
+      scr.style.backgroundSize='150% 150%';
+      scr.animate([{backgroundPosition:'0% 20%'},{backgroundPosition:'60% 45%',offset:.6},{backgroundPosition:'35% 70%'}],{duration:D,fill:'both',easing:'ease-in-out'});
+      const sw=document.createElement('div');
+      sw.style.cssText='position:absolute;left:-700px;top:-300px;width:520px;height:2600px;rotate:18deg;background:linear-gradient(90deg,rgba(255,208,0,0),rgba(255,224,90,.55) 35%,rgba(255,250,220,.7) 50%,rgba(255,224,90,.55) 65%,rgba(255,208,0,0));mix-blend-mode:screen;filter:blur(28px);pointer-events:none';
+      scr.after(sw);const sd=Math.min(760,D*0.95),s0=dur>0.6?330:0;
+      sw.animate([{translate:'0 0',opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{translate:'2300px 0',opacity:0}],{duration:sd,delay:s0,fill:'both',easing:'cubic-bezier(.45,0,.25,1)'});}
     const blocks=anim.filter(e=>e.tagName==='DIV'&&e.offsetWidth===130&&!e.textContent.trim());
     blocks.forEach((b,i)=>{const o=parseFloat(b.style.opacity||'1');const d0=(60+i*55)*K;
       b.animate([{opacity:0,translate:'-60px 0',scale:'.6'},{opacity:o,translate:'0 0',scale:'1.08',offset:.25},{opacity:o*.25,offset:.45},{opacity:o,offset:.6},{opacity:o*.45,offset:.8},{opacity:o,translate:'0 0',scale:'1'}],{duration:420*K,delay:d0,fill:'both',easing:'linear'});
@@ -79,7 +97,7 @@ for(const [s,a,b] of TL){ if(only && !only.split(',').includes(String(s))) conti
   // layer membership
   const idx=cut?kids.indexOf(cut):kids.length;
   kids.forEach((e,i)=>{e.dataset.layer=i<idx?'A':'B'});
-  return {hasCut:!!cut,hasFoot:!!foot,end:Math.max(...ends)};},{bw,dur:b-a});
+  return {hasCut:!!cut,hasFoot:!!foot,end:Math.max(...ends)};},{bw,dur:b-a,NOWASH});
  const n=Math.round(b*FPS)-Math.round(a*FPS);const lastAnim=Math.min(n-1,Math.ceil(meta.end/1000*FPS)+1);
  const layers=meta.hasCut?['A','B']:['A'];
  const hide=await pg.evaluateHandle(()=>{const s=document.createElement('style');document.head.appendChild(s);return s});
