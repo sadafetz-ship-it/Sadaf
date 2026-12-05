@@ -142,3 +142,20 @@ If it needs to be closer to 30 s, drop these whole lines instead of tightening t
 | `outro_hit.wav` | 1.8 s | Spare, for the final **"NOOB."** end card if the BRUH feels weak |
 
 These came from a screen-recorded reel, so they're slightly compressed. Keep them at about –6 dB under the voice.
+
+## Your PNG assets (`png_assets/`, backgrounds removed)
+| File | Panel / moment | Animation |
+|---|---|---|
+| `game_cover.png` | 3: "NOOB TO PRO" title | Card swings in from the left, tilted 6° |
+| `cheetos_bag.png` | 5: "two bags of hot Cheetos" | Pop 0→110→100% on the right, small wobble |
+| `balaclava_hacker.png` | 8: "What is the password?" | Slides in from bottom-right |
+| `troll_hacker.png` | 10: "2002?" | Pops in with a grin just before "I got in" |
+| `lol_scream_face.png` | 12: "I hear footsteps" | Pop + shake, under the heartbeat |
+| `homer_pretend_study.png` | 13: "I'm studying" | Framed meme card, tilted, with the bamboo hit |
+| `mop_lady.png` | 15: "mop the floor?" | Slides up from the bottom-right |
+| `game_icon.png` | Spare (end card / corner bug) | – |
+
+Notes:
+- The game cover is low-res (190 px wide). Keep it small, or run it through Upscayl (in the asset pack, `software/upscayl`) first.
+- The mop-lady image came from a stock site and may carry a faint watermark. It's fine for a test edit.
+- There's still no belt or angry-parent image for the ending. The grayscale freeze, bone crack and red "NOOB." carry that moment fine without one.
