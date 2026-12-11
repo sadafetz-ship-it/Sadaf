@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video plan board</title>
+<style>
+/* VOICE: a quiet editing-suite worksheet
+   IDEA: the line-by-line plan sheet an editor fills in beside the footage
+   PICTURE: each spoken line as a card: your plan on the left, the clip and its words on the right
+   COLOUR and TYPE: near-black suite, soft grey cards, one blue focus glow; Inter
+   LAYOUT: one column of line cards, plan left, footage right; stacks on phones */
+:root{color-scheme:dark;--bg:#0f1013;--card:#17181c;--line:#2a2c33;--ink:#eceef3;--dim:#8b8f99;--blue:#4c8dff}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 64px}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--dim);margin:0 0 22px}
+.status{color:var(--dim);font-size:13px}
+.label{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--dim);margin:8px 0 10px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:22px;background:var(--card);border:1px solid #202228;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.sep{background:var(--line)}
+.q{font-size:13px;font-weight:600;margin-bottom:8px}
+textarea{width:100%;max-width:440px;min-height:120px;resize:vertical;background:#121317;color:var(--ink);border:1px solid #3a3d46;border-radius:8px;padding:12px 14px;font:16px/1.45 inherit;font-family:inherit}
+textarea::placeholder{color:#7d818b}
+textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 0 18px rgba(76,141,255,.45)}
+.note{color:#6f737d;font-size:12px;margin:6px 0 12px}
+.addref{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 12px;border:1px dashed #4a4d57;border-radius:8px;background:none;color:#c9ccd4;font:13px inherit;font-family:inherit;cursor:pointer}
+.addref:hover,.addref:focus-visible{border-color:var(--blue);color:#fff;outline:none}
+.refs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.ref{position:relative;width:120px;height:120px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#0c0d10}
+.ref img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ref button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:16px;cursor:pointer}
+.ref.busy{display:grid;place-items:center;color:var(--dim);font-size:12px}
+.drop{outline:2px dashed var(--blue);outline-offset:4px}
+.right{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}
+.thumb{position:relative;width:104px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:8px;bottom:8px;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#000;font-size:12px;cursor:pointer;display:grid;place-items:center}
+.lid{font-weight:700;margin-bottom:4px}
+.time{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#c9ccd4;background:#22242a;border-radius:6px;padding:3px 8px;margin-bottom:10px;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
+.quote{font-size:17px;line-height:1.4}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:9;padding:24px}
+.lightbox.on{display:grid}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+.err{color:#ff8a80;font-size:12px;margin-top:6px}
+@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr)}.sep{display:none}.right{order:-1}textarea{max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>I left my $30K business: video plan</h1>
+  <p class="sub">Raw clip, 30 s, 11 spoken lines. Write what goes on screen for each line and add reference images (button, paste or drop). <span class="status" id="status">Connecting…</span></p>
+  <div class="label">LINE BY LINE</div>
+  <div id="list"></div>
+</div>
+<div class="lightbox" id="lb" role="dialog" aria-label="Reference image"><img id="lbimg" alt=""></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<video id="vid" src="raw.mp4" playsinline preload="metadata" hidden></video>
+<script>
+{
+const LINES = [
+  ["L01",0.00,1.76,"I left my $30,000 business"],
+  ["L02",1.76,5.46,"to go all in selling low ticket digital products."],
+  ["L03",5.46,8.24,"And to be honest, the decision came from pure burnout,"],
+  ["L04",8.24,11.70,"because I was tired of working 10 to 12 hours a day,"],
+  ["L05",11.70,14.30,"fulfilling for clients, no weekends,"],
+  ["L06",14.30,16.08,"no time spent with my family or friends,"],
+  ["L07",16.08,18.74,"or do simple things like hitting the gym, going out to eat,"],
+  ["L08",18.74,20.78,"or sometimes even missing meals."],
+  ["L09",20.78,23.42,"So I knew I had to make the switch ASAP."],
+  ["L10",23.42,27.96,"And ultimately I decided on selling low ticket digital products to my audience,"],
+  ["L11",27.96,30.17,"which, by the way, if you're curious, link in bio."]
+];
+const fmt = s => { const m = Math.floor(s/60), r = (s - m*60).toFixed(1).padStart(4,"0"); return m + ":" + r; };
+const state = {}; // id -> {plan, refs:[{id}]}
+LINES.forEach(l => state[l[0]] = {plan: "", refs: []});
+let db = null, assets = null, loaded = false;
+const list = document.getElementById("list"), statusEl = document.getElementById("status");
+const fileIn = document.getElementById("file"), vid = document.getElementById("vid");
+let fileTarget = null;
+
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+LINES.forEach(([id, a, b, words]) => {
+  const card = el("div", "card"); card.id = "c-" + id;
+  const left = el("div");
+  left.appendChild(el("div", "q", id + " · what goes on screen?"));
+  const ta = el("textarea"); ta.id = "t-" + id; ta.placeholder = "Your plan for this line"; ta.setAttribute("aria-label", id + " plan");
+  left.appendChild(ta);
+  left.appendChild(el("div", "note", "Raw clip " + fmt(a) + " – " + fmt(b)));
+  const add = el("button", "addref", "+ Reference image (click here, or click the box and paste / drop)"); add.type = "button";
+  left.appendChild(add);
+  const refs = el("div", "refs"); refs.id = "r-" + id; left.appendChild(refs);
+  const err = el("div", "err"); err.id = "e-" + id; left.appendChild(err);
+  const right = el("div", "right");
+  const th = el("div", "thumb"); const img = el("img"); img.src = id + ".jpg"; img.alt = "Frame from " + id; th.appendChild(img);
+  const pl = el("button", "play", "▶"); pl.type = "button"; pl.setAttribute("aria-label", "Play " + id); th.appendChild(pl);
+  const info = el("div");
+  info.appendChild(el("div", "lid", id));
+  const tm = el("button", "time", "▶ " + fmt(a) + " – " + fmt(b)); tm.type = "button"; info.appendChild(tm);
+  info.appendChild(el("div", "quote", "“" + words + "”"));
+  right.appendChild(th); right.appendChild(info);
+  card.appendChild(left); card.appendChild(el("div", "sep")); card.appendChild(right);
+  list.appendChild(card);
+
+  const play = () => playLine(th, a, b, pl);
+  pl.addEventListener("click", play); tm.addEventListener("click", play);
+  add.addEventListener("click", () => { fileTarget = id; fileIn.value = ""; fileIn.click(); });
+  let t = null;
+  ta.addEventListener("input", () => { state[id].plan = ta.value; clearTimeout(t); t = setTimeout(() => save(id), 600); statusEl.textContent = "Saving…"; });
+  ta.addEventListener("paste", ev => { const files = [...(ev.clipboardData?.files || [])].filter(f => f.type.startsWith("image/")); if (files.length) { ev.preventDefault(); addFiles(id, files); } });
+  card.addEventListener("dragover", ev => { ev.preventDefault(); card.classList.add("drop"); });
+  card.addEventListener("dragleave", () => card.classList.remove("drop"));
+  card.addEventListener("drop", ev => { ev.preventDefault(); card.classList.remove("drop"); const files = [...ev.dataTransfer.files].filter(f => f.type.startsWith("image/")); if (files.length) addFiles(id, files); });
+});
+
+fileIn.addEventListener("change", () => { if (fileTarget && fileIn.files.length) addFiles(fileTarget, [...fileIn.files]); });
+
+// playback: one shared video moves into the line's thumbnail and plays just that line
+let playing = null;
+function playLine(th, a, b, btn){
+  if (playing && playing.btn === btn) { stopPlay(); return; }
+  stopPlay();
+  vid.hidden = false; th.insertBefore(vid, btn); vid.currentTime = a; vid.muted = false;
+  const p = vid.play(); if (p && p.catch) p.catch(() => {});
+  btn.textContent = "■";
+  const tick = () => { if (vid.currentTime >= b || vid.ended) stopPlay(); };
+  vid.addEventListener("timeupdate", tick);
+  playing = {tick, btn, th};
+}
+function stopPlay(){
+  if (!playing) return;
+  vid.pause(); vid.removeEventListener("timeupdate", playing.tick); vid.hidden = true; document.body.appendChild(vid);
+  playing.btn.textContent = "▶";
+  playing = null;
+}
+
+function drawRefs(id){
+  const box = document.getElementById("r-" + id); box.textContent = "";
+  state[id].refs.forEach((r, i) => {
+    const d = el("div", "ref"); const im = el("img"); im.src = "/_blob/" + r.id; im.alt = "Reference " + (i + 1) + " for " + id;
+    im.addEventListener("click", () => { document.getElementById("lbimg").src = im.src; document.getElementById("lb").classList.add("on"); });
+    const x = el("button", null, "×"); x.type = "button"; x.setAttribute("aria-label", "Remove reference");
+    x.addEventListener("click", () => { state[id].refs.splice(i, 1); drawRefs(id); save(id); });
+    d.appendChild(im); d.appendChild(x); box.appendChild(d);
+  });
+}
+document.getElementById("lb").addEventListener("click", () => document.getElementById("lb").classList.remove("on"));
+
+async function addFiles(id, files){
+  const err = document.getElementById("e-" + id); err.textContent = "";
+  if (!assets) { err.textContent = "Image uploads aren't available in this view (only editors of the page can add images)."; return; }
+  const box = document.getElementById("r-" + id);
+  for (const f of files) {
+    const ph = el("div", "ref busy", "Uploading…"); box.appendChild(ph);
+    try {
+      const res = await assets.upload(f);
+      state[id].refs.push({id: res.id}); drawRefs(id); save(id);
+    } catch (e) { ph.remove(); err.textContent = (e && e.message) ? e.message : "Upload failed."; }
+  }
+}
+
+async function save(id){
+  if (!db || !loaded) { statusEl.textContent = db ? "Loading…" : "Not saved: storage unavailable in this view"; return; }
+  try { await db.doc("lines/" + id).set({plan: state[id].plan, refs: state[id].refs}); statusEl.textContent = "Saved"; }
+  catch (e) { statusEl.textContent = "Not saved: " + ((e && e.message) || "error"); }
+}
+
+(async () => {
+  const timer = setTimeout(() => { if (!loaded) statusEl.textContent = "Storage is slow to answer; your text will save once it connects."; }, 10000);
+  try { assets = await claude.use("assets"); } catch (e) { assets = null; }
+  try { db = await claude.use("db"); } catch (e) { db = null; }
+  if (!db) { clearTimeout(timer); statusEl.textContent = "Saving is unavailable in this view"; return; }
+  db.collection("lines").onSnapshot(snap => {
+    if (snap.metadata && snap.metadata.fromCache && !loaded) return;
+    clearTimeout(timer);
+    snap.docs.forEach(d => {
+      const id = d.id; if (!state[id]) return;
+      const data = d.data() || {};
+      const ta = document.getElementById("t-" + id);
+      if (document.activeElement !== ta) { state[id].plan = String(data.plan || ""); ta.value = state[id].plan; }
+      state[id].refs = Array.isArray(data.refs) ? data.refs.filter(r => r && typeof r.id === "string").map(r => ({id: r.id})) : [];
+      drawRefs(id);
+    });
+    if (!loaded) { loaded = true; statusEl.textContent = "Saved"; }
+  }, e => { clearTimeout(timer); statusEl.textContent = "Couldn't load saved plans: " + ((e && e.message) || "error"); });
+})();
+}
+</script>
+</body>
+</html>
