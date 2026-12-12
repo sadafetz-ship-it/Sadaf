@@ -6,6 +6,7 @@ Made from the 13 uploaded reels (V01–V13, same IDs as `../STUDY.md`).
 - **Platform top bar removed**: the account name (top left) and countdown timer (top right). Found in V01, V03, V04, V05, V06, V08 and V11.
 - **IG logo + @handle removed**: this overlay switches between top-right and bottom-left about every 8 s. Found in V02, V07, V09, V10, V12 and V13. It is tracked frame by frame.
 - **Other handles/marks removed**:
+  - V01: the "HaryEditor" signature in the My Edit card
   - V11: the `@…` footer inside the Final Output card
   - V12: the faint `@…` watermark at the bottom
   - V09: the "L" brand mark at the bottom
@@ -42,8 +43,6 @@ Made from the 13 uploaded reels (V01–V13, same IDs as `../STUDY.md`).
 - V03: the account name touches the top of the "Final" label, so the "F" is slightly smudged.
 - V07: the IG handle overlay slightly nicks the "C" of "Comment" while it is in the bottom-left position.
 - On plain grey backgrounds, a very faint soft band can remain where the top-bar text was.
-- Kept on purpose, because they are part of the edit rather than IG overlays:
-  - the "HaryEditor" signature in V01
-  - the IG profile screenshot inside V07's card
+- Kept on purpose: the IG profile screenshot inside V07's card, because it is part of the edit.
 
 `scripts/` contains the cleaning script, in case anything needs re-running.
