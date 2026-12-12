@@ -29,6 +29,7 @@ Every clip is a **podcast/talking-head edit**. Seven of them are shown inside a 
 | V11 | hb_…577364 | "Perfectionism is procrastination in disguise" | Storyboard vs Final Output · violet highlight boxes · CTA |
 | V12 | VID_…024656_765 | "What makes someone really attractive" | Dark teal cinematic + minimal Venn diagram |
 | V13 | VID_…023904_759 | "Self-realization… proactive awareness" | Before/After · neon purple · condensed caps |
+| V14 | hb_1797072110288 | "Boring breaks… all learning is anti-forgetting" | Raw/Edit · navy infographic + sky-blue rings/bars · italic Didone heroes |
 
 ---
 

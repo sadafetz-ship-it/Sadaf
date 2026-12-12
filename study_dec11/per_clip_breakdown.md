@@ -242,3 +242,47 @@ LAYOUT: small "Before" card (red-dot pill) behind-left, larger "After" card (gre
 11.25 back to talking head with a brief halftone/pixel-dot TEXTURE flash over the frame (11.25-11.5, transition) → "It's not an" → 11.75 "INTUITIVE" caps + "awareness" tiny.
 13.5 "It's a" → 14.25 "PROACTIVE" caps + "awareness".
 15.25 END: dims to ~25 %, IG glyph white → gradient → white with handle; hold to 19.37.
+
+## V14 "I'm a big advocate for BORING breaks… all learning is ANTI-FORGETTING" — Raw vs Edit pair on pale aqua (#E6FAFA); the edit alternates a dark talking head with a minimal dark-navy infographic world; accent SKY BLUE (#4DB3FF) on near-black navy (#0A0F18), one rose-pink hero (#F2A3A0) for "smartphones"; type: condensed italic Didone serif heroes (Editorial New / Canela Condensed-like), light italic sans setup lines, small grey icon labels
+LAYOUT:
+- A small "Raw" card (red-dot pill) sits behind-left. The larger edit card is on the right, with a dark pill above it reading "Fable 5.2" next to an orange asterisk icon.
+- The CTA under the cards reads "Comment 'EDIT' and grab this styles breakdown", with EDIT in blue.
+- An IG glyph and @handle overlay alternates between top-right and bottom-left. It is the same template as V02, V07, V09, V10, V12 and V13.
+- The edit has two visual modes:
+  - (A) a talking head with a dark, low-key grade and one caption line low-centre;
+  - (B) a full dark-navy card, with the speaker cut away, carrying thin-line icons and blue ring/bar graphics that illustrate the sentence.
+- It switches between them by hard cut, roughly every 3–10 s, on the start of a new clause.
+
+TIMELINE (from the 6 fps sheets, per-frame sheets in frame_by_frame/V14):
+- 0.00–0.33 Intro: both cards slide up and settle with a blur-to-sharp (~10 f) on the pale aqua background.
+- 0.5 "a big" → 0.83 "a big advocate for" in small light italic.
+- 1.33 "BORING" is the hero: big sky-blue italic Didone, sitting under the setup line. The word starts at 1.28 s, so the caption is on the word. "breaks" then appears tiny under it (2.0).
+- 2.5 Hard cut to mode B (navy). "Let's say you're" types in, word by word, in grey and then blue.
+- 3.0 Icon tile 01 pops in (brain glyph, "learn something") and the caption reads "to learn something". At 4.5 a second tile pops in ("read a book", book glyph), and at 5.8 a third ("build a habit", blue progress-bar glyph). Each tile is a thin-outline square with a tiny index number. The caption reads "create this habit" with "habit" in blue.
+- 6.33 The tiles clear and a single blue dot sits centre-frame. "It's very clear that" appears at the top-left.
+- 7.33 "NEUROPLASTICITY" is the hero: a white condensed italic Didone across the top, with a faint dotted circle drawn around the dot. Word at 7.22 s.
+- 8.33–9.5 "requires alertness requires focus". A blue arc sweeps clockwise round the dot as each requirement is named, a progress-ring metaphor.
+- 9.8 "You need sleep" → 10.3 "later that night". The ring closes and the dot glows.
+- 10.8 A short insert back to mode A in a tight side-profile close-up.
+- 11.2 Back to the ring. "It's also clear that" → 11.67 "REFLECTION" appears as a blue highlight block (white italic on a blue box) top-right. A white arc traces the ring.
+- 12.7 "you were doing" → 13.8 "strongly reinforces the memories". The ring thickens to a bold blue stroke (14.3–15.0) and pulses on "reinforces" (14.16 s).
+- 17.5 The camera pushes into the ring: it scales up past the frame edge as a big blue arc, and a white target-ring appears on the dot. "and the ability to work with the memories / of new information".
+- 18.83 Hard cut to mode A in a medium shot. "And this is something that we've given up largely".
+- 21.0 "because of our" → 22.0 "SMARTPHONES" is the hero, in rose-pink italic Didone (the only warm accent in the video). Word at 21.90 s.
+- 22.7 "I did an episode on how to study and…" stays in mode A.
+- 24.67 Mode B list build. Icon + label rows stack top-left: reading (24.7), rereading (25.3), note-taking (25.7), highlighting (26.2, highlighted in a blue box). "it's all fine".
+- 27.33 The list items morph into grey bars, then into a bar chart of four short grey bars (28.0–28.5). On "the biggest lever" (28.92 s) a fifth bar shoots up in sky blue, about 3× taller (28.83–29.17), and a "?" pops above it.
+- 29.5 The tall bar morphs into a document card with lines. On "self-test" (30.0 s) a blue check-mark ticks in (30.3).
+- 31.2 A book icon ("the material") appears left, joined to the self-test card by a dotted line ("away from the material").
+- 32.67 Mode A. "We should think, you know" → 34.33 "how much can I REMEMBER about that conversation". REMEMBER is a blue italic Didone hero. Word at 34.30 s.
+- 35.5 Mode B. A dashed blue ring builds segment by segment. "What was tricky?" puts a "?" on a dimmed (grey) segment.
+- 36.7 "Okay I don't remember that piece". The ring zooms in (37.5) and becomes a large arc with one missing segment. A small white block travels along a dotted path into the gap: "go back and look it up" (38.2–38.8).
+- 39.0 Mode A. "All learning is" → "this will sound like a giant" → 41.0 "DUH" is the hero, a big blue italic word on its own. Word at 41.10 s.
+- 41.8 "all learning is" → 42.67 "ANTI-" → 43.0 "ANTI-FORGETTING". The word types on letter by letter in blue italic Didone. Word at 42.66 s.
+- 43.5 END: the whole frame dims to about 30 %. The IG glyph appears centre, white, then IG gradient (44.2–46.0), then white again. It holds to 47.6 with the handle.
+
+KEY NUMBERS:
+- Hero captions land 0–4 f before or on the spoken word: boring +2 f, neuroplasticity +3 f, smartphones +3 f, remember +1 f, duh −3 f.
+- Mode switches are hard cuts on clause starts.
+- Diagram elements build one per spoken noun ("learn / book / habit", "reading / rereading / note-taking / highlighting").
+- One accent colour (blue) is used for all highlights, and one contrast colour (pink) for the single "villain" word, "smartphones".
