@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip plan: ADHD and sensitivity</title>
+<meta name="claude:search" content="A two-column edit planning sheet for a 40-second vertical podcast clip. The script runs down the right side line by line with timecodes and camera angles; the left side holds the editor's on-screen text and notes for each line. Images can be pasted, dropped or uploaded into any row and into a references board. Like a shot list or storyboard script.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6da,#1b1814);--card:light-dark(#fbf7f1,#25211c);--ink:light-dark(#1d1a17,#f1e9de);--mute:light-dark(#6d6359,#b3a796);--line:light-dark(#dccfbf,#3a332b);--acc:light-dark(#146b5f,#4fc2ae);--acc2:light-dark(#d8efe9,#173a34);--host:light-dark(#8a5a2b,#e0b27f);--hostbg:light-dark(#f3e3cf,#3a2c1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Manrope,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+.top{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}video{max-height:60vh;margin:0 auto}}
+video{width:100%;aspect-ratio:9/16;background:#000;border-radius:14px;display:block}
+.meta{color:var(--mute);margin:8px 0 16px}
+.strip{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0 4px;cursor:pointer}
+.strip div{color:#fff;font-size:12px;padding:0 4px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;border-right:1px solid var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+#head{position:relative;height:3px;background:var(--line);border-radius:2px;margin-bottom:14px}#head b{position:absolute;inset:0 auto 0 0;background:var(--acc);width:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.refs .tray{min-height:84px}
+.status{font-size:13px;color:var(--mute)}
+.grid{margin-top:28px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.row.h{border-top:0;background:var(--acc);color:#fff;font-weight:600;font-size:14px}
+.row.h div{padding:10px 14px}
+.row.on{background:var(--acc2)}
+.l,.r{padding:12px 14px}.l{border-right:1px solid var(--line)}
+textarea{width:100%;font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px dashed var(--line);border-radius:8px;padding:8px;resize:vertical;min-height:64px}
+textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;border-radius:8px}
+.tray.drag{outline:2px dashed var(--acc)}
+.img{position:relative;width:88px;height:88px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.img img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}
+.img button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.img.busy{display:grid;place-items:center;font-size:12px;color:var(--mute)}
+.add{height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.add:hover{border-color:var(--acc)}
+.tc{font:600 13px Inter,sans-serif;color:var(--acc);background:none;border:0;padding:0;min-height:28px;cursor:pointer}
+.who{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:8px;background:var(--acc2);color:var(--acc)}
+.who.Host{background:var(--hostbg);color:var(--host)}
+.say{margin:4px 0 6px;font-size:17px}
+.shots{font-size:12.5px;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:9;padding:20px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media(max-width:600px){.l,.r{padding:10px}.img{width:64px;height:64px}.say{font-size:15px}}
+</style></head><body>
+<main>
+<div class="top">
+ <video id="v" src="clip.mp4" controls playsinline preload="metadata"></video>
+ <div>
+  <h1>Clip plan: ADHD and sensitivity</h1>
+  <p class="meta">40.5 s vertical cut · 12 script lines · 8 shots across 4 camera angles. Tap a timecode to jump the clip there.</p>
+  <div class="strip" id="strip" title="Camera angles over time"></div>
+  <div id="head"><b id="hb"></b></div>
+  <div class="legend" id="legend"></div>
+  <div class="box refs" style="margin-top:18px">
+   <h2>References</h2>
+   <p class="hint">Paste (Ctrl/⌘+V) while this box is selected, drop images on it, or use Add image.</p>
+   <div class="tray" id="tray-refs" tabindex="0"></div>
+   <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="add" data-add="refs">Add image</button><span class="status" id="st">Connecting…</span></div>
+  </div>
+ </div>
+</div>
+<div class="grid" id="grid"><div class="row h"><div>Text and notes</div><div>Script</div></div></div>
+</main>
+<div id="lb"><img alt="Reference image, enlarged"></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<script>
+{
+const P={"lines": [{"id": "l1", "s": 0.0, "e": 3.9, "who": "Host", "text": "But I've never heard of the tie between sensitivity and ADHD.", "shot": "Guest medium"}, {"id": "l2", "s": 4.1, "e": 6.65, "who": "Host", "text": "I feel like this is not being talked about enough.", "shot": "Host close-up"}, {"id": "l3", "s": 6.96, "e": 12.76, "who": "Guest", "text": "So I think the most logical place to start is if you're thinking about the link between ADHD and sensitivity,", "shot": "Guest medium"}, {"id": "l4", "s": 13.02, "e": 17.75, "who": "Guest", "text": "is that ADHD for a long time has just not been classified in a correct way.", "shot": "Guest medium"}, {"id": "l5", "s": 18.52, "e": 21.77, "who": "Guest", "text": "ADHD, Attention Deficit Hyperactivity Disorder, name is dumb,", "shot": "Guest medium"}, {"id": "l6", "s": 21.93, "e": 22.51, "who": "Guest", "text": "I hate it.", "shot": "Guest medium"}, {"id": "l7", "s": 22.59, "e": 25.88, "who": "Guest", "text": "I mean, like not everybody presents with those symptoms,", "shot": "Wide two-shot"}, {"id": "l8", "s": 26.14, "e": 28.2, "who": "Guest", "text": "like not everyone exhibits attention deficit.", "shot": "Wide two-shot"}, {"id": "l9", "s": 28.42, "e": 32.72, "who": "Guest", "text": "Sometimes people have attention excess and hyperfocus in certain areas.", "shot": "Wide two-shot"}, {"id": "l10", "s": 33.56, "e": 36.6, "who": "Guest", "text": "Sometimes people don't present as classically hyperactive.", "shot": "Guest medium"}, {"id": "l11", "s": 36.68, "e": 39.64, "who": "Guest", "text": "It's just a misleading, confusing dumb name,", "shot": "Guest medium"}, {"id": "l12", "s": 39.64, "e": 40.48, "who": "Guest", "text": "and I hate it.", "shot": "Guest medium"}], "shots": [{"s": 0.0, "e": 0.55, "a": "Guest medium"}, {"s": 0.55, "e": 5.88, "a": "Host close-up"}, {"s": 5.88, "e": 22.53, "a": "Guest medium"}, {"s": 22.53, "e": 32.61, "a": "Wide two-shot"}, {"s": 32.61, "e": 33.68, "a": "Host reverse"}, {"s": 33.68, "e": 37.51, "a": "Guest medium"}, {"s": 37.51, "e": 39.01, "a": "Host reverse"}, {"s": 39.01, "e": 40.48, "a": "Guest medium"}]};
+const COL={'Host close-up':'#8a5a2b','Host reverse':'#c08447','Guest medium':'#146b5f','Wide two-shot':'#3d4f7c'};
+const v=document.getElementById('v'),grid=document.getElementById('grid'),st=document.getElementById('st');
+const T=P.lines[P.lines.length-1].e;
+const fmt=t=>{t=Math.max(0,t);return Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('strip').innerHTML=P.shots.map(s=>`<div style="width:${(s.e-s.s)/T*100}%;background:${COL[s.a]}" title="${fmt(s.s)}–${fmt(s.e)} ${s.a}">${s.e-s.s>3?s.a:''}</div>`).join('');
+document.getElementById('strip').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();v.currentTime=(e.clientX-r.left)/r.width*T};
+document.getElementById('legend').innerHTML=Object.keys(COL).map(k=>`<span><i style="background:${COL[k]}"></i>${k}</span>`).join('');
+const shotsFor=l=>P.shots.filter(s=>s.e>l.s+0.05&&s.s<l.e-0.05).map(s=>s.a).filter((a,i,arr)=>arr.indexOf(a)===i);
+grid.insertAdjacentHTML('beforeend',P.lines.map(l=>`<div class="row" id="row-${l.id}">
+ <div class="l"><textarea id="t-${l.id}" data-id="${l.id}" placeholder="On-screen text, notes…" aria-label="Text and notes for ${fmt(l.s)}"></textarea>
+ <div class="tray" id="tray-${l.id}"></div>
+ <button class="add" data-add="${l.id}" style="margin-top:8px">Add image</button></div>
+ <div class="r"><button class="tc" data-t="${l.s}">${fmt(l.s)} – ${fmt(l.e)}</button><span class="who ${l.who}">${l.who}</span>
+ <p class="say">${esc(l.text)}</p><div class="shots">Camera: ${shotsFor(l).join(' → ')}</div></div></div>`).join(''));
+grid.addEventListener('click',e=>{const b=e.target.closest('.tc');if(b){v.currentTime=+b.dataset.t;v.play().catch(()=>{})}});
+let cur=null;
+v.addEventListener('timeupdate',()=>{document.getElementById('hb').style.width=(v.currentTime/T*100)+'%';
+ const l=P.lines.find(x=>v.currentTime>=x.s-0.05&&v.currentTime<(P.lines[P.lines.indexOf(x)+1]?.s??99));
+ if(l?.id!==cur){if(cur)document.getElementById('row-'+cur)?.classList.remove('on');cur=l?.id;if(cur)document.getElementById('row-'+cur).classList.add('on')}});
+
+// ---- state: one doc per row in db "rows/<id>" {text, images:[{id,url}]}
+const S={};const ids=['refs',...P.lines.map(l=>l.id)];ids.forEach(i=>S[i]={text:'',images:[]});
+let db=null,assets=null,local=false,loaded=false;
+const LK='clipplan-adhd-v1';
+function status(t){st.textContent=t}
+function renderTray(id){const tr=document.getElementById('tray-'+id);if(!tr)return;
+ tr.innerHTML=S[id].images.map((im,k)=>im.busy?`<div class="img busy">Uploading…</div>`:`<div class="img"><img src="${esc(im.url)}" alt="Reference ${k+1}" data-k="${k}"><button aria-label="Remove image" data-rm="${k}" data-id="${id}">×</button></div>`).join('')}
+function renderAll(){ids.forEach(id=>{const ta=document.getElementById('t-'+id);if(ta&&document.activeElement!==ta)ta.value=S[id].text||'';renderTray(id)})}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){status('Could not save on this device (storage full)')}}
+const timers={};
+async function save(id){
+ if(!loaded)return;
+ const d={text:S[id].text||'',images:S[id].images.filter(i=>!i.busy).map(i=>({id:i.id||'',url:i.url}))};
+ if(local){saveLocal();status('Saved on this device only');return}
+ status('Saving…');
+ try{await db.doc('rows/'+id).set(d);status('All changes saved')}catch(e){status('Save failed: '+(e.message||e))}
+}
+function queue(id,ms){clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(id),ms)}
+grid.addEventListener('input',e=>{const ta=e.target.closest('textarea');if(!ta)return;S[ta.dataset.id].text=ta.value;queue(ta.dataset.id,700)});
+
+const toData=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function shrink(f){ // for device-only fallback, keep images small
+ const url=await toData(f);const img=new Image();await new Promise(r=>{img.onload=r;img.src=url});
+ const k=Math.min(1,900/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+async function addFiles(id,files){
+ files=[...files].filter(f=>f.type.startsWith('image/'));if(!files.length)return;
+ if(!loaded){status('Still loading, try again in a moment');return}
+ for(const f of files){
+  const ph={busy:true};S[id].images.push(ph);renderTray(id);
+  try{
+   if(assets){const a=await assets.upload(f);Object.assign(ph,{id:a.id,url:'/_blob/'+a.id,busy:false})}
+   else{Object.assign(ph,{url:await shrink(f),busy:false})}
+  }catch(e){S[id].images.splice(S[id].images.indexOf(ph),1);status('Upload failed: '+(e.message||e))}
+  renderTray(id);
+ }
+ save(id);
+}
+let target='refs';
+document.addEventListener('focusin',e=>{const r=e.target.closest('.row');if(r&&r.id)target=r.id.slice(4);else if(e.target.closest('.refs'))target='refs'});
+document.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])];if(!fs.length)return;e.preventDefault();addFiles(target,fs)});
+const file=document.getElementById('file');let fileFor='refs';
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a){fileFor=a.dataset.add;file.click();return}
+ const rm=e.target.closest('[data-rm]');if(rm){const id=rm.dataset.id,im=S[id].images[+rm.dataset.rm];S[id].images.splice(+rm.dataset.rm,1);renderTray(id);save(id);if(assets&&im?.id)assets.delete(im.id).catch(()=>{});return}
+ const im=e.target.closest('.img img');if(im){const lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.style.display='grid'}
+});
+document.getElementById('lb').onclick=e=>e.currentTarget.style.display='none';
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').style.display='none'});
+file.onchange=()=>{addFiles(fileFor,file.files);file.value=''};
+document.addEventListener('dragover',e=>{const t=e.target.closest('.row,.refs');if(t){e.preventDefault();t.querySelector('.tray').classList.add('drag')}});
+document.addEventListener('dragleave',e=>{const t=e.target.closest('.row,.refs');if(t)t.querySelector('.tray').classList.remove('drag')});
+document.addEventListener('drop',e=>{const t=e.target.closest('.row,.refs');if(!t)return;e.preventDefault();t.querySelector('.tray').classList.remove('drag');addFiles(t.id?t.id.slice(4):'refs',e.dataTransfer.files)});
+
+function goLocal(why){local=true;try{const o=JSON.parse(localStorage.getItem(LK)||'null');if(o)ids.forEach(i=>{if(o[i])S[i]=o[i]})}catch(e){}loaded=true;renderAll();status(why)}
+const timer=setTimeout(()=>{if(!loaded)goLocal('Saving on this device only (shared saving unavailable)')},10000);
+(async()=>{
+ try{assets=await window.claude?.use?.('assets')}catch(e){assets=null}
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db){clearTimeout(timer);if(!loaded)goLocal('Saving on this device only');return}
+ db.collection('rows').onSnapshot(snap=>{
+  if(local)return;
+  snap.docs.forEach(d=>{const id=d.id||d.ref?.id;if(!S[id])return;const x=d.data();if(S[id].images.some(i=>i.busy))return;
+   S[id]={text:x.text||'',images:(x.images||[]).map(i=>({id:i.id,url:i.id?'/_blob/'+i.id:i.url}))}});
+  if(!loaded&&snap.metadata?.fromCache)return;
+  clearTimeout(timer);loaded=true;renderAll();status('All changes saved');
+ },err=>{clearTimeout(timer);goLocal('Saving on this device only ('+(err.message||err)+')')});
+})();
+}
+</script>
+</body></html>
