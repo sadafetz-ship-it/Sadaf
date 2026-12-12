@@ -146,7 +146,7 @@ for i in range(10):
     ang=r.uniform(0,2*math.pi); rad=r.uniform(330,480); x=int(560+rad*math.cos(ang)); y=int(700+rad*0.9*math.sin(ang))
     shadow_paste(fr,pp,(x,y),blur=8,op=80)
 d=ImageDraw.Draw(fr); lbl=f('Inter-SemiBold.otf',54); tw=d.textlength("missing meals",font=lbl)
-d.rectangle((60,1420,60+tw+60,1510),fill=DK); ctext(d,1465,"missing meals",lbl,CR,x=90,anchor="lm") if False else None; d.rectangle((60,1420,120+tw,1510),fill=DK); ctext(d,1465,"missing meals",lbl,CR,x=90+tw/2)
+d.rectangle((60,1420,120+tw,1510),fill=DK); ctext(d,1465,"missing meals",lbl,CR,x=90+tw/2)
 out['L08']=grain(fr,8)
 # ---------- L09 keep editorial
 out['L09']=Image.open('../L09.png')
