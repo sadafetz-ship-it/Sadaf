@@ -1,5 +1,7 @@
 # Cleaned videos
 
+**`all_14/` is the one-stop set:** one file per reel, V01–V14. The 9 side-by-side (raw vs edit) reels are cut down to the edited panel only. The other 5 reels are the full cleaned frame (V04, V05, V06, V09, V12).
+
 Made from the 13 uploaded reels (V01–V13, same IDs as `../STUDY.md`).
 
 ## `full/` – whole frame, overlays removed (13 files, 1080x1920 except V07 720x1282)
@@ -20,6 +22,7 @@ Made from the 13 uploaded reels (V01–V13, same IDs as `../STUDY.md`).
   | V10 | 21.13 s |
   | V12 | 19.07 s |
   | V13 | 15.37 s |
+| V14 | 43.57 s |
   | V08 ("Created by" card) | 47.17 s |
   | V06 (one black frame) | 29.37 s |
 
@@ -37,6 +40,7 @@ Made from the 13 uploaded reels (V01–V13, same IDs as `../STUDY.md`).
 | V10_After.mp4 | "After" | 536x950 |
 | V11_Final_Output.mp4 | "Final Output" | 558x1018 |
 | V13_After.mp4 | "After" | 548x1002 |
+| V14_Edit.mp4 | the "Fable 5.2" edit card (tilted ~1.8° in the source, straightened before cropping; faint bottom watermark removed) | 554x1000 |
 
 ## Known residue
 - V04, 0–2 s: the two-line account name sits directly over the opening title. Some letters of "Faster Than You Think?" are softened.

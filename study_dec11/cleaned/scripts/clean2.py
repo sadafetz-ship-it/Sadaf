@@ -4,7 +4,7 @@ from score import scores
 W='/tmp/claude-0/s/898527481303/scratchpad/w'
 K15=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(15,15)); K27=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(27,27))
 BAR={'V01':345,'V03':345,'V04':705,'V05':385,'V06':285,'V08':305,'V11':385}
-GLY={'V02':232,'V07':182,'V09':262,'V10':318,'V12':262,'V13':200}
+GLY={'V14':262,'V02':232,'V07':182,'V09':262,'V10':318,'V12':262,'V13':200}
 EXTRA={'V09':[(492,1638,598,1762,10)],'V12':[(375,1688,705,1748,5)]}
 FIXED_BOTH={'V01':[(595,1365,785,1425)],'V11':[(535,1322,775,1364)]}   # static text that flips light/dark
 TRIM={'V08':1415/30,'V06':881/30}
