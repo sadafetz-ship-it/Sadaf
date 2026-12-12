@@ -1,0 +1,2253 @@
+{
+ "summary": {
+  "cuts": 173,
+  "mid_word_share": 0.37,
+  "onset_dt_median": 0.01,
+  "onset_within_0.15s": 0.83,
+  "at_clause_boundary_share": 0.48,
+  "insert_entry_words": [
+   [
+    "V01",
+    "it,",
+    "UI"
+   ],
+   [
+    "V01",
+    "like,",
+    "MORPH"
+   ],
+   [
+    "V01",
+    "where",
+    "DATA"
+   ],
+   [
+    "V01",
+    "ask?",
+    "END"
+   ],
+   [
+    "V02",
+    "not",
+    "TYPE-CARD"
+   ],
+   [
+    "V02",
+    "world",
+    "TYPE-CARD"
+   ],
+   [
+    "V02",
+    "work.",
+    "BLACKOUT"
+   ],
+   [
+    "V03",
+    "have",
+    "BROLL"
+   ],
+   [
+    "V03",
+    "over",
+    "BROLL"
+   ],
+   [
+    "V03",
+    "so",
+    "BROLL"
+   ],
+   [
+    "V03",
+    "Even",
+    "BROLL"
+   ],
+   [
+    "V03",
+    "women.",
+    "END"
+   ],
+   [
+    "V04",
+    "that",
+    "BROLL"
+   ],
+   [
+    "V04",
+    "But",
+    "BROLL"
+   ],
+   [
+    "V04",
+    "lose",
+    "PROP"
+   ],
+   [
+    "V04",
+    "Now",
+    "BROLL"
+   ],
+   [
+    "V04",
+    "you",
+    "BROLL"
+   ],
+   [
+    "V04",
+    "You",
+    "BROLL"
+   ],
+   [
+    "V04",
+    "we",
+    "BROLL"
+   ],
+   [
+    "V04",
+    "we",
+    "PROP"
+   ],
+   [
+    "V04",
+    "light.",
+    "BROLL"
+   ],
+   [
+    "V04",
+    "I",
+    "BROLL"
+   ],
+   [
+    "V05",
+    "$120",
+    "BROLL"
+   ],
+   [
+    "V05",
+    "you",
+    "BROLL"
+   ],
+   [
+    "V05",
+    "sometimes",
+    "BROLL"
+   ],
+   [
+    "V05",
+    "you",
+    "TYPE-CARD"
+   ],
+   [
+    "V05",
+    "My",
+    "TYPE-CARD"
+   ],
+   [
+    "V05",
+    "to",
+    "TYPE-CARD"
+   ],
+   [
+    "V05",
+    "I",
+    "TYPE-CARD"
+   ],
+   [
+    "V05",
+    "You're",
+    "BROLL"
+   ],
+   [
+    "V05",
+    "it",
+    "BROLL"
+   ],
+   [
+    "V06",
+    "I'm",
+    "PROP"
+   ],
+   [
+    "V06",
+    "I",
+    "TYPE-CARD"
+   ],
+   [
+    "V06",
+    "but",
+    "PROP"
+   ],
+   [
+    "V06",
+    "very",
+    "BROLL"
+   ],
+   [
+    "V06",
+    "because",
+    "PROP"
+   ],
+   [
+    "V06",
+    "they",
+    "PROP"
+   ],
+   [
+    "V07",
+    "So",
+    "UI"
+   ],
+   [
+    "V07",
+    "All",
+    "PROP"
+   ],
+   [
+    "V07",
+    "are",
+    "PROP"
+   ],
+   [
+    "V07",
+    "By",
+    "BROLL"
+   ],
+   [
+    "V07",
+    "Starches,",
+    "BROLL"
+   ],
+   [
+    "V07",
+    "Starches,",
+    "BROLL"
+   ],
+   [
+    "V07",
+    "bread,",
+    "LIST"
+   ],
+   [
+    "V07",
+    "rice,",
+    "LIST"
+   ],
+   [
+    "V07",
+    "and",
+    "PROP"
+   ],
+   [
+    "V07",
+    "So",
+    "LIST"
+   ],
+   [
+    "V08",
+    "of",
+    "BROLL"
+   ],
+   [
+    "V08",
+    "they're",
+    "UI"
+   ],
+   [
+    "V08",
+    "jacking",
+    "MORPH"
+   ],
+   [
+    "V08",
+    "And",
+    "BROLL"
+   ],
+   [
+    "V08",
+    "your",
+    "BROLL"
+   ],
+   [
+    "V08",
+    "on",
+    "COMPOSITE"
+   ],
+   [
+    "V08",
+    "completely",
+    "BROLL"
+   ],
+   [
+    "V08",
+    "somebody",
+    "BROLL"
+   ],
+   [
+    "V09",
+    "It's",
+    "DATA"
+   ],
+   [
+    "V09",
+    "So",
+    "DATA"
+   ],
+   [
+    "V09",
+    "You",
+    "DATA"
+   ],
+   [
+    "V09",
+    "Caffeine.",
+    "DATA"
+   ],
+   [
+    "V10",
+    "three",
+    "MORPH"
+   ],
+   [
+    "V10",
+    "sales",
+    "DATA"
+   ],
+   [
+    "V10",
+    "You",
+    "PROP"
+   ],
+   [
+    "V10",
+    "So",
+    "PROP"
+   ],
+   [
+    "V10",
+    "which",
+    "TYPE-CARD"
+   ],
+   [
+    "V11",
+    "So",
+    "TYPE-CARD"
+   ],
+   [
+    "V11",
+    "is,",
+    "TYPE-CARD"
+   ],
+   [
+    "V11",
+    "is,",
+    "BROLL"
+   ],
+   [
+    "V11",
+    "perfectionism",
+    "COMPOSITE"
+   ],
+   [
+    "V11",
+    "but",
+    "BROLL"
+   ],
+   [
+    "V11",
+    "very",
+    "BROLL"
+   ],
+   [
+    "V11",
+    "expensive",
+    "BROLL"
+   ],
+   [
+    "V11",
+    "disguise.",
+    "BROLL"
+   ],
+   [
+    "V11",
+    "time,",
+    "BROLL"
+   ],
+   [
+    "V11",
+    "you're",
+    "BROLL"
+   ],
+   [
+    "V11",
+    "do",
+    "COMPOSITE"
+   ],
+   [
+    "V11",
+    "They",
+    "UI"
+   ],
+   [
+    "V11",
+    "not",
+    "TYPE-CARD"
+   ],
+   [
+    "V11",
+    "they",
+    "MONTAGE"
+   ],
+   [
+    "V11",
+    "seek",
+    "MONTAGE"
+   ],
+   [
+    "V11",
+    "it",
+    "MONTAGE"
+   ],
+   [
+    "V11",
+    "rather",
+    "MONTAGE"
+   ],
+   [
+    "V11",
+    "than",
+    "MONTAGE"
+   ],
+   [
+    "V11",
+    "doing",
+    "MONTAGE"
+   ],
+   [
+    "V11",
+    "perfect.",
+    "MONTAGE"
+   ],
+   [
+    "V11",
+    "They",
+    "MONTAGE"
+   ],
+   [
+    "V11",
+    "They",
+    "UI"
+   ],
+   [
+    "V11",
+    "every",
+    "TYPE-CARD"
+   ],
+   [
+    "V11",
+    "if",
+    "DATA"
+   ],
+   [
+    "V11",
+    "act",
+    "TYPE-CARD"
+   ],
+   [
+    "V12",
+    "is",
+    "DATA"
+   ],
+   [
+    "V12",
+    "knows",
+    "DATA"
+   ],
+   [
+    "V12",
+    "be",
+    "DATA"
+   ],
+   [
+    "V12",
+    "sensitive.",
+    "DATA"
+   ],
+   [
+    "V13",
+    "aware",
+    "COMPOSITE"
+   ],
+   [
+    "V13",
+    "aware",
+    "BROLL"
+   ],
+   [
+    "V13",
+    "people",
+    "BROLL"
+   ],
+   [
+    "V13",
+    "an",
+    "COMPOSITE"
+   ],
+   [
+    "V13",
+    "the",
+    "PROP"
+   ],
+   [
+    "V14",
+    "Let's",
+    "DATA"
+   ],
+   [
+    "V14",
+    "of",
+    "DATA"
+   ],
+   [
+    "V14",
+    "reading,",
+    "DATA"
+   ],
+   [
+    "V14",
+    "What",
+    "DATA"
+   ]
+  ]
+ },
+ "cuts": [
+  {
+   "clip": "V01",
+   "t": 3.87,
+   "from": "COMPOSITE",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.05,
+   "word": "Because",
+   "after_punct": true
+  },
+  {
+   "clip": "V01",
+   "t": 5.1,
+   "from": "HEAD-HERO",
+   "to": "UI",
+   "mid_word": false,
+   "nearest_onset_dt": -0.14,
+   "word": "it,",
+   "after_punct": false
+  },
+  {
+   "clip": "V01",
+   "t": 7.27,
+   "from": "UI",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.29,
+   "word": "years.",
+   "after_punct": false
+  },
+  {
+   "clip": "V01",
+   "t": 11.7,
+   "from": "HEAD-HERO",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.0,
+   "word": "It's",
+   "after_punct": true
+  },
+  {
+   "clip": "V01",
+   "t": 13.23,
+   "from": "HEAD-HERO",
+   "to": "MORPH",
+   "mid_word": true,
+   "nearest_onset_dt": -0.13,
+   "word": "like,",
+   "after_punct": false
+  },
+  {
+   "clip": "V01",
+   "t": 13.37,
+   "from": "MORPH",
+   "to": "DATA",
+   "mid_word": false,
+   "nearest_onset_dt": 0.21,
+   "word": "where",
+   "after_punct": true
+  },
+  {
+   "clip": "V01",
+   "t": 16.83,
+   "from": "DATA",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "also",
+   "after_punct": false
+  },
+  {
+   "clip": "V01",
+   "t": 18.93,
+   "from": "HEAD-HERO",
+   "to": "END",
+   "mid_word": false,
+   "nearest_onset_dt": -0.25,
+   "word": "ask?",
+   "after_punct": false
+  },
+  {
+   "clip": "V02",
+   "t": 6.23,
+   "from": "HEAD",
+   "to": "TYPE-CARD",
+   "mid_word": true,
+   "nearest_onset_dt": -0.05,
+   "word": "not",
+   "after_punct": false
+  },
+  {
+   "clip": "V02",
+   "t": 8.6,
+   "from": "TYPE-CARD",
+   "to": "TYPE-CARD",
+   "mid_word": true,
+   "nearest_onset_dt": -0.12,
+   "word": "world",
+   "after_punct": false
+  },
+  {
+   "clip": "V02",
+   "t": 9.83,
+   "from": "TYPE-CARD",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.11,
+   "word": "of",
+   "after_punct": false
+  },
+  {
+   "clip": "V02",
+   "t": 19.1,
+   "from": "HEAD-HERO",
+   "to": "BLACKOUT",
+   "mid_word": false,
+   "nearest_onset_dt": -1.04,
+   "word": "work.",
+   "after_punct": false
+  },
+  {
+   "clip": "V02",
+   "t": 19.9,
+   "from": "BLACKOUT",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": -1.84,
+   "word": "work.",
+   "after_punct": false
+  },
+  {
+   "clip": "V03",
+   "t": 1.47,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.07,
+   "word": "as",
+   "after_punct": false
+  },
+  {
+   "clip": "V03",
+   "t": 2.8,
+   "from": "HEAD-HERO",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.22,
+   "word": "we",
+   "after_punct": true
+  },
+  {
+   "clip": "V03",
+   "t": 5.0,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": -0.02,
+   "word": "have",
+   "after_punct": false
+  },
+  {
+   "clip": "V03",
+   "t": 5.6,
+   "from": "BROLL",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": -0.08,
+   "word": "over",
+   "after_punct": false
+  },
+  {
+   "clip": "V03",
+   "t": 7.0,
+   "from": "BROLL",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": -0.14,
+   "word": "so",
+   "after_punct": false
+  },
+  {
+   "clip": "V03",
+   "t": 8.2,
+   "from": "BROLL",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.0,
+   "word": "my",
+   "after_punct": false
+  },
+  {
+   "clip": "V03",
+   "t": 9.93,
+   "from": "HEAD",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.27,
+   "word": "like,",
+   "after_punct": false
+  },
+  {
+   "clip": "V03",
+   "t": 12.57,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.15,
+   "word": "Even",
+   "after_punct": true
+  },
+  {
+   "clip": "V03",
+   "t": 15.33,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "I",
+   "after_punct": true
+  },
+  {
+   "clip": "V03",
+   "t": 17.77,
+   "from": "HEAD-HERO",
+   "to": "END",
+   "mid_word": false,
+   "nearest_onset_dt": -0.25,
+   "word": "women.",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 2.37,
+   "from": "HEAD-TITLE",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": 0.05,
+   "word": "that",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 5.27,
+   "from": "BROLL",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.09,
+   "word": "for",
+   "after_punct": true
+  },
+  {
+   "clip": "V04",
+   "t": 6.83,
+   "from": "HEAD",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.09,
+   "word": "But",
+   "after_punct": true
+  },
+  {
+   "clip": "V04",
+   "t": 8.97,
+   "from": "BROLL",
+   "to": "PROP",
+   "mid_word": false,
+   "nearest_onset_dt": 0.03,
+   "word": "lose",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 12.67,
+   "from": "PROP",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.07,
+   "word": "every",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 17.23,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "Now",
+   "after_punct": true
+  },
+  {
+   "clip": "V04",
+   "t": 18.57,
+   "from": "BROLL",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "you",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 21.53,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "You",
+   "after_punct": true
+  },
+  {
+   "clip": "V04",
+   "t": 25.47,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "You",
+   "after_punct": true
+  },
+  {
+   "clip": "V04",
+   "t": 27.67,
+   "from": "BROLL",
+   "to": "HEAD",
+   "mid_word": true,
+   "nearest_onset_dt": -0.13,
+   "word": "All",
+   "after_punct": true
+  },
+  {
+   "clip": "V04",
+   "t": 28.73,
+   "from": "HEAD",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "we",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 30.93,
+   "from": "BROLL",
+   "to": "HEAD",
+   "mid_word": true,
+   "nearest_onset_dt": 0.09,
+   "word": "it",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 34.8,
+   "from": "HEAD",
+   "to": "PROP",
+   "mid_word": false,
+   "nearest_onset_dt": 0.0,
+   "word": "we",
+   "after_punct": true
+  },
+  {
+   "clip": "V04",
+   "t": 37.13,
+   "from": "PROP",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": 0.07,
+   "word": "example,",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 42.3,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": -0.2,
+   "word": "light.",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 43.93,
+   "from": "BROLL",
+   "to": "HEAD-LIST",
+   "mid_word": true,
+   "nearest_onset_dt": -0.09,
+   "word": "because",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 47.8,
+   "from": "HEAD-LIST",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.1,
+   "word": "But",
+   "after_punct": true
+  },
+  {
+   "clip": "V04",
+   "t": 48.9,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.12,
+   "word": "I",
+   "after_punct": true
+  },
+  {
+   "clip": "V04",
+   "t": 51.07,
+   "from": "BROLL",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": -0.03,
+   "word": "like,",
+   "after_punct": false
+  },
+  {
+   "clip": "V04",
+   "t": 51.87,
+   "from": "HEAD",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "That",
+   "after_punct": true
+  },
+  {
+   "clip": "V05",
+   "t": 0.13,
+   "from": "FLASH",
+   "to": "HEAD-ID",
+   "mid_word": true,
+   "nearest_onset_dt": -0.13,
+   "word": "posted",
+   "after_punct": true
+  },
+  {
+   "clip": "V05",
+   "t": 2.07,
+   "from": "HEAD-ID",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.03,
+   "word": "$120",
+   "after_punct": false
+  },
+  {
+   "clip": "V05",
+   "t": 4.53,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.09,
+   "word": "And",
+   "after_punct": true
+  },
+  {
+   "clip": "V05",
+   "t": 7.67,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": 0.05,
+   "word": "you",
+   "after_punct": false
+  },
+  {
+   "clip": "V05",
+   "t": 9.97,
+   "from": "BROLL",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "It's",
+   "after_punct": true
+  },
+  {
+   "clip": "V05",
+   "t": 12.13,
+   "from": "HEAD",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "sometimes",
+   "after_punct": false
+  },
+  {
+   "clip": "V05",
+   "t": 13.7,
+   "from": "BROLL",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.06,
+   "word": "In",
+   "after_punct": true
+  },
+  {
+   "clip": "V05",
+   "t": 14.67,
+   "from": "HEAD",
+   "to": "TYPE-CARD",
+   "mid_word": false,
+   "nearest_onset_dt": -0.03,
+   "word": "you",
+   "after_punct": false
+  },
+  {
+   "clip": "V05",
+   "t": 17.1,
+   "from": "TYPE-CARD",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.08,
+   "word": "My",
+   "after_punct": true
+  },
+  {
+   "clip": "V05",
+   "t": 21.63,
+   "from": "HEAD-HERO",
+   "to": "TYPE-CARD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "My",
+   "after_punct": true
+  },
+  {
+   "clip": "V05",
+   "t": 22.3,
+   "from": "TYPE-CARD",
+   "to": "TYPE-CARD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.0,
+   "word": "to",
+   "after_punct": false
+  },
+  {
+   "clip": "V05",
+   "t": 23.5,
+   "from": "TYPE-CARD",
+   "to": "TYPE-CARD",
+   "mid_word": true,
+   "nearest_onset_dt": 0.06,
+   "word": "I",
+   "after_punct": false
+  },
+  {
+   "clip": "V05",
+   "t": 25.23,
+   "from": "TYPE-CARD",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.11,
+   "word": "Show",
+   "after_punct": true
+  },
+  {
+   "clip": "V05",
+   "t": 27.53,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.03,
+   "word": "You're",
+   "after_punct": true
+  },
+  {
+   "clip": "V05",
+   "t": 28.33,
+   "from": "BROLL",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": -0.07,
+   "word": "it",
+   "after_punct": false
+  },
+  {
+   "clip": "V05",
+   "t": 29.57,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.15,
+   "word": "being",
+   "after_punct": false
+  },
+  {
+   "clip": "V06",
+   "t": 1.87,
+   "from": "HEAD-HERO",
+   "to": "PROP",
+   "mid_word": false,
+   "nearest_onset_dt": 0.09,
+   "word": "I'm",
+   "after_punct": true
+  },
+  {
+   "clip": "V06",
+   "t": 3.77,
+   "from": "PROP",
+   "to": "TYPE-CARD",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "I",
+   "after_punct": true
+  },
+  {
+   "clip": "V06",
+   "t": 6.1,
+   "from": "TYPE-CARD",
+   "to": "PROP",
+   "mid_word": false,
+   "nearest_onset_dt": -0.04,
+   "word": "but",
+   "after_punct": true
+  },
+  {
+   "clip": "V06",
+   "t": 9.3,
+   "from": "PROP",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.02,
+   "word": "very",
+   "after_punct": false
+  },
+  {
+   "clip": "V06",
+   "t": 9.57,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.05,
+   "word": "difficult",
+   "after_punct": false
+  },
+  {
+   "clip": "V06",
+   "t": 17.47,
+   "from": "HEAD-HERO",
+   "to": "PROP",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "because",
+   "after_punct": false
+  },
+  {
+   "clip": "V06",
+   "t": 19.6,
+   "from": "PROP",
+   "to": "PROP",
+   "mid_word": false,
+   "nearest_onset_dt": 0.0,
+   "word": "they",
+   "after_punct": false
+  },
+  {
+   "clip": "V06",
+   "t": 21.57,
+   "from": "PROP",
+   "to": "HEAD",
+   "mid_word": true,
+   "nearest_onset_dt": 0.11,
+   "word": "they",
+   "after_punct": false
+  },
+  {
+   "clip": "V06",
+   "t": 25.47,
+   "from": "HEAD",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "a",
+   "after_punct": false
+  },
+  {
+   "clip": "V07",
+   "t": 2.6,
+   "from": "UI",
+   "to": "UI",
+   "mid_word": false,
+   "nearest_onset_dt": 0.2,
+   "word": "So",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 4.37,
+   "from": "UI",
+   "to": "PROP",
+   "mid_word": false,
+   "nearest_onset_dt": 0.03,
+   "word": "All",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 5.3,
+   "from": "PROP",
+   "to": "PROP",
+   "mid_word": true,
+   "nearest_onset_dt": -0.12,
+   "word": "are",
+   "after_punct": false
+  },
+  {
+   "clip": "V07",
+   "t": 6.63,
+   "from": "PROP",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.21,
+   "word": "Hand",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 12.93,
+   "from": "HEAD",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.05,
+   "word": "By",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 14.73,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": 0.11,
+   "word": "Carbs",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 17.63,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.25,
+   "word": "Starches,",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 17.8,
+   "from": "BROLL",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.08,
+   "word": "Starches,",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 18.37,
+   "from": "BROLL",
+   "to": "LIST",
+   "mid_word": false,
+   "nearest_onset_dt": 0.03,
+   "word": "bread,",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 19.7,
+   "from": "LIST",
+   "to": "LIST",
+   "mid_word": false,
+   "nearest_onset_dt": -0.04,
+   "word": "rice,",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 20.8,
+   "from": "LIST",
+   "to": "PROP",
+   "mid_word": false,
+   "nearest_onset_dt": 0.02,
+   "word": "and",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 21.87,
+   "from": "PROP",
+   "to": "LIST",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "So",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 22.93,
+   "from": "LIST",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.05,
+   "word": "So",
+   "after_punct": true
+  },
+  {
+   "clip": "V07",
+   "t": 29.8,
+   "from": "HEAD-HERO",
+   "to": "HEAD",
+   "mid_word": true,
+   "nearest_onset_dt": -0.24,
+   "word": "that's",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 2.33,
+   "from": "LIST",
+   "to": "HEAD-ID",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "when",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 4.67,
+   "from": "HEAD-ID",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "of",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 5.87,
+   "from": "BROLL",
+   "to": "UI",
+   "mid_word": false,
+   "nearest_onset_dt": -0.03,
+   "word": "they're",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 7.4,
+   "from": "UI",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.0,
+   "word": "and",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 9.03,
+   "from": "HEAD",
+   "to": "HEAD-ID",
+   "mid_word": false,
+   "nearest_onset_dt": 0.13,
+   "word": "We",
+   "after_punct": true
+  },
+  {
+   "clip": "V08",
+   "t": 11.73,
+   "from": "HEAD-ID",
+   "to": "MORPH",
+   "mid_word": true,
+   "nearest_onset_dt": 0.15,
+   "word": "jacking",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 14.6,
+   "from": "MORPH",
+   "to": "HEAD-TAG",
+   "mid_word": true,
+   "nearest_onset_dt": -0.24,
+   "word": "the",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 16.7,
+   "from": "HEAD-TAG",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.1,
+   "word": "I",
+   "after_punct": true
+  },
+  {
+   "clip": "V08",
+   "t": 21.9,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.0,
+   "word": "And",
+   "after_punct": true
+  },
+  {
+   "clip": "V08",
+   "t": 24.47,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.05,
+   "word": "You're",
+   "after_punct": true
+  },
+  {
+   "clip": "V08",
+   "t": 26.1,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": -0.12,
+   "word": "your",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 27.73,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.19,
+   "word": "based",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 30.63,
+   "from": "HEAD-HERO",
+   "to": "COMPOSITE",
+   "mid_word": true,
+   "nearest_onset_dt": -0.07,
+   "word": "on",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 32.8,
+   "from": "COMPOSITE",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.08,
+   "word": "Every",
+   "after_punct": true
+  },
+  {
+   "clip": "V08",
+   "t": 36.03,
+   "from": "HEAD",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "completely",
+   "after_punct": false
+  },
+  {
+   "clip": "V08",
+   "t": 37.87,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.09,
+   "word": "We're",
+   "after_punct": true
+  },
+  {
+   "clip": "V08",
+   "t": 42.67,
+   "from": "HEAD-HERO",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.05,
+   "word": "I",
+   "after_punct": true
+  },
+  {
+   "clip": "V08",
+   "t": 43.9,
+   "from": "HEAD",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": 0.06,
+   "word": "somebody",
+   "after_punct": false
+  },
+  {
+   "clip": "V09",
+   "t": 2.9,
+   "from": "HEAD-HERO",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.14,
+   "word": "Lower",
+   "after_punct": true
+  },
+  {
+   "clip": "V09",
+   "t": 5.3,
+   "from": "HEAD-HERO",
+   "to": "DATA",
+   "mid_word": false,
+   "nearest_onset_dt": 0.02,
+   "word": "It's",
+   "after_punct": true
+  },
+  {
+   "clip": "V09",
+   "t": 9.17,
+   "from": "DATA",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.05,
+   "word": "Timing",
+   "after_punct": true
+  },
+  {
+   "clip": "V09",
+   "t": 10.33,
+   "from": "HEAD-HERO",
+   "to": "DATA",
+   "mid_word": true,
+   "nearest_onset_dt": -0.05,
+   "word": "So",
+   "after_punct": true
+  },
+  {
+   "clip": "V09",
+   "t": 16.17,
+   "from": "DATA",
+   "to": "HEAD",
+   "mid_word": true,
+   "nearest_onset_dt": -0.05,
+   "word": "So",
+   "after_punct": true
+  },
+  {
+   "clip": "V09",
+   "t": 18.6,
+   "from": "HEAD",
+   "to": "DATA",
+   "mid_word": false,
+   "nearest_onset_dt": 0.02,
+   "word": "You",
+   "after_punct": true
+  },
+  {
+   "clip": "V09",
+   "t": 22.17,
+   "from": "DATA",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": -0.03,
+   "word": "you",
+   "after_punct": true
+  },
+  {
+   "clip": "V09",
+   "t": 24.37,
+   "from": "HEAD",
+   "to": "DATA",
+   "mid_word": false,
+   "nearest_onset_dt": 0.11,
+   "word": "Caffeine.",
+   "after_punct": true
+  },
+  {
+   "clip": "V09",
+   "t": 31.0,
+   "from": "DATA",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.0,
+   "word": "those",
+   "after_punct": true
+  },
+  {
+   "clip": "V10",
+   "t": 0.9,
+   "from": "HEAD-TITLE",
+   "to": "MORPH",
+   "mid_word": true,
+   "nearest_onset_dt": -0.06,
+   "word": "three",
+   "after_punct": false
+  },
+  {
+   "clip": "V10",
+   "t": 1.1,
+   "from": "MORPH",
+   "to": "DATA",
+   "mid_word": false,
+   "nearest_onset_dt": -0.02,
+   "word": "sales",
+   "after_punct": false
+  },
+  {
+   "clip": "V10",
+   "t": 5.13,
+   "from": "DATA",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.05,
+   "word": "Knowing",
+   "after_punct": true
+  },
+  {
+   "clip": "V10",
+   "t": 6.1,
+   "from": "HEAD-HERO",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.14,
+   "word": "leverage.",
+   "after_punct": false
+  },
+  {
+   "clip": "V10",
+   "t": 6.23,
+   "from": "HEAD-HERO",
+   "to": "PROP",
+   "mid_word": true,
+   "nearest_onset_dt": 0.13,
+   "word": "You",
+   "after_punct": true
+  },
+  {
+   "clip": "V10",
+   "t": 9.73,
+   "from": "PROP",
+   "to": "PROP",
+   "mid_word": false,
+   "nearest_onset_dt": 0.05,
+   "word": "So",
+   "after_punct": true
+  },
+  {
+   "clip": "V10",
+   "t": 11.43,
+   "from": "PROP",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": -0.03,
+   "word": "you",
+   "after_punct": true
+  },
+  {
+   "clip": "V10",
+   "t": 16.03,
+   "from": "HEAD-HERO",
+   "to": "TYPE-CARD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.17,
+   "word": "which",
+   "after_punct": true
+  },
+  {
+   "clip": "V10",
+   "t": 17.33,
+   "from": "TYPE-CARD",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": -0.03,
+   "word": "You",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 2.63,
+   "from": "HEAD-ID",
+   "to": "TYPE-CARD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.13,
+   "word": "So",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 3.1,
+   "from": "TYPE-CARD",
+   "to": "TYPE-CARD",
+   "mid_word": true,
+   "nearest_onset_dt": 0.06,
+   "word": "is,",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 3.47,
+   "from": "TYPE-CARD",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": -0.31,
+   "word": "is,",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 3.63,
+   "from": "BROLL",
+   "to": "COMPOSITE",
+   "mid_word": false,
+   "nearest_onset_dt": 0.25,
+   "word": "perfectionism",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 5.87,
+   "from": "COMPOSITE",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": 0.03,
+   "word": "but",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 6.53,
+   "from": "BROLL",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": 0.05,
+   "word": "very",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 7.13,
+   "from": "BROLL",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": -0.17,
+   "word": "expensive",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 7.37,
+   "from": "BROLL",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": -0.03,
+   "word": "disguise.",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 7.9,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.02,
+   "word": "I'll",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 9.73,
+   "from": "HEAD-HERO",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "But",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 10.7,
+   "from": "HEAD-HERO",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": -0.06,
+   "word": "time,",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 10.87,
+   "from": "BROLL",
+   "to": "BROLL",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "you're",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 12.93,
+   "from": "BROLL",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.09,
+   "word": "The",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 15.0,
+   "from": "HEAD-HERO",
+   "to": "COMPOSITE",
+   "mid_word": true,
+   "nearest_onset_dt": -0.16,
+   "word": "do",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 17.53,
+   "from": "COMPOSITE",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "they",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 19.9,
+   "from": "HEAD",
+   "to": "UI",
+   "mid_word": false,
+   "nearest_onset_dt": 0.04,
+   "word": "They",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 20.73,
+   "from": "UI",
+   "to": "TYPE-CARD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.17,
+   "word": "not",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 21.67,
+   "from": "TYPE-CARD",
+   "to": "MONTAGE",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "they",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 21.83,
+   "from": "MONTAGE",
+   "to": "MONTAGE",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "seek",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 22.23,
+   "from": "MONTAGE",
+   "to": "MONTAGE",
+   "mid_word": false,
+   "nearest_onset_dt": -0.01,
+   "word": "it",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 22.73,
+   "from": "MONTAGE",
+   "to": "MONTAGE",
+   "mid_word": true,
+   "nearest_onset_dt": 0.05,
+   "word": "rather",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 23.07,
+   "from": "MONTAGE",
+   "to": "MONTAGE",
+   "mid_word": true,
+   "nearest_onset_dt": 0.07,
+   "word": "than",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 23.4,
+   "from": "MONTAGE",
+   "to": "MONTAGE",
+   "mid_word": true,
+   "nearest_onset_dt": -0.1,
+   "word": "doing",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 23.73,
+   "from": "MONTAGE",
+   "to": "MONTAGE",
+   "mid_word": true,
+   "nearest_onset_dt": 0.11,
+   "word": "perfect.",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 24.23,
+   "from": "MONTAGE",
+   "to": "MONTAGE",
+   "mid_word": false,
+   "nearest_onset_dt": 0.11,
+   "word": "They",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 24.6,
+   "from": "MONTAGE",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.08,
+   "word": "ask",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 28.7,
+   "from": "HEAD-HERO",
+   "to": "UI",
+   "mid_word": true,
+   "nearest_onset_dt": -0.1,
+   "word": "They",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 30.87,
+   "from": "UI",
+   "to": "TYPE-CARD",
+   "mid_word": true,
+   "nearest_onset_dt": -0.27,
+   "word": "every",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 32.33,
+   "from": "TYPE-CARD",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": -0.37,
+   "word": "time.",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 35.73,
+   "from": "HEAD-HERO",
+   "to": "DATA",
+   "mid_word": true,
+   "nearest_onset_dt": -0.07,
+   "word": "if",
+   "after_punct": false
+  },
+  {
+   "clip": "V11",
+   "t": 38.17,
+   "from": "DATA",
+   "to": "TYPE-CARD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.13,
+   "word": "act",
+   "after_punct": true
+  },
+  {
+   "clip": "V11",
+   "t": 38.87,
+   "from": "TYPE-CARD",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.19,
+   "word": "Done",
+   "after_punct": true
+  },
+  {
+   "clip": "V12",
+   "t": 0.13,
+   "from": "HEAD",
+   "to": "HEAD",
+   "mid_word": true,
+   "nearest_onset_dt": -0.13,
+   "word": "What",
+   "after_punct": true
+  },
+  {
+   "clip": "V12",
+   "t": 2.47,
+   "from": "HEAD",
+   "to": "DATA",
+   "mid_word": true,
+   "nearest_onset_dt": -0.07,
+   "word": "is",
+   "after_punct": false
+  },
+  {
+   "clip": "V12",
+   "t": 9.5,
+   "from": "DATA",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.16,
+   "word": "you",
+   "after_punct": true
+  },
+  {
+   "clip": "V12",
+   "t": 12.63,
+   "from": "HEAD",
+   "to": "DATA",
+   "mid_word": false,
+   "nearest_onset_dt": 0.25,
+   "word": "knows",
+   "after_punct": true
+  },
+  {
+   "clip": "V12",
+   "t": 15.03,
+   "from": "DATA",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.07,
+   "word": "but",
+   "after_punct": true
+  },
+  {
+   "clip": "V12",
+   "t": 16.63,
+   "from": "HEAD-HERO",
+   "to": "DATA",
+   "mid_word": true,
+   "nearest_onset_dt": 0.09,
+   "word": "be",
+   "after_punct": false
+  },
+  {
+   "clip": "V12",
+   "t": 18.97,
+   "from": "DATA",
+   "to": "DATA",
+   "mid_word": false,
+   "nearest_onset_dt": -0.73,
+   "word": "sensitive.",
+   "after_punct": false
+  },
+  {
+   "clip": "V13",
+   "t": 1.47,
+   "from": "HEAD-HERO",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.19,
+   "word": "So",
+   "after_punct": true
+  },
+  {
+   "clip": "V13",
+   "t": 4.87,
+   "from": "HEAD-HERO",
+   "to": "COMPOSITE",
+   "mid_word": true,
+   "nearest_onset_dt": -0.13,
+   "word": "aware",
+   "after_punct": false
+  },
+  {
+   "clip": "V13",
+   "t": 6.53,
+   "from": "COMPOSITE",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": 0.09,
+   "word": "aware",
+   "after_punct": false
+  },
+  {
+   "clip": "V13",
+   "t": 7.5,
+   "from": "BROLL",
+   "to": "BROLL",
+   "mid_word": true,
+   "nearest_onset_dt": -0.06,
+   "word": "people",
+   "after_punct": false
+  },
+  {
+   "clip": "V13",
+   "t": 8.47,
+   "from": "BROLL",
+   "to": "HEAD",
+   "mid_word": false,
+   "nearest_onset_dt": 0.03,
+   "word": "And",
+   "after_punct": true
+  },
+  {
+   "clip": "V13",
+   "t": 9.8,
+   "from": "HEAD",
+   "to": "COMPOSITE",
+   "mid_word": true,
+   "nearest_onset_dt": 0.06,
+   "word": "an",
+   "after_punct": false
+  },
+  {
+   "clip": "V13",
+   "t": 10.57,
+   "from": "COMPOSITE",
+   "to": "PROP",
+   "mid_word": true,
+   "nearest_onset_dt": 0.09,
+   "word": "the",
+   "after_punct": false
+  },
+  {
+   "clip": "V13",
+   "t": 11.27,
+   "from": "PROP",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.05,
+   "word": "It's",
+   "after_punct": true
+  },
+  {
+   "clip": "V13",
+   "t": 14.17,
+   "from": "HEAD-HERO",
+   "to": "HEAD-HERO",
+   "mid_word": true,
+   "nearest_onset_dt": -0.05,
+   "word": "proactive",
+   "after_punct": false
+  },
+  {
+   "clip": "V14",
+   "t": 2.43,
+   "from": "HEAD",
+   "to": "DATA",
+   "mid_word": false,
+   "nearest_onset_dt": 0.09,
+   "word": "Let's",
+   "after_punct": true
+  },
+  {
+   "clip": "V14",
+   "t": 17.53,
+   "from": "DATA",
+   "to": "DATA",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "of",
+   "after_punct": false
+  },
+  {
+   "clip": "V14",
+   "t": 18.9,
+   "from": "DATA",
+   "to": "HEAD",
+   "mid_word": true,
+   "nearest_onset_dt": 0.16,
+   "word": "this",
+   "after_punct": false
+  },
+  {
+   "clip": "V14",
+   "t": 24.63,
+   "from": "HEAD",
+   "to": "DATA",
+   "mid_word": true,
+   "nearest_onset_dt": 0.07,
+   "word": "reading,",
+   "after_punct": false
+  },
+  {
+   "clip": "V14",
+   "t": 32.73,
+   "from": "DATA",
+   "to": "HEAD",
+   "mid_word": true,
+   "nearest_onset_dt": -0.13,
+   "word": "We",
+   "after_punct": false
+  },
+  {
+   "clip": "V14",
+   "t": 35.57,
+   "from": "HEAD",
+   "to": "DATA",
+   "mid_word": false,
+   "nearest_onset_dt": 0.11,
+   "word": "What",
+   "after_punct": true
+  },
+  {
+   "clip": "V14",
+   "t": 38.93,
+   "from": "DATA",
+   "to": "HEAD-HERO",
+   "mid_word": false,
+   "nearest_onset_dt": 0.01,
+   "word": "all",
+   "after_punct": false
+  }
+ ]
+}
