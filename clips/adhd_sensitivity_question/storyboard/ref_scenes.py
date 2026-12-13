@@ -312,4 +312,4 @@ def _gen(n): return ImageOps.fit(Image.open(A+'generated/'+n).convert('RGB'),(W,
 def scene9a_gen():
     return caption(_gen('9a_speaker_crowd_halo.png'),"not everybody presents with","those symptoms.",y=300,light=True,size=104,setup_size=50)
 def scene9b_gen():
-    return caption(_gen('9b_speaker_writing_orbs.png'),"not everyone exhibits","attention deficit.",y=330,size=112,setup_size=54)
+    return caption(_gen('9b_speaker_writing_orbs.png'),"not everyone exhibits","attention deficit.",y=1440,size=104,setup_size=52)

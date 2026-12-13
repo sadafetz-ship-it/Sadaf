@@ -124,9 +124,9 @@ beat('7',18.40,20.60,'LIST · puzzle acronym','4 spoken words, one per word; ref
      'boxed hero swaps to each spoken word; one puzzle piece A/D/H/D slides in per word and locks (4 f, overshoot)','4 x puzzle click',RS.scene7,20.3)
 beat('8',20.60,22.53,'HEAD-HERO','emotional peak, punchline on the face',"l5–l6 \"…name is dumb, I hate it.\"",
      'guest medium; zoom punch +4 % on "dumb" (2 f in / 8 f out); second lockup "I hate it." at 21.93 s','low thump on "dumb"',lambda: head(20.9,"the name is","dumb.",punch=1.04),20.9)
-beat('9a',22.53,25.90,'BROLL · generated plate','speaker stands in the middle behind a B&W crowd, yellow halo (Figma AI, layout from the user ref)',"l7 \"I mean, like not everybody presents with those symptoms,\"",
+beat('9a',22.53,25.90,'BROLL · generated plate','mood from the ref: stoic, isolated, quiet defiance; she faces us while everyone else turns away (Figma AI plate)',"l7 \"I mean, like not everybody presents with those symptoms,\"",
      'slow push-in 100 to 106 %; caption word by word at the bottom','soft swell + crowd murmur',RS.scene9a_gen,24.5)
-beat('9b',25.90,28.20,'BROLL · generated plate','speaker writing at a desk, B&W with glowing orbs (Figma AI, layout from the user ref)',"l8 \"like not everyone exhibits attention deficit.\"",
+beat('9b',25.90,28.20,'BROLL · generated plate','mood from the ref: weary, melancholic and a little comic; caught mid-task, she turns to camera with tired eyes and a tear (Figma AI plate)',"l8 \"like not everyone exhibits attention deficit.\"",
      'slow push-in 100 to 106 % with a slight drift; caption word by word','sign thunk + airy shimmer',RS.scene9b_gen,27.5)
 beat('10',28.20,30.60,'HEAD-HERO','contrast word: excess vs deficit',"l9 \"Sometimes people have attention excess…\"",
      'wide shot pushed 1.2x; slow push-in to 108 % through the line','—',lambda: head(29.4,"sometimes people have","attention excess.",y=1380),29.4)
