@@ -125,9 +125,9 @@ beat('7',18.40,20.60,'LIST · puzzle acronym','4 spoken words, one per word; ref
 beat('8',20.60,22.53,'HEAD-HERO','emotional peak, punchline on the face',"l5–l6 \"…name is dumb, I hate it.\"",
      'guest medium; zoom punch +4 % on "dumb" (2 f in / 8 f out); second lockup "I hate it." at 21.93 s','low thump on "dumb"',lambda: head(20.9,"the name is","dumb.",punch=1.04),20.9)
 beat('9a',22.53,25.90,'BROLL · generated plate','mood from the ref: stoic, isolated, quiet defiance; she faces us while everyone else turns away (Figma AI plate)',"l7 \"I mean, like not everybody presents with those symptoms,\"",
-     'slow push-in 100 to 106 %; caption word by word at the bottom','soft swell + crowd murmur',RS.scene9a_gen,24.5)
+     'slow push-in 100 to 106 %; halo breathes; caption word by word in the empty grey above','soft swell + crowd murmur',RS.scene9a_gen,24.5)
 beat('9b',25.90,28.20,'BROLL · generated plate','mood from the ref: weary, melancholic and a little comic; caught mid-task, she turns to camera with tired eyes and a tear (Figma AI plate)',"l8 \"like not everyone exhibits attention deficit.\"",
-     'slow push-in 100 to 106 % with a slight drift; caption word by word','sign thunk + airy shimmer',RS.scene9b_gen,27.5)
+     'slow push-in 100 to 106 %; orbs drift; caption word by word in the lower half','airy shimmer + soft pencil scratch',RS.scene9b_gen,27.5)
 beat('10',28.20,30.60,'HEAD-HERO','contrast word: excess vs deficit',"l9 \"Sometimes people have attention excess…\"",
      'wide shot pushed 1.2x; slow push-in to 108 % through the line','—',lambda: head(29.4,"sometimes people have","attention excess.",y=1380),29.4)
 beat('11',30.60,32.62,'DATA · line chart','a measurable spike; ref: line chart with dotted fill and a marker tag',"l9 \"…and hyperfocus in certain areas.\"",
@@ -166,7 +166,7 @@ def wrap(d,t,f,w):
 pages=[B[i:i+per*2] for i in range(0,len(B),per*2)]
 for pi,pg in enumerate(pages):
     rows=(len(pg)+per-1)//per; sheet=Image.new('RGB',(pad+per*(pw+pad),130+rows*(ph+cap_h+pad)),'#141210'); d=ImageDraw.Draw(sheet)
-    d.text((pad,20),f"ADHD sensitivity clip · storyboard v2 (premium-short-form-editor rules) · page {pi+1}/{len(pages)}",font=ImageFont.truetype(BOLD,32),fill='#F1EADF')
+    d.text((pad,20),f"ADHD sensitivity clip · storyboard v3 (with your references) · page {pi+1}/{len(pages)}",font=ImageFont.truetype(BOLD,32),fill='#F1EADF')
     d.text((pad,66),f"A-roll {stats['aroll_share']*100:.0f} % (target 50–60) · first cutaway {stats['first_cutaway']:.1f} s (max 2.5) · longest talking-head run {stats['longest_head_run']:.1f} s (<6) · median scene {stats['median_shot']:.1f} s",font=ImageFont.truetype(LIGHT,24),fill='#CFC7BD')
     for j,b in enumerate(pg):
         x=pad+(j%per)*(pw+pad); y=130+(j//per)*(ph+cap_h+pad)
