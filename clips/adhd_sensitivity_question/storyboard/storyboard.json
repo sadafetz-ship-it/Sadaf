@@ -1,0 +1,146 @@
+[
+ {
+  "t0": 0.0,
+  "t1": 1.8,
+  "kind": "HEAD-HERO \u00b7 host close-up",
+  "line": "l1 \"But I've never heard of the tie\u2026\"",
+  "sfx": "soft whoosh in",
+  "motion": "opens 106 %, settles out; caption on frame 0"
+ },
+ {
+  "t0": 1.8,
+  "t1": 3.9,
+  "kind": "COMPOSITE \u00b7 TV wall",
+  "line": "l1 \"\u2026between sensitivity and ADHD.\"",
+  "sfx": "CRT power-on click  x 3, low hum",
+  "motion": "screens flick on one by one (2 f each) with the host's eyes; slow push-in 100 to 104 %"
+ },
+ {
+  "t0": 4.1,
+  "t1": 6.65,
+  "kind": "COMPOSITE \u00b7 B&W crowd",
+  "line": "l2 \"I feel like this is not being talked about enough.\"",
+  "sfx": "room-tone swell, paper slide",
+  "motion": "host cut-out sharp, crowd blurred; white corner brackets draw on (8 f) around her face"
+ },
+ {
+  "t0": 6.96,
+  "t1": 9.6,
+  "kind": "HEAD \u00b7 guest medium",
+  "line": "l3 \"So I think the most logical place to start\u2026\"",
+  "sfx": "\u2014",
+  "motion": "settle-out 106 to 100 %, defocus-in 7 f"
+ },
+ {
+  "t0": 9.6,
+  "t1": 12.76,
+  "kind": "COMPOSITE \u00b7 glowing brain",
+  "line": "l3 \"\u2026the link between ADHD and sensitivity,\"",
+  "sfx": "soft riser into a glow \"ding\"",
+  "motion": "brain glow breathes (bloom 0 to 1 over 20 f); guest cut-out tinted violet in front"
+ },
+ {
+  "t0": 13.02,
+  "t1": 15.5,
+  "kind": "HEAD \u00b7 guest medium",
+  "line": "l4 \"is that ADHD for a long time has just\u2026\"",
+  "sfx": "\u2014",
+  "motion": "settle-out; zoom punch +3 % on \"long\""
+ },
+ {
+  "t0": 15.5,
+  "t1": 17.75,
+  "kind": "PROP \u00b7 playing cards",
+  "line": "l4 \"\u2026not been classified in a correct way.\"",
+  "sfx": "card flick  x 2",
+  "motion": "cards fan open (rotate 0 to 12\u00b0 each, staggered 3 f); warm firelight flicker"
+ },
+ {
+  "t0": 18.52,
+  "t1": 20.6,
+  "kind": "TYPE-CARD \u00b7 paper + cloth",
+  "line": "l5 \"ADHD, Attention Deficit Hyperactivity Disorder\u2026\"",
+  "sfx": "4  x  typewriter clack (one per word)",
+  "motion": "each word stamps in on its spoken frame (blur 10 to 0, 4 f); halftone cut-out slides up from the bottom"
+ },
+ {
+  "t0": 20.6,
+  "t1": 21.85,
+  "kind": "HEAD-HERO \u00b7 guest medium",
+  "line": "l5 \"\u2026name is dumb,\"",
+  "sfx": "bass hit on \"dumb\"",
+  "motion": "zoom punch +4 % on \"dumb\", 2 f in / 8 f out"
+ },
+ {
+  "t0": 21.93,
+  "t1": 22.51,
+  "kind": "UI \u00b7 retro error dialog",
+  "line": "l6 \"I hate it.\"",
+  "sfx": "error \"ding\" + mouse click on Done",
+  "motion": "footage drops to dark-warm; dialog pops 0 to 110 to 100 % (6 f), cursor clicks Done at the end"
+ },
+ {
+  "t0": 22.59,
+  "t1": 25.88,
+  "kind": "PROP \u00b7 CRT TV on paper",
+  "line": "l7 \"\u2026not everybody presents with those symptoms,\"",
+  "sfx": "TV static burst 3 f, phone cord swing",
+  "motion": "wide-shot footage plays inside the screen; receiver swings in from the top (spring, 14 f)"
+ },
+ {
+  "t0": 26.14,
+  "t1": 28.2,
+  "kind": "COMPOSITE \u00b7 crowd from behind",
+  "line": "l8 \"\u2026like not everyone exhibits attention deficit.\"",
+  "sfx": "crowd murmur, single soft \"pop\"",
+  "motion": "B&W crowd; guest faces camera, warm amber halo blooms behind her (10 f)"
+ },
+ {
+  "t0": 28.42,
+  "t1": 30.6,
+  "kind": "COMPOSITE \u00b7 hill + orbits",
+  "line": "l9 \"Sometimes people have attention excess\u2026\"",
+  "sfx": "whoosh orbit loop",
+  "motion": "B&W guest on the green hill; planets orbit her head on the rings (one lap 60 f)"
+ },
+ {
+  "t0": 30.6,
+  "t1": 32.62,
+  "kind": "HEAD \u00b7 wide (1.2 x  push)",
+  "line": "l9 \"\u2026and hyperfocus in certain areas.\"",
+  "sfx": "\u2014",
+  "motion": "slow push-in 100 to 108 % (hyperfocus)"
+ },
+ {
+  "t0": 32.62,
+  "t1": 33.67,
+  "kind": "HEAD \u00b7 host reaction",
+  "line": "l10 \"Sometimes people don't present\u2026\"",
+  "sfx": "\u2014",
+  "motion": "hard cut, settle-out"
+ },
+ {
+  "t0": 33.67,
+  "t1": 36.6,
+  "kind": "PROP \u00b7 TV, halftone screen",
+  "line": "l10 \"\u2026as classically hyperactive.\"",
+  "sfx": "channel-change click",
+  "motion": "guest footage in the TV turns to a halftone screen; 6-frame halftone flash on the cut in"
+ },
+ {
+  "t0": 36.68,
+  "t1": 39.0,
+  "kind": "PROP \u00b7 cards (callback)",
+  "line": "l11 \"It's just a misleading, confusing dumb name,\"",
+  "sfx": "card flick  x 3 (one per word)",
+  "motion": "callback to the l4 cards; three adjectives stamp in one per card"
+ },
+ {
+  "t0": 39.0,
+  "t1": 40.48,
+  "kind": "COMPOSITE \u00b7 retro desk (end)",
+  "line": "l12 \"\u2026and I hate it.\"",
+  "sfx": "keyboard clack, paper slide, end \"pop\"",
+  "motion": "sticky notes drop onto the desk (staggered 3 f); lands on \"hate it.\" and holds"
+ }
+]
