@@ -129,20 +129,19 @@ class Cap:
     def layer(s,t):
         im=Image.new('RGBA',(W,H),(0,0,0,0)); s.draw(im,t); return im
     def draw(s,im,t):
-        """reference text animation: each word starts 2 f before it is spoken, grey for its first 3 f,
-        fading in from a blur (setup 8 px over 5 f; hero 14 px over 7 f with scale 104 -> 100 %); hard cut out"""
+        """each word slides up into place one by one, slowly: starts 6 f before it is spoken, rises 46 px and fades in
+        over 14 f (hero: rises 70 px over 18 f), soft 4 px blur clearing as it lands; hard cut out"""
         for (L,G,(x,y)),wt in zip(s.words,s.times):
             if wt is None: continue
-            st=wt-2*F
+            st=wt-6*F
             if t<st: continue
-            p=prog(t,st,5); lay=G if (t-st)<3*F else L
-            paste_c(im,lay,x+lay.width/2,y+lay.height/2,1.0,p,8*(1-p))
+            p=prog(t,st,14)
+            paste_c(im,L,x+L.width/2,y+L.height/2+46*(1-p),1.0,min(1,p*1.3),4*(1-p))
         if s.hero and s.hero_t is not None:
-            st=s.hero_t-2*F
+            st=s.hero_t-6*F
             if t<st: return
-            p=prog(t,st,7); lay,(x,y)=s.hero
-            if (t-st)<3*F: lay=s.hero_ghost
-            paste_c(im,lay,x+lay.width/2,y+lay.height/2,1.04-0.04*p,p,14*(1-p))
+            p=prog(t,st,18); lay,(x,y)=s.hero
+            paste_c(im,lay,x+lay.width/2,y+lay.height/2+70*(1-p),1.0,min(1,p*1.3),5*(1-p))
     def draw_out(s,im,t,t_end):
         """whole phrase: blur 0->10 px + fade over the last 4 f before t_end"""
         q=prog(t,t_end-4*F,4)
@@ -334,7 +333,7 @@ print('plates ready')
 def shot(b,src,t):
     n=b['n']; lt=t-b['t0']
     if b['kind'].startswith('HEAD'):
-        return (src.astype(np.float32)*VIG55).astype(np.uint8)
+        return src
     if n=='2a':                                   # circle A on "sensitivity", circle B on "ADHD", lens fill after
         tA=b['t0']; tB=(find('ADHD.',2.5) or 3.32)-4*F; tL=tB+12*F
         out=V[0].copy(); p1=eio((t-tA)/(12*F))
@@ -353,7 +352,7 @@ def shot(b,src,t):
     if n=='6':                                    # UI card pops on "classified", button press on "way"
         k=prog(lt,0,8); a=src.astype(np.float32)
         dark=a*0.55; dark=dark*0.82+np.array([120,70,25],np.float32)*0.18
-        dark=cv2.GaussianBlur(dark,(0,0),1.5)*VIG90
+        dark=cv2.GaussianBlur(dark,(0,0),1.5)
         out=rgba((a*(1-k)+dark*k).astype(np.uint8))
         tc=find('classified',15.5) or 16.3; tw_=find('way.',17.0) or 17.52
         s,al=pop(t,tc)
@@ -452,9 +451,7 @@ def frame_at(i,src):
     t=i/FPS; b=beat_at(t); n=b['n']; lt=t-b['t0']; kd=kind(b)
     a=shot(b,src,t)
     cx,cy=CENTRE.get(n,(0.5,0.42 if b['kind'].startswith('HEAD') else 0.5))
-    if n=='10': s=1+0.08*eoq(lt/(45*F))                       # push-in for intensity ("attention excess")
-    else: s=settle(lt,SETTLE.get(kd,1.04))
-    s*=punch(t,PUNCH.get(n))
+    s=1.0                                                     # no zoom (removed at the user's request)
     dx=dy=0.0
     if n in SHAKE: dx,dy=shake(t); s*=1.012                  # overscan so the jitter never shows an edge
     if n=='5' and lt>1.0: dy=6*math.sin(2*math.pi*(lt-1.0)/2.0); s*=1.008    # idle bob after the settle
@@ -462,13 +459,10 @@ def frame_at(i,src):
     fi=int(round(lt*FPS)); fo=int(round((b['t1']-t)*FPS))   # frames since the cut / until the next cut
     if n in FLICKER_IN and fi<4:
         if [1,0,1,1][fi]: a=255-a                            # hook exit: invert flicker
-    elif b['t0']>0 and fi<7: a=blur(a,24*(1-eoq(fi/7)))      # defocus-in 7 f
     nxt=beat_at(b['t1']+1e-3)
-    if b['t1']<TEND-0.01 and nxt['n'] not in FLICKER_IN and 1<=fo<=4:
-        a=blur(a,16*eiq((5-fo)/4))                           # defocus-out 4 f
     im=None
     for st,en,c in CAPS.get(n,[]):
-        if st-2*F<=t<en:
+        if st-6*F<=t<en:
             im=im or rgba(a); c.draw(im,t)
     return np.array(im.convert('RGB')) if im is not None else a
 
