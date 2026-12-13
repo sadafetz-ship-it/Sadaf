@@ -75,17 +75,16 @@ These replace the B-roll ideas above where they overlap. ✅ built = already in 
 |---|---|---|---|---|---|
 | 1 | 0:00.00–0:01.40 | "coming to America when you were four" | AI picture: the guest at four, arriving in America | Cinematic, slightly desaturated, film grain | 🎥 AI image |
 | 2 | 0:01.40–0:02.90 | "growing up in" | AI picture: the guest growing up | Same look as shot 1 | 🎥 AI image |
-| 5 | 0:06.85–0:09.77 | "…defined who you became?" | A person becoming successful | Grey crowd from behind, one suited figure facing camera with a soft yellow halo, scanline / chromatic glitch, serif italic words floating above | 🎥 AI image + 🛠 glitch |
+| 5 | 0:06.87–0:09.77 | "…defined who you became?" | A person becoming successful | Grey crowd from behind, one suited figure facing camera with a soft yellow halo, scanline / chromatic glitch, serif italic words floating above | 🎥 AI image + 🛠 glitch |
 | 7 | 0:11.87–0:14.97 | "the summer after 10th grade" | Kinetic type | Blurred repeating "10TH GRADE" rows drifting, centred "< the summer after 10th grade >", ice-blue glowing scribble under "10th grade" | ✅ built |
 | 8 | 0:14.97–0:18.40 | "…struggling in poverty" | AI picture: a person in poverty, sad, lacking | Black-and-white photo, a tear, glowing warm orbs drifting | 🎥 AI image + 🛠 orbs |
-| 9 | 0:18.40–0:19.67 | "since we got to the United States" | Map of the US with a red mark | Grey 3D relief map on white, red location pin pops in, label with a highlighter swash | 🛠 map |
-| 11 | 0:25.77–0:28.50* | "…took education really seriously" | AI picture: a person seriously studying + arrow and box | Dark cinematic photo; corner-bracket box around the books, curved arrow from the label "education", scanlines inside the box, serif italic word | 🎥 AI image + 🛠 arrow/box |
-| 12 | 0:28.50–0:31.07* | "…people who were in gangs" | AI picture: a person in a gang + arrow and box | Same treatment, label "gang" | 🎥 AI image + 🛠 arrow/box |
-| 13 | 0:27.00–0:28.20 | "two choices, either" | Both pictures side by side | Split screen: study left, gang right | 🛠 split |
-| 14 | 0:28.20–0:29.80 | "double down on education" | AI picture: a person confused between education and a gang | Dark, moody, figure between two paths | 🎥 AI image |
+| 9 | 0:18.40–0:19.70 | "since we got to the United States" | Map of the US with a red mark | Grey 3D relief map on white, red location pin pops in, label with a highlighter swash | 🛠 map |
+| 11 | 0:20.93–0:23.67 | "…took education really seriously" | AI picture: a person seriously studying + arrow and box | Dark cinematic photo; corner-bracket box around the books, curved arrow from the label "education", scanlines inside the box, serif italic word | 🎥 AI image + 🛠 arrow/box |
+| 12 | 0:23.67–0:26.23 | "…people who were in gangs" | AI picture: a person in a gang + arrow and box | Same treatment, label "gang" | 🎥 AI image + 🛠 arrow/box |
+| 13 | 0:26.23–0:28.20 | "two choices, either" | Both pictures side by side | Split screen: study left, gang right | 🛠 split |
+| 14 | 0:28.20–0:29.83 | "double down on education" | AI picture: a person confused between education and a gang | Dark, moody, figure between two paths | 🎥 AI image |
 | 17 | 0:33.53–0:36.03 | "really take education seriously" | Kinetic type | Blurred "EDUCATION" rows, centred "< really take education seriously >", ice-blue scribble under "education seriously" | ✅ built |
 
-\* Shot 11 is 0:22.27–0:25.80 and shot 12 is 0:25.80–0:27.00 in the 42 s cut; the times above in that column follow the board's shot rows.
 
 ### AI image prompts (9:16, 1080×1920)
 
