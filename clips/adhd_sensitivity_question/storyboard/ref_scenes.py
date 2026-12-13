@@ -232,3 +232,15 @@ def scene9b_v3():
     for (x,y,r,b) in [(170,880,95,0),(840,1480,170,1),(110,1880,230,9)]:
         o=orb(r,b); im.alpha_composite(o,(int(x-o.width/2),int(y-o.height/2)))
     return _grain(im,5,3)
+
+# ================= v4: the user's exact images as the plates =================
+def _plate_exact(n):
+    im=Image.open(A+'user_refs/'+n).convert('RGB'); w,h=im.size; k=0.04
+    im=im.crop((int(w*k/2),int(h*k/2),int(w*(1-k/2)),int(h*(1-k/2))))  # hide the screenshot's rounded corners
+    return ImageOps.fit(im,(W,H),Image.LANCZOS).convert('RGBA')
+def scene9a_exact():
+    im=_plate_exact('9a_crowd_halo_clean.jpg')
+    return caption(im,"not everybody presents with","those symptoms.",y=1540,light=True,size=104,setup_size=50)
+def scene9b_exact():
+    im=_plate_exact('9b_artist_orbs_clean.jpg')
+    return caption(im,"not everyone exhibits","attention deficit.",y=1380,size=112,setup_size=54)
