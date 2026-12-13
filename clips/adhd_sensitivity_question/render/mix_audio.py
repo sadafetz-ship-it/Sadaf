@@ -14,7 +14,18 @@ def at(tok,after):
 def thump(f=55,d=0.35):
     t=np.arange(int(SR*d))/SR; s=np.sin(2*np.pi*f*t*(1-0.3*t/d))*np.exp(-t*9); return np.stack([s,s],1).astype(np.float32)
 S={n:load(R+f'assets/sfx/{n}.wav') for n in ['whoosh_air','paper_slide','pop_ui','ref_ding','ref_click','double_click','dissolve','pop_media']}
-S['thump']=thump(); S['thump_hi']=thump(80,0.25)
+S['thump']=thump(); S['thump_hi']=thump(80,0.25); S['sub']=thump(46,0.6)
+def riser(d=0.75):
+    # filtered noise sweeping up into the hard cut out of a caption block (reference: whoosh rising into the cut)
+    n=int(SR*d); t=np.arange(n)/SR; x=np.random.default_rng(1).normal(0,1,n)
+    fc=300*(4500/300)**(t/d); a=1-np.exp(-2*np.pi*fc/SR); y=np.zeros(n); z=0.0
+    for i in range(n): z+=a[i]*(x[i]-z); y[i]=z
+    lo=np.convolve(y,np.ones(40)/40,'same'); y=y-lo*0.6
+    env=(t/d)**2.2; env[-int(0.012*SR):]*=np.linspace(1,0,int(0.012*SR))
+    tone=0.25*np.sin(2*np.pi*np.cumsum(180*(5**(t/d)))/SR)*env
+    s=(y/np.abs(y).max()*env+tone); s/=np.abs(s).max(); return np.stack([s,s*0.96],1).astype(np.float32)
+S['riser']=riser()
+LOCK_ENDS=json.load(open(R+'render/lock_ends.json'))
 cues=[  # (sound, time s, gain dB) -- times follow the storyboard v3 motion notes
  ('whoosh_air',0.00,-22),
  ('paper_slide',2.28,-20),('pop_ui',at('adhd',2.5)+0.28,-20),                 # 2a: Venn draws, "?" lens
@@ -29,6 +40,15 @@ cues=[  # (sound, time s, gain dB) -- times follow the storyboard v3 motion note
  ('thump_hi',at('misleading',37.0)-0.05,-13),('thump_hi',at('confusing',37.0)-0.05,-13),('thump',39.14,-11),  # 13: three stamps
  ('pop_media',at('it',40.0)+0.1,-20),                                          # 14: end pop
 ]
+# text sounds from the reference: soft tick when a caption block starts, riser into each hard cut out of a block
+LOCK_STARTS=[0.0,2.30,4.38,7.66,10.30,13.42,21.40,22.10,23.54,26.22,28.20,30.88,34.96,39.62]
+for t0 in LOCK_STARTS: cues.append(('ref_click',max(0,t0-0.03),-27))
+for te in LOCK_ENDS: cues.append(('riser',te-len(S['riser'])/SR,-25))
+cues+=[('sub',at('classified',15.5)-0.02,-14),                                    # dialog lands
+       ('pop_ui',3.587+0.2,-24),                                                  # 2a second lens flick
+       ('whoosh_air',22.6,-22),('ref_ding',22.53+33/30,-24),('ref_ding',22.53+40/30,-26),   # 9a rise, halo flicks
+       ('pop_ui',30.6+34/30,-17),('sub',30.6+34/30,-16),('pop_ui',30.6+39/30,-20)] # 11 boxes land
+cues=[c for c in cues if not (c[0]=='pop_ui' and abs(c[1]-(at('hyperfocus',30.6)-0.05))<0.01)]
 for name,t,db in cues:
     s=S[name]*10**(db/20); i=int(t*SR); j=min(len(mix),i+len(s)); mix[i:j]+=s[:j-i]
 pk=np.abs(mix).max(); lim=10**(-1.5/20)

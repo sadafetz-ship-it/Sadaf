@@ -324,7 +324,7 @@ def scene11_layers():
     sh=Image.new('RGBA',(W,H),(0,0,0,0)); sd=ImageDraw.Draw(sh)
     for k in range(3): sd.polygon([(500+k*260,0),(700+k*260,0),(250+k*260,1500),(50+k*260,1500)],fill=(255,250,240,70))
     bg.alpha_composite(sh.filter(ImageFilter.GaussianBlur(40)))
-    tdraw(ImageDraw.Draw(bg),80,560,"ATTENTION",ImageFont.truetype(BOLD,34),INK,4)
+    title=Image.new('RGBA',(W,H),(0,0,0,0)); tdraw(ImageDraw.Draw(title),80,560,"ATTENTION",ImageFont.truetype(BOLD,34),INK,4)
     x0,x1,yb=60,1020,1380
     xs=np.linspace(x0,x1-60,220); rng=np.random.default_rng(5)
     base=1170+rng.normal(0,1,xs.size).cumsum()*2.2; base-=np.linspace(0,base[-1]-base[0],xs.size)
@@ -337,9 +337,10 @@ def scene11_layers():
     def gl(dr,s):
         dr.line([(x*s,y*s) for x,y in zip(xs,ys)],fill=INK+(255,),width=6*s,joint='curve')
         dr.line([(x0*s,yb*s),(x1*s,yb*s)],fill=(150,140,130,255),width=3*s)
-    chart.alpha_composite(_aa(gl)); d=ImageDraw.Draw(chart); fl=ImageFont.truetype(BOLD,30)
+    chart.alpha_composite(_aa(gl)); d=ImageDraw.Draw(chart); fl=ImageFont.truetype(BOLD,30); labels=[]
     for x,t in [(150,'email'),(380,'chores'),(610,'drawing'),(840,'meetings')]:
-        d.line([(x,yb),(x,yb+18)],fill=INK,width=3); d.text((x-d.textlength(t.upper(),font=fl)/2,yb+30),t.upper(),font=fl,fill=INK)
+        d.line([(x,yb),(x,yb+18)],fill=INK,width=3)
+        lb=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(lb).text((x-d.textlength(t.upper(),font=fl)/2,yb+30),t.upper(),font=fl,fill=INK); labels.append(lb)
     ex,ey=float(xs[-1]),float(ys[-1])
     def gm(dr,s): dr.line([(505*s,800*s),(505*s,(yb+20)*s)],fill=(232,96,40,255),width=6*s)
     marker=_aa(gm); d=ImageDraw.Draw(marker); f=ImageFont.truetype(BOLD,40)
@@ -349,4 +350,4 @@ def scene11_layers():
     def ge(dr,s):
         dr.ellipse([(ex-28)*s,(ey-28)*s,(ex+28)*s,(ey+28)*s],outline=(232,96,40,140),width=3*s); dr.ellipse([(ex-16)*s,(ey-16)*s,(ex+16)*s,(ey+16)*s],fill=(232,96,40,255))
     end=_aa(ge)
-    return dict(bg=bg,chart=chart,marker=marker,chip=chip,end=end,endxy=(ex,ey),chipxy=(890,1042))
+    return dict(bg=bg,title=title,labels=labels,chart=chart,marker=marker,chip=chip,end=end,endxy=(ex,ey),chipxy=(890,1042))

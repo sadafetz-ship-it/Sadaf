@@ -163,31 +163,53 @@ for b in SB:
     if b['n']=='14': b['t0']=39.55; b['t1']=TEND
 beat_at=lambda t: next((b for b in SB if b['t0']<=t<b['t1']), SB[-1])
 
-HEADCAP={'1':[("but i've never heard of","the tie.",{})],
- '3':[("this is not being","talked about.",{})],
- '4':[("the most logical","place to start.",{})],
- '8':[("the name is","dumb.",{}),("","I hate it.",{'from':22.05})],
- '10':[("sometimes people have","attention excess.",{'y':1380})],
- '12':[("don't present as classically","hyperactive.",{})],
- '14':[("and I","hate it.",{})]}
-INSCAP={'5':("ADHD, for","a long time",dict(y=470,size=128,setup_size=58)),
- '2a':("between sensitivity","and ADHD.",dict(y=1460,light=True)),
- '2b':("the link between","ADHD and sensitivity.",dict(y=1460,light=True)),
- '9a':("not everybody presents with","those symptoms.",dict(y=300,light=True,size=104,setup_size=50)),
- '9b':("not everyone exhibits","attention deficit.",dict(y=1440,size=104,setup_size=52)),
- '11':("and hyperfocus in","certain areas.",dict(y=1560,light=True,size=104,setup_size=50))}
-CAPS={}
-for b in SB:
-    n=b['n']
-    if n in HEADCAP:
-        lst=[]; segs=HEADCAP[n]
-        for i,(s,h,o) in enumerate(segs):
-            st=o.get('from',b['t0']); en=segs[i+1][2]['from'] if i+1<len(segs) else b['t1']
-            kw={k:v for k,v in o.items() if k!='from'}
-            lst.append((st,en,make_cap(s,h,st,en,**kw)))
-        CAPS[n]=lst
-    if n in INSCAP:
-        s,h,kw=INSCAP[n]; CAPS[n]=[(b['t0'],b['t1'],make_cap(s,h,b['t0'],b['t1'],**kw))]
+# ---------------- captions: the user's text-animation reference (captions_ref.py)
+sys.path.insert(0,R+'render'); import captions_ref as CR
+def wtimes(spec,after):
+    """spoken onset for every word of a lockup spec, matched in order from `after`"""
+    toks=[]
+    for ln in spec.split(' / '):
+        for tok in ln.split(' + '):
+            st,tx=tok.split(':',1)
+            toks+= tx.replace('|',' ').split(' ')
+    out=[]; cur=after
+    for tk in toks:
+        ft=find(tk,cur,cur+2.5)
+        out.append(ft if ft is not None else (out[-1] if out else after)); cur=(ft+0.01) if ft is not None else cur
+    return out
+LIGHT_BEATS={'2a','2b','9a','11','13'}
+EV=[]   # (start, object)
+def LK(t,spec,y=1040,after=None):
+    lt=beat_at(t)['n'] in LIGHT_BEATS
+    tm=[max(t,x) for x in wtimes(spec,after if after is not None else t)]
+    EV.append((t,CR.Lockup(spec,tm,y,light=lt),'lock'))
+def RN(t,text,y=1160):
+    EV.append((t,CR.Running(text,light=beat_at(t)['n'] in LIGHT_BEATS,y=y),'run'))
+def OFF(t): EV.append((t,None,'off'))
+LK(0.0,"s:But I've + c:never / s:heard of + b:the tie.")
+LK(2.30,"c:between + s:sensitivity / s:and + b:ADHD.",y=1370,after=2.0)
+RN(3.90,"I feel like"); LK(4.38,"s:this is + c:not being / b:talked about.")
+RN(6.56,"I know."); RN(6.98,"So I think"); LK(7.66,"s:the most + c:logical / b:place to start")
+RN(9.24,"is if"); RN(9.60,"you're thinking about",y=1500); LK(10.30,"c:the link + s:between / b:ADHD + s2:and|sensitivity,",y=1370)
+RN(12.90,"is that",y=600); LK(13.42,"b:ADHD + s2:for|a / c:long time",y=330)
+RN(14.98,"has just",y=600); RN(15.66,"not been",y=1600); RN(16.30,"classified",y=1600); RN(16.86,"in the correct way.",y=1600)
+OFF(18.40)
+LK(21.40,"s:name is / b:dumb."); LK(22.10,"s:I + c:hate + s:it.")
+RN(22.74,"I mean, like",y=420); LK(23.54,"c:not everybody + s:presents with / b:those symptoms.",y=200)
+RN(26.16,"Like",y=1440); LK(26.22,"s:not everyone + c:exhibits / b:attention deficit.",y=1320,after=26.2)
+LK(28.20,"s:Sometimes people have / c:attention / b:excess.",y=1000)
+LK(30.88,"s:and + b:hyperfocus / c:in certain areas.",y=1480)
+OFF(32.62); RN(33.74,"Sometimes"); RN(33.88,"Sometimes people"); RN(34.30,"don't present"); LK(34.96,"s:as + c:classically / b:hyperactive.")
+RN(36.94,"It's",y=380); RN(37.30,"It's just",y=380); RN(37.50,"It's just a",y=380)
+LK(39.62,"s:and I / b:hate it.")
+EV.sort(key=lambda e:e[0])
+def caption_at(t):
+    cur=None
+    for st,obj,k in EV:
+        if st<=t+(2/30 if k=='lock' else 0)+1e-6: cur=(st,obj,k)
+    return cur
+LOCK_ENDS=[EV[i+1][0] for i in range(len(EV)-1) if EV[i][2]=='lock']   # hard-cut ends (riser cues in the mix)
+json.dump(LOCK_ENDS,open(OUT+'lock_ends.json','w'))
 print('captions built')
 
 # ---------------- camera plan per beat
@@ -197,7 +219,7 @@ CENTRE={'9a':(0.5,0.35),'5':(0.6,0.62)}
 SHAKE=set()                  # shake removed at the user's request
 PUNCH={'1':find('tie',0),'3':find('talked',3.9),'8':find('dumb.',20.6),'12':find('hyperactive.',32.6),'14':find('hate',39.6),
        '2b':find('link',9.6),'5':find('long',12.9),'6':find('way.',17.0),'9a':find('those',22.5),'9b':find('attention',25.9),
-       '11':(find('hyperfocus',30.6) or 31.24)-2*F,'13':39.16-2*F}
+       '11':30.6+34*F,'13':39.16-2*F}
 FLICKER_IN={'2a'}             # cut out of the hook
 def settle(lt,frm): return 1+(frm-1)*(1-eoq(lt/(45*F)))
 def punch(t,pt):
@@ -283,6 +305,7 @@ print('puzzle ready')
 # --- frame 11 layers
 L11=RS.scene11_layers()
 B11=np.array(L11['bg'].convert('RGB')); CHART=np.array(L11['chart'])
+TITLE11=crop_layer(L11['title'],2); LABELS11=[crop_layer(l,2) for l in L11['labels']]
 MARK=crop_layer(L11['marker'],2); CHIP=crop_layer(L11['chip'],2); ENDD=crop_layer(L11['end'],2)
 
 # --- frame 13 stamp words
@@ -296,10 +319,22 @@ for w_,sz in [("misleading.",150),("confusing.",150),("dumb.",230)]:
     fl=Image.fromarray(g).convert('RGBA'); fl.putalpha(m); L.alpha_composite(fl)
     STAMP.append(crop_layer(L,4)); y+=sz+70
 ST_T=[find('misleading,',37.0),find('confusing',37.0),39.16]
-SMALL13=Cap("it's just a","",y=330,light=True,setup_size=54,times=[find("It's",36.6),find('just',36.6),find('a',37.2)],hero_t=None)
 PAPER=np.array(paper.convert('RGB'))
 
 PLATE={n:np.array(ImageOps.fit(Image.open(A+'generated/'+f).convert('RGB'),(W,H),Image.LANCZOS)) for n,f in [('5','5_hourglass_sky.png'),('9a','9a_speaker_crowd_halo.png'),('9b','9b_speaker_writing_orbs.png')]}
+LY=A+'generated/layers/'
+def rgba_im(n): return Image.open(LY+n).convert('RGBA')
+L5=dict(sky=np.array(Image.open(LY+'5_sky.png').convert('RGB')),hg=rgba_im('5_hourglass.png'),cf=rgba_im('5_cloud_fg.png'))
+L9A=dict(bg=np.array(Image.open(LY+'9a_bg_nohalo.png').convert('RGB')).astype(np.float32),halo=np.load(LY+'9a_halo_add.npy').astype(np.float32),
+         spk=rgba_im('9a_speaker.png'),crowd=rgba_im('9a_crowd_fg.png'))
+_meta=json.load(open(LY+'9b_meta.json'))
+ORBS=[]
+for k_ in range(len(_meta['orbs'])):
+    o=np.load(LY+f'9b_orb{k_}.npy').astype(np.float32); ys,xs=np.where(o.max(2)>0.5)
+    y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1; ORBS.append((o[y0:y1,x0:x1],x0,y0))
+CLEAN9B=np.array(Image.open(LY+'9b_clean.png').convert('RGB')).astype(np.float32)
+LAMP_BOX=(360,0,750,215); LAMP_PIV=(555,-260)
+_lm=np.zeros((H,W),np.float32); _lm[LAMP_BOX[1]:LAMP_BOX[3],LAMP_BOX[0]:LAMP_BOX[2]]=1; LAMP_M=cv2.GaussianBlur(_lm,(0,0),14)[...,None]
 print('plates ready')
 
 # ---------------- shot builders (unscaled; the camera is applied afterwards)
@@ -313,8 +348,8 @@ def shot(b,src,t):
         if p1>0: out=np.where((ANG1<=p1*360)[...,None],V[1],out)
         p2=eio((t-tB)/(12*F))
         if p2>0: out=np.where((ANG2<=p2*360)[...,None],V[2],out)
-        p3=prog(t,tL,10)
-        if p3>0: out=(out*(1-p3)+V[3]*p3).astype(np.uint8)
+        f3=int(round((t-tL)/F))                   # the orange lens flicks twice, then stays (board note)
+        if f3>=0 and (f3>=12 or [1,1,1,0,0,0,1,1,1,0,0,0][f3]): out=V[3]
         return out
     if n=='2b':                                   # callback: both circles up, lens fills on "link", guest in the lens on "ADHD"
         tl=find('link',9.6) or 10.48; ta=find('ADHD',10.6) or 11.12
@@ -353,19 +388,54 @@ def shot(b,src,t):
         bb=L.getbbox()
         if bb: paste_c(im,L.crop(bb),(bb[0]+bb[2])/2,(bb[1]+bb[3])/2,1.0,1-q,10*q)
         return np.array(im.convert('RGB'))
-    if n in ('5','9a','9b'):                      # plates: camera does the settle / bob / shake / punch
-        return PLATE[n]
-    if n=='11':                                   # line draws 36 f, marker drops on "hyperfocus", chip pops, end dot pulses
-        p=eio(lt/(36*F)); xr=57+p*(1023-57)
+    if n=='5':                                    # the hourglass rises out of the clouds (board note)
+        p=E_OUT((lt-2*F)/(26*F)); d=int(round(760*(1-p))); rot=-6*(1-p)
+        im=rgba(L5['sky']); hg=L5['hg']
+        if abs(rot)>0.05: hg=hg.rotate(rot,resample=Image.BICUBIC,center=(560,1500))
+        if d<H: im.alpha_composite(hg.crop((0,0,W,H-d)),(0,d))
+        im.alpha_composite(L5['cf']); return np.array(im.convert('RGB'))
+    if n=='9a':                                   # the speaker rises from behind the crowd, the halo flicks twice (board note)
+        p=E_OUT((lt-3*F)/(30*F)); d=int(round(380*(1-p)))
+        f=(lt-33*F)/F; hk=0.0
+        if f>=0:
+            seq=[0,.5,1,1,.5,0,0,.5,1,1,.5,0,0,.5,1]  # fade in/out twice, then stays
+            hk=seq[int(f)] if f<len(seq) else 1.0
+        base=np.clip(L9A['bg']+L9A['halo']*hk,0,255).astype(np.uint8)
+        im=rgba(base)
+        if d<H: im.alpha_composite(L9A['spk'].crop((0,0,W,H-d)),(0,d))
+        im.alpha_composite(L9A['crowd']); return np.array(im.convert('RGB'))
+    if n=='9b':                                   # orbs drift around, the lamp swings and its light sways (board note)
+        th=2.6*math.sin(2*math.pi*lt/2.2); thr=math.radians(th)
+        M=cv2.getRotationMatrix2D(LAMP_PIV,th,1.0)
+        lamp=cv2.warpAffine(PLATE['9b'],M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+        Mm=cv2.getRotationMatrix2D(LAMP_PIV,th,1.0); lm=cv2.warpAffine(LAMP_M[...,0],Mm,(W,H))[...,None]
+        out=CLEAN9B*(1-lm)+lamp*lm
+        lx=555+600*math.sin(-thr); g=np.exp(-(((xx-lx)/300)**2+((yy-340)/260)**2))[...,None]
+        out=out*(1+0.16*g)
+        for k_,(o,x0,y0) in enumerate(ORBS):
+            amp=[24,20,12][k_]; per=[2.9,3.4,4.1][k_]; ph=[0,2.1,4.0][k_]
+            dx=int(round(amp*math.cos(2*math.pi*lt/per+ph))); dy=int(round(amp*0.8*math.sin(2*math.pi*lt/per+ph)))
+            br=1+0.12*math.sin(2*math.pi*lt/1.3+ph)
+            X0,Y0=x0+dx,y0+dy; h_,w_=o.shape[:2]
+            ax0,ay0=max(0,X0),max(0,Y0); ax1,ay1=min(W,X0+w_),min(H,Y0+h_)
+            if ax1>ax0 and ay1>ay0: out[ay0:ay1,ax0:ax1]+=o[ay0-Y0:ay1-Y0,ax0-X0:ax1-X0]*br
+        return np.clip(out,0,255).astype(np.uint8)
+    if n=='11':                                   # line draws, ATTENTION slides in from the left, labels slide up one by one,
+        f=lt/F                                    # then the HYPERFOCUS and 'usual' boxes come in (board note)
+        p=eio(f/22); xr=57+p*(1023-57)
         ch=CHART.copy(); ch[:,int(xr):,3]=0
         im=rgba(B11); im.alpha_composite(Image.fromarray(ch))
-        th=(find('hyperfocus',30.6) or 31.24)-2*F; q=prog(t,th,8)
+        q=E_OUT((f-12)/9)
+        if q>0: L,(x,y)=TITLE11; paste_c(im,L,x+L.width/2-260*(1-q),y+L.height/2,1.0,q)
+        for i_,(L,(x,y)) in enumerate(LABELS11):
+            q=E_OUT((f-(18+4*i_))/8)
+            if q>0: paste_c(im,L,x+L.width/2,y+L.height/2+30*(1-q),1.0,q)
+        q=E_OUT((f-34)/8)
         if q>0:
-            L,(x,y)=MARK; paste_c(im,L,x+L.width/2,y+L.height/2-20*(1-q),1.0,q)
-        te=b['t0']+36*F
-        s,al=pop(t,te-4*F)
-        if al>0: L,(x,y)=CHIP; paste_c(im,L,x+L.width/2,y+L.height/2,s,al)
-        s2,al2=pop(t,te-6*F)
+            L,(x,y)=MARK; s_,al=pop(t,b['t0']+34*F); paste_c(im,L,x+L.width/2,y+L.height/2-20*(1-q),1.0,q)
+        s_,al=pop(t,b['t0']+39*F)
+        if al>0: L,(x,y)=CHIP; paste_c(im,L,x+L.width/2,y+L.height/2,s_,al)
+        te=b['t0']+22*F; s2,al2=pop(t,te-4*F)
         if al2>0:
             if t>te: s2*=1+0.14*max(0.0,math.sin(2*math.pi*(t-te)/0.8))
             L,(x,y)=ENDD; paste_c(im,L,x+L.width/2,y+L.height/2,s2,al2)
@@ -397,14 +467,9 @@ def frame_at(i,src):
     nxt=beat_at(b['t1']+1e-3)
     if b['t1']<TEND-0.01 and nxt['n'] not in FLICKER_IN and 1<=fo<=4:
         a=blur(a,16*eiq((5-fo)/4))                           # defocus-out 4 f
-    im=None
-    for st,en,c in CAPS.get(n,[]):
-        if st<=t<en:
-            im=im or rgba(a)
-            if en>=TEND-0.01: c.draw(im,t)                   # last hero holds to the end
-            else: c.draw_out(im,t,en)
-    if n=='13':
-        im=im or rgba(a); SMALL13.draw_out(im,t,b['t1'])
+    im=None; ev=caption_at(t)
+    if ev and ev[1] is not None:
+        im=rgba(a); ev[1].draw(im,t)
     return np.array(im.convert('RGB')) if im is not None else a
 
 if PREVIEW:
