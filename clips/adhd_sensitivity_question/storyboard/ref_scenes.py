@@ -1,6 +1,6 @@
 """Scenes rebuilt from the user's per-frame references on the planning board (frames 6, 7, 9a, 9b, 11).
 Reference looks only (layout, light, type placement); all pixels come from the footage, our cut-outs and CC web assets."""
-import math
+import math, os
 from sb_lib import *
 
 SERIF_I=ttf('instrument-serif-latin-400-italic')
@@ -244,3 +244,72 @@ def scene9a_exact():
 def scene9b_exact():
     im=_plate_exact('9b_artist_orbs_clean.jpg')
     return caption(im,"not everyone exhibits","attention deficit.",y=1380,size=112,setup_size=54)
+
+# ================= v5: the user's exact images with the guest standing in for the figure =================
+_SP='/tmp/claude-0/s/041009523303/scratchpad/'
+def _people_mask(n):
+    """u2net human mask of the plate (cached in the scratchpad; rebuilt if missing)"""
+    p=_SP+n[:2]+'_mask.npy'
+    if os.path.exists(p): return np.load(p)
+    import onnxruntime as ort
+    s=ort.InferenceSession(_SP+'models/u2net_human_seg.onnx'); iname=s.get_inputs()[0].name
+    im=_plate_exact(n).convert('RGB')
+    def seg(t):
+        a=np.array(t.resize((320,320),Image.LANCZOS)).astype(np.float32)/255; a=(a-[0.485,0.456,0.406])/[0.229,0.224,0.225]
+        m=s.run(None,{iname:a.transpose(2,0,1)[None].astype(np.float32)})[0][0,0]; m=(m-m.min())/(m.max()-m.min()+1e-6); return cv2.resize(m,t.size,interpolation=cv2.INTER_CUBIC)
+    m=seg(im); w,h=im.size; mt=np.zeros((h,w),np.float32)
+    for (x0,y0) in [(0,0),(w//2,0),(0,h//2),(w//2,h//2),(w//4,h//4),(0,h//4),(w//2,h//4)]:
+        mt[y0:y0+h//2,x0:x0+w//2]=np.maximum(mt[y0:y0+h//2,x0:x0+w//2],seg(im.crop((x0,y0,x0+w//2,y0+h//2))))
+    m=np.clip(np.maximum(m,mt*0.9),0,1); np.save(p,m); return m
+
+def _guest_bw(n,scale,nose_src,nose_dst,contrast=1.3,soft=0.0):
+    g=Image.open(A+'stills/'+n).convert('RGBA'); g=g.crop(g.getbbox()); g=g.resize((int(g.width*scale),int(g.height*scale)),Image.LANCZOS)
+    g=ImageEnhance.Contrast(gray(g)).enhance(contrast)
+    if soft: a=g.split()[3]; g=g.filter(ImageFilter.GaussianBlur(soft)); g.putalpha(a)
+    return g,(int(nose_dst[0]-nose_src[0]*scale),int(nose_dst[1]-nose_src[1]*scale))
+
+def _paste_rgba(base_rgb,layer,xy):
+    b=Image.fromarray(base_rgb).convert('RGBA'); b.alpha_composite(layer,xy) if xy[0]>=0 and xy[1]>=0 else b.paste(layer,xy,layer); return np.array(b.convert('RGB'))
+
+def scene9a_speaker():
+    n='9a_crowd_halo_clean.jpg'; plate=np.array(_plate_exact(n).convert('RGB')); m=_people_mask(n)
+    bx0,by0,bx1,by1=460,630,700,900; YC=826          # the man's box; crowd heads begin at YC
+    man=np.zeros(m.shape,np.uint8); man[by0:YC,bx0:bx1]=(m[by0:YC,bx0:bx1]>0.35)*255
+    man=cv2.dilate(man,np.ones((9,9),np.uint8),iterations=2)
+    clean=cv2.inpaint(plate,man,7,cv2.INPAINT_TELEA)
+    halo=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(halo).ellipse([580-108,715-118,580+108,715+98],fill=(240,226,150,200))
+    ci=Image.fromarray(clean).convert('RGBA'); ci.alpha_composite(halo.filter(ImageFilter.GaussianBlur(12))); clean=np.array(ci.convert('RGB'))
+    g,xy=_guest_bw('cutout_l3_guest_a.png',36/230,(392,399),(580,712),1.35,0.6)
+    out=_paste_rgba(clean,g,xy)
+    crowd=np.zeros(m.shape,np.float32); crowd[YC:,:]=m[YC:,:]; crowd[:YC,:]=m[:YC,:]; crowd[by0:YC,bx0:bx1]=0
+    crowd=cv2.GaussianBlur(np.clip((crowd-0.3)/0.4,0,1),(0,0),1.2)[...,None]
+    out=(plate*crowd+out*(1-crowd)).astype(np.uint8)
+    im=Image.fromarray(out).convert('RGBA')
+    return caption(im,"not everybody presents with","those symptoms.",y=1540,light=True,size=104,setup_size=50)
+
+def scene9b_speaker():
+    n='9b_artist_orbs_clean.jpg'; plate=np.array(_plate_exact(n).convert('RGB')); m=_people_mask(n)
+    hsv=cv2.cvtColor(plate,cv2.COLOR_RGB2HSV)
+    orb=((hsv[...,0]>12)&(hsv[...,0]<40)&(hsv[...,1]>70)&(hsv[...,2]>110)).astype(np.uint8)*255
+    orb=cv2.morphologyEx(orb,cv2.MORPH_CLOSE,np.ones((25,25),np.uint8)); orb=cv2.dilate(orb,np.ones((9,9),np.uint8))
+    art=((m>0.35)&(orb==0)).astype(np.uint8)*255; art=cv2.dilate(art,np.ones((11,11),np.uint8),iterations=2)
+    clean=cv2.inpaint(plate,art,5,cv2.INPAINT_TELEA)
+    g,xy=_guest_bw('cutout_l3_guest_a.png',225/230*1.05,(392,399),(604,872),1.3,0.4)
+    out=_paste_rgba(clean,g,xy)
+    DESK=1395   # front edge of the desk: the sketchbooks sit in front of her
+    front=np.zeros(m.shape,np.float32); front[DESK:,:]=(m[DESK:,:]<0.3); front=cv2.GaussianBlur(front,(0,0),2)
+    ga=np.zeros(m.shape,np.float32); gl=np.array(g.split()[3]).astype(np.float32)/255
+    x,y=xy; gh,gw=gl.shape; ys,xs=max(0,y),max(0,x); ye,xe=min(H,y+gh),min(W,x+gw); ga[ys:ye,xs:xe]=gl[ys-y:ye-y,xs-x:xe-x]
+    front=front*ga
+    o=cv2.GaussianBlur(orb,(0,0),6).astype(np.float32)/255
+    keep=np.clip(np.maximum(front,o),0,1)[...,None]
+    out=(plate*keep+out*(1-keep)).astype(np.uint8)
+    im=Image.fromarray(out).convert('RGBA')
+    return caption(im,"not everyone exhibits","attention deficit.",y=1380,size=112,setup_size=54)
+
+# ================= v6: Figma AI plates (speaker standing in the crowd / speaker writing) =================
+def _gen(n): return ImageOps.fit(Image.open(A+'generated/'+n).convert('RGB'),(W,H),Image.LANCZOS).convert('RGBA')
+def scene9a_gen():
+    return caption(_gen('9a_speaker_crowd_halo.png'),"not everybody presents with","those symptoms.",y=300,light=True,size=104,setup_size=50)
+def scene9b_gen():
+    return caption(_gen('9b_speaker_writing_orbs.png'),"not everyone exhibits","attention deficit.",y=330,size=112,setup_size=54)
