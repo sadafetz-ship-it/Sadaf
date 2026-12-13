@@ -1,22 +1,37 @@
-"""Final render of the ADHD x sensitivity short (1080x1920, 30 fps), following storyboard v3.
-Reuses the storyboard's drawing code (sb_lib, make_storyboard helpers, ref_scenes) and animates it per frame:
-word-by-word setup captions, blur-in hero words, settle-in / punch zooms on talking heads, draw-on diagrams,
-dialog pop, puzzle pieces per spoken word, chart draw-on, stamped type card, push-ins on plates.
-Frames are piped straight into ffmpeg; the cleaned voice is mixed with SFX from assets/sfx."""
-import sys, os, json, math, subprocess
+"""Final render of the ADHD x sensitivity short (1080x1920, 30 fps), storyboard v3.
+Motion follows the premium-short-form-editor skill (references/animation_library.md, timing.ts, Caption.tsx,
+SettleShot.tsx) number for number:
+  CAMERA      every shot settles out with an ease-out quad over 45 f: A-roll 1.04 (HEAD) / 1.06 (HERO),
+              DATA / UI / PROP 1.10, LIST / BROLL 1.06, TYPE-CARD 1.04. Push-in only on beat 10 (intensity).
+              Zoom punch +3 % in 2 f relaxing over 8 f, one per shot on the stressed word.
+              Hand-held shake 3-6 px on BROLL and the TYPE-CARD only, never on the A-roll.
+  CUTS        defocus-out 4 f (0->16 px, ease-in) -> hard cut on the word onset -> defocus-in 7 f (24->0 px, ease-out).
+              The cut out of the hook (1 -> 2a) is a 4 f invert flicker (inv, normal, inv, inv) instead.
+  CAPTIONS    setup words step on at their spoken onset: ghost 30 % grey -> solid in 3 f, built in place.
+              Hero starts 4 f early: blur 20->0 px, scale 105->100 %, opacity 0->1 over 6 f, cubic-bezier(.16,1,.3,1).
+              Phrase clears with blur 0->10 px + fade over its last 4 f; phrases never stack.
+              Captions sit above the shot (they are not blurred or scaled by the camera).
+  DIAGRAMS    Venn circles draw on 12 f ease-in-out cubic, one per clause; the lens fill fades in 10 f.
+              Chart line draws on 36 f ease-in-out cubic; the marker drops 20 px over 8 f on "hyperfocus";
+              the chip pops 0->110->100 % over 6 f; the end dot pulses.
+  OBJECTS     chips / pieces / UI card pop 0->110->100 % over 6 f on their spoken word; idle bob +-6 px / 2 s.
+              List hero = highlight wipe (box scaleX 0->1 from the left over 6 f, word revealed L->R 2 f later).
+              Type card = stamp (scale 1.15->1, blur 10->0 over 4 f, hard offset shadow) word by word.
+"""
+import sys, os, json, math, subprocess, time
 R='/home/user/Sadaf/clips/adhd_sensitivity_question/'
 sys.path.insert(0, R+'storyboard')
-from sb_lib import *                     # W,H,fonts,caption internals,textures,vignette...
+from sb_lib import *                     # W,H,fonts,textures,vignette...
 import ref_scenes as RS
 import cv2, numpy as np
 
-ns={'__file__':R+'storyboard/make_storyboard.py'}; exec(open(R+'storyboard/make_storyboard.py').read().split('\nB=[]')[0], ns)   # P, venn, stack, chip, lab...
-P, venn, stack = ns['P'], ns['venn'], ns['stack']
+ns={'__file__':R+'storyboard/make_storyboard.py'}; exec(open(R+'storyboard/make_storyboard.py').read().split('\nB=[]')[0], ns)
+P, venn = ns['P'], ns['venn']
 
-FPS=30; OUT=R+'render/'; os.makedirs(OUT,exist_ok=True)
+FPS=30; F=1/FPS; OUT=R+'render/'; os.makedirs(OUT,exist_ok=True)
 SRC=R+'adhd_raw_cut_nose_centred_40s_clean_audio.mp4'
 cap=cv2.VideoCapture(SRC); N=int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); TEND=N/FPS
-PREVIEW=[float(x) for x in os.environ.get('PREVIEW','').split(',') if x]   # render only these times as stills
+PREVIEW=[float(x) for x in os.environ.get('PREVIEW','').split(',') if x]
 
 # ---------------- words (whisper small.en, two misheard words fixed by hand)
 WD=json.load(open(OUT+'words.json')); words=[]
@@ -31,52 +46,103 @@ def find(tok,after,before=99):
         if w['s']>=after-0.05 and w['s']<before and norm(w['w'])==norm(tok): return w['s']
     return None
 
-# ---------------- easing
+# ---------------- house easing (timing.ts)
 def clamp(x): return max(0.0,min(1.0,x))
-def eo(x): x=clamp(x); return 1-(1-x)**3
-def eback(x,s=1.7): x=clamp(x); return 1+(s+1)*(x-1)**3+s*(x-1)**2
+def _bez(p1x,p1y,p2x,p2y,n=2048):
+    u=np.linspace(0,1,n); bx=3*(1-u)**2*u*p1x+3*(1-u)*u**2*p2x+u**3; by=3*(1-u)**2*u*p1y+3*(1-u)*u**2*p2y+u**3
+    return lambda x: float(np.interp(clamp(x),bx,by))
+E_OUT=_bez(.16,1,.3,1)                                  # entrances: cubic-bezier(.16,1,.3,1)
+def eoq(x): x=clamp(x); return 1-(1-x)**2               # settles: ease-out quad
+def eiq(x): x=clamp(x); return x*x                      # blur-out: ease-in quad
+def eio(x): x=clamp(x); return 4*x**3 if x<.5 else 1-(-2*x+2)**3/2   # draw-ons: ease-in-out cubic
+def prog(t,start,frames,ease=E_OUT): return ease((t-start)/(frames*F))
+def pop(t,start):
+    """chip pop 0 -> 110 -> 100 % over 6 f (scale), opacity with it"""
+    f=(t-start)/F
+    if f<0: return 0.0,0.0
+    if f<4: s=1.10*E_OUT(f/4)
+    elif f<6: s=1.10-0.10*eoq((f-4)/2)
+    else: s=1.0
+    return s,clamp(f/3)
 
-# ---------------- caption builder (same look as sb_lib.caption, split into per-word / hero layers)
+def blur(a,sig):
+    if sig<0.3: return a
+    if sig<3: return cv2.GaussianBlur(a,(0,0),sig)
+    k=4; h,w=a.shape[:2]; sm=cv2.resize(a,(w//k,h//k),interpolation=cv2.INTER_AREA)
+    sm=cv2.GaussianBlur(sm,(0,0),sig/k); return cv2.resize(sm,(w,h),interpolation=cv2.INTER_LINEAR)
+def blur_rgba(l,sig):
+    if sig<0.3: return l
+    a=np.array(l).astype(np.float32); al=a[...,3:4]/255; pm=np.concatenate([a[...,:3]*al,a[...,3:4]],-1)
+    pm=cv2.GaussianBlur(pm,(0,0),sig); al2=np.maximum(pm[...,3:4],1e-3)/255
+    out=np.concatenate([np.clip(pm[...,:3]/al2,0,255),pm[...,3:4]],-1); return Image.fromarray(out.astype(np.uint8),'RGBA')
+def fade(l,a):
+    if a>=0.999: return l
+    l=l.copy(); al=np.array(l.split()[3]).astype(np.float32)*a; l.putalpha(Image.fromarray(al.astype(np.uint8))); return l
+def scaled(l,s):
+    return l.resize((max(1,int(round(l.width*s))),max(1,int(round(l.height*s)))),Image.LANCZOS)
+def paste_c(im,l,cx,cy,s=1.0,a=1.0,bl=0.0):
+    """composite layer l centred at (cx,cy) with scale s, opacity a, blur bl"""
+    if a<=0.003 or s<=0.01: return
+    if bl>0.3:
+        pad=int(bl*2.5)+2; big=Image.new('RGBA',(l.width+2*pad,l.height+2*pad),(0,0,0,0)); big.alpha_composite(l,(pad,pad)); l=blur_rgba(big,bl)
+    if abs(s-1)>1e-3: l=scaled(l,s)
+    x,y=int(round(cx-l.width/2)),int(round(cy-l.height/2))
+    if x<0 or y<0:                                    # alpha_composite refuses negative offsets
+        l=l.crop((max(0,-x),max(0,-y),l.width,l.height)); x,y=max(0,x),max(0,y)
+    im.alpha_composite(fade(l,a),(x,y))
 def crop_layer(im,pad=0):
     bb=im.getbbox()
     if not bb: return None
     x0,y0,x1,y1=bb; x0=max(0,x0-pad); y0=max(0,y0-pad); x1=min(W,x1+pad); y1=min(H,y1+pad)
     return (im.crop((x0,y0,x1,y1)),(x0,y0))
+
+# ---------------- caption lockup (Caption.tsx)
+GHOST=(154,154,154)
 class Cap:
     def __init__(s,setup,hero,y=1150,light=False,size=128,setup_size=58,times=None,hero_t=None):
         d=ImageDraw.Draw(Image.new('L',(1,1))); sf=ImageFont.truetype(LIGHT,setup_size); hs=size; hf=ImageFont.truetype(XB,hs)
-        while tw(d,hero,hf,-0.04*hs)>W-140: hs-=4; hf=ImageFont.truetype(XB,hs)
-        ht=-0.04*hs; hw=tw(d,hero,hf,ht); x0=(W-hw)/2
+        while hero and tw(d,hero,hf,-0.04*hs)>W-140: hs-=4; hf=ImageFont.truetype(XB,hs)
+        ht=-0.04*hs; hw=tw(d,hero,hf,ht) if hero else 0; x0=(W-hw)/2
         ink=(INK+(255,)) if light else (255,255,255,255)
         s.words=[]; xs=x0+4; toks=setup.split(' ') if setup else []
-        for k,tok in enumerate(toks):
-            L=Image.new('RGBA',(W,H),(0,0,0,0))
+        for tok in toks:
+            L=Image.new('RGBA',(W,H),(0,0,0,0)); G=Image.new('RGBA',(W,H),(0,0,0,0))
             if not light:
                 sh=Image.new('RGBA',(W,H),(0,0,0,0)); tdraw(ImageDraw.Draw(sh),xs,y,tok,sf,(0,0,0,150),-0.6); L.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
-            tdraw(ImageDraw.Draw(L),xs,y,tok,sf,ink,-0.6)
-            s.words.append(crop_layer(L,2)); xs+=sum(d.textlength(c,font=sf)-0.6 for c in tok+' ')
-        m=Image.new('L',(W,H),0); tdraw(ImageDraw.Draw(m),x0,y+setup_size+4,hero,hf,255,ht)
-        t=np.clip((np.arange(W)-x0)/max(hw,1),0,1)[None,:,None]**1.2
-        c0,c1=(np.array(INK),np.array(DEEP)) if light else (np.array([255,255,255]),np.array(PALE))
-        g=np.broadcast_to((1-t)*c0+t*c1,(H,W,3)).astype(np.uint8)
-        L=Image.new('RGBA',(W,H),(0,0,0,0))
-        if not light:
-            sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).bitmap((0,0),m,fill=(0,0,0,150)); L.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
-        fl=Image.fromarray(g).convert('RGBA'); fl.putalpha(m); L.alpha_composite(fl)
-        s.hero=crop_layer(L,30); s.times=times or [0]*len(toks); s.hero_t=hero_t
+            tdraw(ImageDraw.Draw(L),xs,y,tok,sf,ink,-0.6); tdraw(ImageDraw.Draw(G),xs,y,tok,sf,GHOST+(255,),-0.6)
+            bb=L.getbbox(); s.words.append((L.crop(bb),G.crop(bb),(bb[0],bb[1])))
+            xs+=sum(d.textlength(c,font=sf)-0.6 for c in tok+' ')
+        s.hero=None
+        if hero:
+            m=Image.new('L',(W,H),0); tdraw(ImageDraw.Draw(m),x0,y+setup_size+4,hero,hf,255,ht)
+            t=np.clip((np.arange(W)-x0)/max(hw,1),0,1)[None,:,None]**1.2
+            c0,c1=(np.array(INK),np.array(DEEP)) if light else (np.array([255,255,255]),np.array(PALE))
+            g=np.broadcast_to((1-t)*c0+t*c1,(H,W,3)).astype(np.uint8)
+            L=Image.new('RGBA',(W,H),(0,0,0,0))
+            if not light:
+                sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).bitmap((0,0),m,fill=(0,0,0,150)); L.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+            fl=Image.fromarray(g).convert('RGBA'); fl.putalpha(m); L.alpha_composite(fl)
+            s.hero=crop_layer(L,4)
+        s.times=times or [0]*len(toks); s.hero_t=hero_t
+    def layer(s,t):
+        im=Image.new('RGBA',(W,H),(0,0,0,0)); s.draw(im,t); return im
     def draw(s,im,t):
-        for (lay,(x,y)),wt in zip(s.words,s.times):
-            a=clamp((t-wt+0.02)/0.1)
-            if a<=0: continue
-            l=lay if a>=1 else _fade(lay,a); im.alpha_composite(l,(x,int(y+6*(1-eo(a)))))
+        for (L,G,(x,y)),wt in zip(s.words,s.times):
+            if wt is None or t<wt-1e-6: continue
+            p=prog(t,wt,3); a=0.3+0.7*p                         # ghost 30 % grey -> solid in 3 f
+            im.alpha_composite(fade(G if p<0.5 else L,a),(x,y))
         if s.hero and s.hero_t is not None:
-            p=(t-(s.hero_t-4/FPS))/(5/FPS)
-            if p<=0: return
-            lay,(x,y)=s.hero
-            if p<1: lay=_fade(lay.filter(ImageFilter.GaussianBlur(10*(1-eo(p)))),eo(p))
-            im.alpha_composite(lay,(x,y))
-def _fade(l,a):
-    l=l.copy(); al=np.array(l.split()[3]).astype(np.float32)*a; l.putalpha(Image.fromarray(al.astype(np.uint8))); return l
+            st=s.hero_t-4*F                                     # 4 f early, 6 f, blur 20->0, scale 105->100
+            if t<st: return
+            p=prog(t,st,6); lay,(x,y)=s.hero
+            paste_c(im,lay,x+lay.width/2,y+lay.height/2,1.05-0.05*p,p,20*(1-p))
+    def draw_out(s,im,t,t_end):
+        """whole phrase: blur 0->10 px + fade over the last 4 f before t_end"""
+        q=prog(t,t_end-4*F,4)
+        if q<=0: s.draw(im,t); return
+        L=s.layer(t); bb=L.getbbox()
+        if not bb: return
+        L=L.crop(bb); paste_c(im,L,(bb[0]+bb[2])/2,(bb[1]+bb[3])/2,1.0,1-q,10*q)
 
 def make_cap(setup,hero,t0,t1,**kw):
     toks=setup.split(' ') if setup else []; times=[]; cur=t0
@@ -87,10 +153,10 @@ def make_cap(setup,hero,t0,t1,**kw):
         ft=find(tok,last,t1+0.4)
         if ft is not None: ht=ft if ht is None else min(ht,ft)
     if ht is None: ht=last+0.25
-    times=[min(x,ht) for x in times]
-    return Cap(setup,hero,times=times,hero_t=ht,**kw)
+    times=[max(t0,min(x,ht)) for x in times]
+    return Cap(setup,hero,times=times,hero_t=max(ht,t0+4*F),**kw)
 
-# ---------------- beats (storyboard v3; 13/14 boundary moved to 39.55 s so "dumb" lands inside 13)
+# ---------------- beats (storyboard v3; 13/14 boundary at 39.55 s so "dumb" lands inside 13)
 SB=json.load(open(R+'storyboard/storyboard.json'))['beats']
 for b in SB:
     if b['n']=='13': b['t1']=39.55
@@ -124,8 +190,36 @@ for b in SB:
         s,h,kw=INSCAP[n]; CAPS[n]=[(b['t0'],b['t1'],make_cap(s,h,b['t0'],b['t1'],**kw))]
 print('captions built')
 
+# ---------------- camera plan per beat
+SETTLE={'HEAD':1.04,'HEAD-HERO':1.06,'DATA':1.10,'UI':1.10,'PROP':1.10,'LIST':1.06,'BROLL':1.06,'TYPE-CARD':1.04}
+def kind(b): return 'HEAD-HERO' if b['kind'].startswith('HEAD + ') else b['kind'].split(' ')[0]
+CENTRE={'9a':(0.5,0.35),'5':(0.6,0.62)}
+SHAKE={'9a','9b','13'}
+PUNCH={'1':find('tie',0),'3':find('talked',3.9),'8':find('dumb.',20.6),'12':find('hyperactive.',32.6),'14':find('hate',39.6),
+       '2b':find('link',9.6),'5':find('long',12.9),'6':find('way.',17.0),'9a':find('those',22.5),'9b':find('attention',25.9),
+       '11':(find('hyperfocus',30.6) or 31.24)-2*F,'13':39.16-2*F}
+FLICKER_IN={'2a'}             # cut out of the hook
+def settle(lt,frm): return 1+(frm-1)*(1-eoq(lt/(45*F)))
+def punch(t,pt):
+    if pt is None: return 1.0
+    f=(t-pt)/F
+    if 0<=f<2: return 1+0.015*(f+1)
+    if 2<=f<10: return 1+0.03*(1-(f-2)/8)
+    return 1.0
+_ph=np.random.default_rng(7).uniform(0,2*np.pi,6)
+def shake(t):
+    """hand-held jitter, about 3-6 px frame to frame"""
+    x=2.6*math.sin(t*23.0+_ph[0])+1.6*math.sin(t*37.0+_ph[1])+0.8*math.sin(t*61.0+_ph[2])
+    y=2.2*math.sin(t*19.0+_ph[3])+1.5*math.sin(t*43.0+_ph[4])+0.8*math.sin(t*71.0+_ph[5])
+    return x,y
+def camera(a,s,cx=0.5,cy=0.5,dx=0.0,dy=0.0):
+    """scale about (cx,cy) of the frame, then translate"""
+    if abs(s-1)<1e-4 and abs(dx)<0.01 and abs(dy)<0.01: return a
+    px,py=cx*W,cy*H
+    M=np.float32([[s,0,px-s*px+dx],[0,s,py-s*py+dy]])
+    return cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+
 # ---------------- precomputed scene layers
-VIG=None
 def vig_mask(amt):
     yy,xx=np.mgrid[0:H,0:W]; r=np.sqrt(((xx-W/2)/(W/2))**2+((yy-H*0.45)/(H*0.6))**2)
     return np.clip(1-amt*np.clip(r-0.55,0,1),0,1)[...,None].astype(np.float32)
@@ -144,7 +238,7 @@ def ang_from_top(cx,cy): a=np.degrees(np.arctan2(xx-cx,-(yy-cy))); return (a+360
 ANG1=ang_from_top(CX-OFF,CY); ANG2=ang_from_top(CX+OFF,CY)
 print('venn ready')
 
-def dialog_layer():
+def dialog_layers():
     w,h=860,380; dlg=Image.new('RGBA',(w,h),(222,222,218,255)); d=ImageDraw.Draw(dlg)
     d.rectangle([0,0,w-1,h-1],outline=(250,250,250),width=4); d.line([(w-2,0),(w-2,h)],fill=(90,90,90),width=4); d.line([(0,h-2),(w,h-2)],fill=(90,90,90),width=4)
     d.rectangle([6,6,w-7,62],fill=(18,28,128)); d.text((22,8),"classification.exe",font=ImageFont.truetype(VT,50),fill=(240,240,240))
@@ -159,145 +253,158 @@ def dialog_layer():
         pad=40; out=Image.new('RGBA',(w+2*pad,h+2*pad),(0,0,0,0)); sh=Image.new('RGBA',out.size,(0,0,0,0))
         s_=Image.new('RGBA',(w,h),(0,0,0,170)); sh.alpha_composite(s_,(pad,pad+14)); out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(24))); out.alpha_composite(L,(pad,pad)); return out
     return btn(False),btn(True)
-DLG,DLG_P=dialog_layer()
+DLG,DLG_P=dialog_layers()
 
-def scene7_bg():
-    im=Image.new('RGBA',(W,H),(248,236,228,255)); im=textured(im,0.25)
-    glow=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(glow).ellipse([140,500,940,1500],fill=(255,248,242,160)); im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(120)))
-    return im
-BG7=scene7_bg(); PZ=[]
-for n in range(5):
-    im=BG7.copy()
-    if n: RS.puzzle(im,W/2,1170,250,n,"ADHD")
-    PZ.append(np.array(im.convert('RGB')))
-def box_layer(setup,hero):
-    L=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(L)
+# --- frame 7: puzzle pieces as separate layers + highlight-wipe boxes
+BG7=Image.new('RGBA',(W,H),(248,236,228,255)); BG7=textured(BG7,0.25)
+glow=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(glow).ellipse([140,500,940,1500],fill=(255,248,242,160)); BG7.alpha_composite(glow.filter(ImageFilter.GaussianBlur(120)))
+PIECES=[]
+for i in range(4):
+    L=Image.new('RGBA',(W,H),(0,0,0,0)); RS.puzzle(L,W/2,1170,250,4,"ADHD",only=i); bb=L.getbbox()
+    PIECES.append((L.crop(bb),((bb[0]+bb[2])/2,(bb[1]+bb[3])/2)))
+def box_parts(setup,hero):
+    d=ImageDraw.Draw(Image.new('L',(1,1)))
     sf=ImageFont.truetype(LIGHT,58); hs=170; hf=ImageFont.truetype(XB,hs)
     while tw(d,hero,hf,-0.04*hs)>W-220: hs-=6; hf=ImageFont.truetype(XB,hs)
     tr=-0.04*hs; hw=tw(d,hero,hf,tr); bx0=(W-hw)/2-34; by0=560+(170-hs)*0.6; bx1=bx0+hw+68; by1=by0+hs*1.26
-    tdraw(d,bx0+18,by0-78,setup,sf,(150,70,30,255),-0.6); d.rectangle([bx0,by0,bx1,by1],fill=(196,118,66,255))
+    S=Image.new('RGBA',(W,H),(0,0,0,0)); tdraw(ImageDraw.Draw(S),bx0+18,by0-78,setup,sf,(150,70,30,255),-0.6)
+    G=Image.new('RGBA',(W,H),(0,0,0,0)); tdraw(ImageDraw.Draw(G),bx0+18,by0-78,setup,sf,GHOST+(255,),-0.6)
+    Bx=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(Bx).rectangle([bx0,by0,bx1,by1],fill=(196,118,66,255))
     m=Image.new('L',(W,H),0); tdraw(ImageDraw.Draw(m),bx0+34,by0+6,hero,hf,255,tr)
     t=np.clip((np.arange(W)-bx0)/max(hw,1),0,1)[None,:,None]
     g=np.broadcast_to((1-t)*np.array([250,226,206])+t*np.array([255,250,244]),(H,W,3)).astype(np.uint8)
-    fl=Image.fromarray(g).convert('RGBA'); fl.putalpha(m); L.alpha_composite(fl); return crop_layer(L,4)
-W7=[("ADHD",18.40,"the name"),("Attention",find('Attention',18.4),"A is for"),("Deficit",find('Deficit',18.4),"D is for"),
+    T_=Image.fromarray(g).convert('RGBA'); T_.putalpha(m)
+    return dict(setup=S,ghost=G,box=np.array(Bx),text=np.array(T_),x0=bx0,x1=bx1)
+W7=[("ADHD",find('ADHD,',18.3) or 18.58,"the name"),("Attention",find('Attention',18.4),"A is for"),("Deficit",find('Deficit',18.4),"D is for"),
     ("Hyperactivity",find('Hyperactivity',18.4),"H is for"),("Disorder",find('Disorder,',18.4) or 20.4,"D is for")]
-BOX=[box_layer(s,h) for h,_,s in W7]
+BOX=[box_parts(s,h) for h,_,s in W7]
 print('puzzle ready')
 
-_cap=RS.caption; RS.caption=lambda im,*a,**k: im; F11=np.array(RS.scene11().convert('RGB')); RS.caption=_cap
-B11=Image.new('RGBA',(W,H),(236,228,218,255)); B11=textured(B11,0.3)
-sh=Image.new('RGBA',(W,H),(0,0,0,0)); sd=ImageDraw.Draw(sh)
-for k in range(3): sd.polygon([(500+k*260,0),(700+k*260,0),(250+k*260,1500),(50+k*260,1500)],fill=(255,250,240,70))
-B11.alpha_composite(sh.filter(ImageFilter.GaussianBlur(40))); B11=np.array(B11.convert('RGB'))
-TAGBOX=(505-150,720,505+150,810)
+# --- frame 11 layers
+L11=RS.scene11_layers()
+B11=np.array(L11['bg'].convert('RGB')); CHART=np.array(L11['chart'])
+MARK=crop_layer(L11['marker'],2); CHIP=crop_layer(L11['chip'],2); ENDD=crop_layer(L11['end'],2)
 
-ST=[]
-for n in range(4):
-    im=paper.copy()
-    if n: stack(im,n)
-    ST.append(np.array(im.convert('RGB')))
-SMALL13=Cap("it's just a","",y=330,light=True,setup_size=54,times=[find("It's",36.6),find('just',36.6),find('a',37.2)],hero_t=None)
+# --- frame 13 stamp words
+STAMP=[]; y=470
+for w_,sz in [("misleading.",150),("confusing.",150),("dumb.",230)]:
+    d=ImageDraw.Draw(Image.new('L',(1,1))); f=ImageFont.truetype(XB,sz); tr=-0.04*sz; x0=(W-tw(d,w_,f,tr))/2
+    m=Image.new('L',(W,H),0); tdraw(ImageDraw.Draw(m),x0,y,w_,f,255,tr)
+    t=np.clip((np.arange(W)-x0)/tw(d,w_,f,tr),0,1)[None,:,None]**1.2; g=np.broadcast_to((1-t)*np.array(INK)+t*np.array(DEEP),(H,W,3)).astype(np.uint8)
+    L=Image.new('RGBA',(W,H),(0,0,0,0)); sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).bitmap((0,0),m,fill=PALE+(150,))
+    L.alpha_composite(sh,(6,9))                                          # hard offset shadow in the accent family
+    fl=Image.fromarray(g).convert('RGBA'); fl.putalpha(m); L.alpha_composite(fl)
+    STAMP.append(crop_layer(L,4)); y+=sz+70
 ST_T=[find('misleading,',37.0),find('confusing',37.0),39.16]
+SMALL13=Cap("it's just a","",y=330,light=True,setup_size=54,times=[find("It's",36.6),find('just',36.6),find('a',37.2)],hero_t=None)
+PAPER=np.array(paper.convert('RGB'))
 
 PLATE={n:np.array(ImageOps.fit(Image.open(A+'generated/'+f).convert('RGB'),(W,H),Image.LANCZOS)) for n,f in [('5','5_hourglass_sky.png'),('9a','9a_speaker_crowd_halo.png'),('9b','9b_speaker_writing_orbs.png')]}
 print('plates ready')
 
-# ---------------- per-beat frame builders
-def zoom(a,s,cx=0.5,cy=0.42):
-    if abs(s-1)<1e-4: return a
-    h,w=a.shape[:2]; nw,nh=int(round(w*s)),int(round(h*s)); z=cv2.resize(a,(nw,nh),interpolation=cv2.INTER_LINEAR)
-    x0=int((nw-w)*cx); y0=int((nh-h)*cy); return z[y0:y0+h,x0:x0+w]
-
-PUNCH={'8':[(find('dumb.',20.6),0.04)]}
-def head_frame(b,src,t):
-    n=b['n']; lt=t-b['t0']; s0=1.06 if 'HERO' in b['kind'] else 1.04
-    s=1+(s0-1)*(1-eo(lt/0.6))
-    if n=='10': s=1+0.08*clamp(lt/(b['t1']-b['t0']))
-    for pt,amt in PUNCH.get(n,[]):
-        if pt is None: continue
-        d=t-pt
-        if 0<=d<2/FPS: s*=1+amt*d/(2/FPS)
-        elif 2/FPS<=d<10/FPS: s*=1+amt*(1-eo((d-2/FPS)/(8/FPS)))
-    a=zoom(src,s); return (a.astype(np.float32)*VIG55).astype(np.uint8)
-
-def insert_frame(b,src,t):
+# ---------------- shot builders (unscaled; the camera is applied afterwards)
+def shot(b,src,t):
     n=b['n']; lt=t-b['t0']
-    if n=='2a':
-        t1=find('sensitivity',2.2) or 2.38; t2=find('ADHD.',2.5) or 3.32; t3=t2+0.3
-        out=V[0].copy(); p1=eo((t-2.30)/(14/FPS))
-        if p1>0: m=(ANG1<=p1*360)[...,None]; out=np.where(m,V[1],out)
-        p2=eo((t-min(t1+0.35,t2-0.3))/(12/FPS))
-        if p2>0: m=(ANG2<=p2*360)[...,None]; out=np.where(m,V[2],out)
-        p3=eo((t-t3)/(6/FPS))
+    if b['kind'].startswith('HEAD'):
+        return (src.astype(np.float32)*VIG55).astype(np.uint8)
+    if n=='2a':                                   # circle A on "sensitivity", circle B on "ADHD", lens fill after
+        tA=b['t0']; tB=(find('ADHD.',2.5) or 3.32)-4*F; tL=tB+12*F
+        out=V[0].copy(); p1=eio((t-tA)/(12*F))
+        if p1>0: out=np.where((ANG1<=p1*360)[...,None],V[1],out)
+        p2=eio((t-tB)/(12*F))
+        if p2>0: out=np.where((ANG2<=p2*360)[...,None],V[2],out)
+        p3=prog(t,tL,10)
         if p3>0: out=(out*(1-p3)+V[3]*p3).astype(np.uint8)
         return out
-    if n=='2b':
-        p=eo(lt/(8/FPS)); m=(xx<=p*W*1.05)[...,None]; out=np.where(m,V[2],V[0])
-        tl=find('link',9.6) or 10.48
-        p3=eo((t-tl)/(5/FPS)); out=(out*(1-p3)+V[3]*p3) if p3>0 else out
-        p4=eo((t-(tl+0.3))/(8/FPS)); out=(out*(1-p4)+V[4]*p4) if p4>0 else out
-        return np.asarray(out).astype(np.uint8)
-    if n=='6':
-        k=eo(lt/(8/FPS)); a=src.astype(np.float32)
+    if n=='2b':                                   # callback: both circles up, lens fills on "link", guest in the lens on "ADHD"
+        tl=find('link',9.6) or 10.48; ta=find('ADHD',10.6) or 11.12
+        out=V[2].astype(np.float32)
+        p3=prog(t,tl,10); out=out*(1-p3)+V[3]*p3
+        p4=prog(t,ta,10); out=out*(1-p4)+V[4]*p4
+        return out.astype(np.uint8)
+    if n=='6':                                    # UI card pops on "classified", button press on "way"
+        k=prog(lt,0,8); a=src.astype(np.float32)
         dark=a*0.55; dark=dark*0.82+np.array([120,70,25],np.float32)*0.18
         dark=cv2.GaussianBlur(dark,(0,0),1.5)*VIG90
         out=rgba((a*(1-k)+dark*k).astype(np.uint8))
         tc=find('classified',15.5) or 16.3; tw_=find('way.',17.0) or 17.52
-        p=(t-tc+2/FPS)/(6/FPS)
-        if p>0:
-            sc=eback(p)*1.0 if p<1 else 1.0; L=DLG_P if 0<=t-tw_<5/FPS else DLG
-            if sc<0.999: L=L.resize((max(1,int(L.width*sc)),max(1,int(L.height*sc))),Image.LANCZOS)
-            out.alpha_composite(L,(int(W/2-L.width/2),int(1010+190-L.height/2)))
+        s,al=pop(t,tc)
+        if al>0:
+            L=DLG_P if 0<=t-tw_<5*F else DLG
+            bob=6*math.sin(2*math.pi*(t-tc-6*F)/2.0) if t>tc+6*F else 0
+            paste_c(out,L,W/2,1200+bob,s,al)
         return np.array(out.convert('RGB'))
-    if n=='7':
-        k=sum(1 for (_,wt,_) in W7[1:] if wt is not None and t>=wt-2/FPS)
-        out=PZ[k]
-        if k>0:
-            wt=W7[k][1]; p=eo((t-(wt-2/FPS))/(4/FPS))
-            if p<1: out=(PZ[k-1]*(1-p)+PZ[k]*p).astype(np.uint8)
-        im=rgba(out); lay,(x,y)=BOX[k]; wt=W7[k][1] if k else b['t0']; p=eo((t-(wt-2/FPS))/(4/FPS))
-        if p<1:
-            sc=0.9+0.1*p; l2=lay.resize((int(lay.width*sc),int(lay.height*sc)),Image.LANCZOS); l2=_fade(l2,p)
-            im.alpha_composite(l2,(int(x+lay.width*(1-sc)/2),int(y+lay.height*(1-sc)/2)))
-        else: im.alpha_composite(lay,(x,y))
+    if n=='7':                                    # pieces pop one per spoken letter word; hero box highlight-wipes
+        im=BG7.copy(); bob=6*math.sin(2*math.pi*lt/2.0)
+        for i,(L,(cx,cy)) in enumerate(PIECES):
+            wt=W7[i+1][1]
+            if wt is None or t<wt: continue
+            s,al=pop(t,wt); paste_c(im,L,cx,cy+bob,s,al)
+        starts=[b['t0']]+[max(b['t0'],W7[j][1]-4*F) for j in range(1,len(W7))]
+        k=max(j for j in range(len(W7)) if t>=starts[j])
+        bp=BOX[k]; st=starts[k]
+        pb=prog(t,st,6); pt=prog(t,st+2*F,6); ps=prog(t,st,3)
+        L=Image.new('RGBA',(W,H),(0,0,0,0))
+        L.alpha_composite(fade(bp['ghost'] if ps<0.5 else bp['setup'],0.3+0.7*ps))
+        xb=bp['x0']+(bp['x1']-bp['x0'])*pb; xt=bp['x0']+(bp['x1']-bp['x0'])*pt
+        bx=bp['box'].copy(); bx[:,int(max(0,xb)):,3]=0; L.alpha_composite(Image.fromarray(bx))
+        tx=bp['text'].copy(); tx[:,int(max(0,xt)):,3]=0; L.alpha_composite(Image.fromarray(tx))
+        q=prog(t,starts[k+1]-3*F,3,eiq) if k+1<len(W7) else 0   # clears (blur-out 3 f) right before the next wipe
+        bb=L.getbbox()
+        if bb: paste_c(im,L.crop(bb),(bb[0]+bb[2])/2,(bb[1]+bb[3])/2,1.0,1-q,10*q)
         return np.array(im.convert('RGB'))
-    if n=='5':
-        p=clamp(lt/(b['t1']-b['t0'])); a=zoom(PLATE[n],1.0+0.08*p,0.6,0.7)
-        M=cv2.getRotationMatrix2D((W*0.6,H*0.7),-1.5*p,1.0); return cv2.warpAffine(a,M,(W,H),borderMode=cv2.BORDER_REFLECT)
-    if n in ('9a','9b'):
-        s=1+0.06*clamp(lt/(b['t1']-b['t0'])); cy=0.35 if n=='9a' else 0.5
-        return zoom(PLATE[n],s,0.5,cy)
-    if n=='11':
-        p=eo(lt/(18/FPS)); m=(xx<=60+p*960)[...,None]; out=np.where(m,F11,B11)
-        th=find('hyperfocus',30.6) or 31.24; q=eo((t-th+2/FPS)/(5/FPS))
-        x0,y0,x1,y1=TAGBOX
-        if q<1:
-            out=out.copy(); region=F11[y0:y1,x0:x1].astype(np.float32); base=B11[y0:y1,x0:x1].astype(np.float32)
-            out[y0:y1,x0:x1]=(base*(1-q)+region*q).astype(np.uint8)
-        return out
-    if n=='13':
-        k=sum(1 for x in ST_T if x is not None and t>=x-2/FPS); out=ST[k]
-        if k>0:
-            p=eo((t-(ST_T[k-1]-2/FPS))/(4/FPS))
-            if p<1:
-                new=Image.fromarray(ST[k]).filter(ImageFilter.GaussianBlur(10*(1-p))); out=(ST[k-1]*(1-p)+np.array(new)*p).astype(np.uint8)
-            if k==3: out=zoom(out,1+0.02*(1-eo((t-ST_T[2])/(8/FPS))) if t>=ST_T[2] else 1)
-        return out
+    if n in ('5','9a','9b'):                      # plates: camera does the settle / bob / shake / punch
+        return PLATE[n]
+    if n=='11':                                   # line draws 36 f, marker drops on "hyperfocus", chip pops, end dot pulses
+        p=eio(lt/(36*F)); xr=57+p*(1023-57)
+        ch=CHART.copy(); ch[:,int(xr):,3]=0
+        im=rgba(B11); im.alpha_composite(Image.fromarray(ch))
+        th=(find('hyperfocus',30.6) or 31.24)-2*F; q=prog(t,th,8)
+        if q>0:
+            L,(x,y)=MARK; paste_c(im,L,x+L.width/2,y+L.height/2-20*(1-q),1.0,q)
+        te=b['t0']+36*F
+        s,al=pop(t,te-4*F)
+        if al>0: L,(x,y)=CHIP; paste_c(im,L,x+L.width/2,y+L.height/2,s,al)
+        s2,al2=pop(t,te-6*F)
+        if al2>0:
+            if t>te: s2*=1+0.14*max(0.0,math.sin(2*math.pi*(t-te)/0.8))
+            L,(x,y)=ENDD; paste_c(im,L,x+L.width/2,y+L.height/2,s2,al2)
+        return np.array(im.convert('RGB'))
+    if n=='13':                                   # stamps, one per spoken word
+        im=rgba(PAPER)
+        for (L,(x,y)),wt in zip(STAMP,ST_T):
+            if wt is None or t<wt-2*F: continue
+            p=prog(t,wt-2*F,4); paste_c(im,L,x+L.width/2,y+L.height/2,1.15-0.15*p,p,10*(1-p))
+        return np.array(im.convert('RGB'))
     return src
 
-# ---------------- main loop
+# ---------------- frame assembly: shot -> camera -> defocus / flicker -> captions on top
 def frame_at(i,src):
-    t=i/FPS; b=beat_at(t); n=b['n']
-    a=head_frame(b,src,t) if b['kind'].startswith('HEAD') else insert_frame(b,src,t)
-    lt=t-b['t0']
-    if 0<lt<3/FPS and b['t0']>0: a=cv2.GaussianBlur(a,(0,0),8*(1-lt/(3/FPS))+0.01)      # defocus-in on every cut
+    t=i/FPS; b=beat_at(t); n=b['n']; lt=t-b['t0']; kd=kind(b)
+    a=shot(b,src,t)
+    cx,cy=CENTRE.get(n,(0.5,0.42 if b['kind'].startswith('HEAD') else 0.5))
+    if n=='10': s=1+0.08*eoq(lt/(45*F))                       # push-in for intensity ("attention excess")
+    else: s=settle(lt,SETTLE.get(kd,1.04))
+    s*=punch(t,PUNCH.get(n))
+    dx=dy=0.0
+    if n in SHAKE: dx,dy=shake(t); s*=1.012                  # overscan so the jitter never shows an edge
+    if n=='5' and lt>1.0: dy=6*math.sin(2*math.pi*(lt-1.0)/2.0); s*=1.008    # idle bob after the settle
+    a=camera(a,s,cx,cy,dx,dy)
+    fi=int(round(lt*FPS)); fo=int(round((b['t1']-t)*FPS))   # frames since the cut / until the next cut
+    if n in FLICKER_IN and fi<4:
+        if [1,0,1,1][fi]: a=255-a                            # hook exit: invert flicker
+    elif b['t0']>0 and fi<7: a=blur(a,24*(1-eoq(fi/7)))      # defocus-in 7 f
+    nxt=beat_at(b['t1']+1e-3)
+    if b['t1']<TEND-0.01 and nxt['n'] not in FLICKER_IN and 1<=fo<=4:
+        a=blur(a,16*eiq((5-fo)/4))                           # defocus-out 4 f
     im=None
     for st,en,c in CAPS.get(n,[]):
         if st<=t<en:
-            im=im or rgba(a); c.draw(im,t)
+            im=im or rgba(a)
+            if en>=TEND-0.01: c.draw(im,t)                   # last hero holds to the end
+            else: c.draw_out(im,t,en)
     if n=='13':
-        im=im or rgba(a); SMALL13.draw(im,t)
+        im=im or rgba(a); SMALL13.draw_out(im,t,b['t1'])
     return np.array(im.convert('RGB')) if im is not None else a
 
 if PREVIEW:
@@ -308,7 +415,7 @@ if PREVIEW:
 
 ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
     '-c:v','libx264','-preset','slow','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart',OUT+'video_only.mp4'],stdin=subprocess.PIPE)
-import time; t0=time.time()
+t0=time.time()
 for i in range(N):
     ok,f=cap.read()
     if not ok: break

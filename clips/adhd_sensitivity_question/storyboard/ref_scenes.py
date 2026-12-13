@@ -38,7 +38,7 @@ def scene6():
     return im
 
 # ---------- frame 7: cream ground, thin setup + hero word in an amber box, four puzzle pieces A D H D
-def puzzle(im,cx,cy,size,n,letters):
+def puzzle(im,cx,cy,size,n,letters,only=None):
     s=2; S2=size*s; big=Image.new('L',(S2*2+40*s,S2*2+40*s),0)
     half=S2; k=int(S2*0.16)
     pieces=[]
@@ -59,7 +59,7 @@ def puzzle(im,cx,cy,size,n,letters):
     gap=10*s; offs=[(-gap,-gap),(gap,-gap),(-gap,gap),(gap,gap)]
     layer=Image.new('RGBA',big.size,(0,0,0,0))
     for idx,((m,d,x,y),c) in enumerate(zip(pieces,cols)):
-        if idx>=n: continue
+        if idx>=n or (only is not None and idx!=only): continue
         g=np.zeros(big.size[::-1]+(4,),np.uint8)
         yy,xx=np.mgrid[0:big.size[1],0:big.size[0]]; t=np.clip(((xx-x)+(yy-y))/(2*half),0,1)[...,None]
         c0=np.array(c,np.float32); g[...,:3]=(c0*(1.08-0.2*t)).clip(0,255).astype(np.uint8); g[...,3]=np.array(m)
@@ -315,3 +315,38 @@ def scene9b_gen():
     return caption(_gen('9b_speaker_writing_orbs.png'),"not everyone exhibits","attention deficit.",y=1440,size=104,setup_size=52)
 def scene5_gen():
     return caption(_gen('5_hourglass_sky.png'),"ADHD, for","a long time",y=470,size=128,setup_size=58)
+
+
+def scene11_layers():
+    """Frame 11 split into animation layers (same drawing as scene11): bg, chart (line+dots+axis+labels),
+    marker (HYPERFOCUS rule+tag), chip ('usual'), end (pulsing end dot) and the end-dot centre."""
+    bg=Image.new('RGBA',(W,H),(236,228,218,255)); bg=textured(bg,0.3)
+    sh=Image.new('RGBA',(W,H),(0,0,0,0)); sd=ImageDraw.Draw(sh)
+    for k in range(3): sd.polygon([(500+k*260,0),(700+k*260,0),(250+k*260,1500),(50+k*260,1500)],fill=(255,250,240,70))
+    bg.alpha_composite(sh.filter(ImageFilter.GaussianBlur(40)))
+    tdraw(ImageDraw.Draw(bg),80,560,"ATTENTION",ImageFont.truetype(BOLD,34),INK,4)
+    x0,x1,yb=60,1020,1380
+    xs=np.linspace(x0,x1-60,220); rng=np.random.default_rng(5)
+    base=1170+rng.normal(0,1,xs.size).cumsum()*2.2; base-=np.linspace(0,base[-1]-base[0],xs.size)
+    bump=np.exp(-((xs-610)/95)**8)*-300
+    ys=np.convolve(base,np.ones(5)/5,'same')+bump; ys[:3]=ys[3]; ys[-3:]=ys[-4]
+    chart=Image.new('RGBA',(W,H),(0,0,0,0)); dd=ImageDraw.Draw(chart)
+    for x in range(x0,x1-60,12):
+        ytop=np.interp(x,xs,ys)
+        for y in range(int(ytop)+12,yb,12): dd.ellipse([x-2,y-2,x+2,y+2],fill=(120,110,100,int(120*(1-(y-ytop)/(yb-ytop+1))+30)))
+    def gl(dr,s):
+        dr.line([(x*s,y*s) for x,y in zip(xs,ys)],fill=INK+(255,),width=6*s,joint='curve')
+        dr.line([(x0*s,yb*s),(x1*s,yb*s)],fill=(150,140,130,255),width=3*s)
+    chart.alpha_composite(_aa(gl)); d=ImageDraw.Draw(chart); fl=ImageFont.truetype(BOLD,30)
+    for x,t in [(150,'email'),(380,'chores'),(610,'drawing'),(840,'meetings')]:
+        d.line([(x,yb),(x,yb+18)],fill=INK,width=3); d.text((x-d.textlength(t.upper(),font=fl)/2,yb+30),t.upper(),font=fl,fill=INK)
+    ex,ey=float(xs[-1]),float(ys[-1])
+    def gm(dr,s): dr.line([(505*s,800*s),(505*s,(yb+20)*s)],fill=(232,96,40,255),width=6*s)
+    marker=_aa(gm); d=ImageDraw.Draw(marker); f=ImageFont.truetype(BOLD,40)
+    t='HYPERFOCUS'; tw_=d.textlength(t,font=f); d.rectangle([505-tw_/2-22,730,505+tw_/2+22,800],fill=(232,96,40)); d.text((505-tw_/2,741),t,font=f,fill='white')
+    chip=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(chip)
+    t='usual'; tw2=d.textlength(t,font=f); d.rectangle([890-tw2/2-20,1010,890+tw2/2+20,1074],fill=INK); d.text((890-tw2/2,1018),t,font=f,fill='white')
+    def ge(dr,s):
+        dr.ellipse([(ex-28)*s,(ey-28)*s,(ex+28)*s,(ey+28)*s],outline=(232,96,40,140),width=3*s); dr.ellipse([(ex-16)*s,(ey-16)*s,(ex+16)*s,(ey+16)*s],fill=(232,96,40,255))
+    end=_aa(ge)
+    return dict(bg=bg,chart=chart,marker=marker,chip=chip,end=end,endxy=(ex,ey),chipxy=(890,1042))
