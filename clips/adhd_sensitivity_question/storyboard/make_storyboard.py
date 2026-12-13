@@ -4,6 +4,7 @@ amber accent, light paper + rough cloth + halftone). No reference images, no ref
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(__file__))
 from sb_lib import *
+import ref_scenes as RS
 
 INKA=INK+(255,)
 def P(): return paper_bg()
@@ -117,20 +118,20 @@ beat('2b',9.60,12.90,'DATA · Venn (callback)','same idea returns: the diagram r
      'Venn rebuilds in 8 f, lens fills; halftone guest appears inside the overlap; amber marker dot pops on "link"','glow ding on "link"',lambda:(lambda im:(venn(im,4),caption(im,"the link between","ADHD and sensitivity.",y=1460,light=True))[1])(P()),11.0)
 beat('5',12.90,15.50,'HEAD','connective tissue before the claim',"l4 \"is that ADHD for a long time has just…\"",
      'guest medium; zoom punch +3 % on "long"','—',lambda: head(14.2,"for a long time,","ADHD has just…"),12.9)
-beat('6',15.50,18.40,'UI · catalogue card','a classification = a filing system; mock-up of the record',"l4 \"…not been classified in a correct way.\"",
-     'index card drops in with strong settle (-10 %); MISFILED stamp slams on "correct" (scale 1.4 to 1, 3 f) + 2 f shake','card slide, rubber-stamp thump',lambda:(lambda im:(index_card(im,True),caption(im,"not classified in a","correct way.",y=1330,light=True))[1])(P()),17.2)
-beat('7',18.40,20.60,'LIST · acronym','a list of 4 spoken words, one per word',"l5 \"ADHD, Attention Deficit Hyperactivity Disorder,\"",
-     'A D H D sit as big initials; each word unrolls from its initial on its spoken onset (clip-path wipe 5 f)','4 x type clack',lambda:(lambda im:(acronym(im,4))) (P()) or None,20.3)
+beat('6',15.50,18.40,'UI · retro dialog','a classification = a system message; ref: retro OS pop-up over dark footage',"l4 \"…not been classified in a correct way.\"",
+     'guest footage darkens and warms (8 f); dialog pops 0 to 104 to 100 % (6 f) on "classified"; Done button clicks on "way"','error ding + mouse click',RS.scene6,17.2)
+beat('7',18.40,20.60,'LIST · puzzle acronym','4 spoken words, one per word; ref: setup + boxed hero word + puzzle',"l5 \"ADHD, Attention Deficit Hyperactivity Disorder,\"",
+     'boxed hero swaps to each spoken word; one puzzle piece A/D/H/D slides in per word and locks (4 f, overshoot)','4 x puzzle click',RS.scene7,20.3)
 beat('8',20.60,22.53,'HEAD-HERO','emotional peak, punchline on the face',"l5–l6 \"…name is dumb, I hate it.\"",
      'guest medium; zoom punch +4 % on "dumb" (2 f in / 8 f out); second lockup "I hate it." at 21.93 s','low thump on "dumb"',lambda: head(20.9,"the name is","dumb.",punch=1.04),20.9)
-beat('9a',22.53,25.90,'DATA · people grid','claim about many people; no crowd footage, so an icon array (DATA) proves it',"l7 \"I mean, like not everybody presents with those symptoms,\"",
-     '36 figures fade up in a 1-2 f stagger; on "not everybody" most dim, a few stay lit','soft pops in a run',lambda:(lambda im:(dotgrid(im,(60,330,1020,1360)),people(im,{1,4,9,14,20,27,33},[]),caption(im,"not everybody presents with","those symptoms.",y=1460,light=True))[2])(P()),24.5)
-beat('9b',25.90,28.20,'DATA · people grid (builds)','same diagram keeps building, one element per clause',"l8 \"like not everyone exhibits attention deficit.\"",
-     'a chip "attention deficit" pops (0 to 110 to 100 %, 6 f) and only 3 figures stay lit','chip pop',lambda:(lambda im:(dotgrid(im,(60,330,1020,1360)),people(im,{4,20,33},[(290,215,'attention deficit')]),caption(im,"not everyone exhibits","attention deficit.",y=1460,light=True))[2])(P()),27.5)
+beat('9a',22.53,25.90,'COMPOSITE · crowd + halo','claim about many people; ref: B&W crowd from behind, one figure lit with a yellow halo',"l7 \"I mean, like not everybody presents with those symptoms,\"",
+     'B&W crowd from behind, guest faces camera; yellow halo blooms behind her (10 f); three italic words land one by one','soft swell',RS.scene9a,24.5)
+beat('9b',25.90,28.20,'COMPOSITE · face in the crowd','same idea, closer; ref: one sharp face in a blurred B&W crowd',"l8 \"like not everyone exhibits attention deficit.\"",
+     'push in through the blurred crowd to the guest (rack focus 8 f); italic serif "attention deficit." fades up word by word','crowd murmur ducks out',RS.scene9b,27.5)
 beat('10',28.20,30.60,'HEAD-HERO','contrast word: excess vs deficit',"l9 \"Sometimes people have attention excess…\"",
      'wide shot pushed 1.2x; slow push-in to 108 % through the line','—',lambda: head(29.4,"sometimes people have","attention excess.",y=1380),29.4)
-beat('11',30.60,32.62,'DATA · gauge','a measurable scale: deficit to excess',"l9 \"…and hyperfocus in certain areas.\"",
-     'needle swings from deficit to excess (overshoot + settle, 14 f); arc fills; chip "hyperfocus" pops','needle whirr + click',lambda:(lambda im:(dial(im,0.93),chip(im,640,560,'hyperfocus'),caption(im,"and hyperfocus in","certain areas.",y=1360,light=True))[2])(P()),31.5)
+beat('11',30.60,32.62,'DATA · line chart','a measurable spike; ref: line chart with dotted fill and a marker tag',"l9 \"…and hyperfocus in certain areas.\"",
+     'line draws left to right (14 f); jumps into a plateau over DRAWING; amber HYPERFOCUS tag + marker line drop in on "hyperfocus"','pen draw + tick',RS.scene11,31.5)
 beat('12',32.62,36.65,'HEAD + HEAD-HERO','host reaction, then guest; hero = hyperactive',"l10 \"Sometimes people don't present as classically hyperactive.\"",
      'host reaction 1 s (setup line only), cut to guest at 33.68 s; hero blurs in on "hyperactive"','—',lambda: head(35.2,"don't present as classically","hyperactive."),35.2)
 beat('13',36.65,39.00,'TYPE-CARD','punchline in three beats, the words are the image',"l11 \"It's just a misleading, confusing dumb name,\"",

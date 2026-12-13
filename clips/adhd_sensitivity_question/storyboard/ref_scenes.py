@@ -1,0 +1,174 @@
+"""Scenes rebuilt from the user's per-frame references on the planning board (frames 6, 7, 9a, 9b, 11).
+Reference looks only (layout, light, type placement); all pixels come from the footage, our cut-outs and CC web assets."""
+import math
+from sb_lib import *
+
+SERIF_I=ttf('instrument-serif-latin-400-italic')
+WEB=A+'web/'
+
+def gray(im):
+    a=im.split()[3] if im.mode=='RGBA' else None
+    g=ImageOps.grayscale(im.convert('RGB')).convert('RGBA')
+    if a: g.putalpha(a)
+    return g
+
+def guest_cut(n,h):
+    im=Image.open(A+'stills/'+n).convert('RGBA'); im=im.crop(im.getbbox())
+    return im.resize((int(im.width*h/im.height),h),Image.LANCZOS)
+
+# ---------- frame 6: retro OS dialog over dark, warm footage (ref: mirror + "Done" dialog)
+def scene6():
+    im=frame(17.2).convert('RGB')
+    im=ImageEnhance.Brightness(im).enhance(0.55); im=ImageEnhance.Color(im).enhance(0.8)
+    warm=Image.new('RGB',im.size,(120,70,25)); im=Image.blend(im,warm,0.18).filter(ImageFilter.GaussianBlur(1.5))
+    im=vignette(im.convert('RGBA'),0.9)
+    x0,y0,w,h=110,1010,860,380
+    dlg=Image.new('RGBA',(w,h),(222,222,218,255)); d=ImageDraw.Draw(dlg)
+    d.rectangle([0,0,w-1,h-1],outline=(250,250,250),width=4); d.line([(w-2,0),(w-2,h)],fill=(90,90,90),width=4); d.line([(0,h-2),(w,h-2)],fill=(90,90,90),width=4)
+    d.rectangle([6,6,w-7,62],fill=(18,28,128))
+    d.text((22,8),"classification.exe",font=ImageFont.truetype(VT,50),fill=(240,240,240))
+    bx=w-58; d.rectangle([bx,14,bx+40,54],fill=(222,222,218),outline=(60,60,60),width=2); d.text((bx+9,8),"x",font=ImageFont.truetype(VT,48),fill=INK)
+    f=ImageFont.truetype(ttf('archivo-black-latin-400-normal'),66)
+    for i,t in enumerate(["NOT CLASSIFIED","CORRECTLY"]):
+        tx=(w-d.textlength(t,font=f))/2; d.text((tx,100+i*82),t,font=f,fill=(24,24,30))
+    bw,bh=260,70; bx0=(w-bw)/2; by0=h-bh-34
+    d.rectangle([bx0,by0,bx0+bw,by0+bh],outline=INK,width=4); d.rectangle([bx0+6,by0+6,bx0+bw-6,by0+bh-6],outline=(120,120,120),width=2)
+    ft=ImageFont.truetype(LIGHT,40); d.text((bx0+(bw-d.textlength('Done',font=ft))/2,by0+12),"Done",font=ft,fill=INK)
+    shadow(dlg,im,(x0,y0),blur=24,op=170)
+    return im
+
+# ---------- frame 7: cream ground, thin setup + hero word in an amber box, four puzzle pieces A D H D
+def puzzle(im,cx,cy,size,n,letters):
+    s=2; S2=size*s; big=Image.new('L',(S2*2+40*s,S2*2+40*s),0)
+    half=S2; k=int(S2*0.16)
+    pieces=[]
+    for j in range(2):
+        for i in range(2):
+            m=Image.new('L',big.size,0); d=ImageDraw.Draw(m)
+            x=20*s+i*half; y=20*s+j*half
+            d.rounded_rectangle([x,y,x+half,y+half],radius=int(half*0.12) ,fill=255)
+            pieces.append((m,d,x,y))
+    def tab(a,b,cx_,cy_,sign):  # piece a gets the knob, piece b the hole
+        pieces[a][1].ellipse([cx_-k,cy_-k,cx_+k,cy_+k],fill=255); pieces[b][1].ellipse([cx_-k,cy_-k,cx_+k,cy_+k],fill=0)
+    o=20*s
+    tab(1,0,o+half,o+half*0.5,1)        # TR knob into TL
+    tab(0,2,o+half*0.5,o+half,1)        # TL knob into BL
+    tab(3,1,o+half*1.5,o+half,1)        # BR knob into TR
+    tab(2,3,o+half,o+half*1.5,1)        # BL knob into BR
+    cols=[(196,122,72),(170,88,38),(160,80,34),(204,134,86)]
+    gap=10*s; offs=[(-gap,-gap),(gap,-gap),(-gap,gap),(gap,gap)]
+    layer=Image.new('RGBA',big.size,(0,0,0,0))
+    for idx,((m,d,x,y),c) in enumerate(zip(pieces,cols)):
+        if idx>=n: continue
+        g=np.zeros(big.size[::-1]+(4,),np.uint8)
+        yy,xx=np.mgrid[0:big.size[1],0:big.size[0]]; t=np.clip(((xx-x)+(yy-y))/(2*half),0,1)[...,None]
+        c0=np.array(c,np.float32); g[...,:3]=(c0*(1.08-0.2*t)).clip(0,255).astype(np.uint8); g[...,3]=np.array(m)
+        p=Image.fromarray(g); pl=Image.new('RGBA',big.size,(0,0,0,0)); pl.alpha_composite(p,offs[idx]); layer.alpha_composite(pl)
+        f=ImageFont.truetype(XB,int(half*0.5)); ld=ImageDraw.Draw(layer); t_=letters[idx]
+        ld.text((x+half/2-ld.textlength(t_,font=f)/2+offs[idx][0],y+half*0.2+offs[idx][1]),t_,font=f,fill=(250,238,222,235))
+    layer=layer.resize((big.width//s,big.height//s),Image.LANCZOS)
+    shadow(layer,im,(cx-layer.width/2,cy-layer.height/2),blur=26,op=90)
+
+def scene7():
+    im=Image.new('RGBA',(W,H),(248,236,228,255)); im=textured(im,0.25)
+    glow=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(glow).ellipse([140,500,940,1500],fill=(255,248,242,160)); im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(120)))
+    d=ImageDraw.Draw(im)
+    sf=ImageFont.truetype(LIGHT,58); setup="hyperactivity"
+    hero="Disorder"; hf=ImageFont.truetype(XB,170); tr=-0.04*170; hw=tw(d,hero,hf,tr)
+    bx0=(W-hw)/2-34; by0=560; bx1=bx0+hw+68; by1=by0+214
+    tdraw(d,bx0+18,by0-78,setup,sf,(150,70,30),-0.6)
+    d.rectangle([bx0,by0,bx1,by1],fill=(196,118,66))
+    m=Image.new('L',im.size,0); tdraw(ImageDraw.Draw(m),bx0+34,by0+6,hero,hf,255,tr)
+    t=np.clip((np.arange(W)-bx0)/max(hw,1),0,1)[None,:,None]
+    g=np.broadcast_to((1-t)*np.array([250,226,206])+t*np.array([255,250,244]),(H,W,3)).astype(np.uint8)
+    fl=Image.fromarray(g).convert('RGBA'); fl.putalpha(m); im.alpha_composite(fl)
+    puzzle(im,W/2,1170,250,4,"ADHD")
+    return im
+
+# ---------- frame 9a: B&W crowd from behind, grey seamless, guest facing camera with a yellow halo, italic serif words spread
+def grey_seamless():
+    y=np.linspace(0,1,H)[:,None,None]; top=np.array([232,232,230]); bot=np.array([176,176,174])
+    a=(top*(1-y)+bot*y)*np.ones((1,W,1)); return Image.fromarray(a.astype(np.uint8)).convert('RGBA')
+
+def scene9a():
+    im=grey_seamless()
+    halo=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(halo).ellipse([W/2-150,560,W/2+150,860],fill=(250,232,120,230)); im.alpha_composite(halo.filter(ImageFilter.GaussianBlur(28)))
+    g=gray(guest_cut('cutout_l8-l9_guest_a.png',720)); g=ImageEnhance.Contrast(g).enhance(1.1)
+    im.alpha_composite(g,(int(W/2-g.width*0.50),560))
+    crowd=Image.open(WEB+'s9a_crowd_3.jpg').convert('RGB'); crowd=ImageOps.fit(crowd,(W,int(W*crowd.height/crowd.width)),Image.LANCZOS)
+    crowd=crowd.crop((0,int(crowd.height*0.30),W,crowd.height)); crowd=gray(ImageEnhance.Contrast(crowd).enhance(1.15))
+    cr=crowd.resize((W,int(crowd.height*1.25)),Image.LANCZOS)
+    mk=np.ones((cr.height,W),np.float32); fade=int(cr.height*0.07); mk[:fade]=np.linspace(0,1,fade)[:,None]**1.5
+    cr.putalpha(Image.fromarray((mk*255).astype(np.uint8)))
+    im.alpha_composite(cr,(0,H-cr.height+40))
+    floor=Image.new('RGBA',(W,H),(0,0,0,0)); fd=ImageDraw.Draw(floor); fd.rectangle([0,H-140,W,H],fill=(150,150,148,200)); im.alpha_composite(floor.filter(ImageFilter.GaussianBlur(40)))
+    d=ImageDraw.Draw(im); f=ImageFont.truetype(SERIF_I,82)
+    for x,t in [(110,'not'),(400,'everybody'),(790,'presents')]: d.text((x,410),t,font=f,fill=(32,30,28))
+    a=np.array(im.convert('RGB')).astype(np.float32); n=np.random.default_rng(1).normal(0,7,a.shape[:2])[...,None]
+    return vignette(Image.fromarray(np.clip(a+n,0,255).astype(np.uint8)).convert('RGBA'),0.35)
+
+# ---------- frame 9b: guest sharp in the middle of a blurred B&W crowd, white italic serif word
+def scene9b():
+    bg=Image.open(WEB+'s9a_crowd_5.jpg').convert('RGB'); bg=ImageOps.fit(bg,(W,H),Image.LANCZOS,centering=(0.5,0.4))
+    bg=gray(bg).filter(ImageFilter.GaussianBlur(14)); bg=ImageEnhance.Brightness(bg).enhance(1.15)
+    haze=Image.new('RGBA',(W,H),(215,215,215,70)); bg.alpha_composite(haze)
+    g=gray(guest_cut('cutout_l3_guest_a.png',1250)); g=ImageEnhance.Contrast(g).enhance(1.15)
+    sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).ellipse([W/2-420,720,W/2+420,1700],fill=(0,0,0,120)); bg.alpha_composite(sh.filter(ImageFilter.GaussianBlur(80)))
+    bg.alpha_composite(g,(int(W/2-g.width*0.5),620))
+    fg=Image.open(WEB+'s9a_crowd_5.jpg').convert('RGB'); fg=gray(ImageOps.fit(fg,(W,700),Image.LANCZOS,centering=(0.5,1.0))).filter(ImageFilter.GaussianBlur(30))
+    fg=ImageEnhance.Brightness(fg).enhance(0.45)
+    mk=np.zeros((700,W),np.float32); mk[:]=np.linspace(0,1,700)[:,None]**0.8; xx=np.abs(np.linspace(-1,1,W))[None,:]; mk*=np.clip(0.35+xx,0,1)
+    fg.putalpha(Image.fromarray((mk*255).astype(np.uint8))); bg.alpha_composite(fg,(0,H-700))
+    im=vignette(bg,0.6); d=ImageDraw.Draw(im)
+    f=ImageFont.truetype(SERIF_I,104); t1='attention'; t2='deficit.'
+    for i,t in enumerate([t1,t2]):
+        x=(W-d.textlength(t,font=f))/2; y=1330+i*104
+        s=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(s).text((x,y),t,font=f,fill=(0,0,0,170)); im.alpha_composite(s.filter(ImageFilter.GaussianBlur(10)))
+        ImageDraw.Draw(im).text((x,y),t,font=f,fill=(248,246,240))
+    a=np.array(im.convert('RGB')).astype(np.float32); n=np.random.default_rng(2).normal(0,6,a.shape[:2])[...,None]
+    return Image.fromarray(np.clip(a+n,0,255).astype(np.uint8)).convert('RGBA')
+
+# ---------- frame 11: line chart with dotted fill and an amber marker tag (ref: "final meal at 6 PM")
+def scene11():
+    im=Image.new('RGBA',(W,H),(236,228,218,255)); im=textured(im,0.3)
+    sh=Image.new('RGBA',(W,H),(0,0,0,0)); sd=ImageDraw.Draw(sh)
+    for k in range(3): sd.polygon([(500+k*260,0),(700+k*260,0),(250+k*260,1500),(50+k*260,1500)],fill=(255,250,240,70))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(40)))
+    d=ImageDraw.Draw(im)
+    sf=ImageFont.truetype(LIGHT,64); hf=ImageFont.truetype(XB,150)
+    tdraw(d,80,560,"ATTENTION",ImageFont.truetype(BOLD,34),INK,4)
+    x0,x1,yb=60,1020,1380
+    xs=np.linspace(x0,x1-60,220); rng=np.random.default_rng(5)
+    base=1170+rng.normal(0,1,xs.size).cumsum()*2.2; base-=np.linspace(0,base[-1]-base[0],xs.size)
+    bump=np.exp(-((xs-610)/95)**8)*-300
+    ys=np.convolve(base,np.ones(5)/5,'same')+bump; ys[:3]=ys[3]; ys[-3:]=ys[-4]
+    dots=Image.new('RGBA',(W,H),(0,0,0,0)); dd=ImageDraw.Draw(dots)
+    for x in range(x0,x1-60,12):
+        ytop=np.interp(x,xs,ys)
+        for y in range(int(ytop)+12,yb,12): dd.ellipse([x-2,y-2,x+2,y+2],fill=(120,110,100,int(120*(1-(y-ytop)/(yb-ytop+1))+30)))
+    im.alpha_composite(dots)
+    def g(dr,s):
+        dr.line([(x*s,y*s) for x,y in zip(xs,ys)],fill=INK+(255,),width=6*s,joint='curve')
+        dr.line([(x0*s,yb*s),(x1*s,yb*s)],fill=(150,140,130,255),width=3*s)
+        mx=505; dr.line([(mx*s,800*s),(mx*s,(yb+20)*s)],fill=(232,96,40,255),width=6*s)
+        ex,ey=xs[-1],ys[-1]
+        dr.ellipse([(ex-28)*s,(ey-28)*s,(ex+28)*s,(ey+28)*s],outline=(232,96,40,140),width=3*s); dr.ellipse([(ex-16)*s,(ey-16)*s,(ex+16)*s,(ey+16)*s],fill=(232,96,40,255))
+    im.alpha_composite(Image.new('RGBA',(W,H)) if False else _aa(g))
+    d=ImageDraw.Draw(im); f=ImageFont.truetype(BOLD,40)
+    t='HYPERFOCUS'; tw_=d.textlength(t,font=f); d.rectangle([505-tw_/2-22,730,505+tw_/2+22,800],fill=(232,96,40)); d.text((505-tw_/2,741),t,font=f,fill='white')
+    t='usual'; tw2=d.textlength(t,font=f); d.rectangle([890-tw2/2-20,1010,890+tw2/2+20,1074],fill=INK); d.text((890-tw2/2,1018),t,font=f,fill='white')
+    fl=ImageFont.truetype(BOLD,30)
+    for x,t in [(150,'email'),(380,'chores'),(610,'drawing'),(840,'meetings')]:
+        d.line([(x,yb),(x,yb+18)],fill=INK,width=3); d.text((x-d.textlength(t.upper(),font=fl)/2,yb+30),t.upper(),font=fl,fill=INK)
+    caption(im,"and hyperfocus in","certain areas.",y=1560,light=True,size=104,setup_size=50)
+    return im
+
+def _aa(fn,scale=2):
+    big=Image.new('RGBA',(W*scale,H*scale),(0,0,0,0)); fn(ImageDraw.Draw(big),scale); return big.resize((W,H),Image.LANCZOS)
+
+if __name__=='__main__':
+    import sys
+    for n,fn in [('6',scene6),('7',scene7),('9a',scene9a),('9b',scene9b),('11',scene11)]:
+        fn().convert('RGB').save(f'/tmp/claude-0/s/041009523303/scratchpad/ref_{n}.jpg',quality=88)
+    ims=[Image.open(f'/tmp/claude-0/s/041009523303/scratchpad/ref_{n}.jpg').resize((432,768)) for n in ['6','7','9a','9b','11']]
+    s=Image.new('RGB',(432*5,768)); [s.paste(x,(i*432,0)) for i,x in enumerate(ims)]; s.save('/tmp/claude-0/s/041009523303/scratchpad/ref_sheet.jpg',quality=88)
