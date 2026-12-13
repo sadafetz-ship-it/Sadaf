@@ -194,7 +194,7 @@ print('captions built')
 SETTLE={'HEAD':1.04,'HEAD-HERO':1.06,'DATA':1.10,'UI':1.10,'PROP':1.10,'LIST':1.06,'BROLL':1.06,'TYPE-CARD':1.04}
 def kind(b): return 'HEAD-HERO' if b['kind'].startswith('HEAD + ') else b['kind'].split(' ')[0]
 CENTRE={'9a':(0.5,0.35),'5':(0.6,0.62)}
-SHAKE={'9a','9b','13'}
+SHAKE=set()                  # shake removed at the user's request
 PUNCH={'1':find('tie',0),'3':find('talked',3.9),'8':find('dumb.',20.6),'12':find('hyperactive.',32.6),'14':find('hate',39.6),
        '2b':find('link',9.6),'5':find('long',12.9),'6':find('way.',17.0),'9a':find('those',22.5),'9b':find('attention',25.9),
        '11':(find('hyperfocus',30.6) or 31.24)-2*F,'13':39.16-2*F}
