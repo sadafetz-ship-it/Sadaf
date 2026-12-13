@@ -1,6 +1,6 @@
 {
  "stats": {
-  "aroll_share": 0.505,
+  "aroll_share": 0.441,
   "first_cutaway": 2.3,
   "longest_head_run": 5.7,
   "median_shot": 2.3750000000000018
@@ -65,12 +65,12 @@
    "n": "5",
    "t0": 12.9,
    "t1": 15.5,
-   "kind": "HEAD",
-   "why": "connective tissue before the claim",
+   "kind": "PROP \u00b7 hourglass in the sky",
+   "why": "ref: tilted hourglass floating in a cloudy sky; time made visible for \"a long time\"",
    "line": "l4 \"is that ADHD for a long time has just\u2026\"",
-   "motion": "guest medium; zoom punch +3 % on \"long\"",
-   "sfx": "\u2014",
-   "at": 12.9
+   "motion": "slow push-in 100 to 108 % with a 1.5\u00b0 drift; setup words land as spoken, hero \"a long time\" blurs in",
+   "sfx": "soft air whoosh",
+   "at": 14.6
   },
   {
    "n": "6",

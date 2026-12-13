@@ -313,3 +313,5 @@ def scene9a_gen():
     return caption(_gen('9a_speaker_crowd_halo.png'),"not everybody presents with","those symptoms.",y=300,light=True,size=104,setup_size=50)
 def scene9b_gen():
     return caption(_gen('9b_speaker_writing_orbs.png'),"not everyone exhibits","attention deficit.",y=1440,size=104,setup_size=52)
+def scene5_gen():
+    return caption(_gen('5_hourglass_sky.png'),"ADHD, for","a long time",y=470,size=128,setup_size=58)

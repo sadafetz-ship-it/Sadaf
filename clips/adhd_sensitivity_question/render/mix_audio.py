@@ -18,7 +18,7 @@ S['thump']=thump(); S['thump_hi']=thump(80,0.25)
 cues=[  # (sound, time s, gain dB) -- times follow the storyboard v3 motion notes
  ('whoosh_air',0.00,-22),
  ('paper_slide',2.28,-20),('pop_ui',at('adhd',2.5)+0.28,-20),                 # 2a: Venn draws, "?" lens
- ('dissolve',9.58,-20),('ref_ding',at('link',9.6),-18),                        # 2b: callback, glow ding on "link"
+ ('dissolve',9.58,-20),('whoosh_air',12.85,-21),('ref_ding',at('link',9.6),-18),                        # 2b: callback, glow ding on "link"
  ('ref_ding',at('classified',15.5)-0.05,-17),('ref_click',at('way',17.0),-14), # 6: error ding on the pop-up, Done click
  ('ref_click',at('attention',18.4)-0.05,-16),('ref_click',at('deficit',18.4)-0.05,-16),
  ('ref_click',at('hyperactivity',18.4)-0.05,-16),('ref_click',at('disorder',18.4)-0.05,-16),   # 7: puzzle clicks

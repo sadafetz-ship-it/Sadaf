@@ -100,12 +100,12 @@ beat_at=lambda t: next((b for b in SB if b['t0']<=t<b['t1']), SB[-1])
 HEADCAP={'1':[("but i've never heard of","the tie.",{})],
  '3':[("this is not being","talked about.",{})],
  '4':[("the most logical","place to start.",{})],
- '5':[("for a long time,","ADHD has just…",{})],
  '8':[("the name is","dumb.",{}),("","I hate it.",{'from':22.05})],
  '10':[("sometimes people have","attention excess.",{'y':1380})],
  '12':[("don't present as classically","hyperactive.",{})],
  '14':[("and I","hate it.",{})]}
-INSCAP={'2a':("between sensitivity","and ADHD.",dict(y=1460,light=True)),
+INSCAP={'5':("ADHD, for","a long time",dict(y=470,size=128,setup_size=58)),
+ '2a':("between sensitivity","and ADHD.",dict(y=1460,light=True)),
  '2b':("the link between","ADHD and sensitivity.",dict(y=1460,light=True)),
  '9a':("not everybody presents with","those symptoms.",dict(y=300,light=True,size=104,setup_size=50)),
  '9b':("not everyone exhibits","attention deficit.",dict(y=1440,size=104,setup_size=52)),
@@ -200,7 +200,7 @@ for n in range(4):
 SMALL13=Cap("it's just a","",y=330,light=True,setup_size=54,times=[find("It's",36.6),find('just',36.6),find('a',37.2)],hero_t=None)
 ST_T=[find('misleading,',37.0),find('confusing',37.0),39.16]
 
-PLATE={n:np.array(ImageOps.fit(Image.open(A+'generated/'+f).convert('RGB'),(W,H),Image.LANCZOS)) for n,f in [('9a','9a_speaker_crowd_halo.png'),('9b','9b_speaker_writing_orbs.png')]}
+PLATE={n:np.array(ImageOps.fit(Image.open(A+'generated/'+f).convert('RGB'),(W,H),Image.LANCZOS)) for n,f in [('5','5_hourglass_sky.png'),('9a','9a_speaker_crowd_halo.png'),('9b','9b_speaker_writing_orbs.png')]}
 print('plates ready')
 
 # ---------------- per-beat frame builders
@@ -209,7 +209,7 @@ def zoom(a,s,cx=0.5,cy=0.42):
     h,w=a.shape[:2]; nw,nh=int(round(w*s)),int(round(h*s)); z=cv2.resize(a,(nw,nh),interpolation=cv2.INTER_LINEAR)
     x0=int((nw-w)*cx); y0=int((nh-h)*cy); return z[y0:y0+h,x0:x0+w]
 
-PUNCH={'5':[(find('long',12.9),0.03)],'8':[(find('dumb.',20.6),0.04)]}
+PUNCH={'8':[(find('dumb.',20.6),0.04)]}
 def head_frame(b,src,t):
     n=b['n']; lt=t-b['t0']; s0=1.06 if 'HERO' in b['kind'] else 1.04
     s=1+(s0-1)*(1-eo(lt/0.6))
@@ -262,6 +262,9 @@ def insert_frame(b,src,t):
             im.alpha_composite(l2,(int(x+lay.width*(1-sc)/2),int(y+lay.height*(1-sc)/2)))
         else: im.alpha_composite(lay,(x,y))
         return np.array(im.convert('RGB'))
+    if n=='5':
+        p=clamp(lt/(b['t1']-b['t0'])); a=zoom(PLATE[n],1.0+0.08*p,0.6,0.7)
+        M=cv2.getRotationMatrix2D((W*0.6,H*0.7),-1.5*p,1.0); return cv2.warpAffine(a,M,(W,H),borderMode=cv2.BORDER_REFLECT)
     if n in ('9a','9b'):
         s=1+0.06*clamp(lt/(b['t1']-b['t0'])); cy=0.35 if n=='9a' else 0.5
         return zoom(PLATE[n],s,0.5,cy)

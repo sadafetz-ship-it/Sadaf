@@ -116,8 +116,8 @@ beat('4',6.96,9.60,'HEAD','setup sentence, no single strong word',"l3 \"So I thi
      'guest medium; settle 104 to 100 %; one-line running caption','—',lambda: head(8.2,"the most logical","place to start."),6.96)
 beat('2b',9.60,12.90,'DATA · Venn (callback)','same idea returns: the diagram rebuilds and completes',"l3 \"…the link between ADHD and sensitivity,\"",
      'Venn rebuilds in 8 f, lens fills; halftone guest appears inside the overlap; amber marker dot pops on "link"','glow ding on "link"',lambda:(lambda im:(venn(im,4),caption(im,"the link between","ADHD and sensitivity.",y=1460,light=True))[1])(P()),11.0)
-beat('5',12.90,15.50,'HEAD','connective tissue before the claim',"l4 \"is that ADHD for a long time has just…\"",
-     'guest medium; zoom punch +3 % on "long"','—',lambda: head(14.2,"for a long time,","ADHD has just…"),12.9)
+beat('5',12.90,15.50,'PROP · hourglass in the sky','ref: tilted hourglass floating in a cloudy sky; time made visible for "a long time"',"l4 \"is that ADHD for a long time has just…\"",
+     'slow push-in 100 to 108 % with a 1.5° drift; setup words land as spoken, hero "a long time" blurs in','soft air whoosh',RS.scene5_gen,14.6)
 beat('6',15.50,18.40,'UI · retro dialog','a classification = a system message; ref: retro OS pop-up over dark footage',"l4 \"…not been classified in a correct way.\"",
      'guest footage darkens and warms (8 f); dialog pops 0 to 104 to 100 % (6 f) on "classified"; Done button clicks on "way"','error ding + mouse click',RS.scene6,17.2)
 beat('7',18.40,20.60,'LIST · puzzle acronym','4 spoken words, one per word; ref: setup + boxed hero word + puzzle',"l5 \"ADHD, Attention Deficit Hyperactivity Disorder,\"",
