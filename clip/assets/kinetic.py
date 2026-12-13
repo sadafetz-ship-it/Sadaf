@@ -25,13 +25,31 @@ def bg_row(text, size=250, grey=64):
 
 def ease(x): x = min(1, max(0, x)); return 1 - (1 - x) ** 3
 
-def scribble(d, x0, x1, y, p, width=7, col=255):
-    """two-stroke underline: left→right just under the words, then a loop back slightly lower; drawn to progress p"""
-    pts = []
-    for i in range(60): t = i / 59; pts.append((x0 + (x1 - x0) * t, y + 6 * math.sin(t * math.pi) - 4 * t))
-    for i in range(60): t = i / 59; pts.append((x1 - 20 - (x1 - x0 - 60) * t, y + 22 + 8 * math.sin(t * math.pi * .9) + 6 * t))
-    n = max(2, int(len(pts) * p))
-    if p > 0: d.line(pts[:n], fill=col, width=width, joint="curve")
+def scribble_path(x0, x1, y):
+    """[(x, y, radius)] like a fast hand-drawn neon underline: stroke 1 under the words, a sharp turn, stroke 2 sweeping back lower and tapering"""
+    P = []; L = x1 - x0
+    for i in range(300):
+        t = i / 299
+        P.append((x0 + L * t, y + 6 * math.sin(t * math.pi) - 5 * t ** 2, 2.6 + 1.0 * math.sin(t * math.pi)))
+    for i in range(24):                                     # tight turn
+        t = i / 23; ang = -math.pi / 2 + math.pi * t
+        P.append((x1 + 7 * math.cos(ang), y - 5 + 6 + 6 * math.sin(ang), 2.6))
+    for i in range(340):
+        t = i / 339
+        P.append((x1 - (L + 70) * t, y + 7 + 22 * t + 8 * math.sin(t * math.pi), max(0.5, 2.6 * (1 - t) ** 1.1)))
+    return P
+
+def scribble(img, x0, x1, y, p, scale=1.0):
+    """draw at 4x on a local canvas and downsample, so thin parts stay smooth"""
+    P = scribble_path(x0, x1, y); n = int(len(P) * p)
+    if n < 2: return
+    S = 4; bx0, by0 = int(x0 - 110), int(y - 30); bw, bh = int(x1 - x0 + 150), 100
+    c = Image.new("L", (bw * S, bh * S), 0); d = ImageDraw.Draw(c)
+    for (xa, ya, ra), (xb, yb, rb) in zip(P[:n - 1], P[1:n]):
+        r = max(0.35, ra * scale) * S
+        d.line(((xa - bx0) * S, (ya - by0) * S, (xb - bx0) * S, (yb - by0) * S), fill=255, width=max(1, int(2 * r)))
+        d.ellipse(((xb - bx0) * S - r, (yb - by0) * S - r, (xb - bx0) * S + r, (yb - by0) * S + r), fill=255)
+    img.paste(255, (bx0, by0), c.resize((bw, bh), Image.LANCZOS))
 
 def render(name, out_dir):
     S = SCENES[name]; n = S["f1"] - S["f0"]
@@ -65,25 +83,26 @@ def render(name, out_dir):
         for (w, on), x in zip(S["words"], xs):
             a = 0.28 + 0.72 * ease((t - on + 0.02) / 0.1)
             dt.text((x, ly), w, font=f, fill=int(255 * a), anchor="ls")
-        und = Image.new("L", (W, H), 0)
-        scribble(ImageDraw.Draw(und), hx0, hx1, ly + 26, ease((t - S["draw_at"]) / 0.45))
+        und = Image.new("L", (W, H), 0); core = Image.new("L", (W, H), 0)
+        pr = ease((t - S["draw_at"]) / 0.5)
+        scribble(und, hx0, hx1, ly + 22, pr); scribble(core, hx0, hx1, ly + 22, pr, 0.4)
         sc = 1.04 - 0.04 * ease(k / 12)
         if sc != 1:
             def z(m):
                 s = m.resize((int(W * sc), int(H * sc)), Image.BICUBIC); l = (s.size[0] - W) // 2; tp = int(1010 * sc - 1010)
                 return s.crop((l, tp, l + W, tp + H))
-            txt, und = z(txt), z(und)
+            txt, und, core = z(txt), z(und), z(core)
         glow_t = txt.filter(ImageFilter.GaussianBlur(10)).point(lambda v: v * 0.5)
-        glow_u = und.filter(ImageFilter.GaussianBlur(18))
+        glow_u = und.filter(ImageFilter.GaussianBlur(7)); bloom = und.filter(ImageFilter.GaussianBlur(40))
         arr = np.asarray(im, np.float32)
         def add(mask, col, gain):
             nonlocal arr
             m = np.asarray(mask, np.float32)[..., None] / 255 * gain
             arr = arr + m * np.array(col, np.float32)
-        add(glow_u, ICE, 2.4); add(glow_t, (255, 255, 255), 0.35)
+        add(bloom, (40, 110, 255), 3.0); add(glow_u, (70, 140, 255), 2.4); add(glow_t, (255, 255, 255), 0.35)
         arr = np.clip(arr, 0, 255)
         out = Image.fromarray(arr.astype(np.uint8))
-        out.paste((255, 255, 255), (0, 0), txt); out.paste(ICE, (0, 0), und)
+        out.paste((255, 255, 255), (0, 0), txt); out.paste(ICE, (0, 0), und); out.paste((232, 242, 255), (0, 0), core)
         out.save(f"{out_dir}/{name}_{k:03d}.png")
     return n
 
