@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planning board: 42-second cut</title>
+<meta name="claude:search" content="Planning board for the 42-second vertical podcast clip 'education or a gang?'. Each of 19 shots pairs your plan notes and a paste-in reference-image tray on the left with the timed script, storyboard frames, asset IDs, sound cues and Claude's recommendation on the right. Includes an asset checklist (B-roll, graphics, sound) you can tick off and the design kit: Satoshi fonts, ice-blue gradient and neutral textures. Also known as a clip planner, shot list or edit plan.">
+<style>
+__FONTS__
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f9,#08090f);--card:light-dark(#fff,#11131d);--ink:light-dark(#0e0f16,#f2f3f8);--mute:light-dark(#5c6070,#9aa0b8);--line:light-dark(#dfe1ea,#23263a);--acc:light-dark(#1a0a9d,#9ec6ff);--ice:#9ec6ff;--host:light-dark(#5274a4,#8fa8d6);--red:#d6343c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Satoshi,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1260px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(160deg,#16019d,#0b064f 55%,#08090f);color:#fff;padding:36px 0 26px}
+h1{font:700 clamp(32px,6vw,52px)/1.05 Satoshi,system-ui,sans-serif;margin:0 0 10px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8d85ff,#9ec6ff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;max-width:70ch;color:#d9dcff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.pill{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px;font-size:14px}
+#status{margin-left:auto;font-size:14px;color:#cfd2ff}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;display:flex;align-items:center;height:48px;padding:0 14px;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;border-bottom:3px solid transparent}
+nav.tabs a:hover,nav.tabs a:focus-visible{color:var(--ink);border-color:var(--acc)}
+h2{font:700 28px/1.1 Satoshi,sans-serif;margin:34px 0 6px;letter-spacing:-.01em;scroll-margin-top:60px}
+.sub{color:var(--mute);margin:0 0 14px;max-width:75ch}
+label.lb{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+textarea{width:100%;font:16px/1.5 Satoshi,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;min-height:92px}
+textarea:focus,.tray:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:64px;border:1.5px dashed var(--line);border-radius:10px;padding:8px;cursor:text;color:var(--mute);font-size:14px}
+.tray.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.tray .hint{flex:1 1 160px}.tray.big{min-height:120px;margin-top:10px;border-color:var(--acc)}
+.thumb{position:relative;width:96px;height:96px;border-radius:8px;overflow:hidden;background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.thumb button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:16px;cursor:pointer}
+.add{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:0 12px;height:44px;font:700 14px Satoshi,sans-serif;cursor:pointer}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;margin:22px 0 6px;font-weight:700;font-size:14px;color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;padding:18px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
+.plan{display:flex;flex-direction:column;gap:10px}
+.script{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 16px}
+.script.host{border-left-color:var(--host)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mute);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink)}
+.line{font-size:20px;line-height:1.4;font-weight:500;margin:0 0 10px}
+.frames{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.frames figure{flex:none;margin:0;width:96px}
+.frames img{width:96px;height:171px;object-fit:cover;border-radius:8px;display:block;cursor:zoom-in;border:2px solid transparent;background:#000}
+.frames figure.plan img{border-color:var(--ice)}
+.frames figcaption{font-size:11.5px;line-height:1.3;color:var(--mute);margin-top:3px;font-variant-numeric:tabular-nums}
+ul.notes{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+ul.notes li{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+ul.notes li b{color:var(--acc)}
+.rec{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.rec h4{margin:0 0 6px;font-size:13px;color:var(--acc)}
+.beat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px;margin-bottom:6px}
+.tag{font:700 11px Satoshi,sans-serif;background:var(--acc);color:light-dark(#fff,#0b064f);border-radius:6px;padding:3px 7px;height:fit-content}
+.beat small{display:block;color:var(--mute)}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.as{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.as input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc);cursor:pointer}
+.as b{font-size:15px}.as .k{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.as p{margin:2px 0 0;font-size:14px}.as small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.as.done{opacity:.6}.as.done b{text-decoration:line-through}
+.count{font-weight:700;color:var(--acc)}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kc h3{margin:0 0 8px;font-size:17px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;height:40px;padding:0 10px;font:500 13px Satoshi,sans-serif;cursor:pointer}
+.sw i{width:18px;height:18px;border-radius:4px;display:inline-block;border:1px solid rgba(127,127,127,.4)}
+.grad{height:56px;border-radius:10px;background:linear-gradient(90deg,#8d85ff,#9ec6ff,#fff);margin-bottom:8px;border:1px solid var(--line)}
+.tx{display:flex;gap:8px}.tx figure{margin:0;flex:1}.tx img{width:100%;aspect-ratio:1;border-radius:8px;display:block;object-fit:cover;border:1px solid var(--line)}
+.tx figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.type .s{font-weight:300;font-size:22px}.type .h{font-weight:700;font-size:40px;line-height:1.1;background:linear-gradient(90deg,#8d85ff,#9ec6ff 50%,light-dark(#0e0f16,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-height:92vh;max-width:92vw;border-radius:12px;display:block}
+footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
+@media(max-width:780px){.row,.head{grid-template-columns:minmax(0,1fr)}.row .script{order:-1}.head{display:none}}
+</style></head><body>
+<header><div class="wrap">
+<h1>Planning board: <em>42-second cut</em></h1>
+<p>Plan the finished video shot by shot. On the left of each shot: your notes and reference images (paste, drop or add). On the right: the line, the storyboard frames, what cuts in and what you hear, and Claude's recommendation. Everything you add is saved to this page, and Claude can read it.</p>
+<div class="bar"><span class="pill">0:00–0:42.20 · 1266 frames</span><span class="pill">19 shots</span><span class="pill">Question 0:00–0:09.8</span><span class="pill">Answer 0:09.8–0:42.2</span><span id="status">Loading your plan…</span></div>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#overall-sec">Overall</a><a href="#shots">Shots</a><a href="#assets">Asset checklist</a><a href="#kit">Design kit</a></div></nav>
+<main class="wrap">
+<h2 id="overall-sec">Overall plan</h2>
+<p class="sub">Hook idea, music, pacing, thumbnail, anything for Claude. Paste references for the whole video into the tray.</p>
+<label class="lb" for="overall">Your overall notes</label>
+<textarea id="overall" data-n="overall" placeholder="e.g. Music: lo-fi piano for the first half, lift on 'So I decided'. Thumbnail: guest close-up + 'EDUCATION OR A GANG?'"></textarea>
+<div class="tray big" id="troverall" data-n="overall" tabindex="0" aria-label="References for the whole video. Paste or drop images here."><span class="hint">References for Claude: click here and paste images (Ctrl/Cmd+V), drop them in, or add files.</span><button class="add" data-n="overall">Add image</button></div>
+
+<h2 id="shots">Shots</h2>
+<div class="head"><div>Your plan</div><div>Script, storyboard and recommendation</div></div>
+<div id="rows"></div>
+
+<h2 id="assets">Asset checklist</h2>
+<p class="sub">Everything the edit still needs, from the asset list. Tick each one off when you have it. <span class="count" id="cnt"></span></p>
+<div class="assets" id="alist"></div>
+
+<h2 id="kit">Design kit</h2>
+<p class="sub">Locked choices for this video. Tap a colour to copy its hex.</p>
+<div class="kit">
+ <div class="kc type"><h3>Fonts: Satoshi</h3><div class="s">or people who were</div><div class="h">in gangs.</div><small style="color:var(--mute)">Setup: Satoshi Light 72 · Hero: Satoshi Bold 140 · lower third, left-aligned</small></div>
+ <div class="kc"><h3>Colours</h3><div class="grad" role="img" aria-label="Hero gradient periwinkle to ice blue to white"></div><div class="sw" id="sw"></div></div>
+ <div class="kc"><h3>Textures</h3><div class="tx" id="tx"></div></div>
+</div>
+<footer>Files in the repo: clip/clip_40s.mp4 (clean), clip/clip_40s_captions.mp4, clip/clip_40s_transcript.md, clip/assets/asset_list.md, clip/textures/.</footer>
+</main>
+<dialog id="dlg"><img id="big" alt="Image, full size"></dialog>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<script>
+{
+const D=__DATA__;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tc=t=>Math.floor(t/60)+":"+(t%60).toFixed(2).padStart(5,"0");
+document.getElementById("rows").innerHTML=D.shots.map(s=>`
+<div class="row" id="s${s.n}">
+ <div class="plan">
+  <textarea id="t${s.n}" data-n="${s.n}" aria-label="Your plan for shot ${s.n}" placeholder="Shot ${s.n}: B-roll, text on screen, sound, effect…"></textarea>
+  <div class="tray" id="tr${s.n}" data-n="${s.n}" tabindex="0" aria-label="Reference images for shot ${s.n}. Paste or drop images here."><span class="hint">Click here and paste an image, or drop one in</span><button class="add" data-n="${s.n}">Add image</button></div>
+ </div>
+ <div class="script ${s.sp==="Host"?"host":""}">
+  <div class="meta"><b>Shot ${s.n}</b><span>${tc(s.t0)}–${tc(s.t1)}</span><span>frames ${s.f0}–${s.f1}</span><span>${esc(s.sp)} speaking · ${esc(s.cam)}</span></div>
+  <p class="line">“${esc(s.text)}”</p>
+  <div class="frames">${s.imgs.map(p=>`<figure class="${p.lab.includes("·")?"plan":""}"><img src="${p.src}" alt="Storyboard frame ${p.f}" loading="lazy"><figcaption>f ${String(p.f).padStart(4,"0")}${p.lab.includes("·")?"<br>"+esc(p.lab.split("·")[1].trim()):""}</figcaption></figure>`).join("")}</div>
+  ${s.notes.length?`<ul class="notes">${s.notes.map(n=>{const i=n.indexOf(" ");return `<li><b>${esc(n.slice(0,i))}</b> ${esc(n.slice(i+1))}</li>`}).join("")}</ul>`:""}
+  <div class="rec"><h4>Claude's recommendation</h4>${s.beats.map(b=>`<div class="beat"><span class="tag">${esc(b.type)}</span><div>${esc(b.rec)}<small>Lands on “${esc(b.word)}” at frame ${b.f} (${tc(b.f/30)})</small></div></div>`).join("")}</div>
+ </div>
+</div>`).join("");
+document.getElementById("alist").innerHTML=D.assets.map(a=>`<label class="as" id="a${a.id}"><input type="checkbox" data-a="${a.id}" aria-label="${a.id} done"><div><b>${a.id} · ${esc(a.what)}</b><div class="k">${esc(a.kind)} · ${esc(a.when)}</div><small>${esc(a.extra)}</small></div></label>`).join("");
+const COLS=[["Ice blue (accent)","#9EC6FF"],["Periwinkle","#8D85FF"],["White","#FFFFFF"],["Semantic red","#D6343C"],["Curtain navy","#0B064F"],["Studio black","#08090F"]];
+document.getElementById("sw").innerHTML=COLS.map(c=>`<button data-hex="${c[1]}"><i style="background:${c[1]}"></i>${c[0]} ${c[1]}</button>`).join("");
+document.getElementById("tx").innerHTML=[["rough_cloth","Rough cloth · B-roll"],["halftone_dots","Halftone dots · cut-outs"],["paper","Light paper · diagrams"]].map(t=>`<figure><img src="${D.tex[t[0]]}" alt="${t[1]} texture"><figcaption>${t[1]}</figcaption></figure>`).join("");
+
+const st=document.getElementById("status");
+const state={};
+let db=null,assets=null,mode="local";
+const LS="plan42-v1";
+const lsLoad=()=>{try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){return {}}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(state));return true}catch(e){st.textContent="Browser storage full: remove an image";return false}};
+const key=n=>n==="overall"?"overall":n==="checks"?"checks":"s"+n;
+function renderImgs(n){
+ const tr=document.getElementById("tr"+n);if(!tr)return;
+ tr.querySelectorAll(".thumb").forEach(x=>x.remove());
+ const imgs=(state[key(n)]||{}).images||[];const add=tr.querySelector(".add");
+ imgs.forEach((im,i)=>{const d=document.createElement("div");d.className="thumb";
+  const img=document.createElement("img");img.alt="Reference "+(i+1)+(n==="overall"?" for the whole video":" for shot "+n);
+  img.src=im.id?("/_blob/"+encodeURIComponent(im.id)):(String(im.url||"").startsWith("data:image/")?im.url:"");
+  const b=document.createElement("button");b.textContent="×";b.setAttribute("aria-label","Remove image");b.dataset.n=n;b.dataset.i=i;b.className="rm";
+  d.append(img,b);tr.insertBefore(d,add);});
+ tr.querySelector(".hint").style.display=imgs.length?"none":"";
+}
+function renderChecks(){
+ const done=(state.checks||{}).done||[];let c=0;
+ document.querySelectorAll("[data-a]").forEach(x=>{const on=done.includes(x.dataset.a);x.checked=on;x.closest(".as").classList.toggle("done",on);if(on)c++;});
+ document.getElementById("cnt").textContent=c+" of "+D.assets.length+" ready";
+}
+function fill(){
+ for(const k in state){if(k==="checks")continue;const n=k==="overall"?"overall":k.slice(1);
+  const ta=document.getElementById(n==="overall"?"overall":"t"+n);
+  if(ta&&document.activeElement!==ta)ta.value=state[k].text||"";renderImgs(n);}
+ renderChecks();
+}
+const timers={};let chain=Promise.resolve();
+function save(n){
+ const k=key(n);clearTimeout(timers[k]);
+ timers[k]=setTimeout(()=>{
+  if(mode==="db"){const v=state[k]||{};const data=k==="checks"?{done:v.done||[]}:{text:v.text||"",images:(v.images||[]).map(x=>({id:x.id}))};
+   st.textContent="Saving…";
+   chain=chain.then(()=>db.doc("plan42/"+k).set(data)).then(()=>st.textContent="All changes saved").catch(()=>{st.textContent="Could not save; kept in this browser";lsSave()});}
+  else if(lsSave())st.textContent="Saved in this browser";
+ },500);
+}
+document.addEventListener("input",e=>{const t=e.target;if(t.tagName!=="TEXTAREA")return;
+ const n=t.id==="overall"?"overall":t.dataset.n;const k=key(n);state[k]=state[k]||{images:[]};state[k].text=t.value;save(n);});
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.dataset.a)return;
+ state.checks=state.checks||{done:[]};const s=new Set(state.checks.done);t.checked?s.add(t.dataset.a):s.delete(t.dataset.a);state.checks.done=[...s];renderChecks();save("checks");});
+async function addFiles(n,files){
+ const k=key(n);state[k]=state[k]||{text:"",images:[]};
+ for(const f of files){if(!f.type.startsWith("image/"))continue;st.textContent="Uploading image…";
+  try{
+   if(assets){const a=await assets.upload(f);state[k].images.push({id:a.id});}
+   else{const bmp=await createImageBitmap(f);const sc=Math.min(1,900/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas");c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);state[k].images.push({url:c.toDataURL("image/jpeg",0.82)});}
+  }catch(e){st.textContent="Image not added: "+(e&&e.message?e.message:"upload failed");continue;}}
+ renderImgs(n);save(n);
+}
+document.addEventListener("paste",e=>{
+ const a=document.activeElement;const tr=a&&a.closest?a.closest(".tray"):null;
+ const n=tr?tr.dataset.n:(a&&a.dataset?a.dataset.n:null);if(!n)return;
+ const files=[...(e.clipboardData?e.clipboardData.files:[])].filter(f=>f.type.startsWith("image/"));
+ if(files.length){e.preventDefault();addFiles(n,files);}
+});
+document.addEventListener("dragover",e=>{const tr=e.target.closest&&e.target.closest(".tray");if(tr){e.preventDefault();tr.classList.add("over")}});
+document.addEventListener("dragleave",e=>{const tr=e.target.closest&&e.target.closest(".tray");if(tr)tr.classList.remove("over")});
+document.addEventListener("drop",e=>{const tr=e.target.closest&&e.target.closest(".tray");if(!tr)return;e.preventDefault();tr.classList.remove("over");addFiles(tr.dataset.n,[...e.dataTransfer.files]);});
+const fileIn=document.getElementById("file");let pick=null;
+fileIn.addEventListener("change",()=>{if(pick)addFiles(pick,[...fileIn.files]);fileIn.value="";});
+const dlg=document.getElementById("dlg"),big=document.getElementById("big");
+document.addEventListener("click",e=>{
+ const t=e.target;
+ if(t.classList.contains("add")){e.stopPropagation();pick=t.dataset.n;fileIn.click();return;}
+ if(t.classList.contains("rm")){const k=key(t.dataset.n);state[k].images.splice(+t.dataset.i,1);renderImgs(t.dataset.n);save(t.dataset.n);return;}
+ if(t.tagName==="IMG"&&(t.closest(".thumb")||t.closest(".frames")||t.closest(".tx"))){big.src=t.src;big.alt=t.alt;dlg.showModal();return;}
+ if(t===dlg||t===big){dlg.close();return;}
+ const tray=t.closest&&t.closest(".tray");if(tray)tray.focus();
+ const hb=t.closest&&t.closest("[data-hex]");if(hb){navigator.clipboard.writeText(hb.dataset.hex).then(()=>{st.textContent="Copied "+hb.dataset.hex}).catch(()=>{st.textContent=hb.dataset.hex});}
+});
+Object.assign(state,lsLoad());fill();st.textContent="Saved in this browser";
+(async()=>{
+ const to=setTimeout(()=>{if(mode!=="db")st.textContent="Saving in this browser only"},10000);
+ try{
+  [db,assets]=await Promise.all([claude.use("db"),claude.use("assets")]);
+  if(!db){clearTimeout(to);return;}
+  const snap=await db.collection("plan42").get();clearTimeout(to);
+  snap.docs.forEach(d=>{const v=d.data();state[d.id]=d.id==="checks"?{done:Array.isArray(v.done)?v.done:[]}:{text:v.text||"",images:(v.images||[]).filter(x=>x&&x.id).map(x=>({id:x.id}))};});
+  mode="db";fill();st.textContent="Plan saved to this page";
+ }catch(e){clearTimeout(to);st.textContent="Saving in this browser only";}
+})();
+}
+</script></body></html>
