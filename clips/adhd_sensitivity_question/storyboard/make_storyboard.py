@@ -124,10 +124,10 @@ beat('7',18.40,20.60,'LIST · puzzle acronym','4 spoken words, one per word; ref
      'boxed hero swaps to each spoken word; one puzzle piece A/D/H/D slides in per word and locks (4 f, overshoot)','4 x puzzle click',RS.scene7,20.3)
 beat('8',20.60,22.53,'HEAD-HERO','emotional peak, punchline on the face',"l5–l6 \"…name is dumb, I hate it.\"",
      'guest medium; zoom punch +4 % on "dumb" (2 f in / 8 f out); second lockup "I hate it." at 21.93 s','low thump on "dumb"',lambda: head(20.9,"the name is","dumb.",punch=1.04),20.9)
-beat('9a',22.53,25.90,'COMPOSITE · crowd + halo','claim about many people; ref: B&W crowd from behind, one figure lit with a yellow halo',"l7 \"I mean, like not everybody presents with those symptoms,\"",
-     'B&W crowd from behind, guest faces camera; yellow halo blooms behind her (10 f); three italic words land one by one','soft swell',RS.scene9a,24.5)
-beat('9b',25.90,28.20,'COMPOSITE · face in the crowd','same idea, closer; ref: one sharp face in a blurred B&W crowd',"l8 \"like not everyone exhibits attention deficit.\"",
-     'push in through the blurred crowd to the guest (rack focus 8 f); italic serif "attention deficit." fades up word by word','crowd murmur ducks out',RS.scene9b,27.5)
+beat('9a',22.53,25.90,'COMPOSITE · crowd + halo','claim about many people; ref: B&W crowd from behind on grey seamless, one figure faces camera with a yellow halo',"l7 \"I mean, like not everybody presents with those symptoms,\"",
+     'crowd fades up row by row (back to front, 3 f apart); guest rises behind them, yellow halo blooms (10 f); not / everybody / presents land on their words','soft swell + crowd murmur',RS.scene9a_v3,24.5)
+beat('9b',25.90,28.20,'COMPOSITE · sign + glowing orbs','ref: B&W photo of the person at work, warm glowing orbs floating, green sign with heavy cream type',"l8 \"like not everyone exhibits attention deficit.\"",
+     'guest goes B&W with a warm tint; green sign drops in from the top (overshoot 6 f); three yellow orbs drift slowly, the big front one soft-focus','sign thunk + airy shimmer',RS.scene9b_v3,27.5)
 beat('10',28.20,30.60,'HEAD-HERO','contrast word: excess vs deficit',"l9 \"Sometimes people have attention excess…\"",
      'wide shot pushed 1.2x; slow push-in to 108 % through the line','—',lambda: head(29.4,"sometimes people have","attention excess.",y=1380),29.4)
 beat('11',30.60,32.62,'DATA · line chart','a measurable spike; ref: line chart with dotted fill and a marker tag',"l9 \"…and hyperfocus in certain areas.\"",

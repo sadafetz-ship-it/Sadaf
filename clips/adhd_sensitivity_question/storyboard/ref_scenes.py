@@ -172,3 +172,63 @@ if __name__=='__main__':
         fn().convert('RGB').save(f'/tmp/claude-0/s/041009523303/scratchpad/ref_{n}.jpg',quality=88)
     ims=[Image.open(f'/tmp/claude-0/s/041009523303/scratchpad/ref_{n}.jpg').resize((432,768)) for n in ['6','7','9a','9b','11']]
     s=Image.new('RGB',(432*5,768)); [s.paste(x,(i*432,0)) for i,x in enumerate(ims)]; s.save('/tmp/claude-0/s/041009523303/scratchpad/ref_sheet.jpg',quality=88)
+
+# ================= v3: user's second-round references =================
+def _grain(im,amt=7,seed=1):
+    a=np.array(im.convert('RGB')).astype(np.float32); n=np.random.default_rng(seed).normal(0,amt,a.shape[:2])[...,None]
+    return Image.fromarray(np.clip(a+n,0,255).astype(np.uint8)).convert('RGBA')
+
+def scene9a_v3():
+    """ref: B&W crowd seen from behind on a grey seamless floor; one figure behind them faces camera, soft yellow halo; italic words spread at halo height"""
+    y=np.linspace(0,1,H)[:,None,None]; top=np.array([214,214,212]); mid=np.array([232,232,230]); bot=np.array([196,196,194])
+    a=np.where(y<0.5,top*(1-y*2)+mid*(y*2),mid*(1-(y-0.5)*2)+bot*((y-0.5)*2))*np.ones((1,W,1)); im=Image.fromarray(a.astype(np.uint8)).convert('RGBA')
+    halo=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(halo).ellipse([W/2-115,555,W/2+115,785],fill=(246,232,140,235)); im.alpha_composite(halo.filter(ImageFilter.GaussianBlur(14)))
+    g=gray(guest_cut('cutout_l8-l9_guest_a.png',520)); g=ImageEnhance.Contrast(g).enhance(1.2)
+    im.alpha_composite(g,(int(W/2-g.width*0.47),580))
+    c=Image.open(A+'web/cutouts/s9a_crowd_3_cut.png').convert('RGBA'); c=c.crop(c.getbbox()); c=ImageEnhance.Contrast(gray(c)).enhance(1.25)
+    ca=np.array(c); fw=int(c.width*0.12); ramp=np.ones(c.width,np.float32); ramp[:fw]=np.linspace(0,1,fw); ramp[-fw:]=np.linspace(1,0,fw); ca[...,3]=(ca[...,3]*ramp[None,:]).astype(np.uint8); c=Image.fromarray(ca)
+    def put(img,h,x,yb,dark=1.0,flip=False):
+        im_=ImageOps.mirror(img) if flip else img; im_=im_.resize((int(im_.width*h/im_.height),h),Image.LANCZOS)
+        if dark!=1.0: al=im_.split()[3]; im_=ImageEnhance.Brightness(im_).enhance(dark); im_.putalpha(al)
+        sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).ellipse([x+20,yb-30,x+im_.width-20,yb+30],fill=(0,0,0,110)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
+        if dark<0.9: im_=im_.filter(ImageFilter.GaussianBlur(2.5 if dark<0.7 else 1.2))
+        im.alpha_composite(im_,(int(x),int(yb-h)))
+    put(c,470,-150,1330,0.62,False); put(c,470,520,1330,0.62,True)
+    put(c,540,180,1410,0.78,True); put(c,540,-480,1410,0.78,False); put(c,540,820,1410,0.78,False)
+    put(c,620,-330,1500,1.0,False); put(c,620,470,1500,1.0,True)
+    d=ImageDraw.Draw(im); f=ImageFont.truetype(SERIF_I,72)
+    for x,t in [(150,'not'),(420,'everybody'),(790,'presents')]: d.text((x,540),t,font=f,fill=(26,24,22))
+    im=_grain(im,7,1); im=vignette(im,0.3)
+    return im
+
+def orb(r,blur=0):
+    s=2; R=r*s; n=R*2+R
+    yy,xx=np.mgrid[0:n,0:n].astype(np.float32); cx=cy=n/2; dx=(xx-cx)/R; dy=(yy-cy)/R; rr=np.sqrt(dx*dx+dy*dy)
+    th=np.arctan2(dy,dx); sw=0.5+0.5*np.sin(th*5+rr*14+np.sin(th*3)*2)
+    core=np.clip(1-rr,0,1)
+    col=np.zeros((n,n,4),np.float32)
+    base=np.array([255,214,60]); hi=np.array([255,250,210]); edge=np.array([214,150,20])
+    c=base*(1-rr[...,None]*0.6)+edge*(rr[...,None]*0.6)
+    c=c*(0.85+0.15*sw[...,None]); c=c*(1-0.10*((sw>0.8)&(rr<0.95))[...,None])
+    spec=np.exp(-((dx+0.05)**2+(dy+0.1)**2)/0.02)[...,None]; c=c*(1-spec)+hi*spec
+    col[...,:3]=c; col[...,3]=np.clip((1-rr)*40,0,1)*255
+    glow=np.clip(1-(rr-1)/0.5,0,1)**2*(rr>=0.98)*150
+    g=np.zeros((n,n,4),np.float32); g[...,:3]=[255,210,80]; g[...,3]=glow
+    out=Image.fromarray(g.astype(np.uint8)).filter(ImageFilter.GaussianBlur(R*0.12)); out.alpha_composite(Image.fromarray(col.astype(np.uint8)))
+    out=out.resize((n//s,n//s),Image.LANCZOS)
+    return out.filter(ImageFilter.GaussianBlur(blur)) if blur else out
+
+def scene9b_v3():
+    """ref: B&W photo of the person at work, glowing warm-yellow orbs floating (one big and soft in the foreground), green sign with heavy cream type at the top"""
+    im=frame(27.5) if False else frame(8.2)
+    im=ImageEnhance.Contrast(gray(im)).enhance(1.25); im=ImageEnhance.Brightness(im).enhance(0.95)
+    warm=Image.new('RGBA',(W,H),(60,45,25,40)); im.alpha_composite(warm)
+    sx0,sy0,sx1,sy1=70,190,1010,470
+    sign=Image.new('RGBA',(W,H),(0,0,0,0)); sd=ImageDraw.Draw(sign)
+    sd.rectangle([sx0,sy0,sx1,sy1],fill=(14,20,16)); sd.rectangle([sx0+14,sy0+14,sx1-14,sy1-14],fill=(28,92,58)); shadow(sign,im,(0,0),blur=20,op=150)
+    d=ImageDraw.Draw(im); f1=ImageFont.truetype(XB,52); f2=ImageFont.truetype(XB,84)
+    for (t,f,y,tr) in [("NOT EVERYONE EXHIBITS",f1,232,-1),("ATTENTION DEFICIT.",f2,300,-4)]:
+        x=(sx0+sx1)/2-tw(d,t,f,tr)/2; tdraw(d,x+5,y+6,t,f,(10,14,10),tr); tdraw(d,x,y,t,f,(240,232,214),tr)
+    for (x,y,r,b) in [(170,880,95,0),(840,1480,170,1),(110,1880,230,9)]:
+        o=orb(r,b); im.alpha_composite(o,(int(x-o.width/2),int(y-o.height/2)))
+    return _grain(im,5,3)

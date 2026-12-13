@@ -110,21 +110,21 @@
    "t0": 22.53,
    "t1": 25.9,
    "kind": "COMPOSITE \u00b7 crowd + halo",
-   "why": "claim about many people; ref: B&W crowd from behind, one figure lit with a yellow halo",
+   "why": "claim about many people; ref: B&W crowd from behind on grey seamless, one figure faces camera with a yellow halo",
    "line": "l7 \"I mean, like not everybody presents with those symptoms,\"",
-   "motion": "B&W crowd from behind, guest faces camera; yellow halo blooms behind her (10 f); three italic words land one by one",
-   "sfx": "soft swell",
+   "motion": "crowd fades up row by row (back to front, 3 f apart); guest rises behind them, yellow halo blooms (10 f); not / everybody / presents land on their words",
+   "sfx": "soft swell + crowd murmur",
    "at": 24.5
   },
   {
    "n": "9b",
    "t0": 25.9,
    "t1": 28.2,
-   "kind": "COMPOSITE \u00b7 face in the crowd",
-   "why": "same idea, closer; ref: one sharp face in a blurred B&W crowd",
+   "kind": "COMPOSITE \u00b7 sign + glowing orbs",
+   "why": "ref: B&W photo of the person at work, warm glowing orbs floating, green sign with heavy cream type",
    "line": "l8 \"like not everyone exhibits attention deficit.\"",
-   "motion": "push in through the blurred crowd to the guest (rack focus 8 f); italic serif \"attention deficit.\" fades up word by word",
-   "sfx": "crowd murmur ducks out",
+   "motion": "guest goes B&W with a warm tint; green sign drops in from the top (overshoot 6 f); three yellow orbs drift slowly, the big front one soft-focus",
+   "sfx": "sign thunk + airy shimmer",
    "at": 27.5
   },
   {
