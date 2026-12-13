@@ -3,19 +3,23 @@
 ```
 STYLE  world: warm editorial — beige linen studio (footage)  +  light paper / cloth (graphics)
        accent: amber, one hue in two weights — #F5A73A on footage · #9A5210 deep amber on paper + cloth
-       hero: Instrument Serif Italic (alt: Archivo Black caps) | setup: Inter Thin / ExtraLight
+       hero: Inter ExtraBold 800 (bold sans, −4 % tracking, full stop) | setup: Inter Light 300 (thin sans)
        textures: light paper (ground) · rough cloth (overlay on every graphic) · halftone dots 12 px (cut-outs, photos, flash)
        semantic: none
 ```
 
-## 1. Fonts
-| Role | Font | Notes |
+## 1. Fonts (from your circled reference: "there's a / weird dynamic.")
+| Role | Font | Spec |
 |---|---|---|
-| Setup words (thin sans) | **Inter Thin 100 / ExtraLight 200** | ExtraLight on footage (Thin breaks up on video at small sizes), Thin on paper cards. White on footage, ink #1D1914 on paper. |
-| Hero (serif) — recommended | **Instrument Serif Italic** | Matches the topic: feeling, sensitivity, reflection. Sentence case. |
-| Hero (bold sans) — alternative | **Archivo Black**, caps | Use instead of the serif if you want a louder, punchier edit. Pick one for the whole video, never both. |
+| Setup words (thin sans) | **Inter Light 300** | 58 px on 1080 wide, −1 % tracking, white, sentence/lower case, sits directly above the hero, left edges aligned |
+| Hero (bold sans) | **Inter ExtraBold 800** | 128 px (shrinks to fit 940 px width), **−4 % tracking**, ends with a full stop, white-to-pale-amber gradient left to right; the key word is solid amber #F5A73A |
+| Lockup | n/a | centred block on the chest at about 60 % height (below the nose line at 36 %), soft drop shadow 0 2 12 px at 35 % black |
 
-Files: `assets/fonts/inter-latin-100/200-normal.woff2`, `instrument-serif-latin-400-italic.woff2`, `archivo-black-latin-400-normal.woff2` (all SIL OFL).
+This matches the reference's heavy, tightly tracked grotesk with a full stop and a white-to-tint gradient. It is the skill's V02 "keynote" voice, with the free look-alike Inter. Inter Thin/ExtraLight (100/200) are also in `assets/fonts/` if you want the setup line lighter still.
+
+Files: `assets/fonts/inter-latin-300-normal.woff2`, `inter-latin-800-normal.woff2` (SIL OFL). Preview: `caption_font_preview.jpg`.
+
+**Wide shot note:** the chest area there is the light sofa, so on the wide (22.5–32.6 s) the lockup drops to the navy trousers (about 70 % height) or gets a stronger shadow.
 
 ## 2. Colour (analysed from the background)
 Background measured from the vertical cut with the speaker masked out (k-means, Lab):
