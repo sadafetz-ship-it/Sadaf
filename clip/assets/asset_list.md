@@ -64,3 +64,37 @@ Tips: shoot or pick 4K or 1080p **vertical**, or horizontal you can crop to 9:16
 | Per-frame tracking data | `../frame_by_frame_tracking.csv` | ✅ |
 
 **To get:** 6 B-roll clips or photos, 7 graphics to build, 8 sounds.
+
+---
+
+## 6. Your plan from the planning board (updated)
+
+These replace the B-roll ideas above where they overlap. ✅ built = already in `clip_40s_v2.mp4`.
+
+| Board shot | Time (42 s cut) | Line | Your plan | Style (from your reference) | Status |
+|---|---|---|---|---|---|
+| 1 | 0:00.00–0:01.40 | "coming to America when you were four" | AI picture: the guest at four, arriving in America | Cinematic, slightly desaturated, film grain | 🎥 AI image |
+| 2 | 0:01.40–0:02.90 | "growing up in" | AI picture: the guest growing up | Same look as shot 1 | 🎥 AI image |
+| 5 | 0:06.85–0:09.77 | "…defined who you became?" | A person becoming successful | Grey crowd from behind, one suited figure facing camera with a soft yellow halo, scanline / chromatic glitch, serif italic words floating above | 🎥 AI image + 🛠 glitch |
+| 7 | 0:11.87–0:14.97 | "the summer after 10th grade" | Kinetic type | Blurred repeating "10TH GRADE" rows drifting, centred "< the summer after 10th grade >", ice-blue glowing scribble under "10th grade" | ✅ built |
+| 8 | 0:14.97–0:18.40 | "…struggling in poverty" | AI picture: a person in poverty, sad, lacking | Black-and-white photo, a tear, glowing warm orbs drifting | 🎥 AI image + 🛠 orbs |
+| 9 | 0:18.40–0:19.67 | "since we got to the United States" | Map of the US with a red mark | Grey 3D relief map on white, red location pin pops in, label with a highlighter swash | 🛠 map |
+| 11 | 0:25.77–0:28.50* | "…took education really seriously" | AI picture: a person seriously studying + arrow and box | Dark cinematic photo; corner-bracket box around the books, curved arrow from the label "education", scanlines inside the box, serif italic word | 🎥 AI image + 🛠 arrow/box |
+| 12 | 0:28.50–0:31.07* | "…people who were in gangs" | AI picture: a person in a gang + arrow and box | Same treatment, label "gang" | 🎥 AI image + 🛠 arrow/box |
+| 13 | 0:27.00–0:28.20 | "two choices, either" | Both pictures side by side | Split screen: study left, gang right | 🛠 split |
+| 14 | 0:28.20–0:29.80 | "double down on education" | AI picture: a person confused between education and a gang | Dark, moody, figure between two paths | 🎥 AI image |
+| 17 | 0:33.53–0:36.03 | "really take education seriously" | Kinetic type | Blurred "EDUCATION" rows, centred "< really take education seriously >", ice-blue scribble under "education seriously" | ✅ built |
+
+\* Shot 11 is 0:22.27–0:25.80 and shot 12 is 0:25.80–0:27.00 in the 42 s cut; the times above in that column follow the board's shot rows.
+
+### AI image prompts (9:16, 1080×1920)
+
+Use any image generator. For the guest himself (shots 1 and 2), the most honest option is his real childhood photos; if you use AI, get his OK first and say so if asked.
+
+1. **Arrival at four:** "Vertical 9:16 cinematic photo, a four-year-old boy holding his mother's hand at an airport window, looking out at planes, 1990s, soft daylight, muted colours, film grain, shallow depth of field, room at the bottom for captions."
+2. **Growing up:** "Vertical 9:16 cinematic photo, a young boy around eight sitting on the front steps of a small apartment building in a working-class neighbourhood, chain-link fence, late afternoon light, muted colours, film grain."
+5. **Becoming successful:** "Vertical 9:16, grey studio backdrop, a crowd of people seen from behind in the foreground, one man in a light suit standing facing the camera in the centre with a soft pale-yellow circular glow behind his head, desaturated, high contrast, minimal, editorial."
+8. **Poverty:** "Vertical 9:16 black-and-white photo, a tired parent sitting at a small kitchen table covered in unpaid bills, dim overhead lamp, worn walls, single tear, documentary style, film grain."
+11. **Studying:** "Vertical 9:16 dark cinematic photo, a teenage boy studying late at night at a cluttered desk under a warm desk lamp, stack of textbooks and a notebook, focused expression, moody shadows, bokeh."
+12. **Gang:** "Vertical 9:16 dark cinematic photo, a group of teenagers in hoodies standing under a streetlight on a city corner at night, faces partly in shadow, tense mood, no weapons, no logos, bokeh."
+14. **Torn between both:** "Vertical 9:16 dark cinematic photo, a teenage boy standing at a fork in a city street at night, one path lit warmly toward a school building, the other toward a dark alley, he looks down, conflicted, moody light."
