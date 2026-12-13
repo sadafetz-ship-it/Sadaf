@@ -87,6 +87,7 @@ def paste_c(im,l,cx,cy,s=1.0,a=1.0,bl=0.0):
         pad=int(bl*2.5)+2; big=Image.new('RGBA',(l.width+2*pad,l.height+2*pad),(0,0,0,0)); big.alpha_composite(l,(pad,pad)); l=blur_rgba(big,bl)
     if abs(s-1)>1e-3: l=scaled(l,s)
     x,y=int(round(cx-l.width/2)),int(round(cy-l.height/2))
+    if x>=W or y>=H or x+l.width<=0 or y+l.height<=0: return   # fully off-screen
     if x<0 or y<0:                                    # alpha_composite refuses negative offsets
         l=l.crop((max(0,-x),max(0,-y),l.width,l.height)); x,y=max(0,x),max(0,y)
     im.alpha_composite(fade(l,a),(x,y))
@@ -371,10 +372,16 @@ def shot(b,src,t):
         return np.array(out.convert('RGB'))
     if n=='7':                                    # pieces pop one per spoken letter word; hero box highlight-wipes
         im=BG7.copy(); bob=6*math.sin(2*math.pi*lt/2.0)
+        SIDES=[(-900,0,-25),(0,-1100,20),(0,1100,-20),(900,0,25)]   # A from the left, D from the top, H from the bottom, D from the right
         for i,(L,(cx,cy)) in enumerate(PIECES):
             wt=W7[i+1][1]
-            if wt is None or t<wt: continue
-            s,al=pop(t,wt); paste_c(im,L,cx,cy+bob,s,al)
+            if wt is None: continue
+            st=wt-7*F                                   # flies in over 7 f and lands on the spoken word
+            if t<st: continue
+            p=E_OUT((t-st)/(7*F)); ox,oy,rot=SIDES[i]
+            bl=6*(1-p) if p<0.95 else 0
+            Lr=L.rotate(rot*(1-p),resample=Image.BICUBIC,expand=True) if p<0.999 else L
+            paste_c(im,Lr,cx+ox*(1-p),cy+oy*(1-p)+bob,1.0,min(1,p*3),bl)
         starts=[b['t0']]+[max(b['t0'],W7[j][1]-4*F) for j in range(1,len(W7))]
         k=max(j for j in range(len(W7)) if t>=starts[j])
         bp=BOX[k]; st=starts[k]
