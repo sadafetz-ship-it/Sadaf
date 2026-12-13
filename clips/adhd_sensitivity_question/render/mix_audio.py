@@ -41,7 +41,7 @@ cues=[  # (sound, time s, gain dB) -- times follow the storyboard v3 motion note
  ('pop_media',at('it',40.0)+0.1,-20),                                          # 14: end pop
 ]
 # text sounds from the reference: soft tick when a caption block starts, riser into each hard cut out of a block
-LOCK_STARTS=[0.0,2.30,4.38,7.66,10.30,13.42,21.40,22.10,23.54,26.22,28.20,30.88,34.96,39.62]
+LOCK_STARTS=json.load(open(R+'render/lock_starts.json'))
 for t0 in LOCK_STARTS: cues.append(('ref_click',max(0,t0-0.03),-27))
 for te in LOCK_ENDS: cues.append(('riser',te-len(S['riser'])/SR,-25))
 cues+=[('sub',at('classified',15.5)-0.02,-14),                                    # dialog lands
