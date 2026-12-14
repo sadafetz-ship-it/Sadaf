@@ -103,6 +103,50 @@ def torn_mask(box, seed, amp=34, out=0.0, seed2=None):
     pts = base + nrm * d[:, None]
     return [tuple(p) for p in pts]
 
+# ---------------- layered parallax (reference: objects are separate layers that fly in after the background) ----------------
+MATTES = "/tmp/claude-0/s/379116401015/scratchpad/work/mattes/"
+_LY = {}
+def _layers(name, box=None):
+    if name in _LY: return _LY[name]
+    im = np.asarray(img(name)); a = np.asarray(Image.open(MATTES + name + ".png").convert("L"), np.float32) / 255
+    a = np.clip((a - 0.3) / 0.4, 0, 1)
+    m = a.copy(); front = None
+    if box:
+        x0, y0, x1, y1 = box; m = np.zeros_like(a); m[y0:y1, x0:x1] = a[y0:y1, x0:x1]
+        front = a * (1 - (m > 0.05)); front[y1:] = np.maximum(front[y1:], a[y1:])
+    m = cv2.GaussianBlur(m, (0, 0), 1.0)
+    hole = cv2.dilate((m > 0.08).astype(np.uint8) * 255, np.ones((31, 31), np.uint8))
+    h = cv2.GaussianBlur(hole.astype(np.float32) / 255, (0, 0), 12)[..., None]
+    bg = Image.fromarray((im * (1 - h) + cv2.GaussianBlur(im, (0, 0), 28) * h * 0.85).astype(np.uint8))
+    subj = Image.fromarray(np.dstack([im, (m * 255).astype(np.uint8)]), "RGBA")
+    fr = Image.fromarray(np.dstack([im, (cv2.GaussianBlur(front, (0, 0), 1.0) * 255).astype(np.uint8)]), "RGBA") if front is not None else None
+    ys, xs = np.where(m > 0.5); anchor = (float(xs.mean()), float(ys.max()))
+    _LY[name] = (bg, subj, fr, anchor); return _LY[name]
+
+def eob(x, c=1.5):
+    x = min(max(x, 0), 1); return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+def layered(name, k, n, z0=1.08, z1=1.0, drift=0.02, cy=0.5, box=None, k0=3, rise=300):
+    """bg: settle zoom-out. subject: rises in from below (6 f, back-ease, motion blur) k0 frames after the bg, then keeps
+    scaling toward camera (1.00 -> 1.05) while the bg recedes = parallax depth."""
+    bg, subj, fr, (ax, ay) = _layers(name, box)
+    out = kenburns(bg, k, n, z0, z1, drift, cy).convert("RGB")
+    sb = kenburns(subj, k, n, z0, z1, drift, cy)
+    q = (k - k0) / 6.0
+    if q > 0:
+        e = eob(q); e_prev = eob((k - 1 - k0) / 6.0); v = abs(e - e_prev) * rise
+        dy = rise * (1 - e); sc = 1.0 + 0.05 * (k / max(n, 1))
+        M = np.float32([[sc, 0, ax * (1 - sc)], [0, sc, ay * (1 - sc) + dy]])
+        arr = cv2.warpAffine(np.asarray(sb), M, (W, H), flags=cv2.INTER_LINEAR)
+        if v > 2:
+            L = int(v * 1.4) | 1; arr = cv2.filter2D(arr, -1, np.ones((L, 1), np.float32) / L)
+        alpha = 1.0 if k0 == 0 else min(1, q * 3)
+        arr = arr.astype(np.float32); arr[..., 3] *= alpha
+        sp = Image.fromarray(arr.astype(np.uint8), "RGBA"); out.paste(sp, (0, 0), sp)
+    if fr is not None:
+        fs = kenburns(fr, k, n, z0, z1, drift, cy); out.paste(fs, (0, 0), fs)
+    return out
+
 def brackets(d, box, p, col=(255, 255, 255), L=46, w=5):
     """corner brackets drawing on (p 0..1) + thin full outline fading in"""
     x0, y0, x1, y1 = box; l = L * ease(p)
@@ -144,9 +188,9 @@ def annotate(im, k, box, lab, lab_xy, curve, col_lab):
 
 # ---------------- scenes: (frames in the 42 s cut, render function) ----------------
 def s01(k, n): return bottom_shade(kenburns(img("s01_arrival"), k, n))
-def s02(k, n): return bottom_shade(grade(kenburns(img("s02_growing_up"), k, n), k, "bw"), 110)
+def s02(k, n): return bottom_shade(grade(layered("s02_growing_up", k, n), k, "bw"), 110)
 def s05(k, n):
-    im = kenburns(img("s05_success"), k, n, 1.1, 1.0, 0.03, 0.4)
+    im = layered("s05_success", k, n, 1.1, 1.0, 0.03, 0.4, box=(300, 540, 780, 1010), k0=4, rise=380)
     # pale halo pulse behind the man (reference), scanline texture, glitch on entry
     im = grade(im, k, "bw", grain=7)
     # yellow sun disc behind the man (multiply, so he stays in front), soft edge, slow pulse
@@ -227,11 +271,11 @@ def s08(k, n):
         im.paste(sp, (int(xx - sp.size[0] / 2), int(yy - sp.size[1] / 2)), sp)
     return bottom_shade(im, 120)
 def s11(k, n):
-    im = bottom_shade(grade(kenburns(img("s11_study"), k, n, 1.06, 1.0, 0.015), k, "moody"), 110)
+    im = bottom_shade(grade(layered("s11_study", k, n, 1.06, 1.0, 0.015, k0=0, rise=160), k, "moody"), 110)
     return annotate(im, k, (24, 800, 420, 1290), "education", (430, 560),
                     ((560, 590), (720, 760), (430, 900)), ICE)
 def s12(k, n):
-    im = bottom_shade(grade(kenburns(img("s12_gang"), k, n, 1.06, 1.0, 0.015), k, "moody"), 110)
+    im = bottom_shade(grade(layered("s12_gang", k, n, 1.06, 1.0, 0.015, k0=0, rise=160), k, "moody"), 110)
     return annotate(im, k, (150, 620, 930, 1390), "gang", (120, 420),
                     ((210, 450), (80, 560), (190, 680)), (255, 120, 126))
 def s13(k, n):
@@ -247,7 +291,7 @@ def s13(k, n):
 def s14(k, n):
     """reference 'NVIDIA': photo inside a torn-paper hole on dark wood"""
     wood = np.asarray(kenburns(img("wood"), k, n, 1.04, 1.0, 0.02), np.float32) * 1.35
-    photo = grade(kenburns(img("s14_torn"), k, n, 1.12, 1.02, 0.03), k, "bw", grain=0, ca=0)
+    photo = grade(layered("s14_torn", k, n, 1.12, 1.02, 0.03, k0=4), k, "bw", grain=0, ca=0)
     p = ease(k / 7); box = (-40, 380, 780, 1720)
     m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon(torn_mask(box, 5), fill=255)
     rim = Image.new("L", (W, H), 0); ImageDraw.Draw(rim).polygon(torn_mask(box, 5, out=26, seed2=11), fill=255)

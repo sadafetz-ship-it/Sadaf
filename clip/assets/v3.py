@@ -327,6 +327,53 @@ def text_layer(k, base, behind):
             neon(base, L, "MASSIVE", F("Black", 190), None, 1580, t, d["hero"][1] - 3 / FPS)
     return L
 
+
+# ---------- reference motion: whips, camera energy ----------
+def whip(top, under, off, off_prev, sgn, enter=True):
+    """slide `top` vertically by off*H*0.7 over `under`, with motion blur ~ speed"""
+    dy = int(off * H * 0.7); v = abs(off - off_prev) * H * 0.7
+    out = under.copy()
+    if dy >= 0:
+        if dy < H: out[dy:] = top[:H - dy]
+    else:
+        if -dy < H: out[:H + dy] = top[-dy:]
+    if v > 3:
+        L = min(int(v * 0.9), 301) | 1; out = cv2.filter2D(out, -1, np.ones((L, 1), np.float32) / L)
+    return out
+
+SEG = []
+_talk = [not any(a <= k < e for a, e in [(356, 449), (552, 591), (1006, 1082)] + [(a, b) for _, a, b, _ in I.SCENES]) for k in range(1300)]
+_st = None
+for k in range(1300):
+    if _talk[k] and _st is None: _st = k
+    if not _talk[k] and _st is not None: SEG.append((_st, k)); _st = None
+if _st is not None: SEG.append((_st, 1266))
+PH_ON = [int(round(((d["setup"][0][1] if d["setup"] else d["hero"][1]) ) * FPS)) - 1 for d in P]
+HERO_F = [int(round(d["hero"][1] * FPS)) for d in P]
+SHAKE_F = [int(round(P[PI[n]]["hero"][1] * FPS)) for n in ("clawing", "chaos")]
+CX, CY = 540, 560
+def camera(fr, k):
+    """talking head is never still: slow push-in per segment, wide/close framing alternating per phrase with a 3 f snap,
+    zoom punch on every hero word, shake on the two hardest words"""
+    seg = next(((a, b) for a, b in SEG if a <= k < b), None)
+    if seg is None: return fr
+    a, b = seg; push = 1.0 + 0.05 * (k - a) / max(b - a, 1)
+    i = max([j for j, f in enumerate(PH_ON) if f <= k], default=0)
+    close = 1.13 if i % 2 else 1.0; prevc = 1.0 if i % 2 else 1.13
+    p = cl((k - PH_ON[i]) / 3.0) if PH_ON[i] > a else 1.0
+    fz = prevc + (close - prevc) * eo(p)
+    pun = sum(0.045 * math.exp(-(k - h) / 4.0) for h in HERO_F if 0 <= k - h < 16)
+    s = push * fz * (1 + pun)
+    dx = dy = 0.0
+    for h in SHAKE_F:
+        if 0 <= k - h < 14:
+            amp = 16 * math.exp(-(k - h) / 5.0); rr = random.Random(k); dx += rr.uniform(-amp, amp); dy += rr.uniform(-amp, amp)
+    M = np.float32([[s, 0, CX * (1 - s) + dx], [0, s, CY * (1 - s) + dy]])
+    out = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if p < 1: out = cv2.GaussianBlur(out, (0, 0), 7 * (1 - p) + 0.01)
+    return out
+FLASH = {206, 628, 846}
+
 # ---------- render ----------
 def main(frames=None, out=None):
     src = "/home/user/Sadaf/clip/clip_40s.mp4"
@@ -348,25 +395,21 @@ def main(frames=None, out=None):
             if k > max(frames): break
             continue
         fr = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32)
-        talking = True
+        talking = not any(a <= k < e for _, a, e in K)
+        fr = camera(fr, k)
         for pat, a, e in K:
             if a <= k < e:
                 im = np.asarray(Image.open(pat.format(k - a)).convert("RGB")).astype(np.float32)
-                talking = False
-                if (a, e) in [(42, 87), (846, 895)] and k - a < 7:
-                    q = eo((k - a) / 7.0); dy = int(H * 0.55 * (1 - q)); v = H * 0.55 * (eo(min(1, (k - a + 1) / 7.0)) - q)
-                    sh = np.roll(im, dy, axis=0); sh[:dy] = fr[:dy]
-                    if v > 2: sh = cv2.filter2D(sh, -1, np.ones((int(v) | 1, 1), np.float32) / (int(v) | 1))
-                    im = sh
-                elif (a, e) in INS:  # defocus-in 6 f + settle, defocus-out 3 f
-                    q = (k - a) / 6.0; r = (e - 1 - k) / 3.0
-                    bl = 0
-                    if q < 1: bl = 16 * (1 - eo(q)); s = 1 + 0.06 * (1 - eo(q))
-                    else: s = 1
-                    if r < 1: bl = max(bl, 10 * (1 - r))
-                    if s != 1:
-                        M2 = cv2.getRotationMatrix2D((W / 2, H / 2), 0, s); im = cv2.warpAffine(im, M2, (W, H), borderMode=cv2.BORDER_REFLECT)
-                    if bl > 0.4: im = cv2.GaussianBlur(im, (0, 0), bl)
+                if (a, e) in INS:
+                    q = (k - a) / 5.0
+                    if q < 1:  # whip in from below over whatever was on screen (5 f, motion blur)
+                        under = fr
+                        for p2, a2, e2 in K:
+                            if e2 == a: under = np.asarray(Image.open(p2.format(e2 - a2 - 1)).convert("RGB")).astype(np.float32)
+                        im = whip(im, under, 1 - eo(q), 1 - eo(q + 0.2), +1)
+                    r = (k - (e - 4)) / 4.0
+                    if r >= 0 and not any(a2 == e for _, a2, _ in K):  # whip out upward, revealing the speaker
+                        im = whip(im, fr, -eo(r + 0.25), -eo(r), -1, enter=False)
                 fr = im
         t = k / FPS
         # chaos grade: red tint from chaos onset through crime phrase
@@ -392,7 +435,7 @@ def main(frames=None, out=None):
                 base = Image.fromarray((orig * m + bb * (1 - m)).astype(np.uint8)).convert("RGBA")
         base.alpha_composite(L)
         o = np.asarray(base.convert("RGB")).copy()
-        if k in (INV_F, INV_F + 1):
+        if k in FLASH or k in (INV_F, INV_F + 1):
             o = 255 - o; o[..., 0] = (o[..., 0] * 0.6).astype(np.uint8)  # cyan-ish invert like ref
         if wr: wr.stdin.write(o.tobytes())
         else: Image.fromarray(o).save(f"v3s/f{k:04d}.jpg", quality=88)

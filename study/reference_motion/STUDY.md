@@ -49,3 +49,28 @@ The fonts, sizes, colours and positions stay exactly as before (Satoshi Light se
 | "chaos" | 2 f cyan invert flash, then a red grade through "of crime" |
 | "massive" | Neon: letters flicker on in shuffled order with an ice glow; background dims |
 | AI images | Defocus-in 6 f with a 106 → 100 % settle and a 3 f defocus-out. The neighbourhood and torn images rise in from below with motion blur. |
+
+## 5. Why v3 looked "inactive" — measured motion vs the reference
+
+Farneback optical flow at 180×320, every frame:
+
+| metric | reference (green reel) | v3 before | 
+|---|---|---|
+| mean flow / frame | 1.21 | 0.43 |
+| median flow | 0.23 | 0.18 |
+| cuts / big changes | 35 in ~34 s | 12 in 42 s |
+| per-second peaks | bursts to 9.7 | flat 0.13–1.45 |
+
+The reference moves in **short violent bursts, then near-holds**:
+- every scene is built from layers that each enter on their own timing (5–6 f) with heavy directional motion blur — envelope rises, table slides up, text flies out;
+- people are cut-outs that rise from the bottom into the frame, scenery drifts behind them (parallax);
+- 1-frame colour / cyan-invert flash cuts; grade switches mid-scene;
+- foreground objects wipe past camera as transitions.
+
+v3 had long static talking-head stretches and soft cross-fades — no bursts.
+
+### v3 motion pass (what changed)
+- **Whip transitions**: every insert slams in from below over 5 f (ease-out, vertical motion blur ∝ speed) and whips out upward over 4 f.
+- **Layered inserts**: subject matted (u2net human-seg) and rises +160…380 px with back-ease over 6 f; background blurred plate; slow 1.00→1.05 scale about feet for parallax. s05 man rises from behind the crowd layer; s14 boy rises inside the torn-paper hole.
+- **Camera on talking heads**: per-phrase snap between wide (1.00) and close (1.13) in 3 f with blur 7→0; 1.00→1.05 push per segment; zoom punch 4.5 % on every hero word; shake on "clawing"/"chaos".
+- **Flash cuts**: 1-frame cyan invert at 206, 628, 846 (plus existing chaos invert 1152).
