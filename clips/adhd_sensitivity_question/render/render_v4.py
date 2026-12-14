@@ -50,11 +50,11 @@ def paste_flip(im,L,cx,cy,t,st,back,sway=True):
 PAPER_FLIPS=[]
 
 # ---------------- page turn-over from the TOP-LEFT corner (frames 4, 10, 13)
-# the sheet lands face-down (plain paper, 5 f ease-out), then its top-left corner lifts and the page folds back
-# diagonally; the fold line sweeps to the bottom-right over 20 f (ease-in-out) uncovering the design underneath.
+# the sheet lands face-down (plain paper, 6 f ease-out), then its top-left corner lifts and the page folds back
+# diagonally; the fold line sweeps to the bottom-right over 28 f (ease-in-out) uncovering the design underneath.
 # The flap (a strip up to 42 % of the diagonal wide, rolling up tight as it reaches the far corner) shows the back of the paper, shaded toward the fold, casts a soft
 # shadow and rolls off the bottom-right corner.
-CDROP,CURLF=5,20
+CDROP,CURLF=6,28
 CURLS=[]
 def curl_layer(L,p,back):
     a=np.array(L).astype(np.float32); h,w=a.shape[:2]; pad=int(0.55*max(w,h))
@@ -68,8 +68,9 @@ def curl_layer(L,p,back):
     rev=(proj<s)[...,None]; out=np.where(rev,A,cov)
     out[...,:3]*=(1-0.30*np.exp(-np.clip(s-proj,0,None)/45)*rev[...,0])[...,None]     # crease shading on the uncovered side
     off=np.clip(proj-s,0,None)*r2
-    fl=cv2.remap(m.astype(np.float32),X-off,Y-off,cv2.INTER_LINEAR,borderValue=0)*(proj>=s)*(proj<s+WF)   # flap = strip behind the fold; it rolls up tight into the far corner
-    sh=cv2.GaussianBlur(cv2.warpAffine(fl,np.float32([[1,0,10],[0,1,16]]),fl.shape[::-1]),(0,0),14)*0.42*(1-fl)
+    lift=math.sin(math.pi*p)*0.10*np.clip(proj-s,0,None)          # the flap rises off the sheet: pushed up-left, more toward its tip
+    fl=cv2.remap(m.astype(np.float32),X-off+lift,Y-off+lift,cv2.INTER_LINEAR,borderValue=0)*(proj>=s)*(proj<s+WF)   # flap = strip behind the fold; it rolls up tight into the far corner
+    lo_=10+22*math.sin(math.pi*p); sh=cv2.GaussianBlur(cv2.warpAffine(fl,np.float32([[1,0,lo_],[0,1,lo_*1.5]]),fl.shape[::-1]),(0,0),10+10*math.sin(math.pi*p))*0.45*(1-fl)
     oa=out[...,3:]/255; na=sh[...,None]+oa*(1-sh[...,None])
     out[...,:3]=np.where(na>1e-4,out[...,:3]*oa*(1-sh[...,None])/np.maximum(na,1e-4),0); out[...,3:]=na*255
     k=np.clip((proj-s)/max(20,WF),0,1)                                         # flap: back of the paper, darker at the fold
@@ -144,6 +145,10 @@ def times_for(setup,hero,t0,t1,n_disp=None):
 
 def pop_in(t,st,frames=6):
     p=E_OUT(clamp((t-st)/(frames*F))); return 0.9+0.1*p, min(1,p*1.6)
+def back_out(x,k=1.9):
+    x=clamp(x)-1; return 1+(k+1)*x**3+k*x**2
+def pop_over(t,st,frames=9):
+    q=clamp((t-st)/(frames*F)); return 0.55+0.45*back_out(q,2.2), min(1,q*2.5)
 
 class Cap4:
     """setup + hero words, each word sliding up on its own time. Words can sit on a 'canvas' (label box, sticky, sign)
@@ -161,11 +166,14 @@ class Cap4:
         s.extras=list(extras)      # (layer,(x,y),appear_time,kind)
         if canvas and canvas.get('t') is None: canvas['t']=(s.ht[0] if s.ht else t0)-6*F
     @staticmethod
-    def _words(im,items,times,t,rise,frames):
+    def _words(im,items,times,t,rise,frames,hero=False):
+        # setup words: slide up + back-out pop 88 -> 104 -> 100 %; hero words: slide up + pop 62 -> 108 -> 100 % with a blur-in
         for (L,x,y),wt in zip(items,times):
             st=wt-6*F
             if t<st: continue
-            p=prog(t,st,frames); paste_c(im,L,x+L.width/2,y+L.height/2+rise*(1-p),1.0,min(1,p*1.3),4*(1-p))
+            p=prog(t,st,frames); q=clamp((t-st)/(10*F if hero else 8*F)); bo=back_out(q)
+            sc=(0.62+0.38*bo) if hero else (0.88+0.12*bo)
+            paste_c(im,L,x+L.width/2,y+L.height/2+rise*(1-p),sc,min(1,p*(1.8 if hero else 1.3)),(9 if hero else 4)*(1-E_OUT(q)))
     def draw_extras(s,im,t):
         for L,(x,y),ta,kind in s.extras:
             if t<ta: continue
@@ -174,31 +182,46 @@ class Cap4:
                 if p<=0: continue
                 c=L.crop((0,0,max(1,int(L.width*p)),L.height)); im.alpha_composite(c,(int(x),int(y)))
             else:
-                sc,al=pop_in(t,ta); paste_c(im,L,x+L.width/2,y+L.height/2,sc,al)
+                sc,al=pop_over(t,ta)
+                if kind=='breathe' and t>ta+9*F: sc*=1+0.03*math.sin(2*math.pi*(t-ta-9*F)/1.6)   # corner brackets breathe in/out
+                paste_c(im,L,x+L.width/2,y+L.height/2,sc,al)
     def draw_setup(s,im,t):
         if not(s.canvas and s.canvas.get('setup_in')): s._words(im,s.sw,s.st,t,46,14)
     def draw_hero(s,im,t):
         if s.canvas:
             c=s.canvas
             if t<c['t']: return
-            cv=c['bg'].copy()
+            cv=c['bgf'](t) if c.get('bgf') else c['bg'].copy()
             if c.get('setup_in'): s._words(cv,s.sw,s.st,t,30,14)
-            s._words(cv,s.hw,s.ht,t,40,18)
+            s._words(cv,s.hw,s.ht,t,40,18,True)
             if c.get('flip')=='curl': paste_curl(im,cv,c['cx'],c['cy'],t,c['t'],c['back'],rot=c.get('rot',0)); return
             if c.get('rot'): cv=cv.rotate(c['rot'],resample=Image.BICUBIC,expand=True)
             if c.get('flip'): paste_flip(im,cv,c['cx'],c['cy'],t,c['t'],c['back'])
-            else: sc,al=pop_in(t,c['t']); paste_c(im,cv,c['cx'],c['cy'],sc,al)
-        else: s._words(im,s.hw,s.ht,t,70,18)
+            else: sc,al=pop_over(t,c['t']); paste_c(im,cv,c['cx'],c['cy'],sc,al)
+        else: s._words(im,s.hw,s.ht,t,70,18,True)
 
 # ---------------- canvases
-def yellow_box(w,h):
-    L=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(L)
-    sh=Image.new('RGBA',L.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle((26,32,w-22,h-14),18,fill=(0,0,0,140)); L.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
-    d.rounded_rectangle((22,22,w-22,h-22),16,fill=(232,170,32,255))
-    x0,y0,x1,y1=10,10,w-10,h-10
-    for (ax,ay,bx,by) in [(x0,y0,x1,y0),(x1,y0,x1,y1),(x1,y1,x0,y1),(x0,y1,x0,y0)]:
-        n=int(math.hypot(bx-ax,by-ay)/14)
-        for i in range(0,n,2): d.line((ax+(bx-ax)*i/n,ay+(by-ay)*i/n,ax+(bx-ax)*(i+1)/n,ay+(by-ay)*(i+1)/n),fill=(255,255,255,230),width=3)
+_YB={}
+def yellow_box(w,h,phase=0.0):
+    # dashed white border that crawls around the box ("marching ants", 28 px per 0.6 s)
+    if (w,h) not in _YB:
+        B_=Image.new('RGBA',(w,h),(0,0,0,0))
+        sh=Image.new('RGBA',B_.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle((26,32,w-22,h-14),18,fill=(0,0,0,140)); B_.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+        ImageDraw.Draw(B_).rounded_rectangle((22,22,w-22,h-22),16,fill=(232,170,32,255)); _YB[(w,h)]=B_
+    L=_YB[(w,h)].copy(); d=ImageDraw.Draw(L)
+    x0,y0,x1,y1=10,10,w-10,h-10; per=2*((x1-x0)+(y1-y0)); dash=14
+    def pt(u):
+        u%=per
+        if u<x1-x0: return (x0+u,y0)
+        u-=x1-x0
+        if u<y1-y0: return (x1,y0+u)
+        u-=y1-y0
+        if u<x1-x0: return (x1-u,y1)
+        return (x0,y1-(u-(x1-x0)))
+    u=phase%(2*dash)
+    while u<per:
+        a_,b_=u,min(u+dash,per); m_=[pt(a_+k*(b_-a_)/3) for k in range(4)]
+        d.line(m_,fill=(255,255,255,230),width=3); u+=2*dash
     return L
 def green_sign(w,h):
     L=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(L)
@@ -224,7 +247,7 @@ b=B('1'); C4['1']=[Cap4(b['t0'],b['t1'],"but I've never heard of","the tie.",'se
 b=B('2a'); C4['2a']=[Cap4(b['t0'],b['t1'],"between sensitivity","and ADHD.",'serif_d','ext_ink',72,150,1400,1560)]
 b=B('3'); yb=yellow_box(960,230)
 C4['3']=[Cap4(b['t0'],b['t1'],"this is not being","talked about.",'serif_c','sans_w',84,104,1300,115,
-              canvas=dict(bg=yb,cx=W/2,cy=1440,t=None,padx=60))]
+              canvas=dict(bg=yb,bgf=lambda t:yellow_box(960,230,28*t/0.6),cx=W/2,cy=1440,t=None,padx=60))]
 b=B('4'); C4['4']=[Cap4(b['t0'],b['t1'],"the most logical","place to start.",'serif_c','ext_cream',76,170,1440,1640,hero_lines=[2],
               extras=[(red_dash(860),(110,1790),(find('start.',8.0) or 9.0)+6*F,'wipe')])]
 b=B('2b'); C4['2b']=[Cap4(b['t0'],b['t1'],"the link between","ADHD and sensitivity.",'serif_d','ext_ink',72,124,1380,1560,hero_lines=[2])]
@@ -244,7 +267,7 @@ C4['9b']=[Cap4(b['t0'],b['t1'],"not everyone exhibits","attention deficit.",'ser
                canvas=dict(bg=gs,cx=W/2,cy=1500,t=None,padx=70,flip=True,back=(236,232,220)))]
 b=B('10'); stk=blank_sticky((246,214,88),(440,400))
 C4['10']=[Cap4(b['t0'],b['t1'],"sometimes people have","attention excess.",'serif_c','hand',70,100,1110,40+200,hero_lines=[1],
-               canvas=dict(bg=stk,cx=310,cy=1420,t=None,rot=-5,padx=30,flip='curl',back=(214,186,74)),extras=[(brackets(520,620),(440,440),b['t0'],'pop')])]
+               canvas=dict(bg=stk,cx=310,cy=1420,t=None,rot=-5,padx=30,flip='curl',back=(214,186,74)),extras=[(brackets(520,620),(440,440),b['t0'],'breathe')])]
 b=B('11'); C4['11']=[Cap4(b['t0'],b['t1'],"and hyperfocus in","certain areas.",'syne_ink','syne_grey',76,56,470,552)]
 b=B('12'); C4['12']=[Cap4(b['t0'],b['t1'],"don't present as classically","hyperactive.",'serif_c','cond_cream',70,330,1480,400,
                hero_disp=['HYPER','ACTIVE.'],hero_lines=[1],behind=True)]
@@ -252,6 +275,14 @@ b=B('13'); C4['13']=[Cap4(36.65,39.55,"it's just a","",'serif_d','serif_d',80,10
 b=B('14'); C4['14']=[Cap4(b['t0'],b['t1'],"and I","hate it.",'serif_c','serif_c',80,190,1250,1390)]
 PAPER_FLIPS.append(round(C4['9b'][0].canvas['t'],3)); CURLS.append(round(C4['10'][0].canvas['t'],3))
 print('v4 captions built')
+# sound cues for the mix: each word is visible from wt-6F (its pop peaks ~4 f later); canvases and extras
+SFX4=dict(setup=[],hero=[],canvas=[],extras=[])
+for n_,cs in C4.items():
+    for c in cs:
+        SFX4['setup']+=[round(x-6*F+3*F,3) for x in c.st]; SFX4['hero']+=[[round(x-6*F+4*F,3),n_] for x in c.ht]
+        if c.canvas: SFX4['canvas'].append([round(c.canvas['t'],3),n_,str(c.canvas.get('flip',''))])
+        for L_,_,ta,kind in c.extras: SFX4['extras'].append([round(ta,3),n_,kind])
+json.dump(SFX4,open(OUT+'sfx_v4_cues.json','w'),indent=0)
 
 # ---------------- 4: torn-paper cut-out of the speaker on wood
 rng=np.random.default_rng(1)
@@ -283,10 +314,17 @@ def shot4(src,t=99):
 
 # ---------------- 12: speaker over solid red, scaled down so the word sits above the head
 SC12=0.82; OX12,OY12=int(W*(1-SC12)/2),H-int(H*SC12)
-def shot12(src):
+RAYS12=np.zeros((2400,2400,3),np.uint8); RAYS12[...]=(196,58,40)
+_ry,_rx=np.mgrid[0:2400,0:2400]; _ang=(np.arctan2(_ry-1200,_rx-1200)+math.pi)/(2*math.pi)*20
+RAYS12[(_ang.astype(int)%2)==1]=(178,44,30); del _ry,_rx,_ang
+def rays12(t):
+    # 20 rays turning 5 deg/s around a point above the head (where HYPER/ACTIVE sits)
+    M=cv2.getRotationMatrix2D((1200,1200),-5*(t-B('12')['t0']),1.0); M[:,2]+=np.array([W/2-1200,420-1200])
+    return cv2.warpAffine(RAYS12,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+def shot12(src,t=0):
     m0=person_mask(src); f=np.zeros_like(src); m=np.zeros((H,W),np.float32); ws,hs=int(W*SC12),int(H*SC12)
     f[OY12:,OX12:OX12+ws]=cv2.resize(src,(ws,hs),interpolation=cv2.INTER_AREA); m[OY12:,OX12:OX12+ws]=cv2.resize(m0,(ws,hs))
-    bg=np.zeros_like(src); bg[...]=(196,58,40)
+    bg=rays12(t)
     return f,m[...,None],bg
 
 # ---------------- 13: sticky notes slap on, one per spoken word
@@ -356,7 +394,7 @@ def frame_v4(i,src):
     t=i/FPS; b=beat_at(t); n=b['n']; lt=t-b['t0']
     m=None
     if n=='4': a=shot4(src,t)
-    elif n=='12': f12,m,bg12=shot12(src); a=bg12
+    elif n=='12': f12,m,bg12=shot12(src,t); a=bg12
     elif n=='11': a=shot11(t)
     elif n=='13':
         im=rgba(PAPER)

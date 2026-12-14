@@ -70,7 +70,6 @@ for k,tf in enumerate(FLIPS): S[f'paper{k}']=paper_flip(20+k)
 # page turn-over from the top-left corner (4, 10, 13): sheet lands face-down for 5 f, then the page peels over 20 f;
 # the same paper synth, stretched so the rustle builds across the peel and the soft flap lands as the page clears (25 f)
 CURLS=json.load(open(R+'render/paper_curls.json'))
-for k,tf in enumerate(CURLS): S[f'curl{k}']=paper_flip(40+k,d=1.05,land=25/30)
 cues=[
  cue('01',0.00),                                              # 1: opening title swish-pop
  cue('08',1.62),                                              #    last word of "the tie." lands: sparkle tick
@@ -101,8 +100,28 @@ cues=[
  # 13: three sticky notes turn over, one per word -> paper flips (added below)
  cue('29',39.55),                                             # 14: sub drop under the last line
 ]
-cues+=[(f'paper{k}',tf,-10.5) for k,tf in enumerate(FLIPS)]   # paper flip on 9b
-cues+=[(f'curl{k}',tf,-10.5) for k,tf in enumerate(CURLS)]   # page turn-over on 4, 10 and the three notes in 13
+# ---- v4 animation sounds, from the video-motion-study skill's library (assets/sfx/INDEX.md: start = cue - file peak)
+PS=0.35                                                       # paper_slide.wav peak
+cues+=[('paper_slide',tf+9*F_-PS,-8.0) for tf in FLIPS]       # 9b: the green sign whips over (peak mid-turn)
+cues+=[('paper_slide',tf+(6+14)*F_-PS,-8.0) for tf in CURLS]  # 4, 10, 13: page turn-over, peak as the fold crosses the middle
+V4=json.load(open(R+'render/sfx_v4_cues.json'))
+for tc,n_,fl in V4['canvas']:
+    if n_=='3': cues.append(('pop_media',tc+3*F_-0.12,-9.0))  # 3: yellow label box pops in
+for ta,n_,kind in V4['extras']:
+    if kind=='wipe': cues.append(('gears',ta-0.10,-9.0))      # 4: red dashed strike draws on
+    if kind=='breathe': cues.append(('pop_ui',ta+3*F_-0.28,-8.0))   # 10: corner brackets pop
+# captions (the user asked for word sounds now): setup words get the soft per-word blip measured from their reel,
+# hero words get pop_ui; a word sound is skipped when another hit already lands within 0.15 s
+taken=[t for _,t,_ in cues]
+def free(t): return all(abs(t-x)>0.15 for x in taken)
+for k,t in enumerate(sorted(V4['setup'])):
+    if free(t): cues.append((f'blip{k%5}',t,-21.0)); taken.append(t)
+seen=set()
+for t,n_ in sorted(V4['hero']):                               # first hero word of a caption: pop_ui; the rest: the deeper hero blip
+    if not free(t-0.1): seen.add(n_); continue
+    if n_ in seen: cues.append(('blip_h',t,-18.0))
+    else: cues.append(('pop_ui',t-0.28,-10.0)); seen.add(n_)
+    taken.append(t-0.1)
 for name,t,db in cues:
     s=S[name]*10**(db/20); i=int(t*SR); j=min(len(mix),i+len(s)); mix[i:j]+=s[:j-i]
 pk=np.abs(mix).max(); lim=10**(-1.5/20)
