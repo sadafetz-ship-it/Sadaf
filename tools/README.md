@@ -11,12 +11,12 @@ Models (downloaded and tested on this podcast):
 
 | Preset | Model | Notes |
 |---|---|---|
-| strong (default) | MelBand Roformer De-Reverb by anvuew | best overall |
-| gentle | MelBand Roformer De-Reverb Less Aggressive | keeps more natural room sound |
+| strong | MelBand Roformer De-Reverb by anvuew | removes the most echo; on this podcast it blurred "TikTok" into "take off" |
+| **gentle (default)** | MelBand Roformer De-Reverb Less Aggressive | clear voice with every word intact (tested) |
 | bs | BS-Roformer De-Reverb | alternative |
 | echo | UVR-De-Echo-Aggressive | fast; for slapback echo |
 | deecho | UVR-DeEcho-DeReverb | fast; echo and reverb together |
-| max | strong, then echo | most aggressive |
+| max | strong, then echo | most aggressive; **damages words on speech**, not recommended |
 
 Speed on this machine: about 2.6 s of processing per 1 s of audio for the Roformer models; the UVR models are much faster.
 

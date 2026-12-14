@@ -7,17 +7,17 @@
 #   INPUT   .mp4/.mov/.wav/.mp3 ...   (for video, the cleaned audio is put back into the video, video untouched)
 #   OUTPUT  default: INPUT name + _clean
 #   MODEL   strong   = MelBand Roformer De-Reverb by anvuew           (default, best quality)
-#           gentle   = MelBand Roformer De-Reverb Less Aggressive
+#           gentle   = MelBand Roformer De-Reverb Less Aggressive (default: words stay intact)
 #           bs       = BS-Roformer De-Reverb
 #           echo     = UVR-De-Echo-Aggressive (fast, for slapback echo)
 #           deecho   = UVR-DeEcho-DeReverb    (fast, echo + reverb)
-#           max      = strong, then echo      (two passes, most aggressive)
+#           max      = strong, then echo      (two passes; NOT recommended for speech, damages words)
 #
 # One-time install (already done in this session):
 #   pip install "audio-separator[cpu]" audioread
 # Models download automatically into $MODELS on first use.
 set -euo pipefail
-IN="$1"; MODEL="${3:-strong}"
+IN="$1"; MODEL="${3:-gentle}"
 MODELS="${MODELS:-$HOME/.cache/audio-separator-models}"
 base="${IN%.*}"; ext="${IN##*.}"
 OUT="${2:-${base}_clean.${ext}}"
