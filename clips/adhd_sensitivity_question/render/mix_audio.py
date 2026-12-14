@@ -43,7 +43,7 @@ cues=[  # (sound, time s, gain dB) -- times follow the storyboard v3 motion note
 # text sounds from the reference: soft tick when a caption block starts, riser into each hard cut out of a block
 LOCK_STARTS=json.load(open(R+'render/lock_starts.json'))
 for t0 in LOCK_STARTS: cues.append(('ref_click',max(0,t0-0.03),-27))
-for te in LOCK_ENDS: cues.append(('riser',te-len(S['riser'])/SR,-25))
+# removed at the user's request (the rising tone read as an unwanted frequency): for te in LOCK_ENDS: cues.append(('riser',te-len(S['riser'])/SR,-25))
 cues+=[('sub',at('classified',15.5)-0.02,-14),                                    # dialog lands
        ('pop_ui',3.587+0.2,-24),                                                  # 2a second lens flick
        ('whoosh_air',22.6,-22),('ref_ding',22.53+33/30,-24),('ref_ding',22.53+40/30,-26),   # 9a rise, halo flicks
