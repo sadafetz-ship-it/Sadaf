@@ -1,0 +1,212 @@
+[
+ {
+  "file": "01_icon_swish_pop.wav",
+  "time_in_reference": 0.37,
+  "peak_in_reference_dBFS": -15.0,
+  "music_removal_kept_dB": -3.1,
+  "quality": "clean"
+ },
+ {
+  "file": "02_whoosh_down.wav",
+  "time_in_reference": 0.68,
+  "peak_in_reference_dBFS": -23.4,
+  "music_removal_kept_dB": -1.9,
+  "quality": "clean"
+ },
+ {
+  "file": "03_tick_high.wav",
+  "time_in_reference": 1.75,
+  "peak_in_reference_dBFS": -19.7,
+  "music_removal_kept_dB": -0.7,
+  "quality": "clean"
+ },
+ {
+  "file": "04_riser_into_cut.wav",
+  "time_in_reference": 3.25,
+  "peak_in_reference_dBFS": -20.6,
+  "music_removal_kept_dB": -7.3,
+  "quality": "clean"
+ },
+ {
+  "file": "05_low_thud_cut.wav",
+  "time_in_reference": 4.72,
+  "peak_in_reference_dBFS": -12.6,
+  "music_removal_kept_dB": -0.8,
+  "quality": "clean"
+ },
+ {
+  "file": "06_lockup_click_subboom.wav",
+  "time_in_reference": 5.35,
+  "peak_in_reference_dBFS": -12.5,
+  "music_removal_kept_dB": -2.5,
+  "quality": "clean"
+ },
+ {
+  "file": "07_lowmid_swell.wav",
+  "time_in_reference": 5.99,
+  "peak_in_reference_dBFS": -23.5,
+  "music_removal_kept_dB": -5.0,
+  "quality": "clean"
+ },
+ {
+  "file": "08_sparkle_tick.wav",
+  "time_in_reference": 6.48,
+  "peak_in_reference_dBFS": -24.0,
+  "music_removal_kept_dB": -12.7,
+  "quality": "usable, some music left"
+ },
+ {
+  "file": "09_faint_tick.wav",
+  "time_in_reference": 7.61,
+  "peak_in_reference_dBFS": -29.0,
+  "music_removal_kept_dB": -9.0,
+  "quality": "clean"
+ },
+ {
+  "file": "10_music_drop_808.wav",
+  "time_in_reference": 8.1,
+  "peak_in_reference_dBFS": -14.9,
+  "music_removal_kept_dB": 0.0,
+  "quality": "clean"
+ },
+ {
+  "file": "11_ui_bloop.wav",
+  "time_in_reference": 9.14,
+  "peak_in_reference_dBFS": -23.0,
+  "music_removal_kept_dB": -5.2,
+  "quality": "clean"
+ },
+ {
+  "file": "12_tick_small.wav",
+  "time_in_reference": 9.72,
+  "peak_in_reference_dBFS": -28.9,
+  "music_removal_kept_dB": -9.2,
+  "quality": "clean"
+ },
+ {
+  "file": "13_tick_high_2.wav",
+  "time_in_reference": 13.65,
+  "peak_in_reference_dBFS": -26.8,
+  "music_removal_kept_dB": -9.1,
+  "quality": "clean"
+ },
+ {
+  "file": "14_impact_hit.wav",
+  "time_in_reference": 15.51,
+  "peak_in_reference_dBFS": -11.6,
+  "music_removal_kept_dB": -4.1,
+  "quality": "clean"
+ },
+ {
+  "file": "15_badge_click_boom.wav",
+  "time_in_reference": 17.4,
+  "peak_in_reference_dBFS": -11.2,
+  "music_removal_kept_dB": -7.1,
+  "quality": "clean"
+ },
+ {
+  "file": "16_air_swish.wav",
+  "time_in_reference": 18.44,
+  "peak_in_reference_dBFS": -29.1,
+  "music_removal_kept_dB": -23.8,
+  "quality": "weak: mostly music, little effect left"
+ },
+ {
+  "file": "17_card_click_pop.wav",
+  "time_in_reference": 20.9,
+  "peak_in_reference_dBFS": -25.6,
+  "music_removal_kept_dB": -6.3,
+  "quality": "clean"
+ },
+ {
+  "file": "18_tick_card.wav",
+  "time_in_reference": 22.28,
+  "peak_in_reference_dBFS": -19.1,
+  "music_removal_kept_dB": -5.5,
+  "quality": "clean"
+ },
+ {
+  "file": "19_badge_pop.wav",
+  "time_in_reference": 33.1,
+  "peak_in_reference_dBFS": -13.1,
+  "music_removal_kept_dB": -6.2,
+  "quality": "clean"
+ },
+ {
+  "file": "20_faint_tick_2.wav",
+  "time_in_reference": 34.49,
+  "peak_in_reference_dBFS": -24.9,
+  "music_removal_kept_dB": -12.7,
+  "quality": "usable, some music left"
+ },
+ {
+  "file": "21_tick_mid.wav",
+  "time_in_reference": 36.76,
+  "peak_in_reference_dBFS": -20.3,
+  "music_removal_kept_dB": -11.5,
+  "quality": "usable, some music left"
+ },
+ {
+  "file": "22_impact_hit_2.wav",
+  "time_in_reference": 37.36,
+  "peak_in_reference_dBFS": -24.5,
+  "music_removal_kept_dB": -17.0,
+  "quality": "weak: mostly music, little effect left"
+ },
+ {
+  "file": "23_tick_rise.wav",
+  "time_in_reference": 39.22,
+  "peak_in_reference_dBFS": -22.8,
+  "music_removal_kept_dB": -20.2,
+  "quality": "weak: mostly music, little effect left"
+ },
+ {
+  "file": "24_ui_pop.wav",
+  "time_in_reference": 41.41,
+  "peak_in_reference_dBFS": -24.6,
+  "music_removal_kept_dB": -4.6,
+  "quality": "clean"
+ },
+ {
+  "file": "25_low_thump_out.wav",
+  "time_in_reference": 45.59,
+  "peak_in_reference_dBFS": -17.7,
+  "music_removal_kept_dB": -8.9,
+  "quality": "clean"
+ },
+ {
+  "file": "26_swish_down.wav",
+  "time_in_reference": 50.02,
+  "peak_in_reference_dBFS": -27.4,
+  "music_removal_kept_dB": -17.8,
+  "quality": "weak: mostly music, little effect left"
+ },
+ {
+  "file": "27_soft_pop_faint.wav",
+  "time_in_reference": 54.4,
+  "peak_in_reference_dBFS": -28.4,
+  "music_removal_kept_dB": -7.4,
+  "quality": "clean"
+ },
+ {
+  "file": "28_swish_out.wav",
+  "time_in_reference": 55.5,
+  "peak_in_reference_dBFS": -27.4,
+  "music_removal_kept_dB": -4.9,
+  "quality": "clean"
+ },
+ {
+  "file": "29_sub_drop.wav",
+  "time_in_reference": 58.95,
+  "peak_in_reference_dBFS": -12.5,
+  "music_removal_kept_dB": -1.9,
+  "quality": "clean"
+ },
+ {
+  "file": "30_outro_stinger.wav",
+  "time_in_reference": 61.95,
+  "peak_in_reference_dBFS": -0.1,
+  "music_removal_kept_dB": 0.0,
+  "quality": "clean"
+ }
+]
