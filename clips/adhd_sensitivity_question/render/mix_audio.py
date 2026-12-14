@@ -25,6 +25,20 @@ def riser(d=0.75):
     tone=0.25*np.sin(2*np.pi*np.cumsum(180*(5**(t/d)))/SR)*env
     s=(y/np.abs(y).max()*env+tone); s/=np.abs(s).max(); return np.stack([s,s*0.96],1).astype(np.float32)
 S['riser']=riser()
+def blip(f0=1000,f1=180,d=0.09,seed=0):
+    # per-word text sound measured from the user's reel: a tiny 2-6 kHz click, then a quick pitch drop
+    # ~1 kHz -> ~180 Hz over ~60 ms ("bloop"), lands as the word appears
+    n=int(SR*d); t=np.arange(n)/SR; sw=0.06
+    f=f1+(f0-f1)*np.exp(-t/(sw/3.2)); ph=2*np.pi*np.cumsum(f)/SR
+    env=np.minimum(1,t/0.0015)*np.exp(-t/0.026)
+    body=(np.sin(ph)+0.22*np.sin(2*ph))*env
+    rng=np.random.default_rng(seed); nz=rng.normal(0,1,n)
+    nz=nz-np.convolve(nz,np.ones(6)/6,'same'); nz=np.convolve(nz,np.ones(2)/2,'same')   # band-ish 2-6 kHz
+    click=nz*np.exp(-t/0.0018)*0.35
+    x=body+click; x[-int(.01*SR):]*=np.linspace(1,0,int(.01*SR)); x/=np.abs(x).max()
+    return np.stack([x,x],1).astype(np.float32)
+for k in range(5): S[f'blip{k}']=blip(1000*(0.97+0.015*k),180*(0.97+0.015*k),seed=k)   # tiny variation word to word
+S['blip_h']=blip(900,150,0.11,seed=9)                                                     # hero line: a touch lower/fuller
 LOCK_ENDS=json.load(open(R+'render/lock_ends.json'))
 cues=[  # (sound, time s, gain dB) -- times follow the storyboard v3 motion notes
  ('whoosh_air',0.00,-22),
@@ -41,8 +55,14 @@ cues=[  # (sound, time s, gain dB) -- times follow the storyboard v3 motion note
  ('pop_media',at('it',40.0)+0.1,-20),                                          # 14: end pop
 ]
 # text sounds from the reference: soft tick when a caption block starts, riser into each hard cut out of a block
-LOCK_STARTS=json.load(open(R+'render/lock_starts.json'))
-for t0 in LOCK_STARTS: cues.append(('ref_click',max(0,t0-0.03),-27))
+# per-word text sound from the user's reel: one blip on every caption word as it appears (replaces the block-start tick)
+WA=[tuple(w) for w in json.load(open(R+'render/word_appear.json'))]
+WA+=[(30.6+15/30,'w')]+[(30.6+(18+4*i)/30+3/30,'w') for i in range(4)]      # 11: ATTENTION title + the four labels sliding up
+last=-1
+for k,(t,kind) in enumerate(sorted(WA)):
+    t=max(0.0,t)
+    if t-last<0.07: continue                      # two words landing together get one blip
+    cues.append(('blip_h' if kind=='h' else f'blip{k%5}',t,-9 if kind=='h' else -11)); last=t
 # removed at the user's request (the rising tone read as an unwanted frequency): for te in LOCK_ENDS: cues.append(('riser',te-len(S['riser'])/SR,-25))
 cues+=[('sub',at('classified',15.5)-0.02,-14),                                    # dialog lands
        ('pop_ui',3.587+0.2,-24),                                                  # 2a second lens flick

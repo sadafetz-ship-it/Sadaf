@@ -202,6 +202,13 @@ LOCK_ENDS=[en for st,en,c in ALLC if en<TEND-0.05]
 LOCK_STARTS=[st for st,en,c in ALLC]
 json.dump(LOCK_STARTS,open(OUT+'lock_starts.json','w'))
 json.dump(LOCK_ENDS,open(OUT+'lock_ends.json','w'))
+# when each caption word (and each hero line) becomes visible -> one text blip per word in mix_audio.py
+WORD_APPEAR=[]
+for st,en,c in ALLC:
+    for wt in c.times:
+        if wt is not None and wt-6*F<en: WORD_APPEAR.append((round(max(wt,st)-6*F+3*F,3),'w'))
+    if c.hero and c.hero_t is not None and c.hero_t-6*F<en: WORD_APPEAR.append((round(max(c.hero_t,st)-6*F+3*F,3),'h'))
+json.dump(sorted(WORD_APPEAR),open(OUT+'word_appear.json','w'))
 print('captions built')
 
 # ---------------- camera plan per beat
