@@ -310,6 +310,104 @@ def s14(k, n):
     im = grade(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), k, "none", grain=8, ca=2)
     return bottom_shade(im, 110)
 
+# ---- shot 5 v2: reference-style layered build with beats on "defined" / "became?" ----
+def _vblur(arr, v):
+    if v <= 2: return arr
+    L = int(v) | 1; return cv2.filter2D(arr, -1, np.ones((L, 1), np.float32) / L)
+
+def _shift(arr, dy):
+    M = np.float32([[1, 0, 0], [0, 1, dy]])
+    return cv2.warpAffine(arr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE if arr.shape[2] == 3 else cv2.BORDER_CONSTANT)
+
+_S5 = {}
+def _s05_layers():
+    if _S5: return _S5
+    bg, subj, _, anchor = _layers("s05_success", (300, 540, 780, 1010))
+    full = np.asarray(img("s05_success"), np.float32)
+    crowd = np.load("crowd5.npy").astype(np.float32)
+    man_a = np.asarray(subj, np.float32)[..., 3] / 255
+    hole = cv2.dilate((man_a > 0.05).astype(np.uint8), np.ones((71, 71), np.uint8)).astype(np.float32)
+    wgt = (1 - hole) * (1 - (crowd > 0.02)); wgt[1000:] = 0
+    num = cv2.GaussianBlur(full * wgt[..., None], (0, 0), 45); den = cv2.GaussianBlur(wgt, (0, 0), 45)[..., None]
+    wall = num / np.maximum(den, 1e-3)
+    # rows below the wall: continue the last good wall row, darkening toward the floor
+    yy = np.arange(H, dtype=np.float32)[:, None, None]
+    ext = cv2.GaussianBlur(wall[880:900].mean(0, keepdims=True), (0, 0), 160) * np.clip(1 - (yy - 900) / 2600, 0.55, 1)
+    wall = np.where(yy > 900, ext, wall)
+    keep = (wgt[..., None] > 0.5).astype(np.float32); keep = cv2.GaussianBlur(keep[..., 0], (0, 0), 14)[..., None]
+    plate = full * keep + wall * (1 - keep)
+    reg = np.zeros((H, W), np.float32); reg[985:, 340:740] = 1; reg = cv2.GaussianBlur(reg, (0, 0), 8)[..., None]
+    plate = plate * (1 - reg) + full * reg
+    _S5.update(plate=plate, crowd=np.dstack([full, crowd * 255]), man=np.asarray(subj, np.float32), anchor=anchor)
+    return _S5
+
+def _eo(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
+K_DEF, K_WHO, K_BEC = 43, 61, 65          # frame offsets inside the shot for "defined", "who", "became?"
+
+def _halo(plate, k, r_scale):
+    if r_scale <= 0: return plate
+    halo = Image.new("L", (W, H), 0); r = (175 + 8 * math.sin(k / 5)) * r_scale
+    ImageDraw.Draw(halo).ellipse((540 - r, 640 - r, 540 + r, 640 + r), fill=255)
+    hm = np.asarray(halo.filter(ImageFilter.GaussianBlur(14)), np.float32)[..., None] / 255
+    hm = hm * np.clip((plate.mean(2, keepdims=True) - 110) / 60, 0, 1)
+    return plate * (1 - hm) + plate * np.array([1.0, 0.93, 0.48], np.float32) * 1.1 * hm
+
+def _ring(a, k, k0, col):
+    q = (k - k0) / 10.0
+    if not 0 <= q <= 1: return a
+    r = 190 + 420 * _eo(q); ring = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(ring).ellipse((540 - r, 640 - r, 540 + r, 640 + r), outline=255, width=max(2, int(10 * (1 - q))))
+    m = np.asarray(ring.filter(ImageFilter.GaussianBlur(2)), np.float32)[..., None] / 255 * (1 - q)
+    return a * (1 - m) + np.array(col, np.float32) * m
+
+def s05(k, n):
+    L = _s05_layers()
+    # 1. wall plate whips down from above (0-5 f) with motion blur
+    e = _eo(k / 5); v = (_eo(k / 5) - _eo((k - 1) / 5)) * 900
+    halo_s = eob((k - 7) / 6, 2.2) if k >= 7 else 0               # halo pops in (overshoot) after the man lands
+    plate = _halo(L["plate"], k, halo_s)
+    a = _vblur(_shift(plate, -900 * (1 - e)), v * 1.2)
+    # 2. man rises from behind the crowd (4-10 f), back-ease
+    q = (k - 4) / 6
+    if q > 0:
+        em = eob(q); vm = abs(em - eob((k - 5) / 6)) * 520
+        ax, ay = L["anchor"]; sc = 1 + 0.05 * k / n
+        M = np.float32([[sc, 0, ax * (1 - sc)], [0, sc, ay * (1 - sc) + 520 * (1 - em)]])
+        man = _vblur(cv2.warpAffine(L["man"], M, (W, H)), vm * 1.3)
+        al = man[..., 3:] / 255; a = a * (1 - al) + man[..., :3] * al
+    # 3. crowd rises from below (1-7 f) and keeps drifting up slowly (parallax)
+    qc = (k - 1) / 6; ec = eob(qc, 1.2) if qc > 0 else 0
+    vc = abs(ec - (eob((k - 2) / 6, 1.2) if k > 1 else 0)) * 760
+    cr = _vblur(_shift(L["crowd"], 760 * (1 - ec) - 0.6 * k), vc * 1.3)
+    al = cr[..., 3:] / 255; a = a * (1 - al) + cr[..., :3] * al
+    # rings: on halo pop and on "defined"
+    a = _ring(a, k, 8, (255, 236, 170)); a = _ring(a, k, K_DEF, (158, 198, 255))
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    # 4. camera: settle out, then snap in on "defined" (3 f, blur), slow push, shake on "became?"
+    z = 1.08 - 0.08 * _eo(k / 14)
+    if k >= K_DEF: z += 0.17 * _eo((k - K_DEF) / 3) + 0.0015 * (k - K_DEF)
+    sx = sy = 0
+    if k >= K_BEC: d = k - K_BEC; s = 14 * math.exp(-d / 4); sx, sy = s * math.sin(d * 2.7), s * math.cos(d * 3.3)
+    cx, cy = 540, 700
+    M = np.float32([[z, 0, cx * (1 - z) + sx], [0, z, cy * (1 - z) + sy]])
+    arr = cv2.warpAffine(np.asarray(im), M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if K_DEF <= k < K_DEF + 3:
+        arr = cv2.GaussianBlur(arr, (0, 0), (K_DEF + 3 - k) * 2.5)
+    im = Image.fromarray(arr)
+    # 5. grade switch: cold ice duotone before "defined", B&W + gold after (reference switches grade mid-scene)
+    if k < K_DEF:
+        g = np.asarray(grade(im, k, "bw", grain=7), np.float32) / 255
+        l = g.mean(2, keepdims=True)
+        g = (np.array([0.05, 0.05, 0.28]) * (1 - l) + np.array([0.70, 0.82, 1.0]) * l) * 0.75 + g * 0.25
+        im = Image.fromarray(np.clip(g * 255, 0, 255).astype(np.uint8))
+    else:
+        im = grade(im, k, "bw", grain=7)
+        a = np.asarray(im, np.float32); a = _halo(a, k, 1.0); im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    if k == K_DEF:                                              # 1-frame cyan invert flash cut
+        inv = 255 - np.asarray(im, np.float32); im = Image.fromarray(np.clip(inv * np.array([0.55, 1.0, 1.0]), 0, 255).astype(np.uint8))
+    im = streaks(im, k, y0=780)
+    return bottom_shade(glitch(im, max(0, 1 - k / 7) + (0.6 if K_DEF <= k < K_DEF + 2 else 0)), 110)
+
 SCENES = [("s02", 42, 87, s02), ("s05", 206, 293, s05), ("s08", 449, 552, s08),
           ("s11", 628, 710, s11), ("s12", 710, 787, s12), ("s13", 787, 846, s13), ("s14", 846, 895, s14)]
 
