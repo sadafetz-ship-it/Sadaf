@@ -54,6 +54,21 @@ def zexpr(dur, punch=None, push=False):
     return z
 
 
+RAW_WIDE = (486, 864, 1000, 0)  # vertical crop of the wide camera on the guest side
+
+
+def build_video_graph_raw():
+    parts, labels = [], []
+    for i, (t0, t1, ang, s, ex) in enumerate(SHOTS):
+        f0, f1 = round(t0 * FPS), round(t1 * FPS)
+        w, h, x, y = RAW_WIDE if ang == 'WIDE' else CROPS[ang]
+        parts.append(f"[0:v]trim=start={s:.3f},setpts=PTS-STARTPTS,trim=end_frame={f1 - f0},transpose=2,"
+                     f"crop={w}:{h}:{x}:{y},scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[v{i}]")
+        labels.append(f"[v{i}]")
+    parts.append(''.join(labels) + f"concat=n={len(SHOTS)}:v=1:a=0[vout]")
+    return parts
+
+
 def build_video_graph():
     parts, labels = [], []
     for i, (t0, t1, ang, s, ex) in enumerate(SHOTS):
@@ -78,6 +93,10 @@ def build_video_graph():
     return parts
 
 
+# Voice clean-up: kill 13-15 kHz whine + hiss, add body (170/330 Hz), tame harsh 1.5-3 kHz, gate room bleed, level to -14 LUFS
+VOICE_CHAIN = "highpass=f=75:p=2,lowpass=f=11000:p=2,afftdn=nr=24:nf=-50:tn=1,equalizer=f=170:t=q:w=0.9:g=5,equalizer=f=330:t=q:w=1:g=7,equalizer=f=1500:t=q:w=1.1:g=-5,equalizer=f=3000:t=q:w=1.1:g=-7,equalizer=f=6000:t=q:w=1.4:g=-3,deesser=i=0.4,agate=threshold=0.015:ratio=3:range=0.06:attack=4:release=200:knee=4,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=140:makeup=3,loudnorm=I=-14:TP=-1.5:LRA=7"
+
+
 def build_audio_graph():
     parts, labels = [], []
     for i, (a, b) in enumerate(SEGS):
@@ -86,7 +105,7 @@ def build_audio_graph():
                      f"afade=t=in:d=0.012,afade=t=out:st={d - 0.015:.3f}:d=0.015[a{i}]")
         labels.append(f"[a{i}]")
     parts.append(''.join(labels) + f"concat=n={len(SEGS)}:v=0:a=1,"
-                 "afade=t=out:st=%.3f:d=0.25,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[aout]" % (TOTAL - 0.25))
+                 "afade=t=out:st=%.3f:d=0.25,%s,aresample=48000[aout]" % (TOTAL - 0.25, VOICE_CHAIN))
     return parts
 
 
@@ -207,9 +226,10 @@ if __name__ == '__main__':
     # clip-time word-by-word transcript for the deliverable
     json.dump([{'word': w, 'start': round(s, 3), 'end': round(e, 3)} for w, s, e in ws],
               open('clip_words.json', 'w'), indent=0)
-    graph = ';'.join(build_video_graph() + build_audio_graph())
+    raw = '--raw' in sys.argv
+    graph = ';'.join((build_video_graph_raw() if raw else build_video_graph()) + build_audio_graph())
     open('graph.txt', 'w').write(graph)
-    out = sys.argv[1] if len(sys.argv) > 1 else 'clip.mp4'
+    out = [a for a in sys.argv[1:] if not a.startswith('--')][0] if len(sys.argv) > 1 else 'clip.mp4'
     cmd = ['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-filter_complex_script', 'graph.txt',
            '-map', '[vout]', '-map', '[aout]', '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
            '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]

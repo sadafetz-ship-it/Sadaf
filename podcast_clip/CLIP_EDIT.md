@@ -58,3 +58,11 @@ I scored every Q→A exchange in the 3:55 podcast against what a strong short ne
 - `full_transcript_words.json`: the raw word timings.
 - `frame_by_frame/`: 2 fps labelled contact sheets of the full podcast, plus a one-frame-per-shot overview.
 - `build.py`: rebuilds the clip from `src.mp4` with ffmpeg.
+
+## v2: raw clip, clean audio (`tiktok_shop_clip_raw_clean_audio.mp4`)
+- **Video:** the same cut and the same 16 camera-angle changes as v1, with no captions, no title and no effects (no settle zooms, punch or blur). The wide shot is now a plain vertical crop of the wide camera instead of the blurred-fill frame. To render it: `python3 build.py out.mp4 --raw`.
+- **Audio,** matched to the reference video `hb_1797166370606.mp4`:
+  - Removed: the 13–15.4 kHz whine (11 kHz low-pass), broadband hiss (FFT denoise, 24 dB), and rumble below 75 Hz.
+  - Tone: the source was thin and harsh. I added body (+5 dB at 170 Hz, +7 dB at 330 Hz) and cut the harshness (−5 dB at 1.5 kHz, −7 dB at 3 kHz, −3 dB at 6 kHz), then de-essed.
+  - Room bleed: a soft gate lowers it between words.
+  - Level: gentle compression, then loudness raised from −31 dB RMS to −14 LUFS, the same range as the reference.
