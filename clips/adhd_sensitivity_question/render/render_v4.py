@@ -33,11 +33,12 @@ def st_layer(style,w,size):
         m=text_mask([w],HAND,size,0.0); L=Image.new('RGBA',m.size,(0,0,0,0)); L.paste((30,30,34,240),(0,0),m); return L
     if style=='heavy_w':   return extruded([w],HEAVY,size,face=(250,246,236),side=(14,40,22),depth=4,shadow=0.0,grain=6)
     raise ValueError(style)
-GAPK={'serif_c':0.26,'serif_d':0.26,'hand':0.22,'sans_w':0.22,'sans_wl':0.24}
+GAPK={'heavy_w':0.3,'serif_c':0.26,'serif_d':0.26,'hand':0.22,'sans_w':0.22,'sans_wl':0.24}
 def layout(toks,style,size,cx,cy,maxw,lines=None):
     """word layers laid out centred on (cx,cy); wraps to fit maxw; shrinks if a single word is too wide"""
     while True:
-        Ls=[st_layer(style,w,size) for w in toks]; gap=size*GAPK.get(style,0.18)
+        Ls=[st_layer(style,w,size) for w in toks]; padded=style in ('serif_c','serif_d','sans_w','sans_wl')
+        gap=size*GAPK.get(style,0.18)-(52 if padded else 0)
         if max(L.width for L in Ls)<=maxw or size<40: break
         size=int(size*0.9)
     rows=[]; cur=[]; cw=0
@@ -46,7 +47,8 @@ def layout(toks,style,size,cx,cy,maxw,lines=None):
         if brk: rows.append(cur); cur=[]; cw=0
         cur.append(i); cw+=(gap if len(cur)>1 else 0)+L.width
     rows.append(cur)
-    lh=[max(Ls[i].height for i in r) for r in rows]; lead=-int(size*0.12) if style.startswith(('ext','cond','heavy')) else -int(size*0.18)
+    lh=[max(Ls[i].height for i in r) for r in rows]; pitch=size*(0.86 if style.startswith(('ext','heavy')) else 0.9 if style.startswith('cond') else 1.0)
+    lead=int(pitch-max(lh))
     tot=sum(lh)+lead*(len(rows)-1); y=cy-tot/2; out=[None]*len(Ls)
     for r,h_ in zip(rows,lh):
         rw=sum(Ls[i].width for i in r)+gap*(len(r)-1); x=cx-rw/2
@@ -143,21 +145,21 @@ def B(n): return next(b for b in SB if b['n']==n)
 C4={}
 b=B('1'); C4['1']=[Cap4(b['t0'],b['t1'],"but I've never heard of","the tie.",'serif_c','ext_cream',86,215,1330,250,behind=True)]
 b=B('2a'); C4['2a']=[Cap4(b['t0'],b['t1'],"between sensitivity","and ADHD.",'serif_d','ext_ink',72,150,1400,1560)]
-b=B('3'); yb=yellow_box(820,250)
-C4['3']=[Cap4(b['t0'],b['t1'],"this is not being","talked about.",'serif_c','sans_w',84,112,1290,125,
+b=B('3'); yb=yellow_box(960,230)
+C4['3']=[Cap4(b['t0'],b['t1'],"this is not being","talked about.",'serif_c','sans_w',84,104,1300,115,
               canvas=dict(bg=yb,cx=W/2,cy=1440,t=None,padx=60))]
 b=B('4'); C4['4']=[Cap4(b['t0'],b['t1'],"the most logical","place to start.",'serif_c','ext_cream',76,170,1440,1640,hero_lines=[2],
               extras=[(red_dash(860),(110,1790),(find('start.',8.0) or 9.0)+6*F,'wipe')])]
 b=B('2b'); C4['2b']=[Cap4(b['t0'],b['t1'],"the link between","ADHD and sensitivity.",'serif_d','ext_ink',72,124,1380,1560,hero_lines=[2])]
-b=B('5'); C4['5']=[Cap4(b['t0'],b['t1'],"ADHD, for","a long time",'serif_c','ext_cream',80,150,330,480)]
+b=B('5'); C4['5']=[Cap4(b['t0'],b['t1'],"ADHD, for","a long time",'serif_c','ext_cream',80,150,310,520)]
 b=B('8'); C4['8']=[Cap4(20.6,22.05,"the name is","dumb.",'serif_c','ext_red',96,300,1300,250,behind=True),
                    Cap4(22.05,b['t1'],"","I hate it.",'serif_c','serif_c',96,190,1300,1330)]
 b=B('9a'); C4['9a']=[Cap4(b['t0'],b['t1'],"not everybody presents with","those symptoms.",'serif_d','ext_ink',60,116,240,380)]
-b=B('9b'); gs=green_sign(900,230)
-C4['9b']=[Cap4(b['t0'],b['t1'],"not everyone exhibits","attention deficit.",'serif_c','heavy_w',74,92,1340,115,
+b=B('9b'); gs=green_sign(1000,210)
+C4['9b']=[Cap4(b['t0'],b['t1'],"not everyone exhibits","attention deficit.",'serif_c','heavy_w',74,70,1360,105,
                canvas=dict(bg=gs,cx=W/2,cy=1500,t=None,padx=70))]
-b=B('10'); stk=blank_sticky((246,214,88),(400,360))
-C4['10']=[Cap4(b['t0'],b['t1'],"sometimes people have","attention excess.",'serif_c','hand',70,104,1110,40+180,hero_lines=[1],
+b=B('10'); stk=blank_sticky((246,214,88),(440,400))
+C4['10']=[Cap4(b['t0'],b['t1'],"sometimes people have","attention excess.",'serif_c','hand',70,100,1110,40+200,hero_lines=[1],
                canvas=dict(bg=stk,cx=310,cy=1420,t=None,rot=-5,padx=30),extras=[(brackets(520,620),(440,440),b['t0'],'pop')])]
 b=B('11'); C4['11']=[Cap4(b['t0'],b['t1'],"and hyperfocus in","certain areas.",'serif_d','ext_ink',64,120,1500,1640)]
 b=B('12'); C4['12']=[Cap4(b['t0'],b['t1'],"don't present as classically","hyperactive.",'serif_c','cond_cream',70,330,1480,400,

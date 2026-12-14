@@ -47,7 +47,7 @@ def text_mask(lines,font,size,tracking=-0.02,leading=0.92,align='center',width=N
     for i,(s,w) in enumerate(zip(lines,ws)):
         x=20+((Wm-40-w)/2 if align=='center' else (Wm-40-w if align=='right' else 0)); y=20+i*lh
         for c in s: dr.text((x,y),c,font=f,fill=255); x+=d.textlength(c,font=f)+tracking*size
-    bb=m.getbbox(); return m.crop((bb[0]-6,bb[1]-6,bb[2]+6,bb[3]+6))
+    bb=m.getbbox(); return m.crop((bb[0]-6,0,bb[2]+6,Hm))   # keep full height so words share a baseline
 def extruded(lines,font=HEAVY,size=200,face=(240,236,226),side=(60,56,50),depth=14,angle=60,shadow=0.55,
              tracking=-0.02,leading=0.92,grain=10,outline=0,outline_col=(20,20,20)):
     """heavy 3D type: face + a stack of offset copies (the extrusion) + soft drop shadow + printed grain."""
@@ -67,7 +67,7 @@ def extruded(lines,font=HEAVY,size=200,face=(240,236,226),side=(60,56,50),depth=
     # print texture: grain + slight edge softness on the face
     n=_rng.normal(0,grain,(Hl,Wl)).astype(np.float32); out[...,:3]+=n[...,None]*(out[...,3:]>0)
     out[...,3]*=255
-    img=Image.fromarray(np.clip(out,0,255).astype(np.uint8),'RGBA'); return img.crop(img.getbbox())
+    img=Image.fromarray(np.clip(out,0,255).astype(np.uint8),'RGBA'); bb=img.getbbox(); return img.crop((bb[0],0,bb[2],img.height))
 def serif(text,size=90,col=(245,240,230),italic=True,shadow=True,tracking=-0.01):
     m=text_mask([text],SERIF_I if italic else SERIF,size,tracking)
     L=Image.new('RGBA',(m.width+40,m.height+40),(0,0,0,0))
