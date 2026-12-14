@@ -320,11 +320,8 @@ L5=dict(sky=np.array(Image.open(LY+'5_sky.png').convert('RGB')),hg=rgba_im('5_ho
 L9A=dict(bg=np.array(Image.open(LY+'9a_bg_nohalo.png').convert('RGB')).astype(np.float32),halo=np.load(LY+'9a_halo_add.npy').astype(np.float32),
          spk=rgba_im('9a_speaker.png'),crowd=rgba_im('9a_crowd_fg.png'))
 _meta=json.load(open(LY+'9b_meta.json'))
-ORBS=[]
-for k_ in range(len(_meta['orbs'])):
-    o=np.load(LY+f'9b_orb{k_}.npy').astype(np.float32); ys,xs=np.where(o.max(2)>0.5)
-    y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1; ORBS.append((o[y0:y1,x0:x1],x0,y0))
-CLEAN9B=np.array(Image.open(LY+'9b_clean.png').convert('RGB')).astype(np.float32)
+BG9B=np.array(Image.open(LY+'9b_bg_bodies.png').convert('RGB')).astype(np.float32)   # plate with only the ball bodies removed
+BODIES=[(rgba_im(f'9b_body{k_}.png'),b_) for k_,b_ in enumerate(_meta['bodies'])]
 LAMP_BOX=(360,0,750,215); LAMP_PIV=(555,-260)
 _lm=np.zeros((H,W),np.float32); _lm[LAMP_BOX[1]:LAMP_BOX[3],LAMP_BOX[0]:LAMP_BOX[2]]=1; LAMP_M=cv2.GaussianBlur(_lm,(0,0),14)[...,None]
 print('plates ready')
@@ -407,17 +404,15 @@ def shot(b,src,t):
         M=cv2.getRotationMatrix2D(LAMP_PIV,th,1.0)
         lamp=cv2.warpAffine(PLATE['9b'],M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT).astype(np.float32)
         Mm=cv2.getRotationMatrix2D(LAMP_PIV,th,1.0); lm=cv2.warpAffine(LAMP_M[...,0],Mm,(W,H))[...,None]
-        out=CLEAN9B*(1-lm)+lamp*lm
-        lx=555+600*math.sin(-thr); g=np.exp(-(((xx-lx)/300)**2+((yy-340)/260)**2))[...,None]
-        out=out*(1+0.16*g)
-        for k_,(o,x0,y0) in enumerate(ORBS):
-            amp=[24,20,12][k_]; per=[2.9,3.4,4.1][k_]; ph=[0,2.1,4.0][k_]
-            dx=int(round(amp*math.cos(2*math.pi*lt/per+ph))); dy=int(round(amp*0.8*math.sin(2*math.pi*lt/per+ph)))
-            br=1+0.12*math.sin(2*math.pi*lt/1.3+ph)
-            X0,Y0=x0+dx,y0+dy; h_,w_=o.shape[:2]
-            ax0,ay0=max(0,X0),max(0,Y0); ax1,ay1=min(W,X0+w_),min(H,Y0+h_)
-            if ax1>ax0 and ay1>ay0: out[ay0:ay1,ax0:ax1]+=o[ay0-Y0:ay1-Y0,ax0-X0:ax1-X0]*br
-        return np.clip(out,0,255).astype(np.uint8)
+        out=BG9B*(1-lm)+lamp*lm                 # only the lamp swings; table, notebook, wall and people stay still
+        im=rgba(np.clip(out,0,255).astype(np.uint8))
+        for k_,(L,(cx,cy,rb,x0,y0)) in enumerate(BODIES):   # only the glowing balls float, gently pulsing
+            amp=[14,16,9][k_]; per=[2.9,3.4,4.1][k_]; ph=[0,2.1,4.0][k_]
+            dx=amp*math.cos(2*math.pi*lt/per+ph); dy=amp*0.8*math.sin(2*math.pi*lt/per+ph)
+            br=1+0.10*math.sin(2*math.pi*lt/1.3+ph)
+            a_=np.array(L).astype(np.float32); a_[...,:3]=np.clip(a_[...,:3]*br,0,255); Lb=Image.fromarray(a_.astype(np.uint8),'RGBA')
+            paste_c(im,Lb,x0+dx+L.width/2,y0+dy+L.height/2)
+        return np.array(im.convert('RGB'))
     if n=='11':                                   # line draws, ATTENTION slides in from the left, labels slide up one by one,
         f=lt/F                                    # then the HYPERFOCUS and 'usual' boxes come in (board note)
         p=eio(f/22); xr=57+p*(1023-57)

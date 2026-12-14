@@ -111,5 +111,29 @@ saveRGB(clean.astype(np.uint8),'9b_clean.png')
 for k,(cx,cy,r) in enumerate(orbs):
     m=np.zeros((H,W),np.float32); cv2.circle(m,(cx,cy),int(r*1.45)+20,1,-1); m=cv2.GaussianBlur(m,(0,0),10)
     np.save(O+f'9b_orb{k}.npy',(add*m[...,None]).astype(np.float16))
-import json; json.dump(dict(orbs=orbs),open(O+'9b_meta.json','w'))
+import json; json.dump(dict(orbs=orbs),open(O+"9b_meta.json","w"))
 print('9b done')
+
+# ---------- 9b v2: only the orb bodies move (tight discs); everything else stays put
+p=fit('9b_speaker_writing_orbs.png'); orbs=json.load(open(O+'9b_meta.json'))['orbs']
+hsv=cv2.cvtColor(p,cv2.COLOR_RGB2HSV).astype(np.float32)
+bright=np.clip((hsv[...,2]-150)/60,0,1)*((hsv[...,0]>8)&(hsv[...,0]<40))*np.clip((hsv[...,1]-60)/60,0,1)
+discs=np.zeros((H,W),np.uint8); info=[]
+for k,(cx,cy,r) in enumerate(orbs):
+    # radius of the solid body: where the bright-yellow fraction along rings drops below 50 %
+    rr=np.hypot(xx-cx,yy-cy); rb=r
+    for R_ in range(int(r*0.5),int(r*1.4)):
+        ring=(rr>=R_)&(rr<R_+2)&(xx>=0)
+        if ring.sum()>0 and bright[ring].mean()<0.5: rb=R_; break
+    cv2.circle(discs,(cx,cy),rb+6,1,-1); info.append((cx,cy,rb))
+q=2; smp=cv2.resize(p,(W//q,H//q),interpolation=cv2.INTER_AREA); smh=cv2.resize(discs,(W//q,H//q),interpolation=cv2.INTER_NEAREST)
+fill=cv2.resize(cv2.inpaint(smp,smh*255,12,cv2.INPAINT_TELEA),(W,H),interpolation=cv2.INTER_CUBIC)
+dm=cv2.GaussianBlur(discs.astype(np.float32),(0,0),3)[...,None]
+saveRGB((p*(1-dm)+fill*dm).astype(np.uint8),'9b_bg_bodies.png')
+for k,(cx,cy,rb) in enumerate(info):
+    m=np.zeros((H,W),np.float32); cv2.circle(m,(cx,cy),rb+4,1,-1); m=cv2.GaussianBlur(m,(0,0),2.5)
+    x0,y0,x1,y1=max(0,cx-rb-12),max(0,cy-rb-12),min(W,cx+rb+12),min(H,cy+rb+12)
+    Image.fromarray(np.dstack([p[y0:y1,x0:x1],(m[y0:y1,x0:x1]*255).astype(np.uint8)]),'RGBA').save(O+f'9b_body{k}.png')
+    info[k]=(cx,cy,rb,x0,y0)
+json.dump(dict(orbs=orbs,bodies=info),open(O+'9b_meta.json','w'))
+print('9b v2 done',info)
