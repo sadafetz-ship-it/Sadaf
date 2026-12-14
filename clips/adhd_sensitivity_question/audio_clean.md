@@ -23,3 +23,16 @@ Chain (ffmpeg, in order):
 8. gain to -14 LUFS (+19.1 dB), then a true-peak limiter at -1.5 dB, back to stereo (dual mono), AAC 320 kb/s.
 
 Video stream copied untouched from the nose-centred cut.
+
+## Voice v2 (render/voice_v2.wav, used in the final mix)
+
+Why: the source recording has a slap-back echo. Every word repeats about 54 ms later, with a fainter repeat at about 108 ms,
+probably a reflection in the recording room. The v1 chain raised the voice +19 dB and compressed it, which made that echo more audible.
+UVR de-echo/de-reverb models (VR De-Echo, Mel-Band RoFormer dereverb) left it untouched.
+
+Fix (`render/clean_voice.py`, `render/deecho.py`):
+1. Echo cancel: estimate the echo kernel from the whitened (LPC-residual) autocorrelation between 40 and 125 ms.
+   Keep only taps 10σ above the floor, then divide it out at 55 % strength.
+   The echo peak drops about 18 dB (100× → 13× the noise floor). The pause depth stays at 18.5 dB, so nothing is smeared into the gaps.
+2. A gentle chain that keeps her own tone: highpass 70 Hz, afftdn nr=10, soft de-esser, compressor 1.8:1.
+   Then loudnorm, +5 dB and a -1.5 dB limiter → -15.3 LUFS. No tone EQ and no gate.
