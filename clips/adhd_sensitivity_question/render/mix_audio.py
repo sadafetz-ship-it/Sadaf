@@ -40,35 +40,44 @@ def blip(f0=1000,f1=180,d=0.09,seed=0):
 for k in range(5): S[f'blip{k}']=blip(1000*(0.97+0.015*k),180*(0.97+0.015*k),seed=k)   # tiny variation word to word
 S['blip_h']=blip(900,150,0.11,seed=9)                                                     # hero line: a touch lower/fuller
 LOCK_ENDS=json.load(open(R+'render/lock_ends.json'))
-cues=[  # (sound, time s, gain dB) -- times follow the storyboard v3 motion notes
- ('whoosh_air',0.00,-22),
- ('paper_slide',2.28,-20),('pop_ui',at('adhd',2.5)+0.28,-20),                 # 2a: Venn draws, "?" lens
- ('dissolve',9.58,-20),('whoosh_air',12.85,-21),('ref_ding',at('link',9.6),-18),                        # 2b: callback, glow ding on "link"
- ('ref_ding',at('classified',15.5)-0.05,-17),('ref_click',at('way',17.0),-14), # 6: error ding on the pop-up, Done click
- ('ref_click',at('attention',18.4)-0.05,-16),('ref_click',at('deficit',18.4)-0.05,-16),
- ('ref_click',at('hyperactivity',18.4)-0.05,-16),('ref_click',at('disorder',18.4)-0.05,-16),   # 7: puzzle clicks
- ('thump',at('tom',20.6),-10),                                                 # 8: low thump on "dumb"
- ('whoosh_air',22.45,-21),                                                     # 9a
- ('dissolve',25.85,-19),                                                       # 9b
- ('paper_slide',30.58,-21),('pop_ui',at('hyperfocus',30.6)-0.05,-18),          # 11: chart draws, tag drops
- ('thump_hi',at('misleading',37.0)-0.05,-13),('thump_hi',at('confusing',37.0)-0.05,-13),('thump',39.14,-11),  # 13: three stamps
- ('pop_media',at('it',40.0)+0.1,-20),                                          # 14: end pop
+# ---- sound design v3: the 30 effects extracted from the blue reference video, placed by its rules
+# (plain caption words get no sound; lockup starts get a click/swish; hard-hitting hero words get an impact;
+#  badges/stamps get click+boom; cards/UI get a tonal pop in and a thump/swish out; small follow-ups get a tick).
+# Levels copy the reference's balance: each file is peak-normalised to -1 dBFS, so its gain is
+# (its peak in the reference) + (our voice RMS - the reference voice RMS = +1.4 dB) + 1 dB.
+RB=R+'assets/sfx/ref_blue/'; IDX={m['file'][:2]:m for m in json.load(open(RB+'index.json'))}
+def rb(num): return IDX[num]['file'][:-4]
+for num,m in IDX.items(): S[m['file'][:-4]]=load(RB+m['file'])
+def cue(num,t,trim=0.0): return (rb(num),t,IDX[num]['peak_in_reference_dBFS']+1.4+1+trim)
+F_=1/30
+cues=[
+ cue('01',0.00),                                              # 1: opening title swish-pop
+ cue('08',1.62),                                              #    last word of "the tie." lands: sparkle tick
+ cue('02',2.28),cue('07',2.35),                               # 2a: whoosh into the Venn, circles draw (low-mid swell)
+ cue('24',at('adhd',2.5)+0.28),cue('12',3.787),               #    lens "?" pops (UI pop), second flick (small tick)
+ cue('05',3.90),                                              # 3: hard cut back to the head: low thud
+ cue('06',6.96),                                              # 4: new lockup starts: click + sub boom
+ cue('01',9.58),cue('11',at('link',9.6)),                     # 2b: swish into the callback, glow on "link" (UI bloop)
+ cue('04',12.90),                                             # 5: riser as the hourglass rises out of the clouds
+ cue('21',14.32),                                             #    "a long time" lands: tick
+ cue('28',15.48),cue('17',at('classified',15.5)-0.05),        # 6: swish out, dialog card pops in (click + pop)
+ cue('03',at('way',17.0)),                                    #    "Done" button press: high tick
+ cue('28',18.38),                                             # 7: dialog leaves
+ cue('18',at('attention',18.4)-0.1),cue('18',at('deficit',18.4)-0.1),
+ cue('13',at('hyperactivity',18.4)-0.1),cue('19',at('disorder',18.4)-0.1),   #    pieces lock in; last one completes the word: badge pop
+ cue('05',20.60),cue('14',21.633),                            # 8: cut to head, "dumb." hits: impact
+ cue('01',22.60),cue('08',22.53+33*F_),cue('09',22.53+40*F_), # 9a: speaker rises (swish), halo flicks (sparkle ticks)
+ cue('13',24.98),                                             #    "those symptoms." lands: tick
+ cue('07',25.90),cue('14',27.26,-3),                          # 9b: low-mid swell into the orbs, "attention deficit." impact (a touch softer)
+ cue('05',28.20),cue('21',29.06),                             # 10: cut to head, "attention excess." tick
+ cue('02',30.58),cue('01',30.6+12*F_),                        # 11: line draws (whoosh), ATTENTION slides in (swish)
+ cue('03',30.6+18*F_),cue('12',30.6+22*F_),cue('13',30.6+26*F_),cue('03',30.6+30*F_),   #    four labels slide up: ticks
+ cue('15',30.6+34*F_),cue('24',30.6+39*F_),                   #    HYPERFOCUS box drops (click + boom), chip pops (UI pop)
+ cue('25',32.62),cue('08',35.98),                             # 12: chart leaves (low thump), "hyperactive." sparkle
+ cue('02',36.63),                                             # 13: whoosh in
+ cue('15',at('misleading',37.0)-0.05),cue('19',at('confusing',37.0)-0.05),cue('15',39.14),   #    three stamps: badge sounds
+ cue('29',39.55),                                             # 14: sub drop under the last line
 ]
-# text sounds from the reference: soft tick when a caption block starts, riser into each hard cut out of a block
-# per-word text sound from the user's reel: one blip on every caption word as it appears (replaces the block-start tick)
-WA=[tuple(w) for w in json.load(open(R+'render/word_appear.json'))]
-WA+=[(30.6+15/30,'w')]+[(30.6+(18+4*i)/30+3/30,'w') for i in range(4)]      # 11: ATTENTION title + the four labels sliding up
-last=-1
-for k,(t,kind) in enumerate(sorted(WA)):
-    t=max(0.0,t)
-    if t-last<0.07: continue                      # two words landing together get one blip
-    cues.append(('blip_h' if kind=='h' else f'blip{k%5}',t,-9 if kind=='h' else -11)); last=t
-# removed at the user's request (the rising tone read as an unwanted frequency): for te in LOCK_ENDS: cues.append(('riser',te-len(S['riser'])/SR,-25))
-cues+=[('sub',at('classified',15.5)-0.02,-14),                                    # dialog lands
-       ('pop_ui',3.587+0.2,-24),                                                  # 2a second lens flick
-       ('whoosh_air',22.6,-22),('ref_ding',22.53+33/30,-24),('ref_ding',22.53+40/30,-26),   # 9a rise, halo flicks
-       ('pop_ui',30.6+34/30,-17),('sub',30.6+34/30,-16),('pop_ui',30.6+39/30,-20)] # 11 boxes land
-cues=[c for c in cues if not (c[0]=='pop_ui' and abs(c[1]-(at('hyperfocus',30.6)-0.05))<0.01)]
 for name,t,db in cues:
     s=S[name]*10**(db/20); i=int(t*SR); j=min(len(mix),i+len(s)); mix[i:j]+=s[:j-i]
 pk=np.abs(mix).max(); lim=10**(-1.5/20)
