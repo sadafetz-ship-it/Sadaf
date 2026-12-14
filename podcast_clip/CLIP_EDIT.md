@@ -66,3 +66,22 @@ I scored every Q→A exchange in the 3:55 podcast against what a strong short ne
   - Tone: the source was thin and harsh. I added body (+5 dB at 170 Hz, +7 dB at 330 Hz) and cut the harshness (−5 dB at 1.5 kHz, −7 dB at 3 kHz, −3 dB at 6 kHz), then de-essed.
   - Room bleed: a soft gate lowers it between words.
   - Level: gentle compression, then loudness raised from −31 dB RMS to −14 LUFS, the same range as the reference.
+
+## v3: echo removed (`tiktok_shop_clip_raw_no_echo.mp4`)
+Same raw multi-camera cut as v2, with no captions or effects.
+
+**Diagnosis:**
+- Both stereo channels are identical, so there is no cleaner mic to switch to.
+- There is no discrete slapback delay.
+- The echo is room reverberation plus the other mic picking up the voice.
+
+**Dereverberation,** run on one continuous stretch of source audio (80–125 s) before cutting, so the cuts add no edge artifacts:
+1. `wperun.py`: WPE (Weighted Prediction Error) dereverberation, with 24 taps and a delay of 3.
+2. `dereverb.py`: late-reverb suppression. It assumes an 0.8 s room decay, treats sound arriving more than 50 ms after the voice as echo, and lowers it by up to 18 dB using Wiener-style gain smoothing.
+3. Then the v2 tone EQ, de-esser, a soft gate between words, compression, and −14 LUFS.
+
+**Result:**
+- The number of clean word endings went from 9 to 37. Echo no longer smears each word into the next.
+- Re-transcription is word-perfect.
+
+**Tested and rejected:** DeepFilterNet3. It garbled the host's question.

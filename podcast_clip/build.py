@@ -94,14 +94,23 @@ def build_video_graph():
 
 
 # Voice clean-up: kill 13-15 kHz whine + hiss, add body (170/330 Hz), tame harsh 1.5-3 kHz, gate room bleed, level to -14 LUFS
-VOICE_CHAIN = "highpass=f=75:p=2,lowpass=f=11000:p=2,afftdn=nr=24:nf=-50:tn=1,equalizer=f=170:t=q:w=0.9:g=5,equalizer=f=330:t=q:w=1:g=7,equalizer=f=1500:t=q:w=1.1:g=-5,equalizer=f=3000:t=q:w=1.1:g=-7,equalizer=f=6000:t=q:w=1.4:g=-3,deesser=i=0.4,agate=threshold=0.015:ratio=3:range=0.06:attack=4:release=200:knee=4,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=140:makeup=3,loudnorm=I=-14:TP=-1.5:LRA=7"
+VOICE_CHAIN_OLD = "highpass=f=75:p=2,lowpass=f=11000:p=2,afftdn=nr=24:nf=-50:tn=1,equalizer=f=170:t=q:w=0.9:g=5,equalizer=f=330:t=q:w=1:g=7,equalizer=f=1500:t=q:w=1.1:g=-5,equalizer=f=3000:t=q:w=1.1:g=-7,equalizer=f=6000:t=q:w=1.4:g=-3,deesser=i=0.4,agate=threshold=0.015:ratio=3:range=0.06:attack=4:release=200:knee=4,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=140:makeup=3,loudnorm=I=-14:TP=-1.5:LRA=7"
+
+
+# v3: audio is pre-dereverberated (WPE 24 taps + late-reverb suppression, T60 0.8 s, floor -18 dB) into p_dry.wav = source 80-125 s; then tone/level only
+DRY, DRY_OFF = 'p_dry.wav', 80.0
+VOICE_CHAIN = ("highpass=f=75:p=2,lowpass=f=12000:p=2,"
+               "equalizer=f=170:t=q:w=0.9:g=4,equalizer=f=330:t=q:w=1:g=5,"
+               "equalizer=f=1500:t=q:w=1.1:g=-4,equalizer=f=3000:t=q:w=1.1:g=-5,equalizer=f=6000:t=q:w=1.4:g=-2,"
+               "deesser=i=0.4,agate=threshold=0.02:ratio=2:range=0.3:attack=3:release=120:knee=3,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=140:makeup=3,"
+               "loudnorm=I=-14:TP=-1.5:LRA=7")
 
 
 def build_audio_graph():
     parts, labels = [], []
     for i, (a, b) in enumerate(SEGS):
         d = b - a
-        parts.append(f"[0:a]atrim=start={a}:end={b},asetpts=PTS-STARTPTS,"
+        parts.append(f"[1:a]atrim=start={a - DRY_OFF:.3f}:end={b - DRY_OFF:.3f},asetpts=PTS-STARTPTS,"
                      f"afade=t=in:d=0.012,afade=t=out:st={d - 0.015:.3f}:d=0.015[a{i}]")
         labels.append(f"[a{i}]")
     parts.append(''.join(labels) + f"concat=n={len(SEGS)}:v=0:a=1,"
@@ -230,7 +239,7 @@ if __name__ == '__main__':
     graph = ';'.join((build_video_graph_raw() if raw else build_video_graph()) + build_audio_graph())
     open('graph.txt', 'w').write(graph)
     out = [a for a in sys.argv[1:] if not a.startswith('--')][0] if len(sys.argv) > 1 else 'clip.mp4'
-    cmd = ['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-filter_complex_script', 'graph.txt',
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-i', DRY, '-filter_complex_script', 'graph.txt',
            '-map', '[vout]', '-map', '[aout]', '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
            '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]
     print('total', round(TOTAL, 3), 'shots', len(SHOTS))
