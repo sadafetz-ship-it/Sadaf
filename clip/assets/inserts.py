@@ -3,7 +3,7 @@ import math, os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 W, H, FPS = 1080, 1920, 30
-D = "/home/user/Sadaf/clip/assets/ai_images/"
+D = "/home/user/Sadaf/clip/assets/ai_images_v2/"
 FONT = "/tmp/claude-0/s/379116401015/scratchpad/fonts/sat/"
 ICE = (0x9E, 0xC6, 0xFF); RED = (214, 52, 60)
 def B(s): return ImageFont.truetype(FONT + "Satoshi-Bold.otf", s)
@@ -99,12 +99,12 @@ def s05(k, n):
 # ---- shot 8: swinging lamp + golden orbs (user reference) ----
 import cv2
 from scipy.ndimage import gaussian_filter
-PIV = (577, -320)                                   # pendulum pivot, above the frame
+PIV = (540, -320)                                   # pendulum pivot, above the frame
 def _lamp_layers():
     base = np.asarray(img("s08_poverty")).copy()
     m = Image.new("L", (W, H), 0); d = ImageDraw.Draw(m)
-    d.polygon([(500, 0), (655, 0), (705, 60), (728, 88), (428, 88), (452, 55)], fill=255)
-    d.ellipse((424, 58, 732, 116), fill=255)
+    d.polygon([(530, 0), (550, 0), (550, 126), (556, 126), (617, 266), (617, 284), (463, 284), (463, 266), (524, 126), (530, 126)], fill=255)
+    d.ellipse((460, 256, 620, 292), fill=255)
     m = m.filter(ImageFilter.MaxFilter(5))
     lamp = Image.fromarray(base).convert("RGBA"); lamp.putalpha(m.filter(ImageFilter.GaussianBlur(1.5)))
     big = m.filter(ImageFilter.MaxFilter(21))
@@ -139,7 +139,7 @@ def s08(k, n):
     im = plate.copy()
     # moving pool of light under the lamp
     off = (PIV[1] - 60) * math.sin(math.radians(ang)) * -1
-    pool = Image.new("L", (W, H), 0); ImageDraw.Draw(pool).ellipse((577 + off - 520, 40, 577 + off * 2.2 + 520, 1500), fill=70)
+    pool = Image.new("L", (W, H), 0); ImageDraw.Draw(pool).ellipse((540 + off * 2.2 - 480, 280, 540 + off * 2.2 + 480, 1700), fill=70)
     pool = pool.filter(ImageFilter.GaussianBlur(160))
     im = Image.fromarray(np.clip(np.asarray(im, np.float32) * (0.86 + np.asarray(pool, np.float32)[..., None] / 255 * 0.9), 0, 255).astype(np.uint8))
     rot = lamp.rotate(ang, resample=Image.BICUBIC, center=PIV)
@@ -147,7 +147,7 @@ def s08(k, n):
     tx = PIV[0] + (0 - PIV[1]) * math.sin(math.radians(ang)) * -1
     im.paste(rot, (0, 0), rot)
     # bulb glow follows the lamp
-    bx = 577 + (75 - PIV[1]) * math.sin(math.radians(-ang)); by = 75
+    bx = 540 + (275 - PIV[1]) * math.sin(math.radians(-ang)); by = 275
     g = Image.new("L", (W, H), 0); ImageDraw.Draw(g).ellipse((bx - 60, by - 40, bx + 60, by + 40), fill=160)
     im.paste((255, 250, 235), (0, 0), g.filter(ImageFilter.GaussianBlur(40)))
     im = kenburns(im, k, n, 1.05, 1.0, 0.02, 0.0)
@@ -168,21 +168,21 @@ def s08(k, n):
     return bottom_shade(im, 120)
 def s11(k, n):
     im = bottom_shade(kenburns(img("s11_study"), k, n, 1.06, 1.0, 0.015), 110)
-    return annotate(im, k, (24, 800, 420, 1290), "education", (430, 560),
-                    ((560, 590), (720, 760), (430, 900)), ICE)
+    return annotate(im, k, (200, 460, 880, 1530), "education", (300, 230),
+                    ((520, 350), (760, 360), (700, 450)), (255, 255, 255))
 def s12(k, n):
     im = bottom_shade(kenburns(img("s12_gang"), k, n, 1.06, 1.0, 0.015), 110)
-    return annotate(im, k, (150, 620, 930, 1390), "gang", (120, 420),
-                    ((210, 450), (80, 560), (190, 680)), (255, 120, 126))
+    return annotate(im, k, (260, 450, 870, 1460), "gang", (400, 230),
+                    ((520, 350), (760, 360), (700, 440)), (255, 120, 126))
 def s13(k, n):
-    a = kenburns(img("s11_study"), 20, n).crop((400, 0, 940, H))
-    b = kenburns(img("s12_gang"), 20, n).crop((260, 0, 800, H))
+    a = kenburns(img("s11_study"), 20, n).crop((270, 0, 810, H))
+    b = kenburns(img("s12_gang"), 20, n).crop((270, 0, 810, H))
     im = Image.new("RGB", (W, H), (8, 8, 12))
     off = int(80 * (1 - ease(k / 10)))
     im.paste(a.crop((0, 0, 540, H)), (-off, 0)); im.paste(b.crop((0, 0, 540, H)), (540 + off, 0))
     d = ImageDraw.Draw(im); d.line((540, 0, 540, H), fill=(255, 255, 255), width=4)
     im = bottom_shade(im, 140)
-    label(im, "education", (60, 360), 4, k, ICE, 84); label(im, "a gang", (600, 360), 8, k, (255, 120, 126), 84)
+    label(im, "education", (60, 360), 4, k, (255, 255, 255), 84); label(im, "a gang", (600, 360), 8, k, (255, 120, 126), 84)
     return im
 def s14(k, n): return bottom_shade(kenburns(img("s14_torn"), k, n, 1.08, 1.0, 0.03), 120)
 
