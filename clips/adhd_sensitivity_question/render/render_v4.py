@@ -424,12 +424,53 @@ def shot11(t):
     return np.array(im.convert('RGB'))
 json.dump(dict(t0=T11,bars_in=[T11,T11+3*F],tags=[T11+TAG_T[0]*F,T11+TAG_T[1]*F],swap=T11+FS*F),open(OUT+'chart11_cues.json','w'))
 
+# ---------------- 9a "those symptoms": light grade after the user's reference (halo-over-crowd reel frame)
+# B&W everywhere except a big saturated yellow halo; the backdrop is a light grey lit by a soft spotlight that falls
+# off to darker grey at the top and sides; the speaker is lit and tinted yellow by the halo; the crowd is crushed
+# (high contrast, darker toward the bottom); heavier grain and a few thin RGB glitch streaks across the shoulders.
+HC9=(535,785)                                                    # halo centre: on the speaker's head
+_d9=np.sqrt((_xx-HC9[0])**2+(_yy-HC9[1])**2).astype(np.float32)
+SPOT9=((0.98+0.42*np.exp(-(_d9/650)**2))*(1-0.30*np.clip(((np.abs(_xx-W/2)/(W/2))**2+((H*0.75-_yy).clip(0)/(H*0.75))**2)-0.55,0,1)))[...,None]  # backdrop exposure: bright behind the head, darker top/sides
+SPOT9=SPOT9*(1-0.45*np.clip((_yy-1450)/470,0,1))[...,None]               # floor under the crowd falls into shadow
+HALO9=np.clip(1.0-((_d9-120)/95).clip(0,None),0,1)**1.6          # solid core ~120 px, soft 95 px edge
+HALO9=(0.85*HALO9+0.35*np.exp(-(_d9/260)**2))[...,None]           # plus a wide soft bloom
+HCOL9=np.array([255,214,64],np.float32)
+CROWD_SH9=np.clip(1.0-0.62*((_yy-830)/(H-830)).clip(0,1)**0.7,0,1)[...,None]   # crowd darkens toward the bottom
+def _gray(a): g=a[...,0]*0.30+a[...,1]*0.59+a[...,2]*0.11; return np.repeat(g[...,None],3,-1)
+def _contrast(a,k,pivot=128.0): return (a-pivot)*k+pivot
+def shot9a(t,lt):
+    p=E_OUT((lt-3*F)/(30*F)); d=int(round(380*(1-p)))
+    f=(lt-33*F)/F; hk=0.0
+    if f>=0:
+        seq=[0,.5,1,1,.5,0,0,.5,1,1,.5,0,0,.5,1]                  # the halo flicks twice, then stays (board note)
+        hk=seq[int(f)] if f<len(seq) else 1.0
+    bg=_contrast(_gray(L9A['bg']),1.12,140)*SPOT9                 # light-grey backdrop under a soft spotlight
+    h_=HALO9*hk; bg=bg*(1-h_)+HCOL9*h_                           # saturated yellow halo behind the head
+    out=bg
+    if d<H:                                                      # speaker: B&W, lit, and tinted by the halo
+        sp=np.array(L9A['spk']).astype(np.float32); sp_=np.zeros_like(sp); sp_[d:]=sp[:H-d]
+        rgb=_contrast(_gray(sp_[...,:3]),1.18,120)*1.05; ta=(0.55*HALO9*hk)
+        rgb=rgb*(1-ta)+rgb*np.array([1.18,1.02,0.55],np.float32)*ta   # yellow light falling on the face
+        a_=sp_[...,3:]/255; out=out*(1-a_)+rgb*a_
+    cr=np.array(L9A['crowd']).astype(np.float32); a_=cr[...,3:]/255
+    crgb=_contrast(_gray(cr[...,:3]),1.28,112)*0.98*CROWD_SH9    # crowd: crushed shadows, darker toward the bottom
+    out=out*(1-a_)+np.clip(crgb,0,255)*a_
+    rng_=np.random.default_rng(int(t*30)+900)                    # heavier grain
+    out=out+rng_.normal(0,7.5,(H,W))[...,None]
+    if int(t*30)%5!=3:                                           # thin RGB glitch streaks across the shoulders (they flicker)
+        for k_ in range(3):
+            y0=int(rng_.integers(900,1240)); hh=int(rng_.integers(2,5)); x0=int(rng_.integers(0,500)); x1=x0+int(rng_.integers(250,620))
+            sl=out[y0:y0+hh,x0:x1].copy(); sh_=int(rng_.integers(8,22))
+            out[y0:y0+hh,x0:x1,0]=np.roll(sl[...,0],sh_,1)+40; out[y0:y0+hh,x0:x1,2]=np.roll(sl[...,2],-sh_,1)+40
+    return np.clip(out,0,255).astype(np.uint8)
+
 def frame_v4(i,src):
     t=i/FPS; b=beat_at(t); n=b['n']; lt=t-b['t0']
     m=None
     if n=='4': a=shot4(src,t)
     elif n=='12': f12,m,bg12=shot12(src,t); a=bg12
     elif n=='11': a=shot11(t)
+    elif n=='9a': a=shot9a(t,lt)
     elif n=='13':
         im=rgba(PAPER)
         for k_,((L,(cx,cy)),st_) in enumerate(zip(NOTES,NOTE_ST)):
