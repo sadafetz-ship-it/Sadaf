@@ -13,7 +13,7 @@ def at(tok,after):
     raise KeyError(tok)
 def thump(f=55,d=0.35):
     t=np.arange(int(SR*d))/SR; s=np.sin(2*np.pi*f*t*(1-0.3*t/d))*np.exp(-t*9); return np.stack([s,s],1).astype(np.float32)
-S={n:load(R+f'assets/sfx/{n}.wav') for n in ['whoosh_air','paper_slide','pop_ui','ref_ding','ref_click','double_click','dissolve','pop_media']}
+S={n:load(R+f'assets/sfx/{n}.wav') for n in ['gears','whoosh_air','paper_slide','pop_ui','ref_ding','ref_click','double_click','dissolve','pop_media']}
 S['thump']=thump(); S['thump_hi']=thump(80,0.25); S['sub']=thump(46,0.6)
 def riser(d=0.75):
     # filtered noise sweeping up into the hard cut out of a caption block (reference: whoosh rising into the cut)
@@ -50,6 +50,7 @@ def rb(num): return IDX[num]['file'][:-4]
 for num,m in IDX.items(): S[m['file'][:-4]]=load(RB+m['file'])
 def cue(num,t,trim=0.0): return (rb(num),t,IDX[num]['peak_in_reference_dBFS']+1.4+1+trim)
 F_=1/30
+C11=json.load(open(R+'render/chart11_cues.json'))
 def paper_flip(seed,d=0.62,land=11/30):
     # paper turning over: a fluttering high rustle with crinkles that builds while the sheet turns,
     # then a soft papery flap (low-passed noise + a light 140 Hz body) as it lands on the surface
@@ -86,9 +87,11 @@ cues=[
  cue('13',24.98),                                             #    "those symptoms." lands: tick
  cue('07',25.90),                                          # 9b: low-mid swell into the orbs, "attention deficit." impact (a touch softer)
  cue('05',28.20),                                             # 10: cut to head, "attention excess." tick
- cue('02',30.58),                                             # 11: whoosh into the chart card
- cue('01',30.6+3*F_),cue('07',30.6+10*F_),                    #    bar 1 rises (swish), bar 2 rises tall (low-mid swell)
- cue('24',30.6+21*F_),cue('17',30.6+36*F_),                   #    "Chores" tag pops (UI pop), "Drawing" tag pops (click + pop)
+ # 11: sounds from the video-motion-study skill (house_style §8 + sfx INDEX): the cut stays clean (no whoosh/pop on the
+ #     screen change), the graph moving gets gears.wav (bars rise in, then Drawing rises / Chores drops on "hyperfocus"),
+ #     each chart tag gets pop_ui at vol 0.5 x master 0.62. Start = cue - the file's peak so the hit lands on the frame.
+ ('gears',C11['bars_in'][0]+0.05-0.10,-6.0),('gears',C11['swap']-0.10,-4.5),
+ ('pop_ui',C11['tags'][0]-0.28,-7.2),('pop_ui',C11['tags'][1]-0.28,-7.2),
  cue('25',32.62),cue('08',35.98),                             # 12: chart leaves (low thump), "hyperactive." sparkle
  cue('02',36.63),                                             # 13: whoosh in
  # 13: three sticky notes turn over, one per word -> paper flips (added below)

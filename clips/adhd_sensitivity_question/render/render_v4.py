@@ -256,32 +256,52 @@ BG11=Image.new('RGBA',(W,H),(247,247,245,255)); _d=ImageDraw.Draw(BG11)
 _d.ellipse((-40-560,180-560,-40+560,180+560),outline=(236,236,234,255),width=130)
 _d.ellipse((1180-470,1760-470,1180+470,1760+470),outline=(241,241,239,255),width=90)
 BG11=BG11.filter(ImageFilter.GaussianBlur(2)); _d=ImageDraw.Draw(BG11)
-BARS=[dict(x0=258,x1=527,top=1290,c0=(247,212,24),c1=(252,243,200),f0=3,f1=21,tag='Chores',side='L'),
-      dict(x0=558,x1=827,top=800,c0=(242,176,18),c1=(250,228,168),f0=10,f1=36,tag='Drawing',side='R')]
-for b_ in BARS: _d.rounded_rectangle((b_['x0'],770,b_['x1'],H+30),12,fill=(238,238,236,255))
-TAGF=ImageFont.truetype(ttf('inter-latin-400-normal'),42)
+# Animation from the premium-short-form-editor skill (animation_library §4, Bars + Chip):
+#   bars move one per spoken item over 10 f with the house ease-out cubic-bezier(.16,1,.3,1);
+#   tags pop 0 -> 110 -> 100 % over 6 f; idle bob +-6 px / 2 s once landed; one accent only (theme amber).
+# Story: Chores starts high and Drawing low; on "hyperfocus" (4 f lead) Drawing rises while Chores goes down.
+T11=B('11')['t0']; FH=(find('hyperfocus',30.6) or 31.24)-T11; FS=FH*FPS-4          # swap start frame
+MAXH=1120                                                                       # bar height at value 1.0
+BARS=[dict(x0=258,x1=527,tag='Chores',side='L',col0=(247,196,128),col1=(252,236,208),keys=[(0,0,0.70),(FS,0.70,0.18)]),
+      dict(x0=558,x1=827,tag='Drawing',side='R',col0=(245,167,58),col1=(250,214,160),keys=[(3,0,0.30),(FS,0.30,0.95)])]
+TAG_T=[10,13]                                                                   # tags pop as each bar lands
+for b_ in BARS: _d.rounded_rectangle((b_['x0'],H-MAXH-30,b_['x1'],H+30),12,fill=(238,236,232,255))
+TAGF=ImageFont.truetype(ttf('inter-latin-700-normal'),40)
 def tag_layer(txt,col):
-    w_=int(ImageDraw.Draw(Image.new('L',(1,1))).textlength(txt,font=TAGF))+36; L=Image.new('RGBA',(w_,62),(0,0,0,0)); d=ImageDraw.Draw(L)
-    d.rounded_rectangle((0,0,w_-1,61),7,fill=col+(255,)); d.text((18,6),txt,font=TAGF,fill=(255,255,255,255)); return L
+    w_=int(ImageDraw.Draw(Image.new('L',(1,1))).textlength(txt,font=TAGF))+40; L=Image.new('RGBA',(w_,62),(0,0,0,0)); d=ImageDraw.Draw(L)
+    d.rounded_rectangle((0,0,w_-1,61),8,fill=col+(255,)); d.text((20,6),txt,font=TAGF,fill=(255,250,242,255)); return L
 for b_ in BARS:
-    h_=H-b_['top']; g=np.linspace(0,1,h_)[:,None,None]; grad=(1-g)*np.array(b_['c0'])+g*np.array(b_['c1'])
-    b_['grad']=np.broadcast_to(grad,(h_,b_['x1']-b_['x0'],3)).astype(np.uint8); b_['tagL']=tag_layer(b_['tag'],b_['c0'])
+    g=np.linspace(0,1,MAXH)[:,None,None]; grad=(1-g)*np.array(b_['col0'])+g*np.array(b_['col1'])
+    b_['grad']=np.broadcast_to(grad,(MAXH,b_['x1']-b_['x0'],3)).astype(np.uint8); b_['tagL']=tag_layer(b_['tag'],DEEP)
+def bar_val(b_,f):
+    v=0.0
+    for f0,a_,z_ in b_['keys']:
+        if f>=f0: v=a_+(z_-a_)*E_OUT(clamp((f-f0)/10))
+    return v
+def chip_pop(f,f0):
+    q=(f-f0)
+    if q<0: return 0.0,0.0
+    sc=1.10*E_OUT(q/4) if q<4 else (1.10-0.10*eoq((q-4)/2) if q<6 else 1.0)
+    return sc,clamp(q/3)
 def shot11(t):
-    f=(t-B('11')['t0'])/F; im=BG11.copy(); d=ImageDraw.Draw(im)
-    for b_ in BARS:
-        p=E_OUT(clamp((f-b_['f0'])/(b_['f1']-b_['f0'])))
-        if p<=0: continue
-        full=H-b_['top']; cur=max(2,int(full*p)); y=H-cur
+    f=(t-T11)/F; im=BG11.copy(); d=ImageDraw.Draw(im)
+    for k,b_ in enumerate(BARS):
+        v=bar_val(b_,f)
+        if v<=0.002: continue
+        cur=max(2,int(MAXH*v)); y=H-cur
         bar=Image.fromarray(b_['grad'][:cur]).convert('RGBA'); m=Image.new('L',bar.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,bar.width-1,cur+20),12,fill=255)
         im.paste(bar,(b_['x0'],y),m)
-        q=E_OUT(clamp((f-b_['f1'])/6))
-        if q>0:
-            L=b_['tagL']; ty=b_['top']+14
-            if b_['side']=='L': ex=b_['x0']; tx=ex-30-L.width; d.line((tx+L.width,ty+26,ex,ty+26),fill=b_['c0']+(255,),width=3)
-            else: ex=b_['x1']; tx=ex+30; d.line((ex,ty+26,tx,ty+26),fill=b_['c0']+(255,),width=3)
-            d.ellipse((ex-9,ty+17,ex+9,ty+35),fill=(255,255,255,255),outline=b_['c0']+(255,),width=4)
-            paste_c(im,L,tx+L.width/2+(-30 if b_['side']=='L' else 30)*(1-q),ty+26,1.0,q)
+        sc,al=chip_pop(f,TAG_T[k])
+        if al>0:
+            L=b_['tagL']; bob=6*math.sin(2*math.pi*(f-TAG_T[k]-6)/60) if f>TAG_T[k]+6 else 0
+            ty=y+30+bob
+            if b_['side']=='L': ex=b_['x0']; tx=ex-34-L.width/2
+            else: ex=b_['x1']; tx=ex+34+L.width/2
+            d.line((min(ex,tx),ty,max(ex,tx),ty),fill=DEEP+(int(255*al),),width=3)
+            d.ellipse((ex-10,ty-10,ex+10,ty+10),fill=(255,255,255,255),outline=DEEP+(255,),width=4)
+            paste_c(im,L,tx,ty,sc,al)
     return np.array(im.convert('RGB'))
+json.dump(dict(t0=T11,bars_in=[T11,T11+3*F],tags=[T11+TAG_T[0]*F,T11+TAG_T[1]*F],swap=T11+FS*F),open(OUT+'chart11_cues.json','w'))
 
 def frame_v4(i,src):
     t=i/FPS; b=beat_at(t); n=b['n']; lt=t-b['t0']
