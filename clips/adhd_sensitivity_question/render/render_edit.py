@@ -125,7 +125,17 @@ class Cap:
             fl=Image.fromarray(g).convert('RGBA'); fl.putalpha(m); L.alpha_composite(fl)
             s.hero=crop_layer(L,4)
             gl=Image.new('RGBA',(W,H),GHOST+(255,)); gl.putalpha(m); s.hero_ghost=gl.crop((s.hero[1][0],s.hero[1][1],s.hero[1][0]+s.hero[0].width,s.hero[1][1]+s.hero[0].height))
+            # one layer per hero word: cut the finished line at the gaps between words
+            s.hero_words=[]; xc=x0; Ln=np.array(L)
+            htoks=hero.split(' ')
+            for i,tok in enumerate(htoks):
+                wa=tw(d,tok,hf,ht); xa=int(xc-(14 if i==0 else 0.5*d.textlength(' ',font=hf))); xb=int(xc+wa+(14 if i==len(htoks)-1 else 0.5*d.textlength(' ',font=hf)))
+                part=np.zeros_like(Ln); part[:,max(0,xa):min(W,xb)]=Ln[:,max(0,xa):min(W,xb)]
+                cl=crop_layer(Image.fromarray(part),2)
+                if cl: s.hero_words.append(cl)
+                xc+=wa+d.textlength(' ',font=hf)+ht
         s.times=times or [0]*len(toks); s.hero_t=hero_t
+        s.hero_times=None
     def layer(s,t):
         im=Image.new('RGBA',(W,H),(0,0,0,0)); s.draw(im,t); return im
     def draw(s,im,t):
@@ -138,10 +148,12 @@ class Cap:
             p=prog(t,st,14)
             paste_c(im,L,x+L.width/2,y+L.height/2+46*(1-p),1.0,min(1,p*1.3),4*(1-p))
         if s.hero and s.hero_t is not None:
-            st=s.hero_t-6*F
-            if t<st: return
-            p=prog(t,st,18); lay,(x,y)=s.hero
-            paste_c(im,lay,x+lay.width/2,y+lay.height/2+70*(1-p),1.0,min(1,p*1.3),5*(1-p))
+            hts=s.hero_times or [s.hero_t]*len(s.hero_words)
+            for (lay,(x,y)),ht_ in zip(s.hero_words,hts):
+                st=ht_-6*F
+                if t<st: continue
+                p=prog(t,st,18)
+                paste_c(im,lay,x+lay.width/2,y+lay.height/2+70*(1-p),1.0,min(1,p*1.3),5*(1-p))
     def draw_out(s,im,t,t_end):
         """whole phrase: blur 0->10 px + fade over the last 4 f before t_end"""
         q=prog(t,t_end-4*F,4)
@@ -150,17 +162,23 @@ class Cap:
         if not bb: return
         L=L.crop(bb); paste_c(im,L,(bb[0]+bb[2])/2,(bb[1]+bb[3])/2,1.0,1-q,10*q)
 
+GAP=5*F     # words always arrive one by one: at least 5 frames apart
+def sequence(ts,t0):
+    out=[]; prev=t0-GAP
+    for x in ts:
+        x=max(x,prev+GAP); out.append(x); prev=x
+    return out
 def make_cap(setup,hero,t0,t1,**kw):
     toks=setup.split(' ') if setup else []; times=[]; cur=t0
     for tok in toks:
         ft=find(tok,cur,t1); ft=ft if ft is not None else cur; times.append(ft); cur=ft+0.01
-    last=times[-1] if times else t0; ht=None
-    for tok in hero.replace('…','').split(' '):
-        ft=find(tok,last,t1+0.4)
-        if ft is not None: ht=ft if ht is None else min(ht,ft)
-    if ht is None: ht=last+0.25
-    times=[max(t0,min(x,ht)) for x in times]
-    return Cap(setup,hero,times=times,hero_t=max(ht,t0+4*F),**kw)
+    last=times[-1] if times else t0; hts=[]
+    for tok in hero.replace('…','').split(' ') if hero else []:
+        ft=find(tok,last,t1+0.4); ft=ft if ft is not None else last+0.25; hts.append(ft); last=ft+0.01
+    seq=sequence([max(t0,x) for x in times+hts],t0+0*F)
+    c=Cap(setup,hero,times=seq[:len(times)],hero_t=(seq[len(times)] if hts else None),**kw)
+    if hero: c.hero_times=seq[len(times):len(times)+len(c.hero_words)]
+    return c
 
 # ---------------- beats (storyboard v3; 13/14 boundary at 39.55 s so "dumb" lands inside 13)
 SB=json.load(open(R+'storyboard/storyboard.json'))['beats']
@@ -195,7 +213,7 @@ for b in SB:
     if n in INSCAP:
         s,h,kw=INSCAP[n]; CAPS[n]=[(b['t0'],b['t1'],make_cap(s,h,b['t0'],b['t1'],**kw))]
 print('captions built')
-SMALL13=Cap("it's just a","",y=330,light=True,setup_size=54,times=[find("It's",36.6),find('just',36.6),find('a',37.2)],hero_t=None)
+SMALL13=Cap("it's just a","",y=330,light=True,setup_size=54,times=sequence([find("It's",36.6),find('just',36.6),find('a',37.2)],36.65),hero_t=None)
 CAPS.setdefault('13',[]).append((36.65,39.55,SMALL13))
 ALLC=sorted([(st,en,c) for v in CAPS.values() for (st,en,c) in v],key=lambda x:x[0])
 LOCK_ENDS=[en for st,en,c in ALLC if en<TEND-0.05]
@@ -207,7 +225,9 @@ WORD_APPEAR=[]
 for st,en,c in ALLC:
     for wt in c.times:
         if wt is not None and wt-6*F<en: WORD_APPEAR.append((round(max(wt,st)-6*F+3*F,3),'w'))
-    if c.hero and c.hero_t is not None and c.hero_t-6*F<en: WORD_APPEAR.append((round(max(c.hero_t,st)-6*F+3*F,3),'h'))
+    if c.hero and c.hero_t is not None:
+        for ht_ in (c.hero_times or [c.hero_t]):
+            if ht_-6*F<en: WORD_APPEAR.append((round(max(ht_,st)-6*F+3*F,3),'h'))
 json.dump(sorted(WORD_APPEAR),open(OUT+'word_appear.json','w'))
 print('captions built')
 
