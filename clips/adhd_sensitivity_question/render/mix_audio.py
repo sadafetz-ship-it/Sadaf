@@ -67,6 +67,10 @@ def paper_flip(seed,d=0.82,land=18/30):
     r=np.roll(x,int(.0004*SR)); return np.stack([x,r],1).astype(np.float32)
 FLIPS=json.load(open(R+'render/paper_flips.json'))
 for k,tf in enumerate(FLIPS): S[f'paper{k}']=paper_flip(20+k)
+# page turn-over from the top-left corner (4, 10, 13): sheet lands face-down for 5 f, then the page peels over 20 f;
+# the same paper synth, stretched so the rustle builds across the peel and the soft flap lands as the page clears (25 f)
+CURLS=json.load(open(R+'render/paper_curls.json'))
+for k,tf in enumerate(CURLS): S[f'curl{k}']=paper_flip(40+k,d=1.05,land=25/30)
 cues=[
  cue('01',0.00),                                              # 1: opening title swish-pop
  cue('08',1.62),                                              #    last word of "the tie." lands: sparkle tick
@@ -97,7 +101,8 @@ cues=[
  # 13: three sticky notes turn over, one per word -> paper flips (added below)
  cue('29',39.55),                                             # 14: sub drop under the last line
 ]
-cues+=[(f'paper{k}',tf,-10.5) for k,tf in enumerate(FLIPS)]   # paper turn-over on 4, 9b, 10 and the three notes in 13
+cues+=[(f'paper{k}',tf,-10.5) for k,tf in enumerate(FLIPS)]   # paper flip on 9b
+cues+=[(f'curl{k}',tf,-10.5) for k,tf in enumerate(CURLS)]   # page turn-over on 4, 10 and the three notes in 13
 for name,t,db in cues:
     s=S[name]*10**(db/20); i=int(t*SR); j=min(len(mix),i+len(s)); mix[i:j]+=s[:j-i]
 pk=np.abs(mix).max(); lim=10**(-1.5/20)

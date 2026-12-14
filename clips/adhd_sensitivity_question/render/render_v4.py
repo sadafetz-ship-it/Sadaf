@@ -49,6 +49,46 @@ def paste_flip(im,L,cx,cy,t,st,back,sway=True):
     Lf=Lf.rotate(14*(1-d),resample=Image.BICUBIC,expand=True); paste_c(im,Lf,cx,cy-160*(1-d),1.15-0.15*d)
 PAPER_FLIPS=[]
 
+# ---------------- page turn-over from the TOP-LEFT corner (frames 4, 10, 13)
+# the sheet lands face-down (plain paper, 5 f ease-out), then its top-left corner lifts and the page folds back
+# diagonally; the fold line sweeps to the bottom-right over 20 f (ease-in-out) uncovering the design underneath.
+# The flap (a strip up to 42 % of the diagonal wide, rolling up tight as it reaches the far corner) shows the back of the paper, shaded toward the fold, casts a soft
+# shadow and rolls off the bottom-right corner.
+CDROP,CURLF=5,20
+CURLS=[]
+def curl_layer(L,p,back):
+    a=np.array(L).astype(np.float32); h,w=a.shape[:2]; pad=int(0.55*max(w,h))
+    A=np.zeros((h+2*pad,w+2*pad,4),np.float32); A[pad:pad+h,pad:pad+w]=a
+    m=(A[...,3]>200); cov=A.copy()
+    cov[m,:3]=back
+    if p<=0: return Image.fromarray(np.clip(cov,0,255).astype(np.uint8),'RGBA')
+    if p>=1: return Image.fromarray(np.clip(A,0,255).astype(np.uint8),'RGBA')
+    Y,X=np.mgrid[0:A.shape[0],0:A.shape[1]].astype(np.float32); r2=math.sqrt(2)
+    proj=((X-pad)+(Y-pad))/r2; mp=(w+h)/r2; s=p*mp; WF=min(s,0.42*mp,1.3*(mp-s)+25)
+    rev=(proj<s)[...,None]; out=np.where(rev,A,cov)
+    out[...,:3]*=(1-0.30*np.exp(-np.clip(s-proj,0,None)/45)*rev[...,0])[...,None]     # crease shading on the uncovered side
+    off=np.clip(proj-s,0,None)*r2
+    fl=cv2.remap(m.astype(np.float32),X-off,Y-off,cv2.INTER_LINEAR,borderValue=0)*(proj>=s)*(proj<s+WF)   # flap = strip behind the fold; it rolls up tight into the far corner
+    sh=cv2.GaussianBlur(cv2.warpAffine(fl,np.float32([[1,0,10],[0,1,16]]),fl.shape[::-1]),(0,0),14)*0.42*(1-fl)
+    oa=out[...,3:]/255; na=sh[...,None]+oa*(1-sh[...,None])
+    out[...,:3]=np.where(na>1e-4,out[...,:3]*oa*(1-sh[...,None])/np.maximum(na,1e-4),0); out[...,3:]=na*255
+    k=np.clip((proj-s)/max(20,WF),0,1)                                         # flap: back of the paper, darker at the fold
+    fc=np.array(back,np.float32)*1.06*(0.74+0.30*np.sqrt(k))[...,None]
+    f3=fl[...,None]; oa=out[...,3:]/255; na=f3+oa*(1-f3)
+    out[...,:3]=(fc*f3+out[...,:3]*oa*(1-f3))/np.maximum(na,1e-4); out[...,3:]=na*255
+    return Image.fromarray(np.clip(out,0,255).astype(np.uint8),'RGBA')
+def paste_curl(im,L,cx,cy,t,st,back,sway=True,rot=0.0):
+    if t<st: return
+    e=(t-st)/F; sc,al,ang=1.0,1.0,0.0
+    if e<CDROP: q=E_OUT(e/CDROP); C=curl_layer(L,0,back); sc,al=1.07-0.07*q,clamp(e/2.5)
+    elif e<CDROP+CURLF: C=curl_layer(L,eio((e-CDROP)/CURLF),back)
+    else:
+        C=L
+        if sway: lt_=(e-CDROP-CURLF)*F; ang=1.6*math.sin(2*math.pi*lt_/2.4)*min(1.0,lt_/0.5)
+    a_=rot+ang
+    if abs(a_)>0.05: C=C.rotate(a_,resample=Image.BICUBIC,expand=True)
+    paste_c(im,C,cx,cy,sc,al)
+
 # ---------------- word styles
 CREAM=(244,238,226)
 SYNE_B=ttf('syne-latin-700-normal'); SYNE_R=ttf('syne-latin-400-normal')
@@ -144,6 +184,7 @@ class Cap4:
             cv=c['bg'].copy()
             if c.get('setup_in'): s._words(cv,s.sw,s.st,t,30,14)
             s._words(cv,s.hw,s.ht,t,40,18)
+            if c.get('flip')=='curl': paste_curl(im,cv,c['cx'],c['cy'],t,c['t'],c['back'],rot=c.get('rot',0)); return
             if c.get('rot'): cv=cv.rotate(c['rot'],resample=Image.BICUBIC,expand=True)
             if c.get('flip'): paste_flip(im,cv,c['cx'],c['cy'],t,c['t'],c['back'])
             else: sc,al=pop_in(t,c['t']); paste_c(im,cv,c['cx'],c['cy'],sc,al)
@@ -203,13 +244,13 @@ C4['9b']=[Cap4(b['t0'],b['t1'],"not everyone exhibits","attention deficit.",'ser
                canvas=dict(bg=gs,cx=W/2,cy=1500,t=None,padx=70,flip=True,back=(236,232,220)))]
 b=B('10'); stk=blank_sticky((246,214,88),(440,400))
 C4['10']=[Cap4(b['t0'],b['t1'],"sometimes people have","attention excess.",'serif_c','hand',70,100,1110,40+200,hero_lines=[1],
-               canvas=dict(bg=stk,cx=310,cy=1420,t=None,rot=-5,padx=30,flip=True,back=(214,186,74)),extras=[(brackets(520,620),(440,440),b['t0'],'pop')])]
+               canvas=dict(bg=stk,cx=310,cy=1420,t=None,rot=-5,padx=30,flip='curl',back=(214,186,74)),extras=[(brackets(520,620),(440,440),b['t0'],'pop')])]
 b=B('11'); C4['11']=[Cap4(b['t0'],b['t1'],"and hyperfocus in","certain areas.",'syne_ink','syne_grey',76,56,470,552)]
 b=B('12'); C4['12']=[Cap4(b['t0'],b['t1'],"don't present as classically","hyperactive.",'serif_c','cond_cream',70,330,1480,400,
                hero_disp=['HYPER','ACTIVE.'],hero_lines=[1],behind=True)]
 b=B('13'); C4['13']=[Cap4(36.65,39.55,"it's just a","",'serif_d','serif_d',80,10,330,0)]
 b=B('14'); C4['14']=[Cap4(b['t0'],b['t1'],"and I","hate it.",'serif_c','serif_c',80,190,1250,1390)]
-for n_ in ('9b','10'): PAPER_FLIPS.append(round(C4[n_][0].canvas['t'],3))
+PAPER_FLIPS.append(round(C4['9b'][0].canvas['t'],3)); CURLS.append(round(C4['10'][0].canvas['t'],3))
 print('v4 captions built')
 
 # ---------------- 4: torn-paper cut-out of the speaker on wood
@@ -228,15 +269,15 @@ BASE4=WOOD*(1-0.65*SH4); BASE4=BASE4*(1-EDGE4)+np.array([250,246,236],np.float32
 SX,SY=70,250                                        # source crop top-left that maps to the paper's top-left
 MS=MR.copy(); MS[:,2]+=MR[:,:2]@np.array([PX-SX,PY-SY],np.float32)
 _ys,_xs=np.where(EDGE4[...,0]>0.01); BB4=(_xs.min(),_ys.min(),_xs.max()+1,_ys.max()+1)
-T4=B('4')['t0']; PAPER_FLIPS.append(T4)
+T4=B('4')['t0']; CURLS.append(T4)
 def shot4(src,t=99):
     ph=cv2.warpAffine(src,MS,(W,H),borderMode=cv2.BORDER_REFLECT).astype(np.float32)
-    p=E_OUT(clamp((t-T4)/(FLIPF*F)))
-    if p<0.999:                                     # the torn paper turns over onto the wood
+    p=E_OUT(clamp((t-T4)/(CDROP*F)))
+    if t<T4+(CDROP+CURLF)*F:                        # the torn paper lands face-down, then turns over from its top-left corner
         x0,y0,x1,y1=BB4; rgb=np.array([250,246,236],np.float32)*(1-IN4)+ph*IN4
         L=np.concatenate([rgb,EDGE4*255],-1)[y0:y1,x0:x1]
         im=rgba(np.clip(WOOD*(1-0.65*SH4*p),0,255).astype(np.uint8))
-        paste_flip(im,Image.fromarray(np.clip(L,0,255).astype(np.uint8),'RGBA'),(x0+x1)/2,(y0+y1)/2,t,T4,(232,226,212),sway=False)
+        paste_curl(im,Image.fromarray(np.clip(L,0,255).astype(np.uint8),'RGBA'),(x0+x1)/2,(y0+y1)/2,t,T4,(232,226,212),sway=False)
         return np.array(im.convert('RGB'))
     return np.clip(BASE4*(1-IN4)+ph*IN4,0,255).astype(np.uint8)
 
@@ -254,8 +295,9 @@ for w_,col,rot,(cx,cy),fs in [("misleading",(246,214,88),-6,(330,700),104),("con
     NOTES.append((sticky(w_,col=col,size=(470,400) if w_=='dumb.' else (440,360),rot=rot,fs=fs),(cx,cy)))
 
 BACKS=[(214,186,74),(118,186,146),(214,128,148)]
-for wt in ST_T: PAPER_FLIPS.append(round(wt+2*F-FLIPF*F,3))
-json.dump(sorted(PAPER_FLIPS),open(OUT+'paper_flips.json','w'))
+NOTE_ST=[None if wt is None else wt+2*F-(CDROP+CURLF)*F for wt in ST_T]   # each note is fully uncovered 2 f after its word
+CURLS+=[round(x,3) for x in NOTE_ST if x is not None]
+json.dump(sorted(PAPER_FLIPS),open(OUT+'paper_flips.json','w')); json.dump(sorted(CURLS),open(OUT+'paper_curls.json','w'))
 
 # ---------------- 11: hyperfocus bar chart in the reference's style (white card, faint ring, two tall yellow bars, tag labels)
 BG11=Image.new('RGBA',(W,H),(247,247,245,255)); _d=ImageDraw.Draw(BG11)
@@ -318,9 +360,9 @@ def frame_v4(i,src):
     elif n=='11': a=shot11(t)
     elif n=='13':
         im=rgba(PAPER)
-        for (L,(cx,cy)),wt in zip(NOTES,ST_T):
-            if wt is None: continue
-            paste_flip(im,L,cx,cy,t,wt+2*F-FLIPF*F,BACKS[NOTES.index((L,(cx,cy)))])
+        for k_,((L,(cx,cy)),st_) in enumerate(zip(NOTES,NOTE_ST)):
+            if st_ is None: continue
+            paste_curl(im,L,cx,cy,t,st_,BACKS[k_])
         a=np.array(im.convert('RGB'))
     else: a=shot(b,src,t)
     fi_=int(round(lt*FPS))
