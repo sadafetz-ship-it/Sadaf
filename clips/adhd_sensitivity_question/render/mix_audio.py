@@ -89,7 +89,7 @@ cues=[
  cue('01',22.60),cue('08',22.53+33*F_),cue('09',22.53+40*F_), # 9a: speaker rises (swish), halo flicks (sparkle ticks)
  cue('13',24.98),                                             #    "those symptoms." lands: tick
  cue('07',25.90),                                          # 9b: low-mid swell into the orbs, "attention deficit." impact (a touch softer)
- cue('05',28.20),                                             # 10: cut to head, "attention excess." tick
+ ('dissolve',28.20-0.11+2*F_,-9.0),                          # 10: the CRT switches on at the cut (skill: clean digital)
  # 11: sounds from the video-motion-study skill (house_style §8 + sfx INDEX): the cut stays clean (no whoosh/pop on the
  #     screen change), the graph moving gets gears.wav (bars rise in, then Drawing rises / Chores drops on "hyperfocus"),
  #     each chart tag gets pop_ui at vol 0.5 x master 0.62. Start = cue - the file's peak so the hit lands on the frame.

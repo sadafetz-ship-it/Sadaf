@@ -12,6 +12,7 @@ _src=open(R+'render/render_edit.py').read().split('\nif PREVIEW:')[0]
 exec(compile(_src,'render_edit.py','exec'))
 sys.path.insert(0,R+'storyboard')
 import cine_look as CL
+from PIL import ImageChops
 from cine_look import extruded, serif, sans, text_mask, sticky, torn_mask, brackets, person_mask, HEAVY, COND, HAND, SANS, SANS_L
 
 # ---------------- film finish, tuned for motion (no vignette: the user removed it earlier)
@@ -64,6 +65,42 @@ def tilt_bottom(L,th):
     out=cv2.warpPerspective(a,cv2.getPerspectiveTransform(src,dst),(w+2*pad,h),flags=cv2.INTER_LINEAR)
     out=out.astype(np.float32); out[...,:3]*=1.0+0.10*math.sin(r)           # lifted paper catches a little more light
     return Image.fromarray(np.clip(out,0,255).astype(np.uint8),'RGBA'),(h-yb)/2
+def paper_note(lines,col,size=(240,220),rot=0.0,fs=60,seed=0,curl=True,tape=True):
+    """a thin paper sticky note (user: 'paper vibes, not cards'): matte paper with fibre texture and faint wrinkle shading,
+    muted colour, a soft light falloff, a lifted bottom-right corner, translucent tape on top, a thin close shadow"""
+    w,h=size; M=40; Wd,Hd=w+2*M,h+2*M; rng_=np.random.default_rng(seed)
+    p_=np.zeros((h,w,3),np.float32); p_[...]=col
+    wr=cv2.GaussianBlur(rng_.normal(0,1,(h,w)).astype(np.float32),(0,0),14); wr/=np.abs(wr).max()+1e-6
+    p_*=(1+0.05*wr)[...,None]                                                   # faint wrinkles
+    p_*=np.linspace(1.04,0.93,h)[:,None,None]*np.linspace(0.98,1.02,w)[None,:,None]   # soft light falloff
+    p_+=rng_.normal(0,3.2,(h,w))[...,None]+cv2.GaussianBlur(rng_.normal(0,6,(h,w)).astype(np.float32),(0,0),0.8)[...,None]  # fibres
+    a_=np.ones((h,w),np.float32)
+    ey=np.clip(rng_.normal(0,0.6,h).cumsum()*0.2,-1.5,1.5); ex=np.clip(rng_.normal(0,0.6,w).cumsum()*0.2,-1.5,1.5)
+    X,Y=np.meshgrid(np.arange(w),np.arange(h)); a_[(X<1+ey[:,None]*0)|(X>w-2+ey[:,None])]=0; a_[(Y>h-2+ex[None,:])]=0   # slightly uneven cut edges
+    c=int(min(w,h)*0.26)
+    if curl:                                                                    # bottom-right corner lifts off the surface
+        d_=(X-(w-c))+(Y-(h-c)); a_[d_>c]=0
+        under=(d_>c*0.35)&(d_<=c)
+        g=np.clip((d_-c*0.35)/(c*0.65),0,1)
+        p_[under]=p_[under]*(0.86+0.22*g[under])[...,None]                     # curl underside catches light toward the tip
+    pa=np.concatenate([np.clip(p_,0,255),a_[...,None]*255],-1).astype(np.uint8)
+    P=Image.fromarray(pa,'RGBA')
+    m=text_mask(lines,HAND,fs,0.0,0.92); ink=Image.new('RGBA',m.size,(0,0,0,0)); ink.paste((30,30,36,228),(0,0),m)
+    P.alpha_composite(ink,((w-m.width)//2,(h-m.height)//2+6))
+    L=Image.new('RGBA',(Wd,Hd),(0,0,0,0))
+    sa=Image.new('L',(Wd,Hd),0); sa.paste(P.getchannel('A'),(M+2,M+4)); sh1=sa.filter(ImageFilter.GaussianBlur(3)).point(lambda v:int(v*0.32))
+    sb=Image.new('L',(Wd,Hd),0); sb.paste(P.getchannel('A'),(M+6,M+12)); sh2=sb.filter(ImageFilter.GaussianBlur(12)).point(lambda v:int(v*0.20))
+    if curl:                                                                    # darker shadow under the lifted corner
+        cc=Image.new('L',(Wd,Hd),0); ImageDraw.Draw(cc).polygon([(M+w-c+4,M+h+6),(M+w+6,M+h-c+4),(M+w+10,M+h+10)],fill=150); sh2=ImageChops.lighter(sh2,cc.filter(ImageFilter.GaussianBlur(8)))
+    blk=Image.new('RGBA',(Wd,Hd),(0,0,0,255)); S_=Image.new('RGBA',(Wd,Hd),(0,0,0,0)); S_.paste(blk,(0,0),ImageChops.lighter(sh1,sh2)); L.alpha_composite(S_)
+    L.alpha_composite(P,(M,M))
+    if tape:                                                                    # translucent tape with zig-zag ends
+        tw,th_=int(w*0.34),34; T_=Image.new('RGBA',(tw,th_),(0,0,0,0)); dT=ImageDraw.Draw(T_)
+        poly=[(0,0)]+[(tw,0)]+[(tw-(4 if k%2 else 0),k*th_/6) for k in range(7)]+[((4 if k%2 else 0),th_-k*th_/6) for k in range(7)]
+        dT.polygon([(x,y) for x,y in poly],fill=(238,236,228,165))
+        ta=np.array(T_).astype(np.float32); ta[...,:3]+=rng_.normal(0,4,ta.shape[:2])[...,None]; ta[:5,:,:3]+=14; T_=Image.fromarray(np.clip(ta,0,255).astype(np.uint8),'RGBA')
+        T_=T_.rotate(float(rng_.uniform(-6,6)),resample=Image.BICUBIC,expand=True); L.alpha_composite(T_,(M+w//2-T_.width//2,M-T_.height//2+2))
+    return L.rotate(rot,resample=Image.BICUBIC,expand=True)
 def paste_stick(im,L,cx,cy,t,st,rot=0.0):
     if t<st: return
     e=(t-st)/F; sc,dy,th,lift=1.0,0.0,0.0,0.0
@@ -299,15 +336,14 @@ def green_scrap(w,h):
 b=B('9b'); gs=green_scrap(1000,220)
 C4['9b']=[Cap4(b['t0'],b['t1'],"not everyone exhibits","attention deficit.",'serif_c','heavy_w',74,70,1360,105,
                canvas=dict(bg=gs,cx=W/2,cy=1500,t=None,padx=70,flip=True,back=(236,232,220)))]
-b=B('10'); stk=blank_sticky((246,214,88),(440,400))
-C4['10']=[Cap4(b['t0'],b['t1'],"sometimes people have","attention excess.",'serif_c','hand',70,100,1110,40+200,hero_lines=[1],
-               canvas=dict(bg=stk,cx=310,cy=1420,t=None,rot=-5,padx=30,flip='stick',back=(214,186,74)),extras=[(brackets(520,620),(440,440),b['t0'],'breathe')])]
+b=B('10'); C4['10']=[Cap4(b['t0'],b['t1'],"sometimes people have","attention excess.",'serif_c','hand',70,100,1110,240)]
+C4['10'][0].hidden=True          # 10 draws its words on the CRT screen (shot10); this Cap4 only supplies the word times
 b=B('11'); C4['11']=[Cap4(b['t0'],b['t1'],"and hyperfocus in","certain areas.",'syne_ink','syne_grey',76,56,470,552)]
 b=B('12'); C4['12']=[Cap4(b['t0'],b['t1'],"don't present as classically","hyperactive.",'serif_c','cond_cream',70,330,1480,400,
                hero_disp=['HYPER','ACTIVE.'],hero_lines=[1],behind=True)]
-b=B('13'); C4['13']=[Cap4(36.65,39.55,"it's just a","",'serif_d','serif_d',80,10,330,0)]
+b=B('13'); C4['13']=[Cap4(36.65,39.55,"it's just a","",'serif_c','serif_c',80,10,1480,0)]
 b=B('14'); C4['14']=[Cap4(b['t0'],b['t1'],"and I","hate it.",'serif_c','serif_c',80,190,1250,1390)]
-PAPER_FLIPS.append(round(C4['9b'][0].canvas['t'],3)); STICKS.append(round(C4['10'][0].canvas['t'],3))
+PAPER_FLIPS.append(round(C4['9b'][0].canvas['t'],3))
 print('v4 captions built')
 # sound cues for the mix: each word is visible from wt-6F (its pop peaks ~4 f later); canvases and extras
 SFX4=dict(setup=[],hero=[],canvas=[],extras=[])
@@ -362,9 +398,11 @@ def shot12(src,t=0):
     return f,m[...,None],bg
 
 # ---------------- 13: sticky notes slap on, one per spoken word
+# 13: the user's reference: three paper notes taped along the bottom of a monitor at night, sticking on one per word
+PL13=np.array(Image.open(A+'generated/13_monitor_desk.png').convert('RGB').resize((W,H),Image.LANCZOS))
 NOTES=[]
-for w_,col,rot,(cx,cy),fs in [("misleading",(246,214,88),-6,(330,700),104),("confusing",(140,214,170),5,(740,1000),104),("dumb.",(244,150,170),-3,(470,1380),150)]:
-    NOTES.append((sticky(w_,col=col,size=(470,400) if w_=='dumb.' else (440,360),rot=rot,fs=fs),(cx,cy)))
+for w_,col,rot,(cx,cy),fs in [("misleading",(206,204,200),-3,(190,820),66),("confusing",(156,194,182),2,(540,812),68),("dumb.",(198,188,176),-2,(890,818),92)]:
+    NOTES.append((paper_note([w_],col,(300,250),rot,fs,sum(map(ord,w_))),(cx,cy)))
 
 BACKS=[(214,186,74),(118,186,146),(214,128,148)]
 NOTE_ST=[None if wt is None else wt-SAPP*F for wt in ST_T]   # each note's top edge touches down on its word
@@ -464,6 +502,71 @@ def shot9a(t,lt):
             out[y0:y0+hh,x0:x1,0]=np.roll(sl[...,0],sh_,1)+40; out[y0:y0+hh,x0:x1,2]=np.roll(sl[...,2],-sh_,1)+40
     return np.clip(out,0,255).astype(np.uint8)
 
+# ---------------- 10: retro CRT on a messy desk (user's reference); the words are written on the screen
+# The screen switches on at the cut (a bright line opens to full height in 6 f), the setup words flicker on one by one
+# in white, ATTENTION / EXCESS. slam in big and cream-yellow on the spoken words, an orange hand-drawn swoosh draws
+# under EXCESS.; four sticky notes stick onto the monitor. CRT look: glow, RGB fringing, scanlines, slight flicker.
+# The woman's head stays in front of the screen (u2net matte of the plate).
+PL10=np.array(Image.open(A+'generated/10_crt_desk.png').convert('RGB').resize((W,H),Image.LANCZOS))
+SCR10=(262,549,816,948)                                          # screen rectangle on the 1080x1920 plate
+_pm=person_mask(PL10); _sm=np.zeros((H,W),np.float32); x0_,y0_,x1_,y1_=SCR10; _sm[y0_:y1_,x0_:x1_]=1
+_sm=cv2.GaussianBlur(_sm,(0,0),3); SMASK10=(_sm*(1-_pm))[...,None]
+SCAN10=np.ones((H,1,1),np.float32); SCAN10[::4]=0.72; SCAN10[1::4]=0.9
+T10=B('10')['t0']; C10=C4['10'][0]
+def scr_word(w,size,col):
+    m=text_mask([w],HEAVY,size,0.0); L=Image.new('RGBA',m.size,(0,0,0,0)); L.paste(col+(255,),(0,0),m); return L
+def fit_size(words,start,maxw):
+    sz=start
+    while sz>20:
+        tot=sum(scr_word(w,sz,(255,255,255)).width for w in words)+(len(words)-1)*sz*0.18
+        if tot<=maxw: return sz
+        sz-=2
+    return sz
+SW10=[w.upper() for w in "sometimes people have".split()]; HW10=['ATTENTION','EXCESS.']
+_ss=fit_size(SW10,46,500); _hs=fit_size(['ATTENTION'],110,505)
+def _row(words,size,col,cy):
+    Ls=[scr_word(w,size,col) for w in words]; gap=size*0.18; tw=sum(L.width for L in Ls)+gap*(len(Ls)-1); x=539-tw/2; out=[]
+    for L in Ls: out.append((L,x,cy-L.height/2)); x+=L.width+gap
+    return out
+ROWS10=_row(SW10,_ss,(250,248,240),600)+_row(['ATTENTION'],_hs,(248,236,170),668)+_row(['EXCESS.'],_hs,(248,236,170),762)
+TIMES10=list(C10.st)+list(C10.ht)
+SWOOSH10=Image.new('RGBA',(460,60),(0,0,0,0)); _d=ImageDraw.Draw(SWOOSH10)
+_pts=[(8+444*k/40,34+10*math.sin(math.pi*k/40)-14*(k/40)**3) for k in range(41)]
+_d.line(_pts,fill=(232,126,40,255),width=7,joint='curve')
+NOTES10=[(paper_note(['Deep','dive'],(236,212,120),(220,200),-6,58,1),(160,720),28.45),
+         (paper_note(['Side','quest'],(168,206,214),(220,200),4,58,2),(170,1010),28.75),
+         (paper_note(['10 tabs','open'],(228,150,170),(220,200),5,54,3),(920,700),29.55),
+         (paper_note(['New','hobby'],(236,212,120),(220,200),-4,58,4),(915,1000),29.85)]
+for _,_,tn in NOTES10: STICKS.append(round(tn-SAPP*F,3))
+json.dump(sorted(STICKS),open(OUT+'sticky_sticks.json','w'))
+def shot10(t):
+    lt=t-T10; out=PL10.astype(np.float32)
+    on=clamp(lt/(6*F))                                           # power-on: a bright line opens to full height
+    scr=Image.new('RGBA',(W,H),(0,0,0,0))
+    for (L,x,y),wt in zip(ROWS10,TIMES10):
+        st=wt-2*F
+        if t<st: continue
+        q=(t-st)/F; hero=L.height>60
+        al=[0.0,1.0,0.3,1.0][int(q)] if q<4 else 1.0             # CRT flicker on
+        sc=(1.18-0.18*E_OUT(q/6)) if hero else 1.0               # hero words slam in from 118 %
+        paste_c(scr,L,x+L.width/2,y+L.height/2,sc,al)
+    ts_=C10.ht[-1]+4*F if C10.ht else 99
+    if t>ts_:                                                    # orange swoosh draws under EXCESS.
+        pw=eio(clamp((t-ts_)/(8*F))); c=SWOOSH10.crop((0,0,max(1,int(SWOOSH10.width*pw)),SWOOSH10.height)); scr.alpha_composite(c,(310,800))
+    a=np.array(scr).astype(np.float32); rgb=a[...,:3]*(a[...,3:]/255)
+    glow=cv2.GaussianBlur(rgb,(0,0),9)*0.9+cv2.GaussianBlur(rgb,(0,0),26)*0.5
+    fr=np.zeros_like(rgb); fr[...,0]=np.roll(rgb[...,0],4,1); fr[...,1]=rgb[...,1]; fr[...,2]=np.roll(rgb[...,2],-4,1)   # RGB fringing
+    lum=(fr+glow)*SCAN10*(0.96+0.04*math.sin(t*61.0))            # scanlines + mains flicker
+    base=np.full_like(rgb,10.0)+np.array([4,10,8],np.float32)*on # screen black lifts to a faint green-grey when on
+    hh=(SCR10[3]-SCR10[1])*on; cy=(SCR10[1]+SCR10[3])/2
+    band=((np.abs(_yy-cy)<=hh/2+1).astype(np.float32))[...,None]
+    if on<1: lum=lum*0+np.array([235,240,235],np.float32)*(1-on)**0.5*band   # the power-on line itself
+    scrimg=(base+lum)*band
+    out=out*(1-SMASK10)+np.clip(scrimg,0,255)*SMASK10 if lt>=0 else out
+    im=rgba(np.clip(out,0,255).astype(np.uint8))
+    for L,(cx,cy),tn in NOTES10: paste_stick(im,L,cx,cy,t,tn-SAPP*F)
+    return np.array(im.convert('RGB'))
+
 def frame_v4(i,src):
     t=i/FPS; b=beat_at(t); n=b['n']; lt=t-b['t0']
     m=None
@@ -471,8 +574,9 @@ def frame_v4(i,src):
     elif n=='12': f12,m,bg12=shot12(src,t); a=bg12
     elif n=='11': a=shot11(t)
     elif n=='9a': a=shot9a(t,lt)
+    elif n=='10': a=shot10(t)
     elif n=='13':
-        im=rgba(PAPER)
+        im=rgba(PL13)
         for k_,((L,(cx,cy)),st_) in enumerate(zip(NOTES,NOTE_ST)):
             if st_ is None: continue
             paste_stick(im,L,cx,cy,t,st_)
@@ -480,7 +584,7 @@ def frame_v4(i,src):
     else: a=shot(b,src,t)
     fi_=int(round(lt*FPS))
     if n in FLICKER_IN and fi_<4 and [1,0,1,1][fi_]: a=255-a
-    caps=[c for c in C4.get(n,[]) if c.t0-6*F<=t<c.t1]
+    caps=[c for c in C4.get(n,[]) if c.t0-6*F<=t<c.t1 and not getattr(c,'hidden',False)]
     im=rgba(a)
     for c in caps: c.draw_extras(im,t)
     for c in caps:
