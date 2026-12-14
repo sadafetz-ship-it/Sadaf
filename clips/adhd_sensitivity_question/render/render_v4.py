@@ -49,6 +49,39 @@ def paste_flip(im,L,cx,cy,t,st,back,sway=True):
     Lf=Lf.rotate(14*(1-d),resample=Image.BICUBIC,expand=True); paste_c(im,Lf,cx,cy-160*(1-d),1.15-0.15*d)
 PAPER_FLIPS=[]
 
+# ---------------- sticky note sticking onto the background (frames 10, 13)
+# the note comes in from the camera side (130 % size, 70 px high, its loose bottom tilted 38 deg toward the viewer),
+# the glued top edge touches down at 7 f (a 2 % press), then the bottom flaps down flat by 15 f (ease-out with a small
+# bounce); a contact shadow tightens as it lands. Once stuck, its loose bottom edge lifts a few degrees now and then.
+SAPP,SLAY=7,8
+STICKS=[]
+def tilt_bottom(L,th):
+    a=np.array(L); h,w=a.shape[:2]
+    if abs(th)<0.2: return L,0
+    r=math.radians(th); D=2.6*max(w,h); k=D/(D-h*math.sin(r)); yb=h*math.cos(r)
+    src=np.float32([[0,0],[w,0],[w,h],[0,h]]); pad=int(w*(k-1)/2)+4
+    dst=np.float32([[pad,0],[pad+w,0],[pad+w/2+w*k/2,yb],[pad+w/2-w*k/2,yb]])
+    out=cv2.warpPerspective(a,cv2.getPerspectiveTransform(src,dst),(w+2*pad,h),flags=cv2.INTER_LINEAR)
+    out=out.astype(np.float32); out[...,:3]*=1.0+0.10*math.sin(r)           # lifted paper catches a little more light
+    return Image.fromarray(np.clip(out,0,255).astype(np.uint8),'RGBA'),(h-yb)/2
+def paste_stick(im,L,cx,cy,t,st,rot=0.0):
+    if t<st: return
+    e=(t-st)/F; sc,dy,th,lift=1.0,0.0,0.0,0.0
+    if e<SAPP:
+        q=E_OUT(e/SAPP); sc=1.30-0.30*q; dy=-70*(1-q); th=38; lift=1-q
+    elif e<SAPP+SLAY:
+        q=(e-SAPP)/SLAY; th=38*(1-back_out(q,1.4)); sc=1-0.02*math.sin(math.pi*min(1,q*2))
+    else:
+        lt_=(e-SAPP-SLAY)*F; th=3*max(0,math.sin(2*math.pi*lt_/2.2))**2      # idle: the loose bottom edge lifts slightly
+    Lw,oy=tilt_bottom(L,max(th,-4))
+    if lift>0.01:                                                              # floating: soft shadow far below the note
+        sh=Image.new('RGBA',L.size,(0,0,0,0)); sh.putalpha(L.getchannel('A').point(lambda v:int(v*0.18*lift)))
+        sh=sh.filter(ImageFilter.GaussianBlur(10+20*lift))
+        if rot: sh=sh.rotate(rot,resample=Image.BICUBIC,expand=True)
+        paste_c(im,sh,cx+30*lift,cy+50*lift,1.0+0.1*lift)
+    if rot: Lw=Lw.rotate(rot,resample=Image.BICUBIC,expand=True)
+    paste_c(im,Lw,cx,cy+dy,sc,clamp(e/1.5))                                    # warped note keeps its top edge in place
+
 # ---------------- page turn-over from the TOP-LEFT corner (frames 4, 10, 13)
 # the sheet lands face-down (plain paper, 6 f ease-out), then its top-left corner lifts and the page folds back
 # diagonally; the fold line sweeps to the bottom-right over 28 f (ease-in-out) uncovering the design underneath.
@@ -195,6 +228,7 @@ class Cap4:
             if c.get('setup_in'): s._words(cv,s.sw,s.st,t,30,14)
             s._words(cv,s.hw,s.ht,t,40,18,True)
             if c.get('flip')=='curl': paste_curl(im,cv,c['cx'],c['cy'],t,c['t'],c['back'],rot=c.get('rot',0)); return
+            if c.get('flip')=='stick': paste_stick(im,cv,c['cx'],c['cy'],t,c['t'],rot=c.get('rot',0)); return
             if c.get('rot'): cv=cv.rotate(c['rot'],resample=Image.BICUBIC,expand=True)
             if c.get('flip'): paste_flip(im,cv,c['cx'],c['cy'],t,c['t'],c['back'])
             else: sc,al=pop_over(t,c['t']); paste_c(im,cv,c['cx'],c['cy'],sc,al)
@@ -267,13 +301,13 @@ C4['9b']=[Cap4(b['t0'],b['t1'],"not everyone exhibits","attention deficit.",'ser
                canvas=dict(bg=gs,cx=W/2,cy=1500,t=None,padx=70,flip=True,back=(236,232,220)))]
 b=B('10'); stk=blank_sticky((246,214,88),(440,400))
 C4['10']=[Cap4(b['t0'],b['t1'],"sometimes people have","attention excess.",'serif_c','hand',70,100,1110,40+200,hero_lines=[1],
-               canvas=dict(bg=stk,cx=310,cy=1420,t=None,rot=-5,padx=30,flip='curl',back=(214,186,74)),extras=[(brackets(520,620),(440,440),b['t0'],'breathe')])]
+               canvas=dict(bg=stk,cx=310,cy=1420,t=None,rot=-5,padx=30,flip='stick',back=(214,186,74)),extras=[(brackets(520,620),(440,440),b['t0'],'breathe')])]
 b=B('11'); C4['11']=[Cap4(b['t0'],b['t1'],"and hyperfocus in","certain areas.",'syne_ink','syne_grey',76,56,470,552)]
 b=B('12'); C4['12']=[Cap4(b['t0'],b['t1'],"don't present as classically","hyperactive.",'serif_c','cond_cream',70,330,1480,400,
                hero_disp=['HYPER','ACTIVE.'],hero_lines=[1],behind=True)]
 b=B('13'); C4['13']=[Cap4(36.65,39.55,"it's just a","",'serif_d','serif_d',80,10,330,0)]
 b=B('14'); C4['14']=[Cap4(b['t0'],b['t1'],"and I","hate it.",'serif_c','serif_c',80,190,1250,1390)]
-PAPER_FLIPS.append(round(C4['9b'][0].canvas['t'],3)); CURLS.append(round(C4['10'][0].canvas['t'],3))
+PAPER_FLIPS.append(round(C4['9b'][0].canvas['t'],3)); STICKS.append(round(C4['10'][0].canvas['t'],3))
 print('v4 captions built')
 # sound cues for the mix: each word is visible from wt-6F (its pop peaks ~4 f later); canvases and extras
 SFX4=dict(setup=[],hero=[],canvas=[],extras=[])
@@ -333,9 +367,9 @@ for w_,col,rot,(cx,cy),fs in [("misleading",(246,214,88),-6,(330,700),104),("con
     NOTES.append((sticky(w_,col=col,size=(470,400) if w_=='dumb.' else (440,360),rot=rot,fs=fs),(cx,cy)))
 
 BACKS=[(214,186,74),(118,186,146),(214,128,148)]
-NOTE_ST=[None if wt is None else wt+2*F-(CDROP+CURLF)*F for wt in ST_T]   # each note is fully uncovered 2 f after its word
-CURLS+=[round(x,3) for x in NOTE_ST if x is not None]
-json.dump(sorted(PAPER_FLIPS),open(OUT+'paper_flips.json','w')); json.dump(sorted(CURLS),open(OUT+'paper_curls.json','w'))
+NOTE_ST=[None if wt is None else wt-SAPP*F for wt in ST_T]   # each note's top edge touches down on its word
+STICKS+=[round(x,3) for x in NOTE_ST if x is not None]
+json.dump(sorted(PAPER_FLIPS),open(OUT+'paper_flips.json','w')); json.dump(sorted(CURLS),open(OUT+'paper_curls.json','w')); json.dump(sorted(STICKS),open(OUT+'sticky_sticks.json','w'))
 
 # ---------------- 11: hyperfocus bar chart in the reference's style (white card, faint ring, two tall yellow bars, tag labels)
 BG11=Image.new('RGBA',(W,H),(247,247,245,255)); _d=ImageDraw.Draw(BG11)
@@ -400,7 +434,7 @@ def frame_v4(i,src):
         im=rgba(PAPER)
         for k_,((L,(cx,cy)),st_) in enumerate(zip(NOTES,NOTE_ST)):
             if st_ is None: continue
-            paste_curl(im,L,cx,cy,t,st_,BACKS[k_])
+            paste_stick(im,L,cx,cy,t,st_)
         a=np.array(im.convert('RGB'))
     else: a=shot(b,src,t)
     fi_=int(round(lt*FPS))
