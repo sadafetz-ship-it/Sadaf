@@ -1,0 +1,657 @@
+[
+{
+"word": "What",
+"start": 0.0,
+"end": 0.14
+},
+{
+"word": "do",
+"start": 0.14,
+"end": 0.24
+},
+{
+"word": "you",
+"start": 0.24,
+"end": 0.4
+},
+{
+"word": "think",
+"start": 0.4,
+"end": 0.6
+},
+{
+"word": "if",
+"start": 0.6,
+"end": 0.76
+},
+{
+"word": "you",
+"start": 0.76,
+"end": 0.96
+},
+{
+"word": "had",
+"start": 0.96,
+"end": 1.26
+},
+{
+"word": "your",
+"start": 1.26,
+"end": 1.4
+},
+{
+"word": "eye",
+"start": 1.4,
+"end": 1.68
+},
+{
+"word": "on",
+"start": 1.68,
+"end": 2.0
+},
+{
+"word": "social",
+"start": 2.0,
+"end": 2.22
+},
+{
+"word": "shopping",
+"start": 2.22,
+"end": 2.58
+},
+{
+"word": "today?",
+"start": 2.58,
+"end": 2.92
+},
+{
+"word": "What",
+"start": 3.12,
+"end": 3.12
+},
+{
+"word": "that",
+"start": 3.12,
+"end": 3.44
+},
+{
+"word": "looks",
+"start": 3.44,
+"end": 3.98
+},
+{
+"word": "like",
+"start": 3.98,
+"end": 4.22
+},
+{
+"word": "now",
+"start": 4.22,
+"end": 4.44
+},
+{
+"word": "in",
+"start": 4.44,
+"end": 4.56
+},
+{
+"word": "the",
+"start": 4.56,
+"end": 4.66
+},
+{
+"word": "age",
+"start": 4.66,
+"end": 4.76
+},
+{
+"word": "of",
+"start": 4.76,
+"end": 4.88
+},
+{
+"word": "social",
+"start": 4.88,
+"end": 5.18
+},
+{
+"word": "with",
+"start": 5.18,
+"end": 5.48
+},
+{
+"word": "whatnot",
+"start": 5.48,
+"end": 6.06
+},
+{
+"word": "and",
+"start": 6.06,
+"end": 6.32
+},
+{
+"word": "TikTok",
+"start": 6.32,
+"end": 6.6
+},
+{
+"word": "shop?",
+"start": 6.6,
+"end": 6.84
+},
+{
+"word": "Have",
+"start": 7.0,
+"end": 7.0
+},
+{
+"word": "you",
+"start": 7.0,
+"end": 7.42
+},
+{
+"word": "seen",
+"start": 7.42,
+"end": 7.6
+},
+{
+"word": "this?",
+"start": 7.6,
+"end": 7.78
+},
+{
+"word": "Oh",
+"start": 7.78,
+"end": 7.92
+},
+{
+"word": "my",
+"start": 7.92,
+"end": 8.12
+},
+{
+"word": "god,",
+"start": 8.12,
+"end": 8.52
+},
+{
+"word": "if",
+"start": 8.7,
+"end": 8.78
+},
+{
+"word": "I",
+"start": 8.78,
+"end": 8.94
+},
+{
+"word": "had",
+"start": 8.94,
+"end": 9.16
+},
+{
+"word": "TikTok",
+"start": 9.16,
+"end": 9.64
+},
+{
+"word": "now",
+"start": 9.64,
+"end": 10.04
+},
+{
+"word": "it",
+"start": 10.04,
+"end": 10.4
+},
+{
+"word": "would",
+"start": 10.4,
+"end": 10.42
+},
+{
+"word": "just",
+"start": 10.42,
+"end": 10.66
+},
+{
+"word": "be",
+"start": 10.66,
+"end": 10.88
+},
+{
+"word": "on",
+"start": 10.88,
+"end": 11.1
+},
+{
+"word": "another",
+"start": 11.1,
+"end": 11.36
+},
+{
+"word": "level.",
+"start": 11.36,
+"end": 11.54
+},
+{
+"word": "Somebody",
+"start": 12.12,
+"end": 12.52
+},
+{
+"word": "the",
+"start": 12.52,
+"end": 12.72
+},
+{
+"word": "other",
+"start": 12.72,
+"end": 12.86
+},
+{
+"word": "day",
+"start": 12.86,
+"end": 13.02
+},
+{
+"word": "was",
+"start": 13.02,
+"end": 13.2
+},
+{
+"word": "like,",
+"start": 13.2,
+"end": 13.36
+},
+{
+"word": "why",
+"start": 13.44,
+"end": 13.5
+},
+{
+"word": "don't",
+"start": 13.5,
+"end": 13.74
+},
+{
+"word": "we",
+"start": 13.74,
+"end": 13.8
+},
+{
+"word": "just",
+"start": 13.8,
+"end": 13.88
+},
+{
+"word": "start",
+"start": 13.88,
+"end": 14.02
+},
+{
+"word": "doing",
+"start": 14.02,
+"end": 14.2
+},
+{
+"word": "this",
+"start": 14.2,
+"end": 14.4
+},
+{
+"word": "TikTok",
+"start": 14.4,
+"end": 14.74
+},
+{
+"word": "thing,",
+"start": 14.74,
+"end": 14.96
+},
+{
+"word": "and",
+"start": 15.04,
+"end": 15.1
+},
+{
+"word": "I'm",
+"start": 15.1,
+"end": 15.28
+},
+{
+"word": "like,",
+"start": 15.28,
+"end": 15.5
+},
+{
+"word": "I",
+"start": 15.66,
+"end": 15.78
+},
+{
+"word": "don't",
+"start": 15.78,
+"end": 15.94
+},
+{
+"word": "know,",
+"start": 15.94,
+"end": 16.18
+},
+{
+"word": "I",
+"start": 16.34,
+"end": 16.44
+},
+{
+"word": "mean...",
+"start": 16.44,
+"end": 16.64
+},
+{
+"word": "I've",
+"start": 16.67,
+"end": 16.99
+},
+{
+"word": "been",
+"start": 16.99,
+"end": 17.05
+},
+{
+"word": "a",
+"start": 17.05,
+"end": 17.17
+},
+{
+"word": "presenter",
+"start": 17.17,
+"end": 17.47
+},
+{
+"word": "for",
+"start": 17.47,
+"end": 17.71
+},
+{
+"word": "20",
+"start": 17.71,
+"end": 17.95
+},
+{
+"word": "years",
+"start": 17.95,
+"end": 18.19
+},
+{
+"word": "on",
+"start": 18.19,
+"end": 18.37
+},
+{
+"word": "TV.",
+"start": 18.37,
+"end": 18.63
+},
+{
+"word": "You",
+"start": 18.79,
+"end": 18.91
+},
+{
+"word": "have",
+"start": 18.91,
+"end": 19.03
+},
+{
+"word": "to",
+"start": 19.03,
+"end": 19.13
+},
+{
+"word": "keep",
+"start": 19.13,
+"end": 19.29
+},
+{
+"word": "repeating",
+"start": 19.29,
+"end": 19.63
+},
+{
+"word": "the",
+"start": 19.63,
+"end": 19.81
+},
+{
+"word": "features",
+"start": 19.81,
+"end": 20.03
+},
+{
+"word": "and",
+"start": 20.03,
+"end": 20.21
+},
+{
+"word": "benefits",
+"start": 20.21,
+"end": 20.59
+},
+{
+"word": "over",
+"start": 20.59,
+"end": 20.95
+},
+{
+"word": "and",
+"start": 20.95,
+"end": 21.11
+},
+{
+"word": "over",
+"start": 21.11,
+"end": 21.33
+},
+{
+"word": "again",
+"start": 21.33,
+"end": 21.61
+},
+{
+"word": "in",
+"start": 21.61,
+"end": 21.79
+},
+{
+"word": "a",
+"start": 21.79,
+"end": 21.93
+},
+{
+"word": "different",
+"start": 21.93,
+"end": 22.15
+},
+{
+"word": "capacity",
+"start": 22.15,
+"end": 22.65
+},
+{
+"word": "in",
+"start": 22.65,
+"end": 22.83
+},
+{
+"word": "a",
+"start": 22.83,
+"end": 22.95
+},
+{
+"word": "different",
+"start": 22.95,
+"end": 23.13
+},
+{
+"word": "way.",
+"start": 23.13,
+"end": 23.53
+},
+{
+"word": "And",
+"start": 23.75,
+"end": 23.79
+},
+{
+"word": "you",
+"start": 23.79,
+"end": 23.89
+},
+{
+"word": "have",
+"start": 23.89,
+"end": 23.99
+},
+{
+"word": "to",
+"start": 23.99,
+"end": 24.11
+},
+{
+"word": "pick",
+"start": 24.11,
+"end": 24.25
+},
+{
+"word": "and",
+"start": 24.25,
+"end": 24.41
+},
+{
+"word": "choose",
+"start": 24.41,
+"end": 24.61
+},
+{
+"word": "what",
+"start": 24.61,
+"end": 24.83
+},
+{
+"word": "those",
+"start": 24.83,
+"end": 25.03
+},
+{
+"word": "features",
+"start": 25.03,
+"end": 25.31
+},
+{
+"word": "and",
+"start": 25.31,
+"end": 25.51
+},
+{
+"word": "benefits",
+"start": 25.51,
+"end": 25.85
+},
+{
+"word": "are",
+"start": 25.85,
+"end": 26.23
+},
+{
+"word": "and",
+"start": 26.23,
+"end": 26.55
+},
+{
+"word": "then",
+"start": 26.55,
+"end": 26.69
+},
+{
+"word": "continue",
+"start": 26.69,
+"end": 27.07
+},
+{
+"word": "to",
+"start": 27.07,
+"end": 27.25
+},
+{
+"word": "hit",
+"start": 27.25,
+"end": 27.39
+},
+{
+"word": "it",
+"start": 27.39,
+"end": 27.55
+},
+{
+"word": "from",
+"start": 27.55,
+"end": 27.69
+},
+{
+"word": "different",
+"start": 27.69,
+"end": 27.95
+},
+{
+"word": "angles.",
+"start": 27.95,
+"end": 28.37
+},
+{
+"word": "And",
+"start": 28.51,
+"end": 28.63
+},
+{
+"word": "that's",
+"start": 28.63,
+"end": 28.83
+},
+{
+"word": "what",
+"start": 28.83,
+"end": 28.95
+},
+{
+"word": "I",
+"start": 28.95,
+"end": 29.15
+},
+{
+"word": "carry",
+"start": 29.15,
+"end": 29.97
+},
+{
+"word": "now",
+"start": 29.97,
+"end": 30.25
+},
+{
+"word": "into",
+"start": 30.25,
+"end": 30.53
+},
+{
+"word": "real",
+"start": 30.53,
+"end": 30.71
+},
+{
+"word": "estate.",
+"start": 30.71,
+"end": 30.97
+}
+]

@@ -1,0 +1,62 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Setup,Inter SemiBold,60,&H00FFFFFF,&H00FFFFFF,&H90000000,&H78000000,0,0,0,0,100,100,0,0,1,2.5,3,5,60,60,0,1
+Style: Hero,Inter Display Black,128,&H00FFC458,&H00FFFFFF,&H00000000,&H64000000,0,1,0,0,100,100,-1,0,1,0,5,5,40,40,0,1
+Style: TitleS,Inter Medium,38,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,1,0,1,0,2,5,60,60,0,1
+Style: TitleH,Inter Display Black,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,1,0,0,100,100,-1,0,1,0,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 3,0:00:00.00,0:00:31.35,TitleS,,0,0,0,,{\pos(540,105)\fad(0,250)}20 years selling on live TV
+Dialogue: 3,0:00:00.00,0:00:31.35,TitleH,,0,0,0,,{\pos(540,175)\fad(0,250)}on {\c&H00FFC458}TikTok Shop
+Dialogue: 1,0:00:00.00,0:00:00.60,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}What {\alpha&HB0&\c&HA0A0A0&\t(140,240,\alpha&H00&\c&HFFFFFF&)}do {\alpha&HB0&\c&HA0A0A0&\t(240,340,\alpha&H00&\c&HFFFFFF&)}you {\alpha&HB0&\c&HA0A0A0&\t(400,500,\alpha&H00&\c&HFFFFFF&)}think
+Dialogue: 1,0:00:00.60,0:00:02.00,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}if {\alpha&HB0&\c&HA0A0A0&\t(160,260,\alpha&H00&\c&HFFFFFF&)}you {\alpha&HB0&\c&HA0A0A0&\t(360,460,\alpha&H00&\c&HFFFFFF&)}had {\alpha&HB0&\c&HA0A0A0&\t(660,760,\alpha&H00&\c&HFFFFFF&)}your {\alpha&HB0&\c&HA0A0A0&\t(799,899,\alpha&H00&\c&HFFFFFF&)}eye {\alpha&HB0&\c&HA0A0A0&\t(1080,1180,\alpha&H00&\c&HFFFFFF&)}on
+Dialogue: 2,0:00:02.00,0:00:02.58,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}SOCIAL SHOPPING
+Dialogue: 1,0:00:02.58,0:00:04.44,Setup,,0,0,0,,{\pos(540,1215)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}today? {\alpha&HB0&\c&HA0A0A0&\t(540,640,\alpha&H00&\c&HFFFFFF&)}What {\alpha&HB0&\c&HA0A0A0&\t(540,640,\alpha&H00&\c&HFFFFFF&)}that {\alpha&HB0&\c&HA0A0A0&\t(859,959,\alpha&H00&\c&HFFFFFF&)}looks {\alpha&HB0&\c&HA0A0A0&\t(1400,1500,\alpha&H00&\c&HFFFFFF&)}like
+Dialogue: 2,0:00:04.09,0:00:04.44,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}NOW
+Dialogue: 1,0:00:04.44,0:00:05.18,Setup,,0,0,0,,{\pos(540,1215)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}in {\alpha&HB0&\c&HA0A0A0&\t(119,219,\alpha&H00&\c&HFFFFFF&)}the {\alpha&HB0&\c&HA0A0A0&\t(219,319,\alpha&H00&\c&HFFFFFF&)}age {\alpha&HB0&\c&HA0A0A0&\t(319,419,\alpha&H00&\c&HFFFFFF&)}of
+Dialogue: 2,0:00:04.75,0:00:05.18,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}SOCIAL
+Dialogue: 1,0:00:05.18,0:00:06.06,Setup,,0,0,0,,{\pos(540,1215)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}with
+Dialogue: 2,0:00:05.35,0:00:06.06,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}WHATNOT
+Dialogue: 1,0:00:06.06,0:00:07.00,Setup,,0,0,0,,{\pos(540,1215)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}and
+Dialogue: 2,0:00:06.19,0:00:07.00,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}TIKTOK SHOP
+Dialogue: 1,0:00:07.00,0:00:07.78,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}Have {\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}you {\alpha&HB0&\c&HA0A0A0&\t(419,519,\alpha&H00&\c&HFFFFFF&)}seen {\alpha&HB0&\c&HA0A0A0&\t(599,699,\alpha&H00&\c&HFFFFFF&)}this?
+Dialogue: 1,0:00:07.78,0:00:08.70,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}Oh {\alpha&HB0&\c&HA0A0A0&\t(139,239,\alpha&H00&\c&HFFFFFF&)}my {\alpha&HB0&\c&HA0A0A0&\t(339,439,\alpha&H00&\c&HFFFFFF&)}god,
+Dialogue: 1,0:00:08.70,0:00:09.16,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}if {\alpha&HB0&\c&HA0A0A0&\t(80,180,\alpha&H00&\c&HFFFFFF&)}I {\alpha&HB0&\c&HA0A0A0&\t(240,340,\alpha&H00&\c&HFFFFFF&)}had
+Dialogue: 2,0:00:09.16,0:00:10.04,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}TIKTOK SHOP NOW
+Dialogue: 1,0:00:10.04,0:00:11.10,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}it {\alpha&HB0&\c&HA0A0A0&\t(360,460,\alpha&H00&\c&HFFFFFF&)}would {\alpha&HB0&\c&HA0A0A0&\t(380,480,\alpha&H00&\c&HFFFFFF&)}just {\alpha&HB0&\c&HA0A0A0&\t(620,720,\alpha&H00&\c&HFFFFFF&)}be {\alpha&HB0&\c&HA0A0A0&\t(840,940,\alpha&H00&\c&HFFFFFF&)}on
+Dialogue: 2,0:00:11.10,0:00:12.12,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}ANOTHER LEVEL
+Dialogue: 1,0:00:12.12,0:00:13.02,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}Somebody {\alpha&HB0&\c&HA0A0A0&\t(400,500,\alpha&H00&\c&HFFFFFF&)}the {\alpha&HB0&\c&HA0A0A0&\t(599,699,\alpha&H00&\c&HFFFFFF&)}other {\alpha&HB0&\c&HA0A0A0&\t(740,840,\alpha&H00&\c&HFFFFFF&)}day
+Dialogue: 1,0:00:13.02,0:00:13.44,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}was {\alpha&HB0&\c&HA0A0A0&\t(179,279,\alpha&H00&\c&HFFFFFF&)}like,
+Dialogue: 1,0:00:13.44,0:00:14.02,Setup,,0,0,0,,{\pos(540,1215)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}why {\alpha&HB0&\c&HA0A0A0&\t(59,159,\alpha&H00&\c&HFFFFFF&)}don't {\alpha&HB0&\c&HA0A0A0&\t(300,400,\alpha&H00&\c&HFFFFFF&)}we {\alpha&HB0&\c&HA0A0A0&\t(359,459,\alpha&H00&\c&HFFFFFF&)}just
+Dialogue: 2,0:00:13.75,0:00:14.02,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}START
+Dialogue: 1,0:00:14.02,0:00:15.04,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}doing {\alpha&HB0&\c&HA0A0A0&\t(179,279,\alpha&H00&\c&HFFFFFF&)}this {\alpha&HB0&\c&HA0A0A0&\t(379,479,\alpha&H00&\c&HFFFFFF&)}TikTok {\alpha&HB0&\c&HA0A0A0&\t(720,820,\alpha&H00&\c&HFFFFFF&)}thing,
+Dialogue: 1,0:00:15.04,0:00:15.66,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}and {\alpha&HB0&\c&HA0A0A0&\t(60,160,\alpha&H00&\c&HFFFFFF&)}I'm {\alpha&HB0&\c&HA0A0A0&\t(240,340,\alpha&H00&\c&HFFFFFF&)}like,
+Dialogue: 1,0:00:15.66,0:00:16.67,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}I {\alpha&HB0&\c&HA0A0A0&\t(120,220,\alpha&H00&\c&HFFFFFF&)}don't {\alpha&HB0&\c&HA0A0A0&\t(280,380,\alpha&H00&\c&HFFFFFF&)}know, {\alpha&HB0&\c&HA0A0A0&\t(679,779,\alpha&H00&\c&HFFFFFF&)}I {\alpha&HB0&\c&HA0A0A0&\t(780,880,\alpha&H00&\c&HFFFFFF&)}mean…
+Dialogue: 1,0:00:16.67,0:00:17.47,Setup,,0,0,0,,{\pos(540,1215)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}I've {\alpha&HB0&\c&HA0A0A0&\t(320,420,\alpha&H00&\c&HFFFFFF&)}been {\alpha&HB0&\c&HA0A0A0&\t(379,479,\alpha&H00&\c&HFFFFFF&)}a
+Dialogue: 2,0:00:17.04,0:00:17.47,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}PRESENTER
+Dialogue: 1,0:00:17.47,0:00:18.19,Setup,,0,0,0,,{\pos(540,1215)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}for
+Dialogue: 2,0:00:17.58,0:00:18.19,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}20 YEARS
+Dialogue: 1,0:00:18.19,0:00:18.79,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}on {\alpha&HB0&\c&HA0A0A0&\t(179,279,\alpha&H00&\c&HFFFFFF&)}TV.
+Dialogue: 1,0:00:18.79,0:00:19.63,Setup,,0,0,0,,{\pos(540,1215)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}You {\alpha&HB0&\c&HA0A0A0&\t(120,220,\alpha&H00&\c&HFFFFFF&)}have {\alpha&HB0&\c&HA0A0A0&\t(239,339,\alpha&H00&\c&HFFFFFF&)}to {\alpha&HB0&\c&HA0A0A0&\t(339,439,\alpha&H00&\c&HFFFFFF&)}keep
+Dialogue: 2,0:00:19.16,0:00:19.63,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}REPEATING
+Dialogue: 1,0:00:19.63,0:00:20.59,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}the {\alpha&HB0&\c&HA0A0A0&\t(179,279,\alpha&H00&\c&HFFFFFF&)}features {\alpha&HB0&\c&HA0A0A0&\t(399,499,\alpha&H00&\c&HFFFFFF&)}and {\alpha&HB0&\c&HA0A0A0&\t(580,680,\alpha&H00&\c&HFFFFFF&)}benefits
+Dialogue: 1,0:00:20.59,0:00:21.61,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}over {\alpha&HB0&\c&HA0A0A0&\t(359,459,\alpha&H00&\c&HFFFFFF&)}and {\alpha&HB0&\c&HA0A0A0&\t(519,619,\alpha&H00&\c&HFFFFFF&)}over {\alpha&HB0&\c&HA0A0A0&\t(739,839,\alpha&H00&\c&HFFFFFF&)}again
+Dialogue: 1,0:00:21.61,0:00:22.65,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}in {\alpha&HB0&\c&HA0A0A0&\t(179,279,\alpha&H00&\c&HFFFFFF&)}a {\alpha&HB0&\c&HA0A0A0&\t(320,420,\alpha&H00&\c&HFFFFFF&)}different {\alpha&HB0&\c&HA0A0A0&\t(539,639,\alpha&H00&\c&HFFFFFF&)}capacity
+Dialogue: 1,0:00:22.65,0:00:23.75,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}in {\alpha&HB0&\c&HA0A0A0&\t(179,279,\alpha&H00&\c&HFFFFFF&)}a {\alpha&HB0&\c&HA0A0A0&\t(300,400,\alpha&H00&\c&HFFFFFF&)}different {\alpha&HB0&\c&HA0A0A0&\t(480,580,\alpha&H00&\c&HFFFFFF&)}way.
+Dialogue: 1,0:00:23.75,0:00:24.11,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}And {\alpha&HB0&\c&HA0A0A0&\t(39,139,\alpha&H00&\c&HFFFFFF&)}you {\alpha&HB0&\c&HA0A0A0&\t(140,240,\alpha&H00&\c&HFFFFFF&)}have {\alpha&HB0&\c&HA0A0A0&\t(239,339,\alpha&H00&\c&HFFFFFF&)}to
+Dialogue: 2,0:00:24.11,0:00:24.61,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}PICK & CHOOSE
+Dialogue: 1,0:00:24.61,0:00:26.23,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}what {\alpha&HB0&\c&HA0A0A0&\t(219,319,\alpha&H00&\c&HFFFFFF&)}those {\alpha&HB0&\c&HA0A0A0&\t(420,520,\alpha&H00&\c&HFFFFFF&)}features {\alpha&HB0&\c&HA0A0A0&\t(699,799,\alpha&H00&\c&HFFFFFF&)}and {\alpha&HB0&\c&HA0A0A0&\t(899,999,\alpha&H00&\c&HFFFFFF&)}benefits {\alpha&HB0&\c&HA0A0A0&\t(1239,1339,\alpha&H00&\c&HFFFFFF&)}are
+Dialogue: 1,0:00:26.23,0:00:27.25,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}and {\alpha&HB0&\c&HA0A0A0&\t(319,419,\alpha&H00&\c&HFFFFFF&)}then {\alpha&HB0&\c&HA0A0A0&\t(459,559,\alpha&H00&\c&HFFFFFF&)}continue {\alpha&HB0&\c&HA0A0A0&\t(839,939,\alpha&H00&\c&HFFFFFF&)}to
+Dialogue: 1,0:00:27.25,0:00:28.51,Setup,,0,0,0,,{\pos(540,1215)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}hit {\alpha&HB0&\c&HA0A0A0&\t(140,240,\alpha&H00&\c&HFFFFFF&)}it {\alpha&HB0&\c&HA0A0A0&\t(299,399,\alpha&H00&\c&HFFFFFF&)}from {\alpha&HB0&\c&HA0A0A0&\t(439,539,\alpha&H00&\c&HFFFFFF&)}different
+Dialogue: 2,0:00:27.82,0:00:28.51,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}ANGLES
+Dialogue: 1,0:00:28.51,0:00:29.97,Setup,,0,0,0,,{\pos(540,1265)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}And {\alpha&HB0&\c&HA0A0A0&\t(120,220,\alpha&H00&\c&HFFFFFF&)}that's {\alpha&HB0&\c&HA0A0A0&\t(320,420,\alpha&H00&\c&HFFFFFF&)}what {\alpha&HB0&\c&HA0A0A0&\t(440,540,\alpha&H00&\c&HFFFFFF&)}I {\alpha&HB0&\c&HA0A0A0&\t(640,740,\alpha&H00&\c&HFFFFFF&)}carry
+Dialogue: 1,0:00:29.97,0:00:31.35,Setup,,0,0,0,,{\pos(540,1215)\fad(0,90)}{\alpha&HB0&\c&HA0A0A0&\t(0,100,\alpha&H00&\c&HFFFFFF&)}now {\alpha&HB0&\c&HA0A0A0&\t(280,380,\alpha&H00&\c&HFFFFFF&)}into
+Dialogue: 2,0:00:30.40,0:00:31.35,Hero,,0,0,0,,{\pos(540,1325)\blur14\fscx106\fscy106\alpha&H60&\t(0,200,0.6,\blur0\fscx100\fscy100\alpha&H00&)\fad(0,90)}REAL ESTATE
