@@ -3,7 +3,7 @@ import math, os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 W, H, FPS = 1080, 1920, 30
-D = "/home/user/Sadaf/clip/assets/ai_images_v2/"
+D = "/home/user/Sadaf/clip/assets/ai_images/"
 FONT = "/tmp/claude-0/s/379116401015/scratchpad/fonts/sat/"
 ICE = (0x9E, 0xC6, 0xFF); RED = (214, 52, 60)
 def B(s): return ImageFont.truetype(FONT + "Satoshi-Bold.otf", s)
@@ -46,6 +46,63 @@ def glitch(im, amt):
         arr[y:y + hgt] = np.roll(arr[y:y + hgt], dx, axis=1)
     return Image.fromarray(arr)
 
+
+# ---------------- cinematic look (user references: B&W / moody grade, grain, halation, CA, scanline glitch) ----------------
+import cv2
+_yy, _xx = np.mgrid[0:H, 0:W]
+VIG = (1 - 0.5 * (((_xx - W / 2) / (W * 0.72)) ** 2 + ((_yy - H / 2) / (H * 0.68)) ** 2)).clip(0.35, 1)[..., None].astype(np.float32)
+def grade(im, k, mode="bw", grain=9, ca=3):
+    a = np.asarray(im, np.float32) / 255
+    lum = (a @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
+    if mode == "bw": a = lum * np.array([1.0, 0.985, 0.96], np.float32)
+    elif mode == "moody": a = (a * 0.55 + lum * 0.45) * np.array([1.05, 0.97, 0.86], np.float32)
+    a = np.clip(a, 0, 1); a = (a * a * (3 - 2 * a)) * 0.85 + a * 0.15      # S-curve
+    a = 0.045 + 0.93 * a                                                   # matte blacks
+    hi = np.clip(a.mean(2, keepdims=True) - 0.68, 0, 1)
+    a = a + cv2.GaussianBlur(hi, (0, 0), 16)[..., None] * np.array([1.0, 0.78, 0.55], np.float32) * 1.1  # halation
+    a = np.clip(a * VIG, 0, 1) * 255
+    if ca: a[..., 0] = np.roll(a[..., 0], ca, 1); a[..., 2] = np.roll(a[..., 2], -ca, 1)
+    if grain:
+        g = np.random.default_rng(k * 7 + 3).normal(0, grain, (H // 2, W // 2)).astype(np.float32)
+        a = a + cv2.resize(g, (W, H))[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+def streaks(im, k, y0=0, strength=0.55):
+    """reference 'Don't copy the noise': horizontal line texture on the darker subjects + a few sliced bands with RGB split"""
+    a = np.asarray(im, np.float32); lum = a.mean(2, keepdims=True) / 255
+    lines = ((np.arange(H) % 5) < 2)[:, None, None].astype(np.float32)
+    m = np.zeros((H, 1, 1), np.float32); m[y0:] = 1
+    a = a * (1 - lines * m * strength * (1 - lum) * 0.8) + lines * m * (lum > 0.25) * 18
+    rng = np.random.default_rng(k // 3)
+    for _ in range(6):
+        y = int(rng.integers(y0, H - 60)); h = int(rng.integers(4, 26)); dx = int(rng.integers(-18, 18))
+        band = a[y:y + h].copy(); band[..., 0] = np.roll(band[..., 0], dx + 6, 1); band[..., 2] = np.roll(band[..., 2], dx - 6, 1)
+        a[y:y + h] = np.roll(band, dx // 2, 1)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+def torn_mask(box, seed, amp=34, out=0.0, seed2=None):
+    """torn-paper outline: smooth low-frequency wobble + fine fibre jitter; `out` pushes it outward by a varying rim width"""
+    from scipy.ndimage import gaussian_filter1d
+    x0, y0, x1, y1 = box
+    corners = [(x0, y0 + 40), (x1, y0 - 20), (x1 - 60, y1), (x0, y1 + 10)]
+    base = []
+    for i in range(4):
+        p, q = corners[i], corners[(i + 1) % 4]; n = int(math.dist(p, q) / 6)
+        for j in range(n):
+            t = j / n; base.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
+    base = np.array(base); N = len(base)
+    c = base.mean(0); nrm = base - c; nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
+    r1 = np.random.default_rng(seed)
+    wob = gaussian_filter1d(r1.normal(0, 1, N), 9, mode="wrap"); wob = wob / np.abs(wob).max() * amp
+    fib = gaussian_filter1d(r1.normal(0, 1, N), 1.2, mode="wrap") * 4
+    d = wob + fib
+    if out:
+        r2 = np.random.default_rng(seed2 or seed + 1)
+        w = gaussian_filter1d(r2.normal(0, 1, N), 5, mode="wrap"); w = (w - w.min()) / (np.ptp(w) + 1e-6)
+        d = d + out * (0.35 + 0.9 * w) + gaussian_filter1d(r2.normal(0, 1, N), 0.8, mode="wrap") * 3
+    pts = base + nrm * d[:, None]
+    return [tuple(p) for p in pts]
+
 def brackets(d, box, p, col=(255, 255, 255), L=46, w=5):
     """corner brackets drawing on (p 0..1) + thin full outline fading in"""
     x0, y0, x1, y1 = box; l = L * ease(p)
@@ -87,24 +144,27 @@ def annotate(im, k, box, lab, lab_xy, curve, col_lab):
 
 # ---------------- scenes: (frames in the 42 s cut, render function) ----------------
 def s01(k, n): return bottom_shade(kenburns(img("s01_arrival"), k, n))
-def s02(k, n): return bottom_shade(kenburns(img("s02_growing_up"), k, n))
+def s02(k, n): return bottom_shade(grade(kenburns(img("s02_growing_up"), k, n), k, "bw"), 110)
 def s05(k, n):
     im = kenburns(img("s05_success"), k, n, 1.1, 1.0, 0.03, 0.4)
     # pale halo pulse behind the man (reference), scanline texture, glitch on entry
-    halo = Image.new("L", (W, H), 0); r = 190 + 12 * math.sin(k / 6)
-    ImageDraw.Draw(halo).ellipse((540 - r, 620 - r, 540 + r, 620 + r), fill=120)
-    im.paste((255, 244, 200), (0, 0), halo.filter(ImageFilter.GaussianBlur(60)))
-    im = scanlines(im, 0.07)
-    return bottom_shade(glitch(im, max(0, 1 - k / 7)), 120)
+    im = grade(im, k, "bw", grain=7)
+    # yellow sun disc behind the man (multiply, so he stays in front), soft edge, slow pulse
+    halo = Image.new("L", (W, H), 0); r = 175 + 8 * math.sin(k / 6)
+    ImageDraw.Draw(halo).ellipse((540 - r, 640 - r, 540 + r, 640 + r), fill=255)
+    hm = np.asarray(halo.filter(ImageFilter.GaussianBlur(14)), np.float32)[..., None] / 255
+    a = np.asarray(im, np.float32); hm = hm * np.clip((a.mean(2, keepdims=True) - 120) / 60, 0, 1); a = a * (1 - hm) + a * np.array([1.0, 0.93, 0.48], np.float32) * 1.08 * hm
+    im = streaks(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), k, y0=780)
+    return bottom_shade(glitch(im, max(0, 1 - k / 7)), 110)
 # ---- shot 8: swinging lamp + golden orbs (user reference) ----
 import cv2
 from scipy.ndimage import gaussian_filter
-PIV = (540, -320)                                   # pendulum pivot, above the frame
+PIV = (577, -320)                                   # pendulum pivot, above the frame
 def _lamp_layers():
     base = np.asarray(img("s08_poverty")).copy()
     m = Image.new("L", (W, H), 0); d = ImageDraw.Draw(m)
-    d.polygon([(530, 0), (550, 0), (550, 126), (556, 126), (617, 266), (617, 284), (463, 284), (463, 266), (524, 126), (530, 126)], fill=255)
-    d.ellipse((460, 256, 620, 292), fill=255)
+    d.polygon([(500, 0), (655, 0), (705, 60), (728, 88), (428, 88), (452, 55)], fill=255)
+    d.ellipse((424, 58, 732, 116), fill=255)
     m = m.filter(ImageFilter.MaxFilter(5))
     lamp = Image.fromarray(base).convert("RGBA"); lamp.putalpha(m.filter(ImageFilter.GaussianBlur(1.5)))
     big = m.filter(ImageFilter.MaxFilter(21))
@@ -139,7 +199,7 @@ def s08(k, n):
     im = plate.copy()
     # moving pool of light under the lamp
     off = (PIV[1] - 60) * math.sin(math.radians(ang)) * -1
-    pool = Image.new("L", (W, H), 0); ImageDraw.Draw(pool).ellipse((540 + off * 2.2 - 480, 280, 540 + off * 2.2 + 480, 1700), fill=70)
+    pool = Image.new("L", (W, H), 0); ImageDraw.Draw(pool).ellipse((577 + off - 520, 40, 577 + off * 2.2 + 520, 1500), fill=70)
     pool = pool.filter(ImageFilter.GaussianBlur(160))
     im = Image.fromarray(np.clip(np.asarray(im, np.float32) * (0.86 + np.asarray(pool, np.float32)[..., None] / 255 * 0.9), 0, 255).astype(np.uint8))
     rot = lamp.rotate(ang, resample=Image.BICUBIC, center=PIV)
@@ -147,10 +207,10 @@ def s08(k, n):
     tx = PIV[0] + (0 - PIV[1]) * math.sin(math.radians(ang)) * -1
     im.paste(rot, (0, 0), rot)
     # bulb glow follows the lamp
-    bx = 540 + (275 - PIV[1]) * math.sin(math.radians(-ang)); by = 275
+    bx = 577 + (75 - PIV[1]) * math.sin(math.radians(-ang)); by = 75
     g = Image.new("L", (W, H), 0); ImageDraw.Draw(g).ellipse((bx - 60, by - 40, bx + 60, by + 40), fill=160)
     im.paste((255, 250, 235), (0, 0), g.filter(ImageFilter.GaussianBlur(40)))
-    im = kenburns(im, k, n, 1.05, 1.0, 0.02, 0.0)
+    im = grade(kenburns(im, k, n, 1.05, 1.0, 0.02, 0.0), k, "bw")
     # golden orbs, floating, with a warm glow
     a = ease(k / 8)
     glow = Image.new("L", (W, H), 0); gd = ImageDraw.Draw(glow)
@@ -167,24 +227,44 @@ def s08(k, n):
         im.paste(sp, (int(xx - sp.size[0] / 2), int(yy - sp.size[1] / 2)), sp)
     return bottom_shade(im, 120)
 def s11(k, n):
-    im = bottom_shade(kenburns(img("s11_study"), k, n, 1.06, 1.0, 0.015), 110)
-    return annotate(im, k, (200, 460, 880, 1530), "education", (300, 230),
-                    ((520, 350), (760, 360), (700, 450)), (255, 255, 255))
+    im = bottom_shade(grade(kenburns(img("s11_study"), k, n, 1.06, 1.0, 0.015), k, "moody"), 110)
+    return annotate(im, k, (24, 800, 420, 1290), "education", (430, 560),
+                    ((560, 590), (720, 760), (430, 900)), ICE)
 def s12(k, n):
-    im = bottom_shade(kenburns(img("s12_gang"), k, n, 1.06, 1.0, 0.015), 110)
-    return annotate(im, k, (260, 450, 870, 1460), "gang", (400, 230),
-                    ((520, 350), (760, 360), (700, 440)), (255, 120, 126))
+    im = bottom_shade(grade(kenburns(img("s12_gang"), k, n, 1.06, 1.0, 0.015), k, "moody"), 110)
+    return annotate(im, k, (150, 620, 930, 1390), "gang", (120, 420),
+                    ((210, 450), (80, 560), (190, 680)), (255, 120, 126))
 def s13(k, n):
-    a = kenburns(img("s11_study"), 20, n).crop((270, 0, 810, H))
-    b = kenburns(img("s12_gang"), 20, n).crop((270, 0, 810, H))
+    a = kenburns(img("s11_study"), 20, n).crop((400, 0, 940, H))
+    b = kenburns(img("s12_gang"), 20, n).crop((260, 0, 800, H))
     im = Image.new("RGB", (W, H), (8, 8, 12))
     off = int(80 * (1 - ease(k / 10)))
     im.paste(a.crop((0, 0, 540, H)), (-off, 0)); im.paste(b.crop((0, 0, 540, H)), (540 + off, 0))
     d = ImageDraw.Draw(im); d.line((540, 0, 540, H), fill=(255, 255, 255), width=4)
-    im = bottom_shade(im, 140)
-    label(im, "education", (60, 360), 4, k, (255, 255, 255), 84); label(im, "a gang", (600, 360), 8, k, (255, 120, 126), 84)
+    im = bottom_shade(grade(im, k, "moody", ca=2), 140)
+    label(im, "education", (60, 360), 4, k, ICE, 84); label(im, "a gang", (600, 360), 8, k, (255, 120, 126), 84)
     return im
-def s14(k, n): return bottom_shade(kenburns(img("s14_torn"), k, n, 1.08, 1.0, 0.03), 120)
+def s14(k, n):
+    """reference 'NVIDIA': photo inside a torn-paper hole on dark wood"""
+    wood = np.asarray(kenburns(img("wood"), k, n, 1.04, 1.0, 0.02), np.float32) * 1.35
+    photo = grade(kenburns(img("s14_torn"), k, n, 1.12, 1.02, 0.03), k, "bw", grain=0, ca=0)
+    p = ease(k / 7); box = (-40, 380, 780, 1720)
+    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon(torn_mask(box, 5), fill=255)
+    rim = Image.new("L", (W, H), 0); ImageDraw.Draw(rim).polygon(torn_mask(box, 5, out=26, seed2=11), fill=255)
+    # tear-open: scale the hole from 85 % about its centre
+    sc = 0.85 + 0.15 * p; cx, cy = 370, 1050
+    M = cv2.getRotationMatrix2D((cx, cy), -2 * (1 - p), sc)
+    m = np.asarray(m, np.float32); rim = np.asarray(rim, np.float32)
+    m = cv2.warpAffine(m, M, (W, H)) / 255; rim = np.maximum(cv2.warpAffine(rim, M, (W, H)) / 255, m)
+    m = cv2.GaussianBlur(m, (3, 3), 0)[..., None]; rim = cv2.GaussianBlur(rim, (3, 3), 0)[..., None]
+    sh = cv2.GaussianBlur(np.roll(rim, 14, 0), (0, 0), 16)[..., None] if False else cv2.GaussianBlur(np.roll(rim[..., 0], 14, 0), (0, 0), 16)[..., None]
+    fib = np.random.default_rng(1).normal(0, 10, (H, W, 1)).astype(np.float32)
+    paper = np.array([238, 234, 226], np.float32) + fib
+    a = wood * (1 - 0.6 * sh)
+    a = a * (1 - rim) + paper * rim
+    a = a * (1 - m) + np.asarray(photo, np.float32) * m
+    im = grade(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), k, "none", grain=8, ca=2)
+    return bottom_shade(im, 110)
 
 SCENES = [("s02", 42, 87, s02), ("s05", 206, 293, s05), ("s08", 449, 552, s08),
           ("s11", 628, 710, s11), ("s12", 710, 787, s12), ("s13", 787, 846, s13), ("s14", 846, 895, s14)]
