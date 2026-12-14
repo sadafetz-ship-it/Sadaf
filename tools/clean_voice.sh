@@ -6,7 +6,7 @@
 #
 #   INPUT   .mp4/.mov/.wav/.mp3 ...   (for video, the cleaned audio is put back into the video, video untouched)
 #   OUTPUT  default: INPUT name + _clean
-#   MODEL   strong   = MelBand Roformer De-Reverb by anvuew           (default, best quality)
+#   MODEL   strong   = MelBand Roformer De-Reverb by anvuew           (most echo removed, can blur some words)
 #           gentle   = MelBand Roformer De-Reverb Less Aggressive (default: words stay intact)
 #           bs       = BS-Roformer De-Reverb
 #           echo     = UVR-De-Echo-Aggressive (fast, for slapback echo)
