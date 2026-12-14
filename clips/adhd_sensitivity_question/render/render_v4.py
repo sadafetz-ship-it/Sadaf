@@ -179,7 +179,7 @@ def red_dash(w):
 # ---------------- per-beat design
 def B(n): return next(b for b in SB if b['n']==n)
 C4={}
-b=B('1'); C4['1']=[Cap4(b['t0'],b['t1'],"but I've never heard of","the tie.",'serif_c','ext_cream',86,215,1330,250,behind=True)]
+b=B('1'); C4['1']=[Cap4(b['t0'],b['t1'],"but I've never heard of","the tie.",'serif_c','ext_cream',86,215,1330,330,behind=True)]
 b=B('2a'); C4['2a']=[Cap4(b['t0'],b['t1'],"between sensitivity","and ADHD.",'serif_d','ext_ink',72,150,1400,1560)]
 b=B('3'); yb=yellow_box(960,230)
 C4['3']=[Cap4(b['t0'],b['t1'],"this is not being","talked about.",'serif_c','sans_w',84,104,1300,115,
