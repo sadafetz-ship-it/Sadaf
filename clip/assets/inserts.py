@@ -404,38 +404,66 @@ def s05(k, n):
     im = streaks(im, k, y0=780)
     return bottom_shade(glitch(im, max(0, 1 - k / 7) + (0.6 if K_DEF <= k < K_DEF + 2 else 0)), 110)
 
-# ---- shot 14 v2: paper-scrap turn-over (user request): the torn scrap flips over onto the wood, small scraps flutter in,
-#      the scrap flips away at the end. Timings must match paper_sfx.py.
-S14_FLIP_IN = (0, 10)          # big scrap: back -> front, frames
-S14_SMALL = [(3, (905, 520), (170, 130), 16, 21), (6, (930, 1330), (150, 190), -11, 22), (9, (880, 330), (120, 100), 34, 23)]
-S14_FLIP_OUT = 43              # flips away over the last 6 frames
-
-def _flip_quad(box, theta, lift, cx=None):
-    """4 corners of box after rotating `theta` (deg) about the vertical centre axis, with perspective keystone and lift"""
-    x0, y0, x1, y1 = box; cx = (x0 + x1) / 2 if cx is None else cx; cy = (y0 + y1) / 2
-    c = math.cos(math.radians(theta)); s = math.sin(math.radians(theta))
-    pts = []
-    for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
-        dx = (x - cx) * c; k = 1 + 0.22 * s * (x - cx) / max(x1 - x0, 1)    # near edge grows, far edge shrinks
-        pts.append((cx + dx * lift, cy + (y - cy) * k * lift))
-    return np.float32(pts)
-
 def _paper_tex(h, w, seed, tone=(238, 234, 226)):
     r = np.random.default_rng(seed)
     fib = cv2.GaussianBlur(r.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 1.2) * 9 + r.normal(0, 4, (h, w)).astype(np.float32)
     return np.clip(np.array(tone, np.float32) + fib[..., None], 0, 255)
 
-def _warp_layer(rgb, alpha, box, theta, lift):
-    """warp an RGBA layer defined on the full frame so that `box` maps onto its flipped quad"""
-    x0, y0, x1, y1 = box
-    src = np.float32([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
-    M = cv2.getPerspectiveTransform(src, _flip_quad(box, theta, lift))
-    return cv2.warpPerspective(rgb, M, (W, H)), cv2.warpPerspective(alpha, M, (W, H))
+# ---- paper (not card) turn-over: the sheet turns about its vertical centre line while it cups/curls (edges lag, like
+#      paper in air), drops onto the table from slightly above, then flutters flat. Rendered as vertical strips with perspective.
+def paper_render(base, front, back, alpha, box, ang, bend, lift=0.0, dy=0.0, f=2600.0, nstr=40):
+    """ang: turn angle in degrees (0 = front up, 180 = back up). bend: cup curl at the edges (deg).
+    lift: height of the sheet centre above the table toward the camera (px). Returns composite and shadow mask."""
+    x0, y0, x1, y1 = box; cx = (x0 + x1) / 2; cy = (y0 + y1) / 2; hw = (x1 - x0) / 2
+    s = np.linspace(-1, 1, nstr + 1)
+    phi = np.radians(ang + bend * s * np.abs(s))                 # local angle: edges lag the centre -> soft curl
+    ds = hw / (nstr / 2)
+    X = np.zeros(nstr + 1); Z = np.zeros(nstr + 1); mid = nstr // 2
+    for i in range(mid, nstr):                                   # integrate outward from the centre line
+        X[i + 1] = X[i] + math.cos(phi[i]) * ds; Z[i + 1] = Z[i] + math.sin(phi[i]) * ds
+    for i in range(mid, 0, -1):
+        X[i - 1] = X[i] - math.cos(phi[i - 1]) * ds; Z[i - 1] = Z[i] - math.sin(phi[i - 1]) * ds
+    Z = Z + lift
+    P = f / (f - Z)
+    out = base.copy(); shadow = np.zeros((H, W), np.float32)
+    ccx, ccy = 540.0, cy + dy
+    for i in np.argsort(Z[:-1] + Z[1:]):
+        xa, xb = x0 + (i) * ds, x0 + (i + 1) * ds
+        pa, pb = P[i], P[i + 1]
+        dst = np.float32([(ccx + (cx + X[i] - ccx) * pa, ccy + (y0 - cy) * pa), (ccx + (cx + X[i + 1] - ccx) * pb, ccy + (y0 - cy) * pb),
+                          (ccx + (cx + X[i + 1] - ccx) * pb, ccy + (y1 - cy) * pb), (ccx + (cx + X[i] - ccx) * pa, ccy + (y1 - cy) * pa)])
+        src = np.float32([(xa, y0), (xb + 1, y0), (xb + 1, y1), (xa, y1)])
+        if abs(dst[1, 0] - dst[0, 0]) < 0.3: continue
+        M = cv2.getPerspectiveTransform(src, dst)
+        cphi = math.cos((phi[i] + phi[i + 1]) / 2)
+        tex = front if cphi >= 0 else back
+        xi0, xi1 = int(max(0, xa - 2)), int(min(W, xb + 3))
+        strip_a = np.zeros_like(alpha)
+        if xi1 > xi0: strip_a[:, xi0:xi1] = alpha[:, xi0:xi1]
+        bx = cv2.boundingRect(np.round(dst).astype(np.int32)); bx0, by0 = max(0, bx[0] - 2), max(0, bx[1] - 2)
+        bx1, by1 = min(W, bx[0] + bx[2] + 2), min(H, bx[1] + bx[3] + 2)
+        if bx1 <= bx0 or by1 <= by0: continue
+        T = np.float32([[1, 0, -bx0], [0, 1, -by0], [0, 0, 1]]) @ M
+        rgb = cv2.warpPerspective(tex, T, (bx1 - bx0, by1 - by0)); al = cv2.warpPerspective(strip_a, T, (bx1 - bx0, by1 - by0))[..., None]
+        lit = 0.6 + 0.4 * abs(cphi)
+        reg = out[by0:by1, bx0:bx1]; reg[:] = reg * (1 - al) + rgb * lit * al
+        sh = shadow[by0:by1, bx0:bx1]; sh[:] = np.maximum(sh, al[..., 0])
+    return out, shadow
 
-def _shadow(alpha, lift):
-    off = int(14 + 60 * (lift - 1) * 10)
-    return cv2.GaussianBlur(np.roll(np.roll(alpha, off, 0), off // 2, 1), (0, 0), 12 + 120 * (lift - 1))
+def paper_angles(k, k_in0, k_in1, k_out, n):
+    """(angle, bend, lift, dy) for: turn-over while dropping (back -> front), settle flutter, flip away + rise at the end"""
+    sm = lambda x: (lambda y: y * y * (3 - 2 * y))(min(max(x, 0), 1))
+    if k < k_in1:
+        q = min(max((k - k_in0) / (k_in1 - k_in0), 0), 1)
+        return 180 * (1 - sm(q)), -85 * math.sin(math.pi * q), 420 * (1 - q) ** 2, -120 * (1 - q) ** 2
+    if k_out is not None and k >= k_out:
+        q = (k - k_out) / max(n - 1 - k_out, 1)
+        return -180 * sm(q), 75 * math.sin(math.pi * q), 380 * sm(q) ** 1.5, -700 * sm(q) ** 2
+    d = k - k_in1
+    return 0.0, -16 * math.exp(-d / 3.0) * math.cos(d * 1.1), 30 * math.exp(-d / 2.5), 0.0
 
+S14_IN = (0, 12); S14_OUT = 42
+S14_SMALL = [(3, (905, 520), (170, 130), 16, 21), (6, (930, 1330), (150, 190), -11, 22), (9, (880, 330), (120, 100), 34, 23)]
 _S14 = {}
 def s14(k, n):
     wood = np.asarray(kenburns(img("wood"), k, n, 1.04, 1.0, 0.02), np.float32) * 1.35
@@ -449,39 +477,28 @@ def s14(k, n):
             b = (sx - sw / 2, sy - sh / 2, sx + sw / 2, sy + sh / 2)
             mm = Image.new("L", (W, H), 0); ImageDraw.Draw(mm).polygon(torn_mask(b, seed, amp=12), fill=255)
             mm = np.asarray(mm.rotate(rot, center=(sx, sy), resample=Image.BICUBIC), np.float32) / 255
-            smalls.append((kk, b, cv2.GaussianBlur(mm, (3, 3), 0)))
-        _S14.update(box=box, m=m, rim=rim, paper=_paper_tex(H, W, 1), back=_paper_tex(H, W, 2, (214, 208, 196)), smalls=smalls)
-    S = _S14; box = S["box"]
-    # big scrap angle: 180 (back up) -> 0 (front) with a small settle overshoot; flips away at the end
-    a0, a1 = S14_FLIP_IN
-    q = (k - a0) / (a1 - a0)
-    sm = lambda x: (lambda y: y * y * (3 - 2 * y))(min(max(x, 0), 1))
-    theta = 180 * (1 - sm(q)) if q < 1 else 0.0
-    if k >= S14_FLIP_OUT: theta = -90 * sm((k - S14_FLIP_OUT) / 4)
-    lift = 1.0 + 0.09 * max(0.0, 1 - q) ** 2 + (0.05 * ease((k - S14_FLIP_OUT) / 5) if k >= S14_FLIP_OUT else 0)
+            smalls.append((kk, (b[0] - 30, b[1] - 30, b[2] + 30, b[3] + 30), cv2.GaussianBlur(mm, (3, 3), 0)))
+        _S14.update(box=(-80, 340, 820, 1760), m=m, rim=rim, paper=_paper_tex(H, W, 1), back=_paper_tex(H, W, 2, (222, 216, 204)), smalls=smalls)
+    S = _S14
     a = wood.copy()
-    # small scraps (drawn first, under the big one)
-    for kk, b, mm in S["smalls"]:
-        qq = (k - kk) / 7
-        if qq <= 0: continue
-        th = 180 * (1 - (lambda y: y * y * (3 - 2 * y))(min(qq, 1))); lf = 1 + 0.25 * max(0.0, 1 - qq) ** 2
-        tex = S["back"] if abs(th) > 90 else S["paper"]
-        mmx = mm[:, ::-1] if False else mm
-        rgb, al = _warp_layer(tex, mmx, b, th, lf)
-        shd = _shadow(al, lf)
-        a = a * (1 - 0.55 * shd[..., None]); a = a * (1 - al[..., None]) + rgb * al[..., None]
-    if abs(theta) < 88 or abs(theta) > 92:
-        if abs(theta) > 90:      # back of the scrap: plain paper, mirrored outline
-            rgb_w, al_w = _warp_layer(S["back"], S["rim"], box, theta, lift)   # negative cos mirrors it
-        else:                    # front: photo inside the paper rim; the boy rises once the scrap has landed
-            photo = np.asarray(grade(layered("s14_torn", k, n, 1.12, 1.02, 0.03, k0=a1 + 2), k, "bw", grain=0, ca=0), np.float32)
-            front = S["paper"] * (1 - S["m"][..., None]) + photo * S["m"][..., None]
-            rgb_w, al_w = _warp_layer(front, S["rim"], box, theta, lift)
-        shd = _shadow(al_w, lift)
-        a = a * (1 - 0.6 * shd[..., None])
-        # light the scrap by its angle (darker when tilted away)
-        lit = 0.75 + 0.25 * abs(math.cos(math.radians(theta)))
-        a = a * (1 - al_w[..., None]) + rgb_w * lit * al_w[..., None]
+    for kk, b, mm in S["smalls"]:                                     # small scraps turn over and flutter too
+        if k < kk: continue
+        ang, bend, lift, dy = paper_angles(k, kk, kk + 8, None, n)
+        layer, shd = paper_render(np.zeros_like(a), S["paper"] + 1.0, S["back"] + 1.0, mm, b, ang, bend, lift * 0.6, dy * 0.4, f=2200, nstr=14)
+        al = np.clip(layer.max(2, keepdims=True), 0, 1)
+        shd = cv2.GaussianBlur(np.roll(shd, 10, 0), (0, 0), 7)[..., None]
+        a = a * (1 - 0.5 * shd); a = a * (1 - al) + layer * al
+    ang, bend, lift, dy = paper_angles(k, *S14_IN, S14_OUT, n)
+    if k >= S14_IN[1]:
+        photo = np.asarray(grade(layered("s14_torn", k, n, 1.12, 1.02, 0.03, k0=S14_IN[1] + 1), k, "bw", grain=0, ca=0), np.float32)
+    else:
+        photo = np.asarray(grade(img("s14_torn"), 0, "bw", grain=0, ca=0), np.float32)
+    front = S["paper"] * (1 - S["m"][..., None]) + photo * S["m"][..., None]
+    # draw the sheet over a black base to get its own alpha, then shadow + composite onto the wood
+    sheet, shd = paper_render(np.zeros_like(a), front + 1.0, S["back"] + 1.0, S["rim"], S["box"], ang, bend, lift, dy)
+    al = np.clip(sheet.max(2, keepdims=True), 0, 1)
+    shd = cv2.GaussianBlur(np.roll(shd, 18, 0), (0, 0), 16)[..., None]
+    a = a * (1 - 0.6 * shd); a = a * (1 - al) + sheet * al
     im = grade(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), k, "none", grain=8, ca=2)
     return bottom_shade(im, 110)
 
