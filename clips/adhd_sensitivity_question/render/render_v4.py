@@ -19,7 +19,7 @@ _yy,_xx=np.mgrid[0:H,0:W]
 def finish(a,t): return CL.film(a,t,warm=0.05,grain=6.0,halation=0.22,fringe=2,vignette=0.0,contrast=1.06,fade=8)
 
 # ---------------- paper turn-over (flip about the vertical axis with perspective; the back shows plain paper)
-FLIPF=11
+FLIPF=18
 def flip(L,p,back):
     a=np.array(L).astype(np.float32); h,w=a.shape[:2]; th=math.pi*(1-p); c,s_=math.cos(th),math.sin(th)
     if abs(c)<0.03: return None
@@ -33,14 +33,20 @@ def flip(L,p,back):
     M=cv2.getPerspectiveTransform(src,np.float32(dst))
     out=cv2.warpPerspective(np.clip(a,0,255).astype(np.uint8),M,(OW,OH),flags=cv2.INTER_LINEAR)
     return Image.fromarray(out,'RGBA')
-def paste_flip(im,L,cx,cy,t,st,back):
-    """paper turns over (11 f, ease-out), dropping 50 px and untwisting 8 deg as it lands"""
+def paste_flip(im,L,cx,cy,t,st,back,sway=True):
+    """paper turns over in 18 f: lifted toward camera (115 %), 160 px high and twisted 14 deg, it turns (ease-in-out)
+    while it drops and untwists (ease-out); once landed it keeps a gentle idle sway (+-1.6 deg / 2.4 s)"""
     if t<st: return
-    p=E_OUT(clamp((t-st)/(FLIPF*F)))
-    if p>=0.999: paste_c(im,L,cx,cy); return
+    u=clamp((t-st)/(FLIPF*F))
+    if u>=1:
+        ang=0.0
+        if sway:
+            lt_=t-st-FLIPF*F; ang=1.6*math.sin(2*math.pi*lt_/2.4)*min(1.0,lt_/0.5)
+        paste_c(im,L.rotate(ang,resample=Image.BICUBIC,expand=True) if abs(ang)>0.05 else L,cx,cy); return
+    p=eio(u); d=E_OUT(u)
     Lf=flip(L,p,back)
     if Lf is None: return
-    Lf=Lf.rotate(8*(1-p),resample=Image.BICUBIC,expand=True); paste_c(im,Lf,cx,cy-50*(1-p))
+    Lf=Lf.rotate(14*(1-d),resample=Image.BICUBIC,expand=True); paste_c(im,Lf,cx,cy-160*(1-d),1.15-0.15*d)
 PAPER_FLIPS=[]
 
 # ---------------- word styles
@@ -230,7 +236,7 @@ def shot4(src,t=99):
         x0,y0,x1,y1=BB4; rgb=np.array([250,246,236],np.float32)*(1-IN4)+ph*IN4
         L=np.concatenate([rgb,EDGE4*255],-1)[y0:y1,x0:x1]
         im=rgba(np.clip(WOOD*(1-0.65*SH4*p),0,255).astype(np.uint8))
-        paste_flip(im,Image.fromarray(np.clip(L,0,255).astype(np.uint8),'RGBA'),(x0+x1)/2,(y0+y1)/2,t,T4,(232,226,212))
+        paste_flip(im,Image.fromarray(np.clip(L,0,255).astype(np.uint8),'RGBA'),(x0+x1)/2,(y0+y1)/2,t,T4,(232,226,212),sway=False)
         return np.array(im.convert('RGB'))
     return np.clip(BASE4*(1-IN4)+ph*IN4,0,255).astype(np.uint8)
 
@@ -260,11 +266,12 @@ BG11=BG11.filter(ImageFilter.GaussianBlur(2)); _d=ImageDraw.Draw(BG11)
 #   bars move one per spoken item over 10 f with the house ease-out cubic-bezier(.16,1,.3,1);
 #   tags pop 0 -> 110 -> 100 % over 6 f; idle bob +-6 px / 2 s once landed; one accent only (theme amber).
 # Story: Chores starts high and Drawing low; on "hyperfocus" (4 f lead) Drawing rises while Chores goes down.
-T11=B('11')['t0']; FH=(find('hyperfocus',30.6) or 31.24)-T11; FS=FH*FPS-4          # swap start frame
+T11=B('11')['t0']; FH=(find('hyperfocus',30.6) or 31.24)-T11; FS=max(17,FH*FPS-4)  # swap start frame (after both bars have landed)
 MAXH=1120                                                                       # bar height at value 1.0
-BARS=[dict(x0=258,x1=527,tag='Chores',side='L',col0=(247,196,128),col1=(252,236,208),keys=[(0,0,0.70),(FS,0.70,0.18)]),
-      dict(x0=558,x1=827,tag='Drawing',side='R',col0=(245,167,58),col1=(250,214,160),keys=[(3,0,0.30),(FS,0.30,0.95)])]
-TAG_T=[10,13]                                                                   # tags pop as each bar lands
+SWAPF=30                                                                        # the see-saw takes a full second
+BARS=[dict(x0=300,x1=495,tag='Chores',side='L',col0=(247,196,128),col1=(252,236,208),keys=[(0,0,0.70,14),(FS,0.70,0.18,SWAPF)]),
+      dict(x0=535,x1=730,tag='Drawing',side='R',col0=(245,167,58),col1=(250,214,160),keys=[(3,0,0.30,14),(FS,0.30,0.95,SWAPF)])]
+TAG_T=[12,15]                                                                   # tags pop as each bar lands
 for b_ in BARS: _d.rounded_rectangle((b_['x0'],H-MAXH-30,b_['x1'],H+30),12,fill=(238,236,232,255))
 TAGF=ImageFont.truetype(ttf('inter-latin-700-normal'),40)
 def tag_layer(txt,col):
@@ -275,8 +282,8 @@ for b_ in BARS:
     b_['grad']=np.broadcast_to(grad,(MAXH,b_['x1']-b_['x0'],3)).astype(np.uint8); b_['tagL']=tag_layer(b_['tag'],DEEP)
 def bar_val(b_,f):
     v=0.0
-    for f0,a_,z_ in b_['keys']:
-        if f>=f0: v=a_+(z_-a_)*E_OUT(clamp((f-f0)/10))
+    for f0,a_,z_,n_ in b_['keys']:
+        if f>=f0: v=a_+(z_-a_)*(E_OUT(clamp((f-f0)/n_)) if n_<20 else eio(clamp((f-f0)/n_)))
     return v
 def chip_pop(f,f0):
     q=(f-f0)
@@ -293,7 +300,7 @@ def shot11(t):
         im.paste(bar,(b_['x0'],y),m)
         sc,al=chip_pop(f,TAG_T[k])
         if al>0:
-            L=b_['tagL']; bob=6*math.sin(2*math.pi*(f-TAG_T[k]-6)/60) if f>TAG_T[k]+6 else 0
+            L=tag_layer(f"{b_['tag']}  {int(round(v*100))}%",DEEP); bob=6*math.sin(2*math.pi*(f-TAG_T[k]-6)/60) if f>TAG_T[k]+6 else 0
             ty=y+30+bob
             if b_['side']=='L': ex=b_['x0']; tx=ex-34-L.width/2
             else: ex=b_['x1']; tx=ex+34+L.width/2

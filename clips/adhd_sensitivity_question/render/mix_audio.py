@@ -51,7 +51,7 @@ for num,m in IDX.items(): S[m['file'][:-4]]=load(RB+m['file'])
 def cue(num,t,trim=0.0): return (rb(num),t,IDX[num]['peak_in_reference_dBFS']+1.4+1+trim)
 F_=1/30
 C11=json.load(open(R+'render/chart11_cues.json'))
-def paper_flip(seed,d=0.62,land=11/30):
+def paper_flip(seed,d=0.82,land=18/30):
     # paper turning over: a fluttering high rustle with crinkles that builds while the sheet turns,
     # then a soft papery flap (low-passed noise + a light 140 Hz body) as it lands on the surface
     rng=np.random.default_rng(seed); n=int(SR*d); t=np.arange(n)/SR
