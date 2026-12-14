@@ -18,8 +18,34 @@ from cine_look import extruded, serif, sans, text_mask, sticky, torn_mask, brack
 _yy,_xx=np.mgrid[0:H,0:W]
 def finish(a,t): return CL.film(a,t,warm=0.05,grain=6.0,halation=0.22,fringe=2,vignette=0.0,contrast=1.06,fade=8)
 
+# ---------------- paper turn-over (flip about the vertical axis with perspective; the back shows plain paper)
+FLIPF=11
+def flip(L,p,back):
+    a=np.array(L).astype(np.float32); h,w=a.shape[:2]; th=math.pi*(1-p); c,s_=math.cos(th),math.sin(th)
+    if abs(c)<0.03: return None
+    D=2.2*max(w,h); pad=int(0.3*max(w,h)); OW,OH=w+2*pad,h+2*pad
+    src=np.float32([[0,0],[w,0],[w,h],[0,h]]); dst=[]
+    for (x,y) in src:
+        X=(x-w/2)*c; Z=(x-w/2)*s_; k=D/(D+Z); dst.append([OW/2+X*k,OH/2+(y-h/2)*k])
+    if c<0:
+        b=np.zeros_like(a); b[...,:3]=back; b[...,3]=(a[...,3]>200)*255.0; a=b
+    a[...,:3]*=0.62+0.38*abs(c)
+    M=cv2.getPerspectiveTransform(src,np.float32(dst))
+    out=cv2.warpPerspective(np.clip(a,0,255).astype(np.uint8),M,(OW,OH),flags=cv2.INTER_LINEAR)
+    return Image.fromarray(out,'RGBA')
+def paste_flip(im,L,cx,cy,t,st,back):
+    """paper turns over (11 f, ease-out), dropping 50 px and untwisting 8 deg as it lands"""
+    if t<st: return
+    p=E_OUT(clamp((t-st)/(FLIPF*F)))
+    if p>=0.999: paste_c(im,L,cx,cy); return
+    Lf=flip(L,p,back)
+    if Lf is None: return
+    Lf=Lf.rotate(8*(1-p),resample=Image.BICUBIC,expand=True); paste_c(im,Lf,cx,cy-50*(1-p))
+PAPER_FLIPS=[]
+
 # ---------------- word styles
 CREAM=(244,238,226)
+SYNE_B=ttf('syne-latin-700-normal'); SYNE_R=ttf('syne-latin-400-normal')
 def st_layer(style,w,size):
     if style=='ext_cream': return extruded([w],HEAVY,size,face=CREAM,side=(120,96,70),depth=max(6,int(size*0.065)))
     if style=='ext_red':   return extruded([w],HEAVY,size,face=(222,52,40),side=(110,20,16),depth=max(6,int(size*0.065)))
@@ -31,9 +57,12 @@ def st_layer(style,w,size):
     if style=='sans_wl':   return sans(w,size,col=(255,250,240),font=SANS_L,shadow=False)
     if style=='hand':
         m=text_mask([w],HAND,size,0.0); L=Image.new('RGBA',m.size,(0,0,0,0)); L.paste((30,30,34,240),(0,0),m); return L
+    if style in ('syne_ink','syne_grey'):
+        f_=SYNE_B if style=='syne_ink' else SYNE_R; col=(20,20,22,255) if style=='syne_ink' else (150,150,148,255)
+        m=text_mask([w],f_,size,-0.045); L=Image.new('RGBA',m.size,(0,0,0,0)); L.paste(col,(0,0),m); return L
     if style=='heavy_w':   return extruded([w],HEAVY,size,face=(250,246,236),side=(14,40,22),depth=4,shadow=0.0,grain=6)
     raise ValueError(style)
-GAPK={'heavy_w':0.3,'serif_c':0.26,'serif_d':0.26,'hand':0.22,'sans_w':0.22,'sans_wl':0.24}
+GAPK={'syne_ink':0.24,'syne_grey':0.24,'heavy_w':0.3,'serif_c':0.26,'serif_d':0.26,'hand':0.22,'sans_w':0.22,'sans_wl':0.24}
 def layout(toks,style,size,cx,cy,maxw,lines=None):
     """word layers laid out centred on (cx,cy); wraps to fit maxw; shrinks if a single word is too wide"""
     while True:
@@ -110,7 +139,8 @@ class Cap4:
             if c.get('setup_in'): s._words(cv,s.sw,s.st,t,30,14)
             s._words(cv,s.hw,s.ht,t,40,18)
             if c.get('rot'): cv=cv.rotate(c['rot'],resample=Image.BICUBIC,expand=True)
-            sc,al=pop_in(t,c['t']); paste_c(im,cv,c['cx'],c['cy'],sc,al)
+            if c.get('flip'): paste_flip(im,cv,c['cx'],c['cy'],t,c['t'],c['back'])
+            else: sc,al=pop_in(t,c['t']); paste_c(im,cv,c['cx'],c['cy'],sc,al)
         else: s._words(im,s.hw,s.ht,t,70,18)
 
 # ---------------- canvases
@@ -155,17 +185,25 @@ b=B('5'); C4['5']=[Cap4(b['t0'],b['t1'],"ADHD, for","a long time",'serif_c','ext
 b=B('8'); C4['8']=[Cap4(20.6,22.05,"the name is","dumb.",'serif_c','ext_red',96,300,1300,250,behind=True),
                    Cap4(22.05,b['t1'],"","I hate it.",'serif_c','serif_c',96,190,1300,1330)]
 b=B('9a'); C4['9a']=[Cap4(b['t0'],b['t1'],"not everybody presents with","those symptoms.",'serif_d','ext_ink',60,116,240,380)]
-b=B('9b'); gs=green_sign(1000,210)
+def green_scrap(w,h):
+    tm_=torn_mask(w,h,inset=22,seed=11,rough=6); L=Image.new('RGBA',(w,h),(0,0,0,0))
+    sh=Image.new('RGBA',(w,h),(0,0,0,0)); sh.paste((0,0,0,150),(6,12),tm_); L.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    L.paste((244,240,228,255),(0,0),tm_)                                   # torn white paper edge
+    inner_=tm_.filter(ImageFilter.MinFilter(11)); g=np.zeros((h,w,3),np.float32); g[...]=(26,92,52)
+    g+=np.random.default_rng(3).normal(0,7,(h,w))[...,None]; G=Image.fromarray(np.clip(g,0,255).astype(np.uint8)).convert('RGBA')
+    L.paste(G,(0,0),inner_); return L
+b=B('9b'); gs=green_scrap(1000,220)
 C4['9b']=[Cap4(b['t0'],b['t1'],"not everyone exhibits","attention deficit.",'serif_c','heavy_w',74,70,1360,105,
-               canvas=dict(bg=gs,cx=W/2,cy=1500,t=None,padx=70))]
+               canvas=dict(bg=gs,cx=W/2,cy=1500,t=None,padx=70,flip=True,back=(236,232,220)))]
 b=B('10'); stk=blank_sticky((246,214,88),(440,400))
 C4['10']=[Cap4(b['t0'],b['t1'],"sometimes people have","attention excess.",'serif_c','hand',70,100,1110,40+200,hero_lines=[1],
-               canvas=dict(bg=stk,cx=310,cy=1420,t=None,rot=-5,padx=30),extras=[(brackets(520,620),(440,440),b['t0'],'pop')])]
-b=B('11'); C4['11']=[Cap4(b['t0'],b['t1'],"and hyperfocus in","certain areas.",'serif_d','ext_ink',64,120,1500,1640)]
+               canvas=dict(bg=stk,cx=310,cy=1420,t=None,rot=-5,padx=30,flip=True,back=(214,186,74)),extras=[(brackets(520,620),(440,440),b['t0'],'pop')])]
+b=B('11'); C4['11']=[Cap4(b['t0'],b['t1'],"and hyperfocus in","certain areas.",'syne_ink','syne_grey',76,56,470,552)]
 b=B('12'); C4['12']=[Cap4(b['t0'],b['t1'],"don't present as classically","hyperactive.",'serif_c','cond_cream',70,330,1480,400,
                hero_disp=['HYPER','ACTIVE.'],hero_lines=[1],behind=True)]
 b=B('13'); C4['13']=[Cap4(36.65,39.55,"it's just a","",'serif_d','serif_d',80,10,330,0)]
 b=B('14'); C4['14']=[Cap4(b['t0'],b['t1'],"and I","hate it.",'serif_c','serif_c',80,190,1250,1390)]
+for n_ in ('9b','10'): PAPER_FLIPS.append(round(C4[n_][0].canvas['t'],3))
 print('v4 captions built')
 
 # ---------------- 4: torn-paper cut-out of the speaker on wood
@@ -183,8 +221,17 @@ SH4=cv2.GaussianBlur(np.roll(np.roll(EDGE4[...,0],14,0),8,1),(0,0),14)[...,None]
 BASE4=WOOD*(1-0.65*SH4); BASE4=BASE4*(1-EDGE4)+np.array([250,246,236],np.float32)*EDGE4
 SX,SY=70,250                                        # source crop top-left that maps to the paper's top-left
 MS=MR.copy(); MS[:,2]+=MR[:,:2]@np.array([PX-SX,PY-SY],np.float32)
-def shot4(src):
+_ys,_xs=np.where(EDGE4[...,0]>0.01); BB4=(_xs.min(),_ys.min(),_xs.max()+1,_ys.max()+1)
+T4=B('4')['t0']; PAPER_FLIPS.append(T4)
+def shot4(src,t=99):
     ph=cv2.warpAffine(src,MS,(W,H),borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    p=E_OUT(clamp((t-T4)/(FLIPF*F)))
+    if p<0.999:                                     # the torn paper turns over onto the wood
+        x0,y0,x1,y1=BB4; rgb=np.array([250,246,236],np.float32)*(1-IN4)+ph*IN4
+        L=np.concatenate([rgb,EDGE4*255],-1)[y0:y1,x0:x1]
+        im=rgba(np.clip(WOOD*(1-0.65*SH4*p),0,255).astype(np.uint8))
+        paste_flip(im,Image.fromarray(np.clip(L,0,255).astype(np.uint8),'RGBA'),(x0+x1)/2,(y0+y1)/2,t,T4,(232,226,212))
+        return np.array(im.convert('RGB'))
     return np.clip(BASE4*(1-IN4)+ph*IN4,0,255).astype(np.uint8)
 
 # ---------------- 12: speaker over solid red, scaled down so the word sits above the head
@@ -200,16 +247,53 @@ NOTES=[]
 for w_,col,rot,(cx,cy),fs in [("misleading",(246,214,88),-6,(330,700),104),("confusing",(140,214,170),5,(740,1000),104),("dumb.",(244,150,170),-3,(470,1380),150)]:
     NOTES.append((sticky(w_,col=col,size=(470,400) if w_=='dumb.' else (440,360),rot=rot,fs=fs),(cx,cy)))
 
+BACKS=[(214,186,74),(118,186,146),(214,128,148)]
+for wt in ST_T: PAPER_FLIPS.append(round(wt+2*F-FLIPF*F,3))
+json.dump(sorted(PAPER_FLIPS),open(OUT+'paper_flips.json','w'))
+
+# ---------------- 11: hyperfocus bar chart in the reference's style (white card, faint ring, two tall yellow bars, tag labels)
+BG11=Image.new('RGBA',(W,H),(247,247,245,255)); _d=ImageDraw.Draw(BG11)
+_d.ellipse((-40-560,180-560,-40+560,180+560),outline=(236,236,234,255),width=130)
+_d.ellipse((1180-470,1760-470,1180+470,1760+470),outline=(241,241,239,255),width=90)
+BG11=BG11.filter(ImageFilter.GaussianBlur(2)); _d=ImageDraw.Draw(BG11)
+BARS=[dict(x0=258,x1=527,top=1290,c0=(247,212,24),c1=(252,243,200),f0=3,f1=21,tag='Chores',side='L'),
+      dict(x0=558,x1=827,top=800,c0=(242,176,18),c1=(250,228,168),f0=10,f1=36,tag='Drawing',side='R')]
+for b_ in BARS: _d.rounded_rectangle((b_['x0'],770,b_['x1'],H+30),12,fill=(238,238,236,255))
+TAGF=ImageFont.truetype(ttf('inter-latin-400-normal'),42)
+def tag_layer(txt,col):
+    w_=int(ImageDraw.Draw(Image.new('L',(1,1))).textlength(txt,font=TAGF))+36; L=Image.new('RGBA',(w_,62),(0,0,0,0)); d=ImageDraw.Draw(L)
+    d.rounded_rectangle((0,0,w_-1,61),7,fill=col+(255,)); d.text((18,6),txt,font=TAGF,fill=(255,255,255,255)); return L
+for b_ in BARS:
+    h_=H-b_['top']; g=np.linspace(0,1,h_)[:,None,None]; grad=(1-g)*np.array(b_['c0'])+g*np.array(b_['c1'])
+    b_['grad']=np.broadcast_to(grad,(h_,b_['x1']-b_['x0'],3)).astype(np.uint8); b_['tagL']=tag_layer(b_['tag'],b_['c0'])
+def shot11(t):
+    f=(t-B('11')['t0'])/F; im=BG11.copy(); d=ImageDraw.Draw(im)
+    for b_ in BARS:
+        p=E_OUT(clamp((f-b_['f0'])/(b_['f1']-b_['f0'])))
+        if p<=0: continue
+        full=H-b_['top']; cur=max(2,int(full*p)); y=H-cur
+        bar=Image.fromarray(b_['grad'][:cur]).convert('RGBA'); m=Image.new('L',bar.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,bar.width-1,cur+20),12,fill=255)
+        im.paste(bar,(b_['x0'],y),m)
+        q=E_OUT(clamp((f-b_['f1'])/6))
+        if q>0:
+            L=b_['tagL']; ty=b_['top']+14
+            if b_['side']=='L': ex=b_['x0']; tx=ex-30-L.width; d.line((tx+L.width,ty+26,ex,ty+26),fill=b_['c0']+(255,),width=3)
+            else: ex=b_['x1']; tx=ex+30; d.line((ex,ty+26,tx,ty+26),fill=b_['c0']+(255,),width=3)
+            d.ellipse((ex-9,ty+17,ex+9,ty+35),fill=(255,255,255,255),outline=b_['c0']+(255,),width=4)
+            paste_c(im,L,tx+L.width/2+(-30 if b_['side']=='L' else 30)*(1-q),ty+26,1.0,q)
+    return np.array(im.convert('RGB'))
+
 def frame_v4(i,src):
     t=i/FPS; b=beat_at(t); n=b['n']; lt=t-b['t0']
     m=None
-    if n=='4': a=shot4(src)
+    if n=='4': a=shot4(src,t)
     elif n=='12': f12,m,bg12=shot12(src); a=bg12
+    elif n=='11': a=shot11(t)
     elif n=='13':
         im=rgba(PAPER)
         for (L,(cx,cy)),wt in zip(NOTES,ST_T):
-            if wt is None or t<wt-2*F: continue
-            p=E_OUT(clamp((t-(wt-2*F))/(5*F))); paste_c(im,L,cx,cy,1.18-0.18*p,min(1,p*2),6*(1-p))
+            if wt is None: continue
+            paste_flip(im,L,cx,cy,t,wt+2*F-FLIPF*F,BACKS[NOTES.index((L,(cx,cy)))])
         a=np.array(im.convert('RGB'))
     else: a=shot(b,src,t)
     fi_=int(round(lt*FPS))

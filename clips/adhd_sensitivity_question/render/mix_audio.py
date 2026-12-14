@@ -50,13 +50,29 @@ def rb(num): return IDX[num]['file'][:-4]
 for num,m in IDX.items(): S[m['file'][:-4]]=load(RB+m['file'])
 def cue(num,t,trim=0.0): return (rb(num),t,IDX[num]['peak_in_reference_dBFS']+1.4+1+trim)
 F_=1/30
+def paper_flip(seed,d=0.62,land=11/30):
+    # paper turning over: a fluttering high rustle with crinkles that builds while the sheet turns,
+    # then a soft papery flap (low-passed noise + a light 140 Hz body) as it lands on the surface
+    rng=np.random.default_rng(seed); n=int(SR*d); t=np.arange(n)/SR
+    nz=rng.normal(0,1,n); hp=np.diff(nz,prepend=0); hp=np.convolve(hp,np.ones(3)/3,'same')
+    imp=(rng.random(n)<0.006)*rng.uniform(0.5,1.5,n); crk=np.convolve(imp,np.exp(-np.arange(int(.004*SR))/(.0008*SR)),'same')
+    env=np.where(t<land,(t/land)**1.6,np.exp(-(t-land)/0.028))
+    flutter=0.55+0.45*np.sin(2*np.pi*(7+6*t/land)*t)
+    rustle=hp*(0.45+2.2*crk)*env*flutter
+    lo=np.convolve(rng.normal(0,1,n),np.ones(26)/26,'same')*5
+    flap=np.where(t>=land,lo*np.exp(-(t-land)/0.03),0)+np.where(t>=land,0.6*np.sin(2*np.pi*140*(t-land))*np.exp(-(t-land)/0.045),0)
+    x=rustle/np.abs(rustle).max()*0.8+flap/np.abs(flap).max()*1.0
+    x[:int(.005*SR)]*=np.linspace(0,1,int(.005*SR)); x[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR)); x/=np.abs(x).max()
+    r=np.roll(x,int(.0004*SR)); return np.stack([x,r],1).astype(np.float32)
+FLIPS=json.load(open(R+'render/paper_flips.json'))
+for k,tf in enumerate(FLIPS): S[f'paper{k}']=paper_flip(20+k)
 cues=[
  cue('01',0.00),                                              # 1: opening title swish-pop
  cue('08',1.62),                                              #    last word of "the tie." lands: sparkle tick
  cue('02',2.28),cue('07',2.35),                               # 2a: whoosh into the Venn, circles draw (low-mid swell)
  cue('24',at('adhd',2.5)+0.28),cue('12',3.787),               #    lens "?" pops (UI pop), second flick (small tick)
  cue('05',3.90),                                              # 3: hard cut back to the head: low thud
- cue('06',6.96),                                              # 4: new lockup starts: click + sub boom
+ # 4: the torn paper turns over onto the wood -> paper flip (added below)
  cue('01',9.58),cue('11',at('link',9.6)),                     # 2b: swish into the callback, glow on "link" (UI bloop)
  cue('04',12.90),                                             # 5: riser as the hourglass rises out of the clouds
  cue('21',14.32),                                             #    "a long time" lands: tick
@@ -68,16 +84,17 @@ cues=[
  cue('05',20.60),cue('14',21.633),                            # 8: cut to head, "dumb." hits: impact
  cue('01',22.60),cue('08',22.53+33*F_),cue('09',22.53+40*F_), # 9a: speaker rises (swish), halo flicks (sparkle ticks)
  cue('13',24.98),                                             #    "those symptoms." lands: tick
- cue('07',25.90),cue('14',27.26,-3),                          # 9b: low-mid swell into the orbs, "attention deficit." impact (a touch softer)
- cue('05',28.20),cue('21',29.06),                             # 10: cut to head, "attention excess." tick
- cue('02',30.58),cue('01',30.6+12*F_),                        # 11: line draws (whoosh), ATTENTION slides in (swish)
- cue('03',30.6+18*F_),cue('12',30.6+22*F_),cue('13',30.6+26*F_),cue('03',30.6+30*F_),   #    four labels slide up: ticks
- cue('15',30.6+34*F_),cue('24',30.6+39*F_),                   #    HYPERFOCUS box drops (click + boom), chip pops (UI pop)
+ cue('07',25.90),                                          # 9b: low-mid swell into the orbs, "attention deficit." impact (a touch softer)
+ cue('05',28.20),                                             # 10: cut to head, "attention excess." tick
+ cue('02',30.58),                                             # 11: whoosh into the chart card
+ cue('01',30.6+3*F_),cue('07',30.6+10*F_),                    #    bar 1 rises (swish), bar 2 rises tall (low-mid swell)
+ cue('24',30.6+21*F_),cue('17',30.6+36*F_),                   #    "Chores" tag pops (UI pop), "Drawing" tag pops (click + pop)
  cue('25',32.62),cue('08',35.98),                             # 12: chart leaves (low thump), "hyperactive." sparkle
  cue('02',36.63),                                             # 13: whoosh in
- cue('15',at('misleading',37.0)-0.05),cue('19',at('confusing',37.0)-0.05),cue('15',39.14),   #    three stamps: badge sounds
+ # 13: three sticky notes turn over, one per word -> paper flips (added below)
  cue('29',39.55),                                             # 14: sub drop under the last line
 ]
+cues+=[(f'paper{k}',tf,-10.5) for k,tf in enumerate(FLIPS)]   # paper turn-over on 4, 9b, 10 and the three notes in 13
 for name,t,db in cues:
     s=S[name]*10**(db/20); i=int(t*SR); j=min(len(mix),i+len(s)); mix[i:j]+=s[:j-i]
 pk=np.abs(mix).max(); lim=10**(-1.5/20)
