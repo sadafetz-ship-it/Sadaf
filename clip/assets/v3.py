@@ -360,19 +360,14 @@ def camera(fr, k):
     a, b = seg; push = 1.0 + 0.05 * (k - a) / max(b - a, 1)
     i = max([j for j, f in enumerate(PH_ON) if f <= k], default=0)
     close = 1.13 if i % 2 else 1.0; prevc = 1.0 if i % 2 else 1.13
-    p = cl((k - PH_ON[i]) / 3.0) if PH_ON[i] > a else 1.0
-    fz = prevc + (close - prevc) * eo(p)
-    pun = sum(0.045 * math.exp(-(k - h) / 4.0) for h in HERO_F if 0 <= k - h < 16)
-    s = push * fz * (1 + pun)
+    p = 1.0                                  # wide/close change is a straight cut: no zoom snap, punch or shake
+    fz = close
+    s = push * fz
     dx = dy = 0.0
-    for h in SHAKE_F:
-        if 0 <= k - h < 14:
-            amp = 16 * math.exp(-(k - h) / 5.0); rr = random.Random(k); dx += rr.uniform(-amp, amp); dy += rr.uniform(-amp, amp)
     M = np.float32([[s, 0, CX * (1 - s) + dx], [0, s, CY * (1 - s) + dy]])
     out = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    if p < 1: out = cv2.GaussianBlur(out, (0, 0), 7 * (1 - p) + 0.01)
     return out
-FLASH = {206, 628, 846}
+FLASH = {206, 628}
 
 # ---------- render ----------
 def main(frames=None, out=None):
@@ -400,7 +395,7 @@ def main(frames=None, out=None):
         for pat, a, e in K:
             if a <= k < e:
                 im = np.asarray(Image.open(pat.format(k - a)).convert("RGB")).astype(np.float32)
-                if (a, e) in INS:
+                if (a, e) in INS and (a, e) != (846, 895):   # shot 14 enters/leaves with its own paper flip
                     q = (k - a) / 5.0
                     if q < 1:  # whip in from below over whatever was on screen (5 f, motion blur)
                         under = fr

@@ -385,14 +385,10 @@ def s05(k, n):
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     # 4. camera: settle out, then snap in on "defined" (3 f, blur), slow push, shake on "became?"
     z = 1.08 - 0.08 * _eo(k / 14)
-    if k >= K_DEF: z += 0.17 * _eo((k - K_DEF) / 3) + 0.0015 * (k - K_DEF)
     sx = sy = 0
-    if k >= K_BEC: d = k - K_BEC; s = 14 * math.exp(-d / 4); sx, sy = s * math.sin(d * 2.7), s * math.cos(d * 3.3)
     cx, cy = 540, 700
     M = np.float32([[z, 0, cx * (1 - z) + sx], [0, z, cy * (1 - z) + sy]])
     arr = cv2.warpAffine(np.asarray(im), M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    if K_DEF <= k < K_DEF + 3:
-        arr = cv2.GaussianBlur(arr, (0, 0), (K_DEF + 3 - k) * 2.5)
     im = Image.fromarray(arr)
     # 5. grade switch: cold ice duotone before "defined", B&W + gold after (reference switches grade mid-scene)
     if k < K_DEF:
@@ -407,6 +403,87 @@ def s05(k, n):
         inv = 255 - np.asarray(im, np.float32); im = Image.fromarray(np.clip(inv * np.array([0.55, 1.0, 1.0]), 0, 255).astype(np.uint8))
     im = streaks(im, k, y0=780)
     return bottom_shade(glitch(im, max(0, 1 - k / 7) + (0.6 if K_DEF <= k < K_DEF + 2 else 0)), 110)
+
+# ---- shot 14 v2: paper-scrap turn-over (user request): the torn scrap flips over onto the wood, small scraps flutter in,
+#      the scrap flips away at the end. Timings must match paper_sfx.py.
+S14_FLIP_IN = (0, 10)          # big scrap: back -> front, frames
+S14_SMALL = [(3, (905, 520), (170, 130), 16, 21), (6, (930, 1330), (150, 190), -11, 22), (9, (880, 330), (120, 100), 34, 23)]
+S14_FLIP_OUT = 43              # flips away over the last 6 frames
+
+def _flip_quad(box, theta, lift, cx=None):
+    """4 corners of box after rotating `theta` (deg) about the vertical centre axis, with perspective keystone and lift"""
+    x0, y0, x1, y1 = box; cx = (x0 + x1) / 2 if cx is None else cx; cy = (y0 + y1) / 2
+    c = math.cos(math.radians(theta)); s = math.sin(math.radians(theta))
+    pts = []
+    for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        dx = (x - cx) * c; k = 1 + 0.22 * s * (x - cx) / max(x1 - x0, 1)    # near edge grows, far edge shrinks
+        pts.append((cx + dx * lift, cy + (y - cy) * k * lift))
+    return np.float32(pts)
+
+def _paper_tex(h, w, seed, tone=(238, 234, 226)):
+    r = np.random.default_rng(seed)
+    fib = cv2.GaussianBlur(r.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 1.2) * 9 + r.normal(0, 4, (h, w)).astype(np.float32)
+    return np.clip(np.array(tone, np.float32) + fib[..., None], 0, 255)
+
+def _warp_layer(rgb, alpha, box, theta, lift):
+    """warp an RGBA layer defined on the full frame so that `box` maps onto its flipped quad"""
+    x0, y0, x1, y1 = box
+    src = np.float32([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+    M = cv2.getPerspectiveTransform(src, _flip_quad(box, theta, lift))
+    return cv2.warpPerspective(rgb, M, (W, H)), cv2.warpPerspective(alpha, M, (W, H))
+
+def _shadow(alpha, lift):
+    off = int(14 + 60 * (lift - 1) * 10)
+    return cv2.GaussianBlur(np.roll(np.roll(alpha, off, 0), off // 2, 1), (0, 0), 12 + 120 * (lift - 1))
+
+_S14 = {}
+def s14(k, n):
+    wood = np.asarray(kenburns(img("wood"), k, n, 1.04, 1.0, 0.02), np.float32) * 1.35
+    if not _S14:
+        box = (-40, 380, 780, 1720)
+        m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon(torn_mask(box, 5), fill=255)
+        rim = Image.new("L", (W, H), 0); ImageDraw.Draw(rim).polygon(torn_mask(box, 5, out=26, seed2=11), fill=255)
+        m = cv2.GaussianBlur(np.asarray(m, np.float32) / 255, (3, 3), 0); rim = np.maximum(cv2.GaussianBlur(np.asarray(rim, np.float32) / 255, (3, 3), 0), m)
+        smalls = []
+        for kk, (sx, sy), (sw, sh), rot, seed in S14_SMALL:
+            b = (sx - sw / 2, sy - sh / 2, sx + sw / 2, sy + sh / 2)
+            mm = Image.new("L", (W, H), 0); ImageDraw.Draw(mm).polygon(torn_mask(b, seed, amp=12), fill=255)
+            mm = np.asarray(mm.rotate(rot, center=(sx, sy), resample=Image.BICUBIC), np.float32) / 255
+            smalls.append((kk, b, cv2.GaussianBlur(mm, (3, 3), 0)))
+        _S14.update(box=box, m=m, rim=rim, paper=_paper_tex(H, W, 1), back=_paper_tex(H, W, 2, (214, 208, 196)), smalls=smalls)
+    S = _S14; box = S["box"]
+    # big scrap angle: 180 (back up) -> 0 (front) with a small settle overshoot; flips away at the end
+    a0, a1 = S14_FLIP_IN
+    q = (k - a0) / (a1 - a0)
+    sm = lambda x: (lambda y: y * y * (3 - 2 * y))(min(max(x, 0), 1))
+    theta = 180 * (1 - sm(q)) if q < 1 else 0.0
+    if k >= S14_FLIP_OUT: theta = -90 * sm((k - S14_FLIP_OUT) / 4)
+    lift = 1.0 + 0.09 * max(0.0, 1 - q) ** 2 + (0.05 * ease((k - S14_FLIP_OUT) / 5) if k >= S14_FLIP_OUT else 0)
+    a = wood.copy()
+    # small scraps (drawn first, under the big one)
+    for kk, b, mm in S["smalls"]:
+        qq = (k - kk) / 7
+        if qq <= 0: continue
+        th = 180 * (1 - (lambda y: y * y * (3 - 2 * y))(min(qq, 1))); lf = 1 + 0.25 * max(0.0, 1 - qq) ** 2
+        tex = S["back"] if abs(th) > 90 else S["paper"]
+        mmx = mm[:, ::-1] if False else mm
+        rgb, al = _warp_layer(tex, mmx, b, th, lf)
+        shd = _shadow(al, lf)
+        a = a * (1 - 0.55 * shd[..., None]); a = a * (1 - al[..., None]) + rgb * al[..., None]
+    if abs(theta) < 88 or abs(theta) > 92:
+        if abs(theta) > 90:      # back of the scrap: plain paper, mirrored outline
+            rgb_w, al_w = _warp_layer(S["back"], S["rim"], box, theta, lift)   # negative cos mirrors it
+        else:                    # front: photo inside the paper rim; the boy rises once the scrap has landed
+            photo = np.asarray(grade(layered("s14_torn", k, n, 1.12, 1.02, 0.03, k0=a1 + 2), k, "bw", grain=0, ca=0), np.float32)
+            front = S["paper"] * (1 - S["m"][..., None]) + photo * S["m"][..., None]
+            rgb_w, al_w = _warp_layer(front, S["rim"], box, theta, lift)
+        shd = _shadow(al_w, lift)
+        a = a * (1 - 0.6 * shd[..., None])
+        # light the scrap by its angle (darker when tilted away)
+        lit = 0.75 + 0.25 * abs(math.cos(math.radians(theta)))
+        a = a * (1 - al_w[..., None]) + rgb_w * lit * al_w[..., None]
+    im = grade(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), k, "none", grain=8, ca=2)
+    return bottom_shade(im, 110)
 
 SCENES = [("s02", 42, 87, s02), ("s05", 206, 293, s05), ("s08", 449, 552, s08),
           ("s11", 628, 710, s11), ("s12", 710, 787, s12), ("s13", 787, 846, s13), ("s14", 846, 895, s14)]

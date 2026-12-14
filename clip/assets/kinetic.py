@@ -117,7 +117,6 @@ def render(name, out_dir):
         scribble(und, hx0, hx1, ly + 22, pr); scribble(core, hx0, hx1, ly + 22, pr, 0.4)
         # camera: settle 104->100 % at the start, zoom punch on the hero word, line flies up and out at the end
         sc = 1.04 - 0.04 * ease(k / 10)
-        if k >= kd: sc += 0.10 * np.exp(-(k - kd) / 4) * min(1, (k - kd + 1) / 2) + 0.02 * ease((k - kd) / 20)
         up = 700 * ((max(0, k - (n - 6)) / 6) ** 2); vup = up - 700 * ((max(0, k - 1 - (n - 6)) / 6) ** 2)
         def z(m):
             arr = np.asarray(m)
