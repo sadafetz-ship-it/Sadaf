@@ -96,19 +96,75 @@ def s05(k, n):
     im.paste((255, 244, 200), (0, 0), halo.filter(ImageFilter.GaussianBlur(60)))
     im = scanlines(im, 0.07)
     return bottom_shade(glitch(im, max(0, 1 - k / 7)), 120)
-ORBS = [(160, 380, 70, 0.0), (880, 1240, 95, 1.7), (300, 1700, 120, 3.1), (840, 300, 50, 4.4)]
+# ---- shot 8: swinging lamp + golden orbs (user reference) ----
+import cv2
+from scipy.ndimage import gaussian_filter
+PIV = (577, -320)                                   # pendulum pivot, above the frame
+def _lamp_layers():
+    base = np.asarray(img("s08_poverty")).copy()
+    m = Image.new("L", (W, H), 0); d = ImageDraw.Draw(m)
+    d.polygon([(500, 0), (655, 0), (705, 60), (728, 88), (428, 88), (452, 55)], fill=255)
+    d.ellipse((424, 58, 732, 116), fill=255)
+    m = m.filter(ImageFilter.MaxFilter(5))
+    lamp = Image.fromarray(base).convert("RGBA"); lamp.putalpha(m.filter(ImageFilter.GaussianBlur(1.5)))
+    big = m.filter(ImageFilter.MaxFilter(21))
+    plate = cv2.inpaint(base, np.asarray(big), 9, cv2.INPAINT_TELEA)
+    plate = Image.fromarray(plate)
+    # cord: from above the frame to the shade top
+    return plate, lamp
+_LAMP = None
+def orb_sprite(R, seed):
+    rng = np.random.default_rng(seed); n = 2 * R + 1
+    yy, xx = np.mgrid[-R:R + 1, -R:R + 1] / R; rr = np.sqrt(xx ** 2 + yy ** 2)
+    inside = (rr <= 1).astype(np.float32)
+    f = gaussian_filter(rng.standard_normal((n, n)), R / 7) ; f /= np.abs(f).max() + 1e-9
+    swirl = 0.5 + 0.5 * np.sin(f * 26 + rr * 9)
+    lines = np.clip((swirl - 0.8) * 5, 0, 1)                       # thin darker curls
+    base = np.stack([255 - 8 * rr, 232 - 50 * rr, 120 - 95 * rr], -1)
+    col = base * (1 - 0.3 * lines[..., None]) + np.array([255, 250, 210]) * np.clip(rr - 0.82, 0, 1)[..., None] * 3
+    spark = np.exp(-((xx + 0.05) ** 2 + (yy + 0.05) ** 2) / 0.008) + 0.15 * np.exp(-(xx ** 2 + yy ** 2) / 0.2)
+    col = col + spark[..., None] * np.array([255, 255, 255])
+    alpha = np.clip((1 - rr) * R / 3, 0, 1) * inside
+    rgba = np.dstack([np.clip(col, 0, 255), alpha * 255]).astype(np.uint8)
+    P = R // 2; out = Image.new("RGBA", (n + 2 * P, n + 2 * P), (0, 0, 0, 0)); out.paste(Image.fromarray(rgba, "RGBA"), (P, P))
+    return out.filter(ImageFilter.GaussianBlur(R / 34))
+GOLD = [(170, 700, 92, 1, 0.0), (880, 1120, 150, 2, 1.9), (140, 1890, 205, 3, 3.3)]
+_SPR = {}
 def s08(k, n):
-    im = kenburns(img("s08_poverty"), k, n, 1.07, 1.0, 0.025)
-    lay = Image.new("L", (W, H), 0); d = ImageDraw.Draw(lay)
-    for x, y, r, ph in ORBS:
-        yy = y - 1.2 * k + 10 * math.sin(k / 9 + ph); xx = x + 8 * math.sin(k / 13 + ph)
-        d.ellipse((xx - r, yy - r, xx + r, yy + r), fill=200)
-    core = lay.filter(ImageFilter.GaussianBlur(22)); glow = lay.filter(ImageFilter.GaussianBlur(70))
-    a = ease(k / 10)
-    arr = np.asarray(im, np.float32)
-    g = np.asarray(glow, np.float32)[..., None] / 255; c = np.asarray(core, np.float32)[..., None] / 255
-    arr = arr + g * a * 1.3 * np.array(ICE, np.float32) * 0.8 + (c ** 2) * a * np.array((235, 244, 255), np.float32) * 0.9
+    global _LAMP
+    if _LAMP is None: _LAMP = _lamp_layers()
+    plate, lamp = _LAMP
+    t = k / FPS
+    ang = 7.0 * math.sin(2 * math.pi * t / 1.7 + 0.6)               # degrees, ~2 swings over the shot
+    im = plate.copy()
+    # moving pool of light under the lamp
+    off = (PIV[1] - 60) * math.sin(math.radians(ang)) * -1
+    pool = Image.new("L", (W, H), 0); ImageDraw.Draw(pool).ellipse((577 + off - 520, 40, 577 + off * 2.2 + 520, 1500), fill=70)
+    pool = pool.filter(ImageFilter.GaussianBlur(160))
+    im = Image.fromarray(np.clip(np.asarray(im, np.float32) * (0.86 + np.asarray(pool, np.float32)[..., None] / 255 * 0.9), 0, 255).astype(np.uint8))
+    rot = lamp.rotate(ang, resample=Image.BICUBIC, center=PIV)
+    d = ImageDraw.Draw(im)
+    tx = PIV[0] + (0 - PIV[1]) * math.sin(math.radians(ang)) * -1
+    im.paste(rot, (0, 0), rot)
+    # bulb glow follows the lamp
+    bx = 577 + (75 - PIV[1]) * math.sin(math.radians(-ang)); by = 75
+    g = Image.new("L", (W, H), 0); ImageDraw.Draw(g).ellipse((bx - 60, by - 40, bx + 60, by + 40), fill=160)
+    im.paste((255, 250, 235), (0, 0), g.filter(ImageFilter.GaussianBlur(40)))
+    im = kenburns(im, k, n, 1.05, 1.0, 0.02, 0.0)
+    # golden orbs, floating, with a warm glow
+    a = ease(k / 8)
+    glow = Image.new("L", (W, H), 0); gd = ImageDraw.Draw(glow)
+    pos = []
+    for x, y, R, sd, ph in GOLD:
+        xx = x + 10 * math.sin(t * 1.3 + ph); yy = y - 18 * t + 12 * math.sin(t * 1.7 + ph)
+        pos.append((xx, yy, R, sd)); gd.ellipse((xx - R * 1.25, yy - R * 1.25, xx + R * 1.25, yy + R * 1.25), fill=200)
+    arr = np.asarray(im, np.float32) + np.asarray(glow.filter(ImageFilter.GaussianBlur(55)), np.float32)[..., None] / 255 * a * np.array([255, 200, 70]) * 0.6
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    for xx, yy, R, sd in pos:
+        if (R, sd) not in _SPR: _SPR[(R, sd)] = orb_sprite(R, sd)
+        sp = _SPR[(R, sd)].rotate(t * 25 * (1 if sd % 2 else -1), resample=Image.BICUBIC)
+        if a < 1: sp.putalpha(sp.getchannel("A").point(lambda v: int(v * a)))
+        im.paste(sp, (int(xx - sp.size[0] / 2), int(yy - sp.size[1] / 2)), sp)
     return bottom_shade(im, 120)
 def s11(k, n):
     im = bottom_shade(kenburns(img("s11_study"), k, n, 1.06, 1.0, 0.015), 110)
