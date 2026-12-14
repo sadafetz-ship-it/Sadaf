@@ -42,13 +42,13 @@ track = np.zeros(int(DUR * SR))
 def place(sig, at, gain):
     i = int(at * SR); track[i:i + len(sig)] += sig[:len(track) - i] * gain
 
-place(flip(0.42, 1.0), F0 - 0.02, 0.55)          # big sheet turns over (frames 0-12)
-place(slap(1.0), F0 + 12 / 30, 0.50)             # lands
-place(flip(0.16, 0.35), F0 + 13 / 30, 0.18)      # settle flutter
-for kk in (3, 6, 9):                             # small scraps flutter and tap
+place(slap(0.5), F0 + 2 / 30, 0.30)              # sheet drops onto the table
+place(flip(0.46, 1.0), F0 + 2 / 30, 0.55)         # corner curl turns it over, top-left -> bottom-right (frames 2-15)
+place(slap(0.7), F0 + 15 / 30, 0.35)             # settles
+for kk in (4, 7, 10):                            # small scraps curl over and tap
     place(flip(0.24, 0.6), F0 + kk / 30, 0.28)
-    place(slap(0.4), F0 + (kk + 8) / 30, 0.25)
-place(flip(0.22, 0.8), F0 + 42 / 30, 0.45)       # flips away at the end
+    place(slap(0.4), F0 + (kk + 7) / 30, 0.22)
+place(flip(0.2, 0.8), F0 + 43 / 30, 0.45)        # curls back over at the end
 track = track / max(1e-6, np.abs(track).max()) * 0.5     # peak about -6 dBFS before the mix gain
 st = np.stack([track, np.roll(track, 24)], 1).astype(np.float32)   # tiny stereo width
 open(sys.argv[1], "wb").write(st.tobytes())

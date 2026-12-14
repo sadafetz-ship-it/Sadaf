@@ -462,11 +462,43 @@ def paper_angles(k, k_in0, k_in1, k_out, n):
     d = k - k_in1
     return 0.0, -16 * math.exp(-d / 3.0) * math.cos(d * 1.1), 30 * math.exp(-d / 2.5), 0.0
 
-S14_IN = (0, 12); S14_OUT = 42
-S14_SMALL = [(3, (905, 520), (170, 130), 16, 21), (6, (930, 1330), (150, 190), -11, 22), (9, (880, 330), (120, 100), 34, 23)]
+def corner_curl(front, back, alpha, box, c, R=0.11, ang_deg=38.0):
+    """Paper turning over with a curl that starts at the TOP-LEFT corner and sweeps diagonally to the bottom-right.
+    c: curl line position along the diagonal (0 = top-left corner, 1 = bottom-right). Behind the line (u < c - R) the
+    sheet shows its front; ahead of it (u > c) still its back; in the band the lifted fold shows the back curving over,
+    lit like a cylinder, casting a soft shadow. Returns (rgb, alpha) for the full frame."""
+    x0, y0, x1, y1 = box
+    th = math.radians(ang_deg); dx, dy = math.cos(th), math.sin(th)
+    span = (x1 - x0) * dx + (y1 - y0) * dy
+    u = ((_xx - x0) * dx + (_yy - y0) * dy) / span                       # 0 at top-left corner, 1 at bottom-right
+    rgb = np.where((u < c)[..., None], front, back).astype(np.float32)
+    al = alpha.copy()
+    band = (u >= c - R) & (u < c)
+    if band.any():
+        tt = np.clip((c - u) / R, 0, 1)                                  # 0 at the fold line, 1 at the curl's top
+        # source of the fold: the part of the sheet beyond the line, folded back (mirrored about the line, stretched)
+        us = c + (c - u) * 1.7
+        shift = (us - u) * span
+        sx = (_xx + shift * dx).astype(np.float32); sy = (_yy + shift * dy).astype(np.float32)
+        fold = cv2.remap(back, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        fa = cv2.remap(alpha, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        lit = (0.62 + 0.55 * np.sin(np.pi * (0.15 + 0.7 * tt)) - 0.25 * tt ** 3)[..., None]
+        fa = fa * band
+        rgb = rgb * (1 - fa[..., None]) + fold * lit * fa[..., None]
+        al = np.maximum(al, fa)
+    # shadows: under the curl onto the turned (front) side, and a thin crease shade just ahead of the line
+    sh_front = np.clip(1 - np.abs((c - R - u) / 0.07), 0, 1) * (u < c - R) * 0.55
+    sh_crease = np.clip(1 - (u - c) / 0.025, 0, 1) * (u >= c) * 0.35
+    rgb = rgb * (1 - (sh_front + sh_crease)[..., None])
+    return rgb, al
+
+S14_CURL = (2, 15)            # top-left corner curl sweeps across the big sheet (frames)
+S14_OUT = 43                  # curls back over from the top-left corner and lifts away
+S14_SMALL = [(4, (905, 520), (170, 130), 16, 21), (7, (930, 1330), (150, 190), -11, 22), (10, (880, 330), (120, 100), 34, 23)]
 _S14 = {}
 def s14(k, n):
     wood = np.asarray(kenburns(img("wood"), k, n, 1.04, 1.0, 0.02), np.float32) * 1.35
+    sm = lambda x: (lambda y: y * y * (3 - 2 * y))(min(max(x, 0), 1))
     if not _S14:
         box = (-40, 380, 780, 1720)
         m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon(torn_mask(box, 5), fill=255)
@@ -477,28 +509,38 @@ def s14(k, n):
             b = (sx - sw / 2, sy - sh / 2, sx + sw / 2, sy + sh / 2)
             mm = Image.new("L", (W, H), 0); ImageDraw.Draw(mm).polygon(torn_mask(b, seed, amp=12), fill=255)
             mm = np.asarray(mm.rotate(rot, center=(sx, sy), resample=Image.BICUBIC), np.float32) / 255
-            smalls.append((kk, (b[0] - 30, b[1] - 30, b[2] + 30, b[3] + 30), cv2.GaussianBlur(mm, (3, 3), 0)))
-        _S14.update(box=(-80, 340, 820, 1760), m=m, rim=rim, paper=_paper_tex(H, W, 1), back=_paper_tex(H, W, 2, (222, 216, 204)), smalls=smalls)
+            smalls.append((kk, (b[0] - 25, b[1] - 25, b[2] + 25, b[3] + 25), cv2.GaussianBlur(mm, (3, 3), 0)))
+        _S14.update(box=(-60, 360, 800, 1740), m=m, rim=rim, paper=_paper_tex(H, W, 1), back=_paper_tex(H, W, 2, (222, 216, 204)), smalls=smalls)
     S = _S14
     a = wood.copy()
-    for kk, b, mm in S["smalls"]:                                     # small scraps turn over and flutter too
-        if k < kk: continue
-        ang, bend, lift, dy = paper_angles(k, kk, kk + 8, None, n)
-        layer, shd = paper_render(np.zeros_like(a), S["paper"] + 1.0, S["back"] + 1.0, mm, b, ang, bend, lift * 0.6, dy * 0.4, f=2200, nstr=14)
-        al = np.clip(layer.max(2, keepdims=True), 0, 1)
-        shd = cv2.GaussianBlur(np.roll(shd, 10, 0), (0, 0), 7)[..., None]
-        a = a * (1 - 0.5 * shd); a = a * (1 - al) + layer * al
-    ang, bend, lift, dy = paper_angles(k, *S14_IN, S14_OUT, n)
-    if k >= S14_IN[1]:
-        photo = np.asarray(grade(layered("s14_torn", k, n, 1.12, 1.02, 0.03, k0=S14_IN[1] + 1), k, "bw", grain=0, ca=0), np.float32)
-    else:
-        photo = np.asarray(grade(img("s14_torn"), 0, "bw", grain=0, ca=0), np.float32)
+    def put(rgb, al, drop):
+        nonlocal a
+        shd = cv2.GaussianBlur(np.roll(np.roll(al, int(14 + drop), 0), int(7 + drop / 2), 1), (0, 0), 10 + drop)[..., None]
+        a = a * (1 - 0.55 * shd); a = a * (1 - al[..., None]) + rgb * al[..., None]
+    for kk, b, mm in S["smalls"]:                       # small scraps drop in and curl over from their top-left corners too
+        if k < kk - 2: continue
+        q = (k - kk) / 7; c = -0.15 + 1.4 * sm(q)
+        rgb, al = corner_curl(S["paper"], S["back"], mm, b, c, R=0.16)
+        sc = 1 + 0.12 * (1 - sm((k - kk + 2) / 3))
+        if sc > 1.001:
+            cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2; M = np.float32([[sc, 0, cx * (1 - sc)], [0, sc, cy * (1 - sc)]])
+            rgb = cv2.warpAffine(rgb, M, (W, H)); al = cv2.warpAffine(al, M, (W, H))
+        put(rgb, al, 20 * (sc - 1) / 0.12)
+    # big sheet: drops in back-up (0-2 f), curl from the top-left corner turns it over (2-15 f), curls back + lifts at the end
+    photo = np.asarray(grade(layered("s14_torn", k, n, 1.12, 1.02, 0.03, k0=S14_CURL[1] + 1), k, "bw", grain=0, ca=0), np.float32)
     front = S["paper"] * (1 - S["m"][..., None]) + photo * S["m"][..., None]
-    # draw the sheet over a black base to get its own alpha, then shadow + composite onto the wood
-    sheet, shd = paper_render(np.zeros_like(a), front + 1.0, S["back"] + 1.0, S["rim"], S["box"], ang, bend, lift, dy)
-    al = np.clip(sheet.max(2, keepdims=True), 0, 1)
-    shd = cv2.GaussianBlur(np.roll(shd, 18, 0), (0, 0), 16)[..., None]
-    a = a * (1 - 0.6 * shd); a = a * (1 - al) + sheet * al
+    if k < S14_OUT:
+        q = (k - S14_CURL[0]) / (S14_CURL[1] - S14_CURL[0]); c = -0.15 + 1.32 * sm(q)
+        rgb, al = corner_curl(front, S["back"], S["rim"], S["box"], c)
+        sc = 1 + 0.06 * (1 - sm(k / 3)); drop = 30 * (1 - sm(k / 3))
+    else:                                               # turning back over from the top-left, then lifting off
+        q = (k - S14_OUT) / (n - 1 - S14_OUT); c = -0.15 + 1.32 * sm(q * 1.15)
+        rgb, al = corner_curl(S["back"], front, S["rim"], S["box"], c)
+        sc = 1 + 0.08 * sm((q - 0.6) / 0.4); drop = 40 * sm((q - 0.6) / 0.4)
+    if sc > 1.001:
+        M = np.float32([[sc, 0, 370 * (1 - sc)], [0, sc, 1050 * (1 - sc)]])
+        rgb = cv2.warpAffine(rgb, M, (W, H)); al = cv2.warpAffine(al, M, (W, H))
+    put(rgb, al, drop)
     im = grade(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), k, "none", grain=8, ca=2)
     return bottom_shade(im, 110)
 
