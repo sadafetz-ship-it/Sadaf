@@ -85,3 +85,17 @@ Same raw multi-camera cut as v2, with no captions or effects.
 - Re-transcription is word-perfect.
 
 **Tested and rejected:** DeepFilterNet3. It garbled the host's question.
+
+## v4: stronger echo removal (`tiktok_shop_clip_raw_no_echo_v2.mp4`)
+After v3, echo could still be heard throughout. v4 replaces the dereverb stage with an AI model built for the job:
+
+1. **anvuew BS-RoFormer dereverb**: weights from Hugging Face `anvuew/dereverb_bs_roformer`, loaded in PyTorch weights-only mode. It keeps the model's "noreverb" stem. It was run on source 80–125 s after raising the level by 14 dB (`bsr_dereverb.py`).
+2. Late-reverb suppression (`dereverb.py`, T60 0.6 s, floor −12 dB).
+3. `finalize_audio.py`: cut the 4 segments, voice EQ, gentle 2:1 compression, then a downward expander between words (up to −18 dB). After that, a **fixed gain** to −14 LUFS plus a limiter. The earlier adaptive loudnorm squeezed the gaps back up and so brought back some of the room sound.
+
+**Checks:**
+- In a test with heavy artificial reverb, the model made the gaps between words cleaner than the original dry recording.
+- In the clip, the room sound between words is down about 6 dB from the original audio.
+- Transcription of the result is word-perfect.
+
+**Tested and rejected:** Resemble Enhance (blocked: its checkpoint would have had to run code from the file to load) and the Reverb_HQ ONNX model (its output depends on input level, and its original settings weren't available).

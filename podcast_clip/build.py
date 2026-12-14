@@ -97,12 +97,12 @@ def build_video_graph():
 VOICE_CHAIN_OLD = "highpass=f=75:p=2,lowpass=f=11000:p=2,afftdn=nr=24:nf=-50:tn=1,equalizer=f=170:t=q:w=0.9:g=5,equalizer=f=330:t=q:w=1:g=7,equalizer=f=1500:t=q:w=1.1:g=-5,equalizer=f=3000:t=q:w=1.1:g=-7,equalizer=f=6000:t=q:w=1.4:g=-3,deesser=i=0.4,agate=threshold=0.015:ratio=3:range=0.06:attack=4:release=200:knee=4,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=140:makeup=3,loudnorm=I=-14:TP=-1.5:LRA=7"
 
 
-# v3: audio is pre-dereverberated (WPE 24 taps + late-reverb suppression, T60 0.8 s, floor -18 dB) into p_dry.wav = source 80-125 s; then tone/level only
+# v4: audio pre-dereverberated with anvuew BS-RoFormer dereverb model + late-reverb suppression (T60 0.6 s, floor -12 dB) into p_dry.wav = source 80-125 s; then tone/level only
 DRY, DRY_OFF = 'p_dry.wav', 80.0
 VOICE_CHAIN = ("highpass=f=75:p=2,lowpass=f=12000:p=2,"
                "equalizer=f=170:t=q:w=0.9:g=4,equalizer=f=330:t=q:w=1:g=5,"
                "equalizer=f=1500:t=q:w=1.1:g=-4,equalizer=f=3000:t=q:w=1.1:g=-5,equalizer=f=6000:t=q:w=1.4:g=-2,"
-               "deesser=i=0.4,agate=threshold=0.02:ratio=2:range=0.3:attack=3:release=120:knee=3,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=140:makeup=3,"
+               "deesser=i=0.4,agate=threshold=0.02:ratio=2.5:range=0.18:attack=3:release=120:knee=3,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=140:makeup=3,"
                "loudnorm=I=-14:TP=-1.5:LRA=7")
 
 
