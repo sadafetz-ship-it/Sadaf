@@ -338,6 +338,13 @@ def _s05_layers():
     plate = full * keep + wall * (1 - keep)
     reg = np.zeros((H, W), np.float32); reg[985:, 340:740] = 1; reg = cv2.GaussianBlur(reg, (0, 0), 8)[..., None]
     plate = plate * (1 - reg) + full * reg
+    # the light spot behind the man, separated so it can be switched off and flicked on
+    yy2, xx2 = np.mgrid[0:H, 0:W].astype(np.float32); rr = np.hypot(xx2 - 540, yy2 - 640)
+    ann = (rr > 300) & (rr < 360) & (yy2 < 820)
+    base = plate[ann].mean(0)
+    rad = np.clip(1 - (rr - 260) / 140, 0, 1)[..., None]
+    glow = np.maximum(cv2.GaussianBlur(plate, (0, 0), 6) - base, 0) * rad
+    _S5.update(glow=glow)
     _S5.update(plate=plate, crowd=np.dstack([full, crowd * 255]), man=np.asarray(subj, np.float32), anchor=anchor)
     return _S5
 
@@ -360,17 +367,33 @@ def _ring(a, k, k0, col):
     m = np.asarray(ring.filter(ImageFilter.GaussianBlur(2)), np.float32)[..., None] / 255 * (1 - q)
     return a * (1 - m) + np.array(col, np.float32) * m
 
+K_RISE = (5, 22)                           # man rises out of the crowd
+K_GLOW = (24, 27, 31)                      # glow spot: flick on at 24, flick on at 27, then fade up from 31
+
+def _glow_level(k):
+    f1, f2, f3 = K_GLOW
+    if k < f1: return 0.0
+    if k < f1 + 2: return 0.9 if k == f1 else 0.25          # flick 1: on, decays
+    if k < f2: return 0.0
+    if k < f2 + 2: return 1.0 if k == f2 else 0.3           # flick 2
+    if k < f3: return 0.0
+    return _eo((k - f3) / 10)                                # then fades in and stays
+
+def _halo_glow(a, k):
+    g = _glow_level(k)
+    if g <= 0: return a
+    return a * (1 - g) + _halo(a, k, 1.0) * g
+
 def s05(k, n):
     L = _s05_layers()
     # 1. wall plate whips down from above (0-5 f) with motion blur
     e = _eo(k / 5); v = (_eo(k / 5) - _eo((k - 1) / 5)) * 900
-    halo_s = eob((k - 7) / 6, 2.2) if k >= 7 else 0               # halo pops in (overshoot) after the man lands
-    plate = _halo(L["plate"], k, halo_s)
+    plate = L["plate"] - L["glow"] * (1 - _glow_level(k))
     a = _vblur(_shift(plate, -900 * (1 - e)), v * 1.2)
-    # 2. man rises from behind the crowd (4-10 f), back-ease
-    q = (k - 4) / 6
+    # 2. man emerges slowly from the bottom of the crowd (K_RISE), smooth ease-out, no overshoot
+    q = (k - K_RISE[0]) / (K_RISE[1] - K_RISE[0])
     if q > 0:
-        em = eob(q); vm = abs(em - eob((k - 5) / 6)) * 520
+        em = _eo(q); vm = abs(em - _eo(q - 1 / (K_RISE[1] - K_RISE[0]))) * 520
         ax, ay = L["anchor"]; sc = 1 + 0.05 * k / n
         M = np.float32([[sc, 0, ax * (1 - sc)], [0, sc, ay * (1 - sc) + 520 * (1 - em)]])
         man = _vblur(cv2.warpAffine(L["man"], M, (W, H)), vm * 1.3)
@@ -381,7 +404,7 @@ def s05(k, n):
     cr = _vblur(_shift(L["crowd"], 760 * (1 - ec) - 0.6 * k), vc * 1.3)
     al = cr[..., 3:] / 255; a = a * (1 - al) + cr[..., :3] * al
     # rings: on halo pop and on "defined"
-    a = _ring(a, k, 8, (255, 236, 170)); a = _ring(a, k, K_DEF, (158, 198, 255))
+    a = _ring(a, k, K_GLOW[-1], (255, 236, 170)); a = _ring(a, k, K_DEF, (158, 198, 255))
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     # 4. camera: settle out, then snap in on "defined" (3 f, blur), slow push, shake on "became?"
     z = 1.08 - 0.08 * _eo(k / 14)
@@ -396,9 +419,10 @@ def s05(k, n):
         l = g.mean(2, keepdims=True)
         g = (np.array([0.05, 0.05, 0.28]) * (1 - l) + np.array([0.70, 0.82, 1.0]) * l) * 0.75 + g * 0.25
         im = Image.fromarray(np.clip(g * 255, 0, 255).astype(np.uint8))
+        a = np.asarray(im, np.float32); a = _halo_glow(a, k); im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     else:
         im = grade(im, k, "bw", grain=7)
-        a = np.asarray(im, np.float32); a = _halo(a, k, 1.0); im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+        a = np.asarray(im, np.float32); a = _halo_glow(a, k); im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     if k == K_DEF:                                              # 1-frame cyan invert flash cut
         inv = 255 - np.asarray(im, np.float32); im = Image.fromarray(np.clip(inv * np.array([0.55, 1.0, 1.0]), 0, 255).astype(np.uint8))
     im = streaks(im, k, y0=780)
