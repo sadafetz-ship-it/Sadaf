@@ -1,12 +1,14 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame } from 'remotion';
+import { getInputProps, AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame } from 'remotion';
 import { Cue } from './components/Caption';
 import { clamp, prog } from './timing';
 import cuesJson from './cues.json';
 
 const cues = cuesJson as unknown as Cue[];
 export const TOTAL = 940;
-const GREEN = '#8BFF3D';
+const GREEN = ((getInputProps() as any).accent as string) || '#8BFF3D';
+const shade = (hex: string, k: number) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const DEEP = shade(GREEN, 0.38);
 const RED = '#E8382E';
 
 // ---------------- shared props ----------------
@@ -80,7 +82,7 @@ const Caption: React.FC<{ y?: number; dark?: boolean; hideHero?: boolean }> = ({
   return (
     <div style={{ position: 'absolute', left: 40, right: 40, top: y, textAlign: 'center', opacity: 1 - out, filter: `blur(${out * 8}px)` }}>
       {before.length > 0 && <div style={{ ...serif(84, ink), textShadow: sh }}>{before.map(word)}</div>}
-      {hero && <div style={{ ...anton(170, ink), textShadow: sh, whiteSpace: 'nowrap', opacity: f >= hero.in_f ? hp : 0, filter: `blur(${(1 - hp) * 18}px)`, transform: `scale(${1.06 - 0.06 * hp})`, marginTop: 6 }}>{hero.word}</div>}
+      {hero && <div style={{ ...anton(170, dark ? DEEP : GREEN), textShadow: sh, whiteSpace: 'nowrap', opacity: f >= hero.in_f ? hp : 0, filter: `blur(${(1 - hp) * 18}px)`, transform: `scale(${1.06 - 0.06 * hp})`, marginTop: 6 }}>{hero.word}</div>}
       {after.length > 0 && <div style={{ ...serif(70, ink), textShadow: sh, marginTop: 6 }}>{after.map(word)}</div>}
     </div>
   );
@@ -186,7 +188,7 @@ const S6: React.FC<SP> = ({ at }) => {
       <div style={{ ...blurIn(f, t), ...serif(96, '#fff'), textShadow: '0 4px 20px rgba(0,0,80,.35)' }}>if I had TikTok Shop now…</div>
       <div style={{ ...blurIn(f, h), marginTop: 30 }}>
         <div style={{ ...anton(230, '#fff'), textShadow: extrude(18, '#1B3E8A') }}>ANOTHER</div>
-        <div style={{ ...anton(230, '#FFE14A'), textShadow: extrude(18, '#8A5A00') }}>LEVEL</div>
+        <div style={{ ...anton(230, GREEN), textShadow: extrude(18, DEEP) }}>LEVEL</div>
       </div>
     </div>
     <Cutout at={at} style={{ top: 520, left: 40, transform: 'scale(1.0)' }} />
@@ -238,7 +240,7 @@ const S9: React.FC<SP> = ({ at }) => {
     <div style={{ position: 'absolute', left: 300, top: 840, fontFamily: 'Inter', fontWeight: 800, fontSize: 22, color: '#fff', background: RED, padding: '3px 10px', borderRadius: 4, opacity: f % 30 < 20 ? 1 : 0.4 }}>● ON AIR</div>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', ...blurIn(f, 0) }}><div style={serif(88, '#F5E6C8')}>I've been a presenter for</div></div>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 290, textAlign: 'center', opacity: f >= y ? 1 : 0 }}>
-      <span style={{ ...anton(280, '#FFD23F'), textShadow: extrude(14, '#7A4A00') }}>{n} YEARS</span></div>
+      <span style={{ ...anton(280, GREEN), textShadow: extrude(14, DEEP) }}>{n} YEARS</span></div>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1500, textAlign: 'center', ...blurIn(f, 546 - at) }}><span style={serif(120, '#F5E6C8')}>on TV.</span></div>
     <Grain o={0.12} /><Vig a={0.55} />
   </AbsoluteFill>;
