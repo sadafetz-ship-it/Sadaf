@@ -590,15 +590,17 @@ _bb=[]
 for i in range(4):
     L=Image.new('RGBA',(W,H),(0,0,0,0)); RS.puzzle(L,W/2,1170,250,4,"ADHD",only=i); _bb.append(L.getbbox())
 #            piece  side  corner x  end y   word            text anchor
-SPEC7=[(0,-1,130, 760,"Attention",   'bl'),
-       (1, 1,950, 585,"Deficit",     'br'),
-       (2,-1,130,1495,"Hyperactivity",'tl'),
-       (3, 1,950,1665,"Disorder",    'tr')]
+DY7=-110                                     # puzzle sits 110 px higher so the S-curves have room
+SPEC7=[(0,-1,130, 540,"Attention",   'bl'),
+       (1, 1,950, 350,"Deficit",     'br'),
+       (2,-1,130,1520,"Hyperactivity",'tl'),
+       (3, 1,950,1690,"Disorder",    'tr')]
 for (pi,sd,xc,ye,wd,an) in SPEC7:
-    x0,y0,x1,y1=_bb[pi]; cyp=(y0+y1)/2+(18 if pi<2 else -18)
-    P0=(x0-16 if sd<0 else x1+16, cyp)
-    pts,seg=_bez(P0,(xc,cyp),(xc,cyp),(xc,ye))
-    WL=word7(wd,124,W-170)
+    x0,y0,x1,y1=_bb[pi]; y0+=DY7; y1+=DY7; cxp=(x0+x1)/2; top=pi<2
+    # S-curve: leaves the piece straight up (top row) / down (bottom row), bends once each way, arrives straight under/over its word
+    P0=(cxp+(-30 if sd<0 else 30), y0-14 if top else y1+14); xe=170 if sd<0 else W-150; P3=(xe,ye)
+    ym=(P0[1]+P3[1])/2; pts,seg=_bez(P0,(P0[0],ym),(xe,ym),P3); cyp=P0[1]
+    WL=word7(wd,118,W-260)
     if an=='bl': pos=(70,ye-22-WL.size[1])
     elif an=='br': pos=(W-70-WL.size[0],ye-22-WL.size[1])
     elif an=='tl': pos=(70,ye+22)
@@ -626,7 +628,7 @@ def shot7(t):
         if t<st: continue
         p=E_OUT((t-st)/(7*F)); ox,oy,rot=SIDES[i]; bl=6*(1-p) if p<0.95 else 0
         Lr=L.rotate(rot*(1-p),resample=Image.BICUBIC,expand=True) if p<0.999 else L
-        paste_c(im,Lr,cx+ox*(1-p),cy+oy*(1-p)+bob,1.0,min(1,p*3),bl)
+        paste_c(im,Lr,cx+ox*(1-p),cy+DY7+oy*(1-p)+bob,1.0,min(1,p*3),bl)
         q=eio(clamp((t-(wt-1*F))/(10*F)))                     # connector draws on over 10 f from the landing
         if q>0:
             tot=D['seg'][-1]; upto=tot*q; ph=-((t*60)%39)      # dashes crawl slowly toward the word
