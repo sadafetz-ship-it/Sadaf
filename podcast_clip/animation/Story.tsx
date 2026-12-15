@@ -303,8 +303,8 @@ const S11: React.FC<SP> = ({ at }) => {
 const S12: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame(); const p = 719 - at;
   const notes: [string, number, number, number, string, '' | 'x' | 'o'][] = [
-    ['Features', 50, 560, -5, '#F6E33A', 'o'], ['Benefits', 790, 520, 6, '#5DD3EA', 'o'], ['Price', 70, 900, 4, '#5DD3EA', 'x'],
-    ['Story', 800, 880, -4, '#F6E33A', ''], ['Specs', 170, 1250, -3, '#F6E33A', 'x'], ['Angles', 720, 1240, 5, '#FF4FA3', '']];
+    ['Features', 230, 1230, -5, '#F6E33A', 'o'], ['Benefits', 580, 1215, 4, '#5DD3EA', 'o'],
+    ['Price', 240, 1540, 3, '#5DD3EA', 'x'], ['Story', 590, 1530, -4, '#FF4FA3', '']];
   return <AbsoluteFill style={{ background: '#1F6B4B' }}>
     <Plate src="mat.jpg" style={{ filter: 'blur(2px) brightness(.8)' }} />
     <div style={{ position: 'absolute', left: 0, right: 0, top: 190, textAlign: 'center', ...blurIn(f, p) }}><span style={{ ...anton(180, '#fff'), textShadow: extrude(12, '#0B3324'), whiteSpace: 'nowrap' }}>PICK & CHOOSE</span></div>
