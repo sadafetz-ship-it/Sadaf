@@ -116,6 +116,8 @@ cues+=[('paper_slide',tf+(6+14)*F_-PS,-8.0) for tf in CURLS]  # 4: page turn-ove
 S['ref2_g_drop']=load(R+'assets/sfx/ref2_g_drop.wav')
 STICKS=json.load(open(R+'render/sticky_sticks.json'))
 cues+=[('ref2_g_drop',tf+7*F_-0.22,-8.0) for tf in STICKS]    # 10, 13: sticky note sticks on (skill: objects dropping in), hit on top-edge contact
+SL12=json.load(open(R+'render/slash12.json'))
+cues+=[('paper_slide',32.62+5*F_-PS,-8.0),('gears',SL12-0.10,-8.0)]   # 12: torn photo slides in; red dashed slash strikes HYPERACTIVE
 V4=json.load(open(R+'render/sfx_v4_cues.json'))
 for tc,n_,fl in V4['canvas']:
     if n_=='3': cues.append(('pop_media',tc+3*F_-0.12,-9.0))  # 3: yellow label box pops in

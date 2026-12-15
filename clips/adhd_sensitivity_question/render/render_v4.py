@@ -645,11 +645,104 @@ def shot7(t):
     return np.array(im.convert('RGB'))
 print('frame 7 connectors ready')
 
+# ---------------- 12 (v5): the user's NVIDIA reference - dark wood board, speaker in a torn-paper photo bottom-left,
+# small light setup line, big white HYPER/ACTIVE. tilted, a red dashed zig-zag slash draws across it ("don't present as")
+from cine_look import torn_mask
+_r=np.random.default_rng(12)
+def _fbm(sh,oc=5,s0=8):
+    out=np.zeros(sh,np.float32); a=1.0
+    for o in range(oc):
+        g=_r.normal(0,1,(s0*2**o+1,s0*2**o+1)).astype(np.float32); out+=a*cv2.resize(g,sh[::-1],interpolation=cv2.INTER_CUBIC); a*=0.5
+    return out
+_yy12,_xx12=np.mgrid[0:H,0:W].astype(np.float32)
+def _aniso(gx,gy,sd):                                                 # noise stretched along the grain (vertical)
+    g=np.random.default_rng(sd).normal(0,1,(gy,gx)).astype(np.float32); return cv2.resize(g,(W,H),interpolation=cv2.INTER_CUBIC)
+_kx,_ky=860,1520; _dx=_xx12-_kx; _dy=(_yy12-_ky)*0.55; _rr=np.hypot(_dx,_dy); _kn=np.exp(-(_rr/150)**2)
+_flow=np.exp(-(_rr/330)**2)*np.sign(_dx)*np.clip(330-np.abs(_dx),0,None)*0.55   # grain bends round the knot
+_u=_xx12+_aniso(6,5,1)*40+_aniso(20,8,2)*9+_flow
+_fine=np.sin(_u/3.1)*0.25+np.sin(_u/7.3+_aniso(40,6,3)*2)*0.35         # fine fibre lines
+_band=np.sin(_u/38.0+_aniso(8,4,4)*1.5)                                # wider growth bands
+_fib=_aniso(540,30,5)*0.5+_aniso(270,16,6)*0.5                         # streaky fibres
+_ring=np.sin(_rr/7.5)*np.exp(-(_rr/120)**2)
+_lum=0.50+0.07*_fine+0.10*_band+0.08*_fib+0.10*_ring-0.18*np.exp(-(_rr/55)**2)
+_seam=np.exp(-((np.abs(((_xx12+_aniso(3,3,7)*6)%360)-180)-180)/2.2)**2)  # plank seams every 360 px
+_lum=_lum*(1-0.55*_seam)
+_lum*=0.88+0.22*np.exp(-((_xx12-700)/650)**2-((_yy12-650)/800)**2)
+_lum=np.clip(_lum,0.05,1)
+_lum=_lum**1.35*(1+0.10*np.random.default_rng(9).normal(0,1,(H,W)).astype(np.float32))   # darker, weathered, fine grit
+WOOD12=np.clip(np.stack([_lum*178,_lum*112,_lum*70],-1),0,255).astype(np.float32)
+del _yy12,_xx12,_dx,_dy,_rr,_kn,_flow,_u,_fine,_band,_fib,_ring,_lum,_seam
+PX12,PY12,PW12,PH12=-220,900,960,1200; ROT12=3.0                     # torn photo bleeds off the left and bottom
+tm=np.array(torn_mask(PW12,PH12,inset=30,seed=21,rough=13)).astype(np.float32)/255
+inner=cv2.erode(tm,np.ones((13,13),np.uint8)); full=np.zeros((H,W),np.float32); fi=np.zeros((H,W),np.float32)
+ys0,ys1=max(0,PY12),min(H,PY12+PH12); xs0=max(0,PX12)
+full[ys0:ys1,xs0:PX12+PW12]=tm[ys0-PY12:ys1-PY12,xs0-PX12:]; fi[ys0:ys1,xs0:PX12+PW12]=inner[ys0-PY12:ys1-PY12,xs0-PX12:]
+MR12=cv2.getRotationMatrix2D((PX12+PW12/2,PY12+PH12/2),ROT12,1.0)
+EDGE12=cv2.warpAffine(full,MR12,(W,H)); IN12=cv2.GaussianBlur(cv2.warpAffine(fi,MR12,(W,H)),(0,0),0.8)
+SC12b=0.85; MS12=np.float32([[SC12b,0,-180],[0,SC12b,706]])              # source -> photo: guest's face lands ~(330,1250)
+def _wtxt(txt,f,tr,col,keepv=False):
+    d=ImageDraw.Draw(Image.new('L',(1,1))); L=Image.new('RGBA',(int(tw(d,txt,f,tr))+40,int(f.size*1.4)),(0,0,0,0))
+    tdraw(ImageDraw.Draw(L),20,4,txt,f,col,tr); bb=L.getbbox(); return L.crop((bb[0],0,bb[2],L.size[1])) if keepv else L.crop(bb)
+F12=ImageFont.truetype(XB,236); HL1=_wtxt("HYPER",F12,-9,(246,244,240,255)); HL2=_wtxt("ACTIVE.",F12,-9,(246,244,240,255))
+HW12=max(HL1.size[0],HL2.size[0]); HH12=HL1.size[1]+HL2.size[1]+34
+HERO12=Image.new('RGBA',(HW12+80,HH12+80),(0,0,0,0)); HERO12.alpha_composite(HL1,(40,40)); HERO12.alpha_composite(HL2,(40+HW12-HL2.size[0],40+HL1.size[1]+34))
+ROTH12=-8                                                              # tilted, descending to the right like the reference
+SF12=ImageFont.truetype(LIGHT,58); SET12=[("don't",'don\'t'),("present",'present'),("as",'as'),("classically",'classically')]
+SETW12=[]; _x=0; _d=ImageDraw.Draw(Image.new('L',(1,1)))
+for w_,tok in SET12:
+    L=_wtxt(w_,SF12,-0.5,(236,230,222,255),True); SETW12.append((L,_x,find(tok,34.0))); _x+=L.size[0]+16
+SETX12=W-70-_x+16; SETY12=360
+HERO_T12=(find('hyperactive.',35.5) or 36.08)-3*F                      # slams 3 f ahead of the word
+SLASH_T12=HERO_T12+5*F
+def _slash_pts():
+    w,h=HERO12.size; P=np.array([(-0.04,0.86),(0.20,0.58),(0.36,0.74),(0.56,0.42),(0.72,0.56),(1.04,0.20)])*[w,h]
+    for _ in range(4):                                                 # chaikin: soft corners on the zig-zag
+        Q=[P[0]]
+        for a,b in zip(P[:-1],P[1:]): Q+=[0.75*a+0.25*b,0.25*a+0.75*b]
+        P=np.array(Q+[P[-1]])
+    seg=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; return P.astype(np.float32),seg
+SLP12,SLS12=_slash_pts()
+def shot12b(src,t):
+    t0=B('12')['t0']; e=(t-t0)/F
+    ph=cv2.warpAffine(src,MS12,(W,H),borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    ph=np.clip((ph-118)*1.10+108,0,255)                               # a touch moodier so it sits on the dark wood
+    p=E_OUT(clamp(e/9)); dx=-640*(1-p); rot=-4*(1-p)                   # torn photo slides in from the left
+    M=cv2.getRotationMatrix2D((0,1500),rot,1.0); M[0,2]+=dx
+    ed=cv2.warpAffine(EDGE12,M,(W,H)); inn=cv2.warpAffine(IN12,M,(W,H)); phw=cv2.warpAffine(ph,M,(W,H))
+    sh=cv2.GaussianBlur(np.roll(np.roll(ed,16,0),10,1),(0,0),16)
+    out=WOOD12*(1-0.7*sh[...,None])
+    rgb=np.array([238,234,226],np.float32)*(1-inn[...,None])+phw*inn[...,None]
+    out=out*(1-ed[...,None])+rgb*ed[...,None]
+    im=rgba(np.clip(out,0,255).astype(np.uint8))
+    for L,x,wt in SETW12:                                              # small setup line, word by word (blur-in 5 f)
+        if wt is None or t<wt-2*F: continue
+        q=E_OUT(clamp((t-(wt-2*F))/(5*F))); paste_c(im,L,SETX12+x+L.size[0]/2,SETY12+L.size[1]/2+8*(1-q),1.0,q,5*(1-q))
+    if t>=HERO_T12:
+        q=E_OUT(clamp((t-HERO_T12)/(6*F))); s_=1.22-0.22*q
+        Hm=HERO12.copy()
+        r=clamp((t-SLASH_T12)/(10*F))
+        if r>0:
+            d=ImageDraw.Draw(Hm); upto=SLS12[-1]*eio(r); k=0.0
+            while k<upto:
+                a,b_=k,min(k+46,upto); i0,i1=np.searchsorted(SLS12,[a,b_]); sub=SLP12[i0:max(i1,i0+2)]
+                d.line([tuple(p_) for p_ in sub],fill=(230,36,28,255),width=18,joint='curve')
+                for e_ in (sub[0],sub[-1]): d.ellipse([e_[0]-9,e_[1]-9,e_[0]+9,e_[1]+9],fill=(230,36,28,255))
+                k+=46+26
+        Hr=Hm.rotate(-ROTH12,resample=Image.BICUBIC,expand=True)
+        shd=Image.new('RGBA',Hr.size,(0,0,0,0)); shd.putalpha(Hr.split()[3].point(lambda v:int(v*0.45)))
+        cx,cy=560,640
+        paste_c(im,shd.filter(ImageFilter.GaussianBlur(14)),cx+10,cy+16,s_,q,0)
+        paste_c(im,Hr,cx,cy,s_,min(1,q*1.5),7*(1-q))
+    return np.array(im.convert('RGB'))
+C4['12'][0].hidden=True          # 12 draws its own type (shot12b); the Cap4 still supplies the word-sound times
+json.dump(SLASH_T12,open(OUT+'slash12.json','w'))
+print('frame 12 board ready')
+
 def frame_v4(i,src):
     t=i/FPS; b=beat_at(t); n=b['n']; lt=t-b['t0']
     m=None
     if n=='4': a=shot4(src,t)
-    elif n=='12': f12,m,bg12=shot12(src,t); a=bg12
+    elif n=='12': a=shot12b(src,t)
     elif n=='11': a=shot11(t)
     elif n=='9a': a=shot9a(t,lt)
     elif n=='10': a=shot10(t)
@@ -675,7 +768,7 @@ def frame_v4(i,src):
             im=rgba(arr.astype(np.uint8))
         elif n=='12':
             pass
-    if n=='12' and not any(c.behind for c in caps):
+    if False and n=='12' and not any(c.behind for c in caps):   # v5: 12 composites inside shot12b
         arr=np.array(im.convert('RGB')).astype(np.float32)*(1-m)+f12*m; im=rgba(arr.astype(np.uint8))
     for c in caps:
         if not c.behind: c.draw_hero(im,t)
