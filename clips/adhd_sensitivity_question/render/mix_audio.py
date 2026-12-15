@@ -5,7 +5,7 @@ R='/home/user/Sadaf/clips/adhd_sensitivity_question/'; SR=48000
 def load(path):
     raw=subprocess.run(['ffmpeg','-v','error','-i',path,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout
     return np.frombuffer(raw,np.float32).reshape(-1,2).copy()
-voice=load(R+'render/voice_v2.wav'); mix=voice.copy()   # v2: echo removed, natural tone (clean_voice.py)
+voice=load(R+'render/voice_v3.wav'); mix=voice.copy()   # v3: the user's clear recording, spliced to the picture's source frames (replace_voice.py)
 W=json.load(open(R+'render/words.json'))
 def at(tok,after):
     for w in W:
