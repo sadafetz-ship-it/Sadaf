@@ -182,3 +182,6 @@
 | 168 | 47.00 | 47.46 | pay | 20 |
 | 169 | 47.46 | 47.62 | it | 20 |
 | 170 | 47.62 | 47.90 | forward. | 20 |
+
+---
+**Chosen palette: A · Concepts red.** Base #0A080B studio black · surface #2E2A2D charcoal · accent #9B1D28 cap/logo red · type #F1D5C8 logo cream · support #DED3CF shirt white.
