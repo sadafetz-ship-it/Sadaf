@@ -239,30 +239,28 @@ const S9: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame(); const y = 524 - at;
   const n = Math.round(interpolate(f, [y, y + 16], [0, 20], clamp));
   const g = (i: number) => staticFile(`grid/g${i}.jpg`);
-  const lines = (k: number, w = '100%') => Array.from({ length: k }, (_, i) => <div key={i} style={{ height: 7, background: '#9b968c', opacity: 0.55, margin: '7px 0', width: i === k - 1 ? '60%' : w }} />);
+  // AI newspaper (assets/newspaper.png, 1536x1024) with keyed photo holes; photos sit behind it
+  const K = 0.76, NX = -50, NY = 600;
+  const hole = (x: number, y0: number, w: number, h: number, child: React.ReactNode) =>
+    <div style={{ position: 'absolute', left: x - 6, top: y0 - 6, width: w + 12, height: h + 12, overflow: 'hidden', background: '#222' }}>{child}</div>;
   return <AbsoluteFill style={{ background: '#1a0f08' }}>
-    <Plate src="study.jpg" style={{ filter: 'blur(3px) brightness(.85)' }} />
-    <Cutout at={at} style={{ top: 280, left: 0, transform: 'scale(1.0)', WebkitMaskImage: 'none' }} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 260, textAlign: 'center', ...blurIn(f, 0) }}><span style={serif(70, '#F4ECDA')}>I've been a presenter for</span></div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 350, textAlign: 'center', opacity: f >= y ? 1 : 0 }}><span style={cream(190)}>{n} YEARS</span></div>
-    <div style={{ position: 'absolute', left: 60, top: 1020, width: 960, height: 520, display: 'flex', boxShadow: '0 30px 60px rgba(0,0,0,.55)', transform: 'perspective(1400px) rotateX(6deg)', ...pop(f, 0, 9) }}>
-      {[0, 1].map((pg) => <div key={pg} style={{ flex: 1, background: pg ? 'linear-gradient(90deg,#d8d3c7,#efebe2 8%)' : 'linear-gradient(270deg,#d8d3c7,#efebe2 8%)', padding: '22px 22px', fontFamily: 'Playfair Display', color: '#1e1c19', overflow: 'hidden' }}>
-        {pg === 0 ? <>
-          <div style={{ fontWeight: 700, fontStyle: 'italic', fontSize: 30, lineHeight: 1.05 }}>A presenter on a mission to sell on social</div>
-          <div style={{ display: 'flex', gap: 12, marginTop: 10 }}><div style={{ flex: 1 }}>{lines(6)}</div><Img src={g(8)} style={{ width: 170, height: 150, objectFit: 'cover', filter: 'grayscale(1) contrast(1.1)' }} /></div>
-          <div style={{ fontFamily: 'Inter', fontWeight: 800, fontSize: 15, marginTop: 10 }}>FROM TV STUDIO TO TIKTOK SHOP</div>
-          <div style={{ display: 'flex', gap: 12, marginTop: 6 }}><Img src={g(6)} style={{ width: 150, height: 140, objectFit: 'cover', filter: 'grayscale(1)' }} /><div style={{ flex: 1 }}>{lines(6)}</div></div>
-        </> : <>
-          <div style={{ fontFamily: 'Archivo Black', fontSize: 40, lineHeight: 1, letterSpacing: '-0.02em', borderBottom: '2px solid #1e1c19', paddingBottom: 6 }}>TV & SHOPPING NEWS</div>
-          <div style={{ fontFamily: 'Inter', fontSize: 12, letterSpacing: '.2em', textAlign: 'center', margin: '6px 0' }}>• LIVE SELLING • REAL RESULTS •</div>
-          <div style={{ height: 190, overflow: 'hidden' }}><Footage at={at} style={{ objectPosition: '50% 30%', filter: 'sepia(.3) contrast(1.05)' }} /></div>
-          <div style={{ fontWeight: 700, fontSize: 21, lineHeight: 1.15, marginTop: 8 }}>Twenty years on air taught her to repeat the features and benefits</div>
-          {lines(3)}
-        </>}
-      </div>)}
+    <Plate src="study.jpg" style={{ filter: 'blur(4px) brightness(.72) sepia(.15)' }} />
+    <Cutout at={at} style={{ top: -70, left: 0, WebkitMaskImage: 'none' }} />
+    <div style={{ position: 'absolute', left: NX, top: NY, width: 1536, height: 1024, transform: `scale(${K}) rotate(-0.6deg)`, transformOrigin: '0 0', filter: 'drop-shadow(0 18px 30px rgba(0,0,0,.5))', opacity: prog(f, 0, 4) }}>
+      {hole(799, 222, 594, 365, <Footage at={at} style={{ objectPosition: '50% 28%', filter: 'sepia(.35) contrast(1.05) brightness(.95)' }} />)}
+      {hole(401, 451, 327, 190, <Img src={g(8)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'sepia(.3) contrast(1.05)' }} />)}
+      {hole(399, 679, 326, 191, <Img src={g(6)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'sepia(.3) contrast(1.05)' }} />)}
+      <Img src={A('newspaper.png')} style={{ position: 'absolute', left: 0, top: 0, width: 1536, height: 1024 }} />
     </div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 1600, textAlign: 'center', ...blurIn(f, 546 - at) }}><span style={cream(150)}>ON TV.</span></div>
-    <Grain o={0.14} /><Vig a={0.6} />
+    {/* desk in front of the paper */}
+    <div style={{ position: 'absolute', left: 0, top: 1335, width: 1080, height: 590, overflow: 'hidden' }}>
+      <Img src={A('study.jpg')} style={{ position: 'absolute', left: 0, top: -1225, width: 1080, height: 1920, filter: 'blur(4px) brightness(.8) sepia(.15)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 40, background: 'linear-gradient(180deg,rgba(0,0,0,.45),transparent)' }} />
+    </div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', ...blurIn(f, 0) }}><span style={{ ...serif(70, '#F4ECDA'), textShadow: '0 4px 18px rgba(0,0,0,.6)' }}>I've been a presenter for</span></div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 240, textAlign: 'center', opacity: f >= y ? 1 : 0 }}><span style={cream(200)}>{n} YEARS</span></div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 1500, textAlign: 'center', ...blurIn(f, 546 - at) }}><span style={cream(230)}>ON TV.</span></div>
+    <Grain o={0.16} /><Vig a={0.65} />
   </AbsoluteFill>;
 };
 
@@ -311,7 +309,14 @@ const S12: React.FC<SP> = ({ at }) => {
     <div style={{ position: 'absolute', left: 290, top: 520, width: 500, height: 640, background: '#fff', padding: 18, transform: 'rotate(-2deg)', boxShadow: '0 20px 40px rgba(0,0,0,.45)', ...pop(f, 0) }}>
       <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}><Footage at={at} style={{ objectPosition: '50% 25%' }} /></div></div>
     {notes.map(([t, x, y, r, c, m], i) => { const a = 738 - at + i * 5; return (
-      <div key={t} style={{ position: 'absolute', left: x, top: y, width: 250, height: 250, background: `linear-gradient(170deg,${c},${c} 80%,rgba(0,0,0,.12))`, transform: `rotate(${r}deg)`, boxShadow: '0 12px 22px rgba(0,0,0,.4)', display: 'grid', placeItems: 'center', ...pop(f, a) }}>
+      <div key={t} style={{ position: 'absolute', left: x, top: y, width: 250, height: 250, background: `linear-gradient(170deg,${c},${c} 80%,rgba(0,0,0,.12))`, boxShadow: '0 12px 22px rgba(0,0,0,.4)', display: 'grid', placeItems: 'center', ...pop(f, a), transform: `rotate(${r}deg) ${pop(f, a).transform}`, overflow: 'visible' }}>
+        <svg style={{ position: 'absolute', inset: 0, mixBlendMode: 'multiply', opacity: 0.55 }} width={250} height={250}>
+          <filter id={`pp${i}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={3} seed={i + 3} /><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .52  0 0 0 0 .48  0 0 0 -1.6 1.25" /></filter>
+          <filter id={`pf${i}`}><feTurbulence type="fractalNoise" baseFrequency="0.012 0.25" numOctaves={2} seed={i + 9} /><feColorMatrix type="matrix" values="0 0 0 0 .6  0 0 0 0 .58  0 0 0 0 .55  0 0 0 -1.2 .95" /></filter>
+          <rect width={250} height={250} filter={`url(#pp${i})`} /><rect width={250} height={250} filter={`url(#pf${i})`} opacity={0.6} />
+        </svg>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(0,0,0,.10) 0,rgba(0,0,0,0) 18%),linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%,rgba(0,0,0,.10) 100%)' }} />
+        <div style={{ position: 'absolute', right: 0, bottom: 0, width: 46, height: 46, background: 'linear-gradient(135deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.22) 50%,rgba(0,0,0,.05) 100%)' }} />
         <div style={{ fontFamily: 'Caveat', fontSize: 84, lineHeight: 0.9, color: '#2a2a2a', position: 'relative', textAlign: 'center' }}>{t}
           {m === 'x' ? <div style={{ position: 'absolute', left: -14, right: -14, top: '50%', height: 9, background: RED, borderRadius: 5, transform: `rotate(-8deg) scaleX(${prog(f, a + 10, 6)})`, transformOrigin: 'left' }} />
             : m === 'o' ? <svg style={{ position: 'absolute', left: '50%', top: '50%', overflow: 'visible' }} width={1} height={1}><ellipse cx={0} cy={0} rx={120} ry={62} fill="none" stroke={GREEN} strokeWidth={7} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(f, a + 10, 8)} /></svg> : null}
