@@ -33,10 +33,20 @@ const Footage: React.FC<{ from: number; gray?: number; blur?: number; style?: Re
 const Halftone: React.FC<{ opacity?: number; size?: number }> = ({ opacity = 0.35, size = 7 }) => (
   <AbsoluteFill style={{ backgroundImage: `radial-gradient(circle, rgba(0,0,0,.9) 32%, transparent 36%)`, backgroundSize: `${size}px ${size}px`, opacity, mixBlendMode: 'multiply' }} />
 );
+const TEX = (n: string) => staticFile('assets/tex_' + n + '.png');
 const PaperTex: React.FC<{ color?: string }> = ({ color = C.cream }) => (
-  <AbsoluteFill style={{ background: `radial-gradient(120% 90% at 30% 20%, ${color} 0%, #e4c4b6 100%)` }}>
-    <AbsoluteFill style={{ backgroundImage: 'repeating-linear-gradient(17deg, rgba(0,0,0,.025) 0 2px, transparent 2px 6px)' }} />
+  <AbsoluteFill style={{ backgroundImage: `url(${TEX('paper')})`, backgroundSize: '1080px 1920px' }}>
+    <AbsoluteFill style={{ background: color, mixBlendMode: 'multiply', opacity: 0.35 }} />
+    <AbsoluteFill style={{ background: 'radial-gradient(120% 90% at 30% 20%, transparent 55%, rgba(90,60,50,.18) 100%)' }} />
   </AbsoluteFill>
+);
+/* rough cloth texture, multiplied over a surface */
+const Cloth: React.FC<{ opacity?: number }> = ({ opacity = 0.5 }) => (
+  <AbsoluteFill style={{ backgroundImage: `url(${TEX('cloth')})`, backgroundSize: 'cover', mixBlendMode: 'multiply', opacity }} />
+);
+/* halftone dot screen */
+const Dots: React.FC<{ opacity?: number; size?: number }> = ({ opacity = 0.12, size = 12 }) => (
+  <AbsoluteFill style={{ backgroundImage: `url(${TEX('halftone')})`, backgroundSize: `${size * 8}px ${size * 8}px`, opacity, mixBlendMode: 'multiply' }} />
 );
 const Tape: React.FC<{ x: number | string; y: number | string; rot?: number; w?: number }> = ({ x, y, rot = -8, w = 170 }) => (
   <div style={{ position: 'absolute', left: x, top: y, width: w, height: 46, background: 'rgba(238,228,205,.82)', transform: `rotate(${rot}deg)`,
@@ -47,6 +57,7 @@ const Spotlight: React.FC<{ intensity?: number }> = ({ intensity = 1 }) => (
   <AbsoluteFill style={{ background: '#1a0306' }}>
     <AbsoluteFill style={{ background: `radial-gradient(70% 55% at 50% 52%, rgba(155,29,40,${0.95 * intensity}) 0%, rgba(110,14,22,.9) 45%, #160204 100%)` }} />
     <AbsoluteFill style={{ background: `conic-gradient(from 180deg at 50% -2%, transparent 160deg, rgba(255,70,70,${0.42 * intensity}) 172deg, rgba(255,120,110,${0.55 * intensity}) 180deg, rgba(255,70,70,${0.42 * intensity}) 188deg, transparent 200deg)`, filter: 'blur(18px)' }} />
+    <Cloth opacity={0.55} /><Dots opacity={0.14} />
     <AbsoluteFill style={{ background: 'radial-gradient(110% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.7) 100%)' }} />
     <Grain opacity={0.08} />
   </AbsoluteFill>
@@ -66,7 +77,7 @@ const Lockup: React.FC<{ setup?: string; hero?: string; at: number; heroAt: numb
 /* generated image plate with slow push-in */
 const Plate: React.FC<{ src: string; b: Block; from?: number; to?: number; origin?: string; style?: React.CSSProperties }> = ({ src, b, from = 1.0, to = 1.07, origin = '50% 50%', style }) => {
   const f = useCurrentFrame(); const k = interpolate(f, [0, b.f1 - b.f0], [from, to], clamp);
-  return <Img src={staticFile('assets/' + src)} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`, transformOrigin: origin, ...style }} />;
+  return <Img src={staticFile('assets/g_' + src)} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`, transformOrigin: origin, ...style }} />;
 };
 const TSHADOW = '0 4px 14px rgba(0,0,0,.6), 0 0 40px rgba(0,0,0,.45)';
 const TopLockup: React.FC<{ setup: string; hero: string; heroAt: number; top: number; size?: number; color?: string }> = ({ setup, hero, heroAt, top, size = 170, color = C.white }) => (
@@ -116,16 +127,17 @@ const CaptionTrack: React.FC = () => {
 const PathScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const g = fr(3.12) - b.f0;
   const d = 'M 540 1500 C 380 1350 760 1230 560 1080 S 330 820 560 690 S 720 470 540 360';
-  return (<AbsoluteFill style={{ background: C.black }}>
-    <AbsoluteFill style={{ background: `radial-gradient(90% 60% at 50% 40%, ${C.char} 0%, ${C.black} 100%)` }} />
-    <DotGrid color={C.cream} opacity={0.1} spacing={28} size={2} />
+  return (<AbsoluteFill style={{ background: '#D8C7A6' }}>
+    <AbsoluteFill style={{ backgroundImage: `url(${TEX('cloth')})`, backgroundSize: 'cover' }} />
+    <Dots opacity={0.08} />
+    <AbsoluteFill style={{ background: 'radial-gradient(100% 70% at 50% 45%, transparent 50%, rgba(60,40,25,.45) 100%)' }} />
     <svg width={1080} height={1920} style={{ position: 'absolute' }}>
       <g strokeDasharray="2 26" strokeLinecap="round"><DrawPath d={d} at={2} dur={34} stroke={C.redHi} width={12} /></g>
-      <circle cx={540} cy={1500} r={22 * pop(f, 0)} fill={C.cream} />
-      <circle cx={540} cy={360} r={34 * pop(f, g)} fill={C.red} stroke={C.cream} strokeWidth={6} />
+      <circle cx={540} cy={1500} r={22 * pop(f, 0)} fill={C.black} />
+      <circle cx={540} cy={360} r={34 * pop(f, g)} fill={C.red} stroke={C.black} strokeWidth={6} />
     </svg>
-    <div style={{ position: 'absolute', top: 1545, width: '100%', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 64, color: C.cream, ...blurIn(f, 2, 6) }}>you</div>
-    <div style={{ position: 'absolute', top: 210, width: '100%', textAlign: 'center', fontFamily: HEAVY, fontSize: 110, color: C.cream, transform: `scale(${pop(f, g)})` }}>MENTOR</div>
+    <div style={{ position: 'absolute', top: 1545, width: '100%', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 72, color: C.black, ...blurIn(f, 2, 6) }}>you</div>
+    <div style={{ position: 'absolute', top: 210, width: '100%', textAlign: 'center', fontFamily: HEAVY, fontSize: 130, color: C.red, transform: `scale(${pop(f, g)})` }}>MENTOR</div>
     <Grain opacity={0.07} />
   </AbsoluteFill>);
 };
@@ -247,12 +259,27 @@ const EndCard: React.FC<{ b: Block }> = ({ b }) => {
   </AbsoluteFill>);
 };
 const ChessScene: React.FC<{ b: Block }> = ({ b }) => {
-  const at = fr(b.props.at) - b.f0;
-  return (<AbsoluteFill style={{ background: C.black }}>
-    <Plate src="chess.png" b={b} from={1.0} to={1.08} origin="50% 55%" />
-    <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,8,11,.55) 0%, transparent 30%)' }} />
-    <TopLockup setup="I had a few, but" hero="THE ONE" heroAt={at} top={190} size={190} />
-    <Grain opacity={0.07} />
+  const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0;
+  const bub = pop(f, at - 2, 7);
+  return (<AbsoluteFill style={{ background: '#111' }}>
+    <Plate src="chessboard.png" b={b} from={1.1} to={1.0} origin="50% 42%" />
+    <AbsoluteFill style={{ boxShadow: 'inset 0 0 160px 60px rgba(255,255,255,.35)', backdropFilter: 'none' }} />
+    {/* speech bubble pointing at the red king */}
+    {f >= at - 2 && <div style={{ position: 'absolute', left: 250, top: 330, width: 580, transform: `scale(${bub})`, transformOrigin: '50% 100%' }}>
+      <div style={{ position: 'relative', background: C.redHi, border: `6px solid ${C.black}`, padding: '14px 0 6px', textAlign: 'center', fontFamily: HEAVY, fontSize: 150, lineHeight: 1, color: C.cream, boxShadow: '0 16px 30px rgba(0,0,0,.45)' }}>
+        THE ONE<Dots opacity={0.12} />
+      </div>
+      <div style={{ position: 'absolute', left: 250, bottom: -66, width: 0, height: 0, borderLeft: '34px solid transparent', borderRight: '34px solid transparent', borderTop: `70px solid ${C.black}` }} />
+      <div style={{ position: 'absolute', left: 260, bottom: -52, width: 0, height: 0, borderLeft: '24px solid transparent', borderRight: '24px solid transparent', borderTop: `52px solid ${C.redHi}` }} />
+    </div>}
+    {/* label box under the king */}
+    <div style={{ position: 'absolute', left: 170, top: 1170, width: 740, height: 190, transform: `rotate(-1.5deg) scale(${pop(f, 1, 7)})`, border: `6px solid ${C.black}`, boxShadow: '0 16px 30px rgba(0,0,0,.45)', overflow: 'hidden' }}>
+      <PaperTex />
+      <div style={{ position: 'absolute', inset: 0, display: 'grid', placeContent: 'center', textAlign: 'center' }}>
+        <div style={{ fontFamily: HEAVY, fontSize: 92, color: C.black, lineHeight: 0.95 }}>I HAD A FEW,<br />BUT…</div>
+      </div>
+    </div>
+    <Grain opacity={0.08} />
   </AbsoluteFill>);
 };
 const ComputerScene: React.FC<{ b: Block }> = ({ b }) => {
@@ -261,6 +288,7 @@ const ComputerScene: React.FC<{ b: Block }> = ({ b }) => {
   const cursor = Math.floor(f / 8) % 2 === 0;
   return (<AbsoluteFill style={{ background: '#0F3825' }}>
     <Plate src="computer.png" b={b} from={1.04} to={1.0} origin="50% 45%" />
+    <Cloth opacity={0.4} />
     <div style={{ position: 'absolute', top: 300, width: '100%', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, color: C.cream, textShadow: TSHADOW, ...blurIn(f, 0, 6) }}>the one that sticks out the most</div>
     {f >= at && <RetroWindow title="mentor.exe" x={318} y={700} w={442} h={322} scale={pop(f, at, 6)}>
       <div style={{ textAlign: 'center' }}>
@@ -275,6 +303,7 @@ const GiftScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0;
   return (<AbsoluteFill style={{ background: C.red }}>
     <Plate src="gift.png" b={b} from={1.0} to={1.08} origin="50% 75%" />
+    <Cloth opacity={0.35} />
     <TopLockup setup="he blessed me in" hero="TREMENDOUS" heroAt={at} top={300} size={175} />
     <div style={{ position: 'absolute', top: 300 + 175 * 1.32, width: '100%', textAlign: 'center', fontFamily: HEAVY, fontSize: 175, lineHeight: 0.92, color: C.cream, textShadow: TSHADOW, ...blurIn(f, fr(12.6) - b.f0, 6) }}>WAYS</div>
     <Grain opacity={0.07} />
