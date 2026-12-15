@@ -124,20 +124,25 @@ const CaptionTrack: React.FC = () => {
 };
 
 /* ---------- inserts (frame 0 = insert start) ---------- */
+const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number; scale: number; children: React.ReactNode }> = ({ x, y, w, h, rot, scale, children }) => (
+  <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: `rotate(${rot}deg) scale(${scale})`, boxShadow: '0 22px 36px rgba(0,0,0,.55)' }}>
+    <PaperTex color="#F3E9C9" />
+    <div style={{ position: 'absolute', left: '50%', top: -14, width: 30, height: 30, marginLeft: -15, borderRadius: '50%', background: C.redHi, boxShadow: '0 4px 6px rgba(0,0,0,.5)' }} />
+    <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center' }}>{children}</div>
+  </div>
+);
 const PathScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const g = fr(3.12) - b.f0;
-  const d = 'M 540 1500 C 380 1350 760 1230 560 1080 S 330 820 560 690 S 720 470 540 360';
-  return (<AbsoluteFill style={{ background: '#D8C7A6' }}>
-    <AbsoluteFill style={{ backgroundImage: `url(${TEX('cloth')})`, backgroundSize: 'cover' }} />
-    <Dots opacity={0.08} />
-    <AbsoluteFill style={{ background: 'radial-gradient(100% 70% at 50% 45%, transparent 50%, rgba(60,40,25,.45) 100%)' }} />
+  const d = 'M 540 1440 C 380 1300 760 1200 560 1060 S 330 820 560 700 S 720 560 540 520';
+  return (<AbsoluteFill style={{ background: C.black }}>
+    <AbsoluteFill style={{ background: `radial-gradient(90% 60% at 50% 40%, ${C.char} 0%, ${C.black} 100%)` }} />
+    <DotGrid color={C.cream} opacity={0.1} spacing={28} size={2} />
     <svg width={1080} height={1920} style={{ position: 'absolute' }}>
-      <g strokeDasharray="2 26" strokeLinecap="round"><DrawPath d={d} at={2} dur={34} stroke={C.redHi} width={12} /></g>
-      <circle cx={540} cy={1500} r={22 * pop(f, 0)} fill={C.black} />
-      <circle cx={540} cy={360} r={34 * pop(f, g)} fill={C.red} stroke={C.black} strokeWidth={6} />
+      <g strokeDasharray="2 26" strokeLinecap="round"><DrawPath d={d} at={2} dur={30} stroke={C.redHi} width={12} /></g>
     </svg>
-    <div style={{ position: 'absolute', top: 1545, width: '100%', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 72, color: C.black, ...blurIn(f, 2, 6) }}>you</div>
-    <div style={{ position: 'absolute', top: 210, width: '100%', textAlign: 'center', fontFamily: HEAVY, fontSize: 130, color: C.red, transform: `scale(${pop(f, g)})` }}>MENTOR</div>
+    <div style={{ position: 'absolute', top: 150, width: '100%', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, color: C.cream, ...blurIn(f, 0, 6) }}>along the way</div>
+    <Sticky x={320} y={1400} w={440} h={290} rot={-5} scale={pop(f, 0, 7)}><div style={{ fontFamily: HAND, fontSize: 150, color: C.black }}>you</div></Sticky>
+    <Sticky x={250} y={300} w={580} h={300} rot={3} scale={pop(f, g, 7)}><div style={{ fontFamily: HEAVY, fontSize: 150, color: C.red, lineHeight: 1 }}>MENTOR</div></Sticky>
     <Grain opacity={0.07} />
   </AbsoluteFill>);
 };
@@ -178,8 +183,8 @@ const Stamp: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0;
   const s = interpolate(f, [at, at + 4], [1.6, 1], { ...clamp, easing: easeOut }); const shake = f >= at && f < at + 6 ? (random(`s${f}`) - 0.5) * 18 : 0;
   return (<AbsoluteFill style={{ transform: `translate(${shake}px, ${shake * 0.6}px)` }}>
-    <Footage from={b.f0} gray={1} /><Halftone opacity={0.18} /><Vignette />
-    {f >= at && <div style={{ position: 'absolute', top: 1060, width: '100%', display: 'grid', placeItems: 'center' }}>
+    <Footage from={b.f0} style={{ filter: 'brightness(1.08) contrast(1.05)' }} />
+    {f >= at && <div style={{ position: 'absolute', top: 1480, width: '100%', display: 'grid', placeItems: 'center' }}>
       <div style={{ transform: `scale(${s}) rotate(-7deg)`, border: `10px solid ${C.redHi}`, padding: '8px 30px', fontFamily: HEAVY, fontSize: 118, color: C.redHi, whiteSpace: 'nowrap',
         background: 'rgba(10,8,11,.35)', opacity: 0.95, maskImage: 'radial-gradient(circle at 30% 40%, #000 60%, rgba(0,0,0,.7) 100%)' }}>{b.props.text}</div></div>}
   </AbsoluteFill>);
@@ -262,10 +267,10 @@ const ChessScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0;
   const bub = pop(f, at - 2, 7);
   return (<AbsoluteFill style={{ background: '#111' }}>
-    <Plate src="chessboard.png" b={b} from={1.1} to={1.0} origin="50% 42%" />
-    <AbsoluteFill style={{ boxShadow: 'inset 0 0 160px 60px rgba(255,255,255,.35)', backdropFilter: 'none' }} />
+    <Plate src="chessboard2.png" b={b} from={1.1} to={1.0} origin="50% 45%" />
+    <AbsoluteFill style={{ boxShadow: 'inset 0 0 140px 40px rgba(255,255,255,.25)', backdropFilter: 'none' }} />
     {/* speech bubble pointing at the red king */}
-    {f >= at - 2 && <div style={{ position: 'absolute', left: 250, top: 330, width: 580, transform: `scale(${bub})`, transformOrigin: '50% 100%' }}>
+    {f >= at - 2 && <div style={{ position: 'absolute', left: 250, top: 120, width: 580, transform: `scale(${bub})`, transformOrigin: '50% 100%' }}>
       <div style={{ position: 'relative', background: C.redHi, border: `6px solid ${C.black}`, padding: '14px 0 6px', textAlign: 'center', fontFamily: HEAVY, fontSize: 150, lineHeight: 1, color: C.cream, boxShadow: '0 16px 30px rgba(0,0,0,.45)' }}>
         THE ONE<Dots opacity={0.12} />
       </div>
@@ -273,7 +278,7 @@ const ChessScene: React.FC<{ b: Block }> = ({ b }) => {
       <div style={{ position: 'absolute', left: 260, bottom: -52, width: 0, height: 0, borderLeft: '24px solid transparent', borderRight: '24px solid transparent', borderTop: `52px solid ${C.redHi}` }} />
     </div>}
     {/* label box under the king */}
-    <div style={{ position: 'absolute', left: 170, top: 1170, width: 740, height: 190, transform: `rotate(-1.5deg) scale(${pop(f, 1, 7)})`, border: `6px solid ${C.black}`, boxShadow: '0 16px 30px rgba(0,0,0,.45)', overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', left: 170, top: 1440, width: 740, height: 190, transform: `rotate(-1.5deg) scale(${pop(f, 1, 7)})`, border: `6px solid ${C.black}`, boxShadow: '0 16px 30px rgba(0,0,0,.45)', overflow: 'hidden' }}>
       <PaperTex />
       <div style={{ position: 'absolute', inset: 0, display: 'grid', placeContent: 'center', textAlign: 'center' }}>
         <div style={{ fontFamily: HEAVY, fontSize: 92, color: C.black, lineHeight: 0.95 }}>I HAD A FEW,<br />BUT…</div>
@@ -301,9 +306,8 @@ const ComputerScene: React.FC<{ b: Block }> = ({ b }) => {
 };
 const GiftScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0;
-  return (<AbsoluteFill style={{ background: C.red }}>
-    <Plate src="gift.png" b={b} from={1.0} to={1.08} origin="50% 75%" />
-    <Cloth opacity={0.35} />
+  return (<AbsoluteFill style={{ background: C.black }}>
+    <Plate src="gift2.png" b={b} from={1.0} to={1.06} origin="50% 70%" />
     <TopLockup setup="he blessed me in" hero="TREMENDOUS" heroAt={at} top={300} size={175} />
     <div style={{ position: 'absolute', top: 300 + 175 * 1.32, width: '100%', textAlign: 'center', fontFamily: HEAVY, fontSize: 175, lineHeight: 0.92, color: C.cream, textShadow: TSHADOW, ...blurIn(f, fr(12.6) - b.f0, 6) }}>WAYS</div>
     <Grain opacity={0.07} />
@@ -323,8 +327,9 @@ const INSERTS: Partial<Record<string, React.FC<{ b: Block }>>> = { path: PathSce
 const FootageBlock: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const abs = b.f0 + f;
   let gray = 0; for (const [a, z] of DATA.treat.gray) if (abs >= fr(a) - 6 && abs < fr(z)) gray = Math.max(gray, interpolate(abs, [fr(a) - 6, fr(a)], [0, 1], clamp));
+  let dull = false; for (const [a, z] of DATA.treat.dull) if (abs >= fr(a) && abs < fr(z)) dull = true;
   const [fa, fz] = DATA.treat.focus; const blur = abs >= fr(fa) && abs < fr(fz) + 4 ? interpolate(abs, [fr(fa), fr(fz), fr(fz) + 4], [10, 2, 0], clamp) : 0;
-  return <><Footage from={b.f0} gray={gray} blur={blur} /><Vignette corner={0.45} bottom={0.5} /><Grain opacity={0.05} /></>;
+  return <><Footage from={b.f0} gray={gray} blur={blur} style={dull ? { filter: 'saturate(.3) brightness(.82) contrast(.9)' } : undefined} /><Vignette corner={0.45} bottom={0.5} /><Grain opacity={dull ? 0.08 : 0.05} /></>;
 };
 
 export const MentorEdit: React.FC = () => {

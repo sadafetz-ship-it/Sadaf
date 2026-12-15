@@ -14,12 +14,12 @@ f = lambda t: round(t * FPS)
 
 # Inserts: (t0, t1, kind, props, plan text for the planner)
 INS = [
- (1.70, 3.40, 'path', {}, ('Data / diagram', 'Dark paper. A dotted red path draws upward ("along the way"); a "you" dot at the bottom, a MENTOR marker pops at the top on "guiding".', 'you → MENTOR', 'Path draw-on 1.1 s, marker pop on "guiding"')),
- (7.20, 8.55, 'chess', {'at': 8.24}, ('3D prop / object', 'Dark chessboard under one spotlight: white pawns out of focus, one red king sharp. Italic setup line, THE ONE blurs in.', 'I had a few, but / THE ONE', 'Image settles 108→100 %; hero on "one"')),
+ (1.70, 3.40, 'path', {}, ('Data / diagram', 'Dark background with dot grid. A red path draws upward ("along the way") between two paper sticky notes: "you" at the bottom, MENTOR pops at the top on "guiding".', 'you → MENTOR', 'Path draw-on 1.1 s, marker pop on "guiding"')),
+ (7.20, 8.55, 'chess', {'at': 8.24}, ('3D prop / object', 'Flat black-and-white checkerboard (reference layout): one white king standing in the middle, black pawns around; red speech bubble THE ONE points at it, paper label I HAD A FEW, BUT… below.', 'I had a few, but / THE ONE', 'Image settles 108→100 %; hero on "one"')),
  (9.45, 10.87, 'computer', {'name': 'DR. HARRISON', 'at': 9.68}, ('UI / screen', 'Beige retro computer on a green studio backdrop. A retro window "mentor.exe" opens on the screen and types DR. HARRISON.', 'DR. HARRISON', 'Window pops on "Dr.", name types on')),
- (10.87, 12.90, 'gift', {'at': 12.20}, ('3D prop / object', 'Red gift boxes bursting with golden sparkles on a crimson studio backdrop. Setup line at the top, TREMENDOUS WAYS blurs in.', 'he blessed me in TREMENDOUS WAYS', 'Push-in; hero blur-in on "tremendous"')),
+ (10.87, 12.90, 'gift', {'at': 12.20}, ('3D prop / object', 'Halftone cut-out gift box (red ribbon the only colour) with sparkle doodles on dark charcoal. Setup line at the top, TREMENDOUS WAYS blurs in.', 'he blessed me in TREMENDOUS WAYS', 'Push-in; hero blur-in on "tremendous"')),
  (14.10, 15.80, 'poster', {'title': 'LIKE A MOVIE', 'at': 14.55}, ('Composite / collage', 'SKY SCENE 1: fairy-tale castle on the clouds; his black-and-white shot as a film poster floating in front; five stars.', 'LIKE A MOVIE', 'Poster slams in over the castle, title on "movie"')),
- (19.85, 20.97, 'stamp', {'text': 'NEVER BEFORE', 'at': 19.92}, ('Talking head + hero word', 'Footage drops to black and white; a red ink stamp hits.', 'NEVER BEFORE', 'Stamp scale 140→100 % with shake on "before"')),
+ (19.85, 20.97, 'stamp', {'text': 'NEVER BEFORE', 'at': 19.92}, ('Talking head + hero word', 'Wide shot kept bright and clear; a red ink stamp hits low in the frame.', 'NEVER BEFORE', 'Stamp scale 140→100 % with shake on "before"')),
  (23.00, 24.53, 'typecard', {'setup': 'you would think it would only come from', 'hero': 'FAMILY', 'at': 23.70}, ('Type card', 'Warm family dinner table from above (hands only); a taped cream card with a huge red FAMILY.', 'only come from FAMILY', 'Setup types on; FAMILY blurs in on its word')),
  (28.60, 31.75, 'notes', {'title': 'BLESSED ME WITH', 'items': [['Scholarships', 29.00], ['Things I needed', 29.72], ['A place to stay', 30.92]]}, ('List', 'Dark desk with cash stacks, grad cap, diploma and a house key under a lamp; three paper notes pin on, one per item, as he says them.', 'Scholarships · Things I needed · A place to stay', 'Each note pops 0→110→100 % on its word')),
  (34.80, 36.40, 'polaroid', {'text': 'like a second child', 'at': 35.30}, ('Composite / collage', 'Family-album feel: his shot in a tilted warm black-and-white polaroid, a second print behind; handwritten red caption.', 'like a second child', 'Polaroid drops and settles; handwriting on "second"')),
@@ -28,7 +28,7 @@ INS = [
  (46.85, 48.33, 'endcard', {'words': [['PAY', 46.96], ['IT', 47.42], ['FORWARD', 47.58]]}, ('Type card', 'His black-and-white halftone shot under a red wash; PAY / IT / FORWARD stack up word by word; FORWARD on a cream box.', 'PAY IT FORWARD', 'Each word slams on its syllable; hold to the end')),
 ]
 # Footage treatments (times in raw-cut seconds)
-TREAT = {'gray': [[16.95, 17.50], [19.85, 20.97]], 'punch': [6.62, 16.98, 39.18, 44.24], 'focus': [43.95, 44.24]}
+TREAT = {'dull': [[3.40, 4.33], [31.75, 33.67]], 'gray': [[16.95, 17.50], [19.85, 20.97]], 'punch': [6.62, 16.98, 39.18, 44.24], 'focus': [43.95, 44.24]}
 HEROES = {'mentor', 'process', 'definitely', 'few', 'blessed', 'tremendous', 'cry', 'never', 'stuff', 'done', 'barely', 'knew',
           'awesome', 'treated', 'needed', 'care', 'well-being', 'know', 'realize', 'helped', 'take', 'sticks', 'disney'}
 TEXT_INSERTS = {'path', 'chess', 'computer', 'gift', 'poster', 'stamp', 'typecard', 'notes', 'polaroid', 'redcard', 'hands', 'endcard'}
