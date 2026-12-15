@@ -691,7 +691,7 @@ SF12=ImageFont.truetype(LIGHT,58); SET12=[("don't",'don\'t'),("present",'present
 SETW12=[]; _x=0; _d=ImageDraw.Draw(Image.new('L',(1,1)))
 for w_,tok in SET12:
     L=_wtxt(w_,SF12,-0.5,(236,230,222,255),True); SETW12.append((L,_x,find(tok,34.0))); _x+=L.size[0]+16
-SETX12=W-70-_x+16; SETY12=360
+SETX12=W-70-_x+16; SETY12=290
 HERO_T12=(find('hyperactive.',35.5) or 36.08)-3*F                      # slams 3 f ahead of the word
 SLASH_T12=HERO_T12+5*F
 def _slash_pts():
