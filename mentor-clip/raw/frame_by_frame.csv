@@ -1,0 +1,1451 @@
+frame,time_s,shot,camera,framing,tracked_person,speaking,word_on_frame,source_time_s,nose_x_src,nose_y_src,crop_x,crop_y,crop_w,crop_h,nose_x_out_%,nose_y_out_%,face_detected
+0,0.000,1,Cam B · host close-up,Host CU,host,HOST,Did,0.767,972.0,247.2,729.0,0,486.0,864,50.0,28.6,True
+1,0.033,1,Cam B · host close-up,Host CU,host,HOST,Did,0.767,971.9,247.4,728.9,0,486.0,864,50.0,28.6,True
+2,0.067,1,Cam B · host close-up,Host CU,host,HOST,Did,0.767,971.9,247.6,728.9,0,486.0,864,50.0,28.7,True
+3,0.100,1,Cam B · host close-up,Host CU,host,HOST,Did,0.767,971.9,247.8,728.9,0,486.0,864,50.0,28.7,True
+4,0.133,1,Cam B · host close-up,Host CU,host,HOST,Did,0.767,971.9,248.1,728.9,0,486.0,864,50.0,28.7,True
+5,0.167,1,Cam B · host close-up,Host CU,host,HOST,Did,0.767,971.9,248.4,728.9,0,486.0,864,50.0,28.7,True
+6,0.200,1,Cam B · host close-up,Host CU,host,HOST,you,0.767,971.9,248.7,728.9,0,486.0,864,50.0,28.8,True
+7,0.233,1,Cam B · host close-up,Host CU,host,HOST,you,0.767,971.9,249.1,728.9,0,486.0,864,50.0,28.8,True
+8,0.267,1,Cam B · host close-up,Host CU,host,HOST,you,0.800,971.9,249.4,728.9,0,486.0,864,50.0,28.9,True
+9,0.300,1,Cam B · host close-up,Host CU,host,HOST,have,0.833,972.0,249.8,729.0,0,486.0,864,50.0,28.9,True
+10,0.333,1,Cam B · host close-up,Host CU,host,HOST,have,0.867,972.0,250.2,729.0,0,486.0,864,50.0,29.0,True
+11,0.367,1,Cam B · host close-up,Host CU,host,HOST,have,0.900,972.1,250.6,729.1,0,486.0,864,50.0,29.0,True
+12,0.400,1,Cam B · host close-up,Host CU,host,HOST,have,0.933,972.2,251.1,729.2,0,486.0,864,50.0,29.1,True
+13,0.433,1,Cam B · host close-up,Host CU,host,HOST,have,0.967,972.3,251.5,729.3,0,486.0,864,50.0,29.1,True
+14,0.467,1,Cam B · host close-up,Host CU,host,HOST,a,1.000,972.4,251.9,729.4,0,486.0,864,50.0,29.2,True
+15,0.500,1,Cam B · host close-up,Host CU,host,HOST,a,1.033,972.5,252.3,729.5,0,486.0,864,50.0,29.2,True
+16,0.533,1,Cam B · host close-up,Host CU,host,HOST,a,1.067,972.7,252.7,729.7,0,486.0,864,50.0,29.3,True
+17,0.567,1,Cam B · host close-up,Host CU,host,HOST,a,1.100,972.9,253.1,729.9,0,486.0,864,50.0,29.3,True
+18,0.600,1,Cam B · host close-up,Host CU,host,HOST,a,1.133,973.1,253.5,730.1,0,486.0,864,50.0,29.3,True
+19,0.633,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.167,973.4,253.9,730.4,0,486.0,864,50.0,29.4,True
+20,0.667,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.200,973.7,254.2,730.7,0,486.0,864,50.0,29.4,True
+21,0.700,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.233,974.0,254.5,731.0,0,486.0,864,50.0,29.5,True
+22,0.733,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.267,974.3,254.8,731.3,0,486.0,864,50.0,29.5,True
+23,0.767,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.300,974.6,255.0,731.6,0,486.0,864,50.0,29.5,True
+24,0.800,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.333,975.0,255.2,732.0,0,486.0,864,50.0,29.5,True
+25,0.833,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.367,975.3,255.4,732.3,0,486.0,864,50.0,29.6,True
+26,0.867,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.400,975.6,255.5,732.6,0,486.0,864,50.0,29.6,True
+27,0.900,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.433,976.0,255.6,733.0,0,486.0,864,50.0,29.6,True
+28,0.933,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.467,976.3,255.7,733.3,0,486.0,864,50.0,29.6,True
+29,0.967,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.500,976.6,255.8,733.6,0,486.0,864,50.0,29.6,True
+30,1.000,1,Cam B · host close-up,Host CU,host,HOST,mentor,1.533,976.9,255.9,733.9,0,486.0,864,50.0,29.6,True
+31,1.033,1,Cam B · host close-up,Host CU,host,HOST,along,1.567,977.2,255.9,734.2,0,486.0,864,50.0,29.6,True
+32,1.067,1,Cam B · host close-up,Host CU,host,HOST,along,1.600,977.5,255.9,734.5,0,486.0,864,50.0,29.6,True
+33,1.100,1,Cam B · host close-up,Host CU,host,HOST,along,1.633,977.7,255.9,734.7,0,486.0,864,50.0,29.6,True
+34,1.133,1,Cam B · host close-up,Host CU,host,HOST,along,1.667,978.0,255.9,735.0,0,486.0,864,50.0,29.6,True
+35,1.167,1,Cam B · host close-up,Host CU,host,HOST,along,1.700,978.1,255.9,735.1,0,486.0,864,50.0,29.6,True
+36,1.200,1,Cam B · host close-up,Host CU,host,HOST,along,1.733,978.3,255.9,735.3,0,486.0,864,50.0,29.6,True
+37,1.233,1,Cam B · host close-up,Host CU,host,HOST,along,1.767,978.4,255.9,735.4,0,486.0,864,50.0,29.6,True
+38,1.267,1,Cam B · host close-up,Host CU,host,HOST,along,1.800,978.5,255.9,735.5,0,486.0,864,50.0,29.6,True
+39,1.300,1,Cam B · host close-up,Host CU,host,HOST,along,1.833,978.6,255.9,735.6,0,486.0,864,50.0,29.6,True
+40,1.333,1,Cam B · host close-up,Host CU,host,HOST,along,1.867,978.6,255.9,735.6,0,486.0,864,50.0,29.6,True
+41,1.367,1,Cam B · host close-up,Host CU,host,HOST,along,1.900,978.6,255.9,735.6,0,486.0,864,50.0,29.6,True
+42,1.400,1,Cam B · host close-up,Host CU,host,HOST,along,1.933,978.5,256.0,735.5,0,486.0,864,50.0,29.6,True
+43,1.433,1,Cam B · host close-up,Host CU,host,HOST,along,1.967,978.5,256.0,735.5,0,486.0,864,50.0,29.6,True
+44,1.467,1,Cam B · host close-up,Host CU,host,HOST,along,2.000,978.3,256.0,735.3,0,486.0,864,50.0,29.6,True
+45,1.500,1,Cam B · host close-up,Host CU,host,HOST,along,2.033,978.2,256.1,735.2,0,486.0,864,50.0,29.6,True
+46,1.533,1,Cam B · host close-up,Host CU,host,HOST,along,2.067,978.0,256.1,735.0,0,486.0,864,50.0,29.6,True
+47,1.567,1,Cam B · host close-up,Host CU,host,HOST,along,2.100,977.8,256.2,734.8,0,486.0,864,50.0,29.7,True
+48,1.600,1,Cam B · host close-up,Host CU,host,HOST,along,2.133,977.5,256.2,734.5,0,486.0,864,50.0,29.7,True
+49,1.633,1,Cam B · host close-up,Host CU,host,HOST,along,2.167,977.2,256.3,734.2,0,486.0,864,50.0,29.7,True
+50,1.667,1,Cam B · host close-up,Host CU,host,HOST,along,2.200,976.9,256.3,733.9,0,486.0,864,50.0,29.7,True
+51,1.700,1,Cam B · host close-up,Host CU,host,HOST,along,2.233,976.5,256.4,733.5,0,486.0,864,50.0,29.7,True
+52,1.733,1,Cam B · host close-up,Host CU,host,HOST,along,2.267,976.1,256.4,733.1,0,486.0,864,50.0,29.7,True
+53,1.767,1,Cam B · host close-up,Host CU,host,HOST,the,2.300,975.6,256.5,732.6,0,486.0,864,50.0,29.7,True
+54,1.800,1,Cam B · host close-up,Host CU,host,HOST,the,2.333,975.1,256.5,732.1,0,486.0,864,50.0,29.7,True
+55,1.833,1,Cam B · host close-up,Host CU,host,HOST,the,2.367,974.6,256.5,731.6,0,486.0,864,50.0,29.7,True
+56,1.867,1,Cam B · host close-up,Host CU,host,HOST,the,2.400,974.0,256.5,731.0,0,486.0,864,50.0,29.7,True
+57,1.900,1,Cam B · host close-up,Host CU,host,HOST,the,2.433,973.5,256.5,730.5,0,486.0,864,50.0,29.7,True
+58,1.933,1,Cam B · host close-up,Host CU,host,HOST,way,2.467,972.8,256.5,729.8,0,486.0,864,50.0,29.7,True
+59,1.967,1,Cam B · host close-up,Host CU,host,HOST,way,2.500,972.2,256.4,729.2,0,486.0,864,50.0,29.7,True
+60,2.000,1,Cam B · host close-up,Host CU,host,HOST,way,2.533,971.5,256.4,728.5,0,486.0,864,50.0,29.7,True
+61,2.033,1,Cam B · host close-up,Host CU,host,HOST,way,2.567,970.9,256.4,727.9,0,486.0,864,50.0,29.7,True
+62,2.067,1,Cam B · host close-up,Host CU,host,HOST,way,2.600,970.2,256.3,727.2,0,486.0,864,50.0,29.7,True
+63,2.100,1,Cam B · host close-up,Host CU,host,HOST,that,2.633,969.5,256.3,726.5,0,486.0,864,50.0,29.7,True
+64,2.133,1,Cam B · host close-up,Host CU,host,HOST,that,2.667,968.9,256.2,725.9,0,486.0,864,50.0,29.7,True
+65,2.167,1,Cam B · host close-up,Host CU,host,HOST,that,2.700,968.2,256.1,725.2,0,486.0,864,50.0,29.6,True
+66,2.200,1,Cam B · host close-up,Host CU,host,HOST,that,2.733,967.6,256.1,724.6,0,486.0,864,50.0,29.6,True
+67,2.233,1,Cam B · host close-up,Host CU,host,HOST,that,2.767,967.0,256.0,724.0,0,486.0,864,50.0,29.6,True
+68,2.267,1,Cam B · host close-up,Host CU,host,HOST,that,2.800,966.4,255.9,723.4,0,486.0,864,50.0,29.6,True
+69,2.300,1,Cam B · host close-up,Host CU,host,HOST,that,2.833,965.9,255.9,722.9,0,486.0,864,50.0,29.6,True
+70,2.333,1,Cam B · host close-up,Host CU,host,HOST,that,2.867,965.4,255.8,722.4,0,486.0,864,50.0,29.6,True
+71,2.367,1,Cam B · host close-up,Host CU,host,HOST,that,2.900,965.0,255.7,722.0,0,486.0,864,50.0,29.6,True
+72,2.400,1,Cam B · host close-up,Host CU,host,HOST,that,2.933,964.6,255.7,721.6,0,486.0,864,50.0,29.6,True
+73,2.433,1,Cam B · host close-up,Host CU,host,HOST,started,2.967,964.3,255.6,721.3,0,486.0,864,50.0,29.6,True
+74,2.467,1,Cam B · host close-up,Host CU,host,HOST,started,3.000,964.0,255.5,721.0,0,486.0,864,50.0,29.6,True
+75,2.500,1,Cam B · host close-up,Host CU,host,HOST,started,3.033,963.8,255.5,720.8,0,486.0,864,50.0,29.6,True
+76,2.533,1,Cam B · host close-up,Host CU,host,HOST,started,3.067,963.7,255.4,720.7,0,486.0,864,50.0,29.6,True
+77,2.567,1,Cam B · host close-up,Host CU,host,HOST,started,3.100,963.5,255.3,720.5,0,486.0,864,50.0,29.6,True
+78,2.600,1,Cam B · host close-up,Host CU,host,HOST,started,3.133,963.5,255.3,720.5,0,486.0,864,50.0,29.5,True
+79,2.633,1,Cam B · host close-up,Host CU,host,HOST,started,3.167,963.4,255.2,720.4,0,486.0,864,50.0,29.5,True
+80,2.667,1,Cam B · host close-up,Host CU,host,HOST,started,3.200,963.4,255.1,720.4,0,486.0,864,50.0,29.5,True
+81,2.700,1,Cam B · host close-up,Host CU,host,HOST,started,3.233,963.4,255.0,720.4,0,486.0,864,50.0,29.5,True
+82,2.733,1,Cam B · host close-up,Host CU,host,HOST,started,3.267,963.5,254.9,720.5,0,486.0,864,50.0,29.5,True
+83,2.767,1,Cam B · host close-up,Host CU,host,HOST,started,3.300,963.6,254.9,720.6,0,486.0,864,50.0,29.5,True
+84,2.800,1,Cam B · host close-up,Host CU,host,HOST,started,3.333,963.6,254.8,720.6,0,486.0,864,50.0,29.5,True
+85,2.833,1,Cam B · host close-up,Host CU,host,HOST,started,3.367,963.7,254.7,720.7,0,486.0,864,50.0,29.5,True
+86,2.867,1,Cam B · host close-up,Host CU,host,HOST,started,3.400,963.8,254.6,720.8,0,486.0,864,50.0,29.5,True
+87,2.900,1,Cam B · host close-up,Host CU,host,HOST,started,3.433,963.9,254.5,720.9,0,486.0,864,50.0,29.5,True
+88,2.933,1,Cam B · host close-up,Host CU,host,HOST,started,3.467,964.0,254.4,721.0,0,486.0,864,50.0,29.4,True
+89,2.967,1,Cam B · host close-up,Host CU,host,HOST,started,3.500,964.1,254.3,721.1,0,486.0,864,50.0,29.4,True
+90,3.000,1,Cam B · host close-up,Host CU,host,HOST,started,3.533,964.2,254.2,721.2,0,486.0,864,50.0,29.4,True
+91,3.033,1,Cam B · host close-up,Host CU,host,HOST,started,3.567,964.3,254.1,721.3,0,486.0,864,50.0,29.4,True
+92,3.067,1,Cam B · host close-up,Host CU,host,HOST,started,3.600,964.4,254.0,721.4,0,486.0,864,50.0,29.4,True
+93,3.100,2,Cam C · wide two-shot,Wide → host,host,HOST,started,3.633,506.5,215.7,304.0,0,405.0,720,50.0,30.0,True
+94,3.133,2,Cam C · wide two-shot,Wide → host,host,HOST,guiding,3.667,506.5,215.7,304.0,0,405.0,720,50.0,30.0,True
+95,3.167,2,Cam C · wide two-shot,Wide → host,host,HOST,guiding,3.700,506.4,215.8,303.9,0,405.0,720,50.0,30.0,True
+96,3.200,2,Cam C · wide two-shot,Wide → host,host,HOST,guiding,3.733,506.3,215.8,303.8,0,405.0,720,50.0,30.0,True
+97,3.233,2,Cam C · wide two-shot,Wide → host,host,HOST,guiding,3.767,506.2,215.9,303.7,0,405.0,720,50.0,30.0,True
+98,3.267,2,Cam C · wide two-shot,Wide → host,host,HOST,guiding,3.800,506.1,215.9,303.6,0,405.0,720,50.0,30.0,True
+99,3.300,2,Cam C · wide two-shot,Wide → host,host,HOST,guiding,3.833,506.0,216.0,303.5,0,405.0,720,50.0,30.0,True
+100,3.333,2,Cam C · wide two-shot,Wide → host,host,HOST,guiding,3.867,505.9,216.1,303.4,0,405.0,720,50.0,30.0,True
+101,3.367,2,Cam C · wide two-shot,Wide → host,host,HOST,guiding,3.900,505.8,216.2,303.3,0,405.0,720,50.0,30.0,True
+102,3.400,2,Cam C · wide two-shot,Wide → host,host,HOST,you,3.933,505.6,216.3,303.1,0,405.0,720,50.0,30.0,True
+103,3.433,2,Cam C · wide two-shot,Wide → host,host,HOST,you,3.967,505.5,216.5,303.0,0,405.0,720,50.0,30.1,True
+104,3.467,2,Cam C · wide two-shot,Wide → host,host,HOST,you,4.000,505.4,216.6,302.9,0,405.0,720,50.0,30.1,True
+105,3.500,2,Cam C · wide two-shot,Wide → host,host,HOST,you,4.033,505.3,216.8,302.8,0,405.0,720,50.0,30.1,True
+106,3.533,2,Cam C · wide two-shot,Wide → host,host,HOST,you,4.067,505.1,217.0,302.6,0,405.0,720,50.0,30.1,True
+107,3.567,2,Cam C · wide two-shot,Wide → host,host,HOST,you,4.100,505.0,217.2,302.5,0,405.0,720,50.0,30.2,True
+108,3.600,2,Cam C · wide two-shot,Wide → host,host,HOST,through,4.133,504.9,217.5,302.4,0,405.0,720,50.0,30.2,True
+109,3.633,2,Cam C · wide two-shot,Wide → host,host,HOST,through,4.167,504.8,217.7,302.3,0,405.0,720,50.0,30.2,True
+110,3.667,2,Cam C · wide two-shot,Wide → host,host,HOST,through,4.200,504.6,218.0,302.1,0,405.0,720,50.0,30.3,True
+111,3.700,2,Cam C · wide two-shot,Wide → host,host,HOST,the,4.233,504.5,218.3,302.0,0,405.0,720,50.0,30.3,True
+112,3.733,2,Cam C · wide two-shot,Wide → host,host,HOST,the,4.267,504.4,218.6,301.9,0,405.0,720,50.0,30.4,True
+113,3.767,2,Cam C · wide two-shot,Wide → host,host,HOST,the,4.300,504.3,218.9,301.8,0,405.0,720,50.0,30.4,True
+114,3.800,2,Cam C · wide two-shot,Wide → host,host,HOST,process?,4.333,504.2,219.3,301.7,0,405.0,720,50.0,30.5,True
+115,3.833,2,Cam C · wide two-shot,Wide → host,host,HOST,process?,4.367,504.1,219.6,301.6,0,405.0,720,50.0,30.5,True
+116,3.867,2,Cam C · wide two-shot,Wide → host,host,HOST,process?,4.400,504.0,219.9,301.5,0,405.0,720,50.0,30.5,True
+117,3.900,2,Cam C · wide two-shot,Wide → host,host,HOST,process?,4.433,503.9,220.2,301.4,0,405.0,720,50.0,30.6,True
+118,3.933,2,Cam C · wide two-shot,Wide → host,host,HOST,process?,4.467,503.8,220.6,301.3,0,405.0,720,50.0,30.6,True
+119,3.967,2,Cam C · wide two-shot,Wide → host,host,HOST,process?,4.500,503.7,220.9,301.2,0,405.0,720,50.0,30.7,True
+120,4.000,2,Cam C · wide two-shot,Wide → host,host,HOST,process?,4.533,503.6,221.2,301.1,0,405.0,720,50.0,30.7,True
+121,4.033,2,Cam C · wide two-shot,Wide → host,host,HOST,process?,4.567,503.5,221.5,301.0,0,405.0,720,50.0,30.8,True
+122,4.067,2,Cam C · wide two-shot,Wide → host,host,HOST,process?,4.600,503.5,221.8,301.0,0,405.0,720,50.0,30.8,True
+123,4.100,2,Cam C · wide two-shot,Wide → host,host,HOST,process?,4.633,503.4,222.0,300.9,0,405.0,720,50.0,30.8,True
+124,4.133,2,Cam C · wide two-shot,Wide → host,host,(pause),,4.667,503.3,222.2,300.8,0,405.0,720,50.0,30.9,True
+125,4.167,2,Cam C · wide two-shot,Wide → host,host,(pause),,4.700,503.2,222.5,300.7,0,405.0,720,50.0,30.9,True
+126,4.200,2,Cam C · wide two-shot,Wide → host,host,(pause),,4.733,503.1,222.6,300.6,0,405.0,720,50.0,30.9,True
+127,4.233,2,Cam C · wide two-shot,Wide → host,host,(pause),,4.767,503.1,222.8,300.6,0,405.0,720,50.0,30.9,True
+128,4.267,2,Cam C · wide two-shot,Wide → host,host,(pause),,4.800,503.0,223.0,300.5,0,405.0,720,50.0,31.0,True
+129,4.300,2,Cam C · wide two-shot,Wide → host,host,(pause),,4.833,502.9,223.1,300.4,0,405.0,720,50.0,31.0,True
+130,4.333,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,4.867,1411.8,238.4,1209.3,0,405.0,720,50.0,33.1,True
+131,4.367,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,4.900,1411.8,238.4,1209.3,0,405.0,720,50.0,33.1,True
+132,4.400,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,4.933,1411.8,238.4,1209.3,0,405.0,720,50.0,33.1,True
+133,4.433,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,4.967,1411.7,238.3,1209.2,0,405.0,720,50.0,33.1,True
+134,4.467,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.000,1411.7,238.3,1209.2,0,405.0,720,50.0,33.1,True
+135,4.500,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.033,1411.8,238.3,1209.3,0,405.0,720,50.0,33.1,True
+136,4.533,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.067,1411.8,238.3,1209.3,0,405.0,720,50.0,33.1,True
+137,4.567,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.100,1411.8,238.3,1209.3,0,405.0,720,50.0,33.1,True
+138,4.600,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.133,1411.9,238.3,1209.4,0,405.0,720,50.0,33.1,True
+139,4.633,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.167,1412.0,238.3,1209.5,0,405.0,720,50.0,33.1,True
+140,4.667,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.200,1412.1,238.3,1209.6,0,405.0,720,50.0,33.1,True
+141,4.700,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.233,1412.2,238.3,1209.7,0,405.0,720,50.0,33.1,True
+142,4.733,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.267,1412.3,238.4,1209.8,0,405.0,720,50.0,33.1,True
+143,4.767,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.300,1412.5,238.5,1210.0,0,405.0,720,50.0,33.1,True
+144,4.800,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.333,1412.6,238.5,1210.1,0,405.0,720,50.0,33.1,True
+145,4.833,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.367,1412.8,238.7,1210.3,0,405.0,720,50.0,33.1,True
+146,4.867,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.400,1413.0,238.8,1210.5,0,405.0,720,50.0,33.2,True
+147,4.900,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.433,1413.2,238.9,1210.7,0,405.0,720,50.0,33.2,True
+148,4.933,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.467,1413.5,239.1,1211.0,0,405.0,720,50.0,33.2,True
+149,4.967,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.500,1413.7,239.3,1211.2,0,405.0,720,50.0,33.2,True
+150,5.000,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.533,1414.0,239.6,1211.5,0,405.0,720,50.0,33.3,True
+151,5.033,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.567,1414.2,239.8,1211.7,0,405.0,720,50.0,33.3,True
+152,5.067,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.600,1414.5,240.1,1212.0,0,405.0,720,50.0,33.3,True
+153,5.100,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.633,1414.8,240.3,1212.3,0,405.0,720,50.0,33.4,True
+154,5.133,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.667,1415.2,240.6,1212.7,0,405.0,720,50.0,33.4,True
+155,5.167,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.700,1415.5,240.9,1213.0,0,405.0,720,50.0,33.5,True
+156,5.200,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.733,1415.9,241.2,1213.4,0,405.0,720,50.0,33.5,True
+157,5.233,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,5.767,1416.3,241.4,1213.8,0,405.0,720,50.0,33.5,True
+158,5.267,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"Yes,",5.800,1416.7,241.7,1214.2,0,405.0,720,50.0,33.6,True
+159,5.300,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"Yes,",5.833,1417.1,241.9,1214.6,0,405.0,720,50.0,33.6,True
+160,5.333,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"Yes,",5.867,1417.6,242.1,1215.1,0,405.0,720,50.0,33.6,True
+161,5.367,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,I,5.900,1418.1,242.3,1215.6,0,405.0,720,50.0,33.7,True
+162,5.400,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,I,5.933,1418.6,242.4,1216.1,0,405.0,720,50.0,33.7,True
+163,5.433,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,I,5.967,1419.2,242.5,1216.7,0,405.0,720,50.0,33.7,True
+164,5.467,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,I,6.000,1419.8,242.6,1217.3,0,405.0,720,50.0,33.7,True
+165,5.500,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,I,6.033,1420.4,242.6,1217.9,0,405.0,720,50.0,33.7,True
+166,5.533,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,I,6.067,1421.0,242.5,1218.5,0,405.0,720,50.0,33.7,True
+167,5.567,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,I,6.100,1421.6,242.5,1219.1,0,405.0,720,50.0,33.7,True
+168,5.600,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,I,6.133,1422.2,242.3,1219.7,0,405.0,720,50.0,33.7,True
+169,5.633,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,I,6.167,1422.9,242.2,1220.4,0,405.0,720,50.0,33.6,True
+170,5.667,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,I,6.200,1423.5,241.9,1221.0,0,405.0,720,50.0,33.6,True
+171,5.700,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.233,1424.2,241.7,1221.7,0,405.0,720,50.0,33.6,True
+172,5.733,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.267,1424.8,241.4,1222.3,0,405.0,720,50.0,33.5,True
+173,5.767,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.300,1425.4,241.1,1222.9,0,405.0,720,50.0,33.5,True
+174,5.800,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.333,1425.9,240.8,1223.4,0,405.0,720,50.0,33.4,True
+175,5.833,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.367,1426.5,240.4,1224.0,0,405.0,720,50.0,33.4,True
+176,5.867,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.400,1426.9,240.1,1224.4,0,405.0,720,50.0,33.3,True
+177,5.900,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.433,1427.4,239.7,1224.9,0,405.0,720,50.0,33.3,True
+178,5.933,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.467,1427.8,239.4,1225.3,0,405.0,720,50.0,33.2,True
+179,5.967,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.500,1428.1,239.1,1225.6,0,405.0,720,50.0,33.2,True
+180,6.000,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.533,1428.3,238.7,1225.8,0,405.0,720,50.0,33.2,True
+181,6.033,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.567,1428.5,238.4,1226.0,0,405.0,720,50.0,33.1,True
+182,6.067,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.600,1428.6,238.1,1226.1,0,405.0,720,50.0,33.1,True
+183,6.100,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.633,1428.6,237.9,1226.1,0,405.0,720,50.0,33.0,True
+184,6.133,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,definitely,6.667,1428.5,237.7,1226.0,0,405.0,720,50.0,33.0,True
+185,6.167,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,6.700,1428.4,237.4,1225.9,0,405.0,720,50.0,33.0,True
+186,6.200,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,6.733,1428.2,237.3,1225.7,0,405.0,720,50.0,33.0,True
+187,6.233,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,6.767,1428.0,237.1,1225.5,0,405.0,720,50.0,32.9,True
+188,6.267,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,6.800,1427.6,237.0,1225.1,0,405.0,720,50.0,32.9,True
+189,6.300,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,6.833,1427.3,236.8,1224.8,0,405.0,720,50.0,32.9,True
+190,6.333,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,6.867,1426.9,236.7,1224.4,0,405.0,720,50.0,32.9,True
+191,6.367,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,6.900,1426.4,236.6,1223.9,0,405.0,720,50.0,32.9,True
+192,6.400,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,6.933,1425.9,236.5,1223.4,0,405.0,720,50.0,32.8,True
+193,6.433,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,6.967,1425.4,236.3,1222.9,0,405.0,720,50.0,32.8,True
+194,6.467,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,7.000,1424.9,236.2,1222.4,0,405.0,720,50.0,32.8,True
+195,6.500,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,a,7.033,1424.4,236.1,1221.9,0,405.0,720,50.0,32.8,True
+196,6.533,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,a,7.067,1423.9,235.9,1221.4,0,405.0,720,50.0,32.8,True
+197,6.567,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,a,7.100,1423.4,235.7,1220.9,0,405.0,720,50.0,32.7,True
+198,6.600,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,a,7.133,1423.0,235.4,1220.5,0,405.0,720,50.0,32.7,True
+199,6.633,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.167,1422.5,235.2,1220.0,0,405.0,720,50.0,32.7,True
+200,6.667,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.200,1422.1,234.9,1219.6,0,405.0,720,50.0,32.6,True
+201,6.700,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.233,1421.7,234.5,1219.2,0,405.0,720,50.0,32.6,True
+202,6.733,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.267,1421.4,234.1,1218.9,0,405.0,720,50.0,32.5,True
+203,6.767,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.300,1421.1,233.7,1218.6,0,405.0,720,50.0,32.5,True
+204,6.800,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.333,1420.8,233.2,1218.3,0,405.0,720,50.0,32.4,True
+205,6.833,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.367,1420.5,232.7,1218.0,0,405.0,720,50.0,32.3,True
+206,6.867,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.400,1420.3,232.2,1217.8,0,405.0,720,50.0,32.2,True
+207,6.900,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.433,1420.1,231.6,1217.6,0,405.0,720,50.0,32.2,True
+208,6.933,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.467,1419.9,231.0,1217.4,0,405.0,720,50.0,32.1,True
+209,6.967,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.500,1419.8,230.5,1217.3,0,405.0,720,50.0,32.0,True
+210,7.000,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.533,1419.6,229.9,1217.1,0,405.0,720,50.0,31.9,True
+211,7.033,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,mentor.,7.567,1419.5,229.3,1217.0,0,405.0,720,50.0,31.8,True
+212,7.067,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,7.600,1419.4,228.7,1216.9,0,405.0,720,50.0,31.8,True
+213,7.100,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,7.633,1419.3,228.1,1216.8,0,405.0,720,50.0,31.7,True
+214,7.133,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,7.667,1419.2,227.5,1216.7,0,405.0,720,50.0,31.6,True
+215,7.167,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,7.700,1419.2,227.0,1216.7,0,405.0,720,50.0,31.5,True
+216,7.200,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,7.733,1419.1,226.5,1216.6,0,405.0,720,50.0,31.5,True
+217,7.233,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,7.767,1419.1,226.0,1216.6,0,405.0,720,50.0,31.4,True
+218,7.267,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,7.800,1419.1,225.6,1216.6,0,405.0,720,50.0,31.3,True
+219,7.300,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,had,7.833,1419.1,225.2,1216.6,0,405.0,720,50.0,31.3,True
+220,7.333,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,a,7.867,1419.1,224.8,1216.6,0,405.0,720,50.0,31.2,True
+221,7.367,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,a,7.900,1419.1,224.5,1216.6,0,405.0,720,50.0,31.2,True
+222,7.400,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,a,7.933,1419.2,224.2,1216.7,0,405.0,720,50.0,31.1,True
+223,7.433,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"few,",7.967,1419.3,224.0,1216.8,0,405.0,720,50.0,31.1,True
+224,7.467,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"few,",8.000,1419.5,223.8,1217.0,0,405.0,720,50.0,31.1,True
+225,7.500,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"few,",8.033,1419.6,223.7,1217.1,0,405.0,720,50.0,31.1,True
+226,7.533,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"few,",8.067,1419.8,223.5,1217.3,0,405.0,720,50.0,31.0,True
+227,7.567,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"few,",8.100,1420.1,223.5,1217.6,0,405.0,720,50.0,31.0,True
+228,7.600,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"few,",8.133,1420.4,223.4,1217.9,0,405.0,720,50.0,31.0,True
+229,7.633,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"few,",8.167,1420.7,223.4,1218.2,0,405.0,720,50.0,31.0,True
+230,7.667,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,"few,",8.200,1421.1,223.4,1218.6,0,405.0,720,50.0,31.0,True
+231,7.700,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,8.233,1421.5,223.5,1219.0,0,405.0,720,50.0,31.0,True
+232,7.733,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,8.267,1421.9,223.6,1219.4,0,405.0,720,50.0,31.1,True
+233,7.767,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,8.300,1422.4,223.7,1219.9,0,405.0,720,50.0,31.1,True
+234,7.800,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,8.333,1423.0,223.8,1220.5,0,405.0,720,50.0,31.1,True
+235,7.833,3,Cam C · wide two-shot,Wide → guest,guest,(pause),,8.367,1423.5,224.0,1221.0,0,405.0,720,50.0,31.1,True
+236,7.867,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,8.400,1424.1,224.2,1221.6,0,405.0,720,50.0,31.1,True
+237,7.900,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,8.433,1424.7,224.4,1222.2,0,405.0,720,50.0,31.2,True
+238,7.933,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,8.467,1425.4,224.6,1222.9,0,405.0,720,50.0,31.2,True
+239,7.967,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,8.500,1426.0,224.8,1223.5,0,405.0,720,50.0,31.2,True
+240,8.000,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,8.533,1426.7,225.0,1224.2,0,405.0,720,50.0,31.2,True
+241,8.033,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,8.567,1427.4,225.2,1224.9,0,405.0,720,50.0,31.3,True
+242,8.067,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,8.600,1428.0,225.4,1225.5,0,405.0,720,50.0,31.3,True
+243,8.100,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,8.633,1428.7,225.6,1226.2,0,405.0,720,50.0,31.3,True
+244,8.133,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,the,8.667,1429.3,225.8,1226.8,0,405.0,720,50.0,31.4,True
+245,8.167,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,the,8.700,1430.0,226.0,1227.5,0,405.0,720,50.0,31.4,True
+246,8.200,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,the,8.733,1430.6,226.2,1228.1,0,405.0,720,50.0,31.4,True
+247,8.233,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,the,8.767,1431.2,226.4,1228.7,0,405.0,720,50.0,31.4,True
+248,8.267,3,Cam C · wide two-shot,Wide → guest,guest,GUEST,one,8.800,1431.7,226.6,1229.2,0,405.0,720,50.0,31.5,True
+249,8.300,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,one,8.833,1039.2,256.6,796.2,0,486.0,864,50.0,29.7,True
+250,8.333,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,one,8.867,1038.6,256.4,795.6,0,486.0,864,50.0,29.7,True
+251,8.367,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,one,8.900,1038.0,256.3,795.0,0,486.0,864,50.0,29.7,True
+252,8.400,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,that,8.933,1037.3,256.1,794.3,0,486.0,864,50.0,29.6,True
+253,8.433,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,that,8.967,1036.5,256.0,793.5,0,486.0,864,50.0,29.6,True
+254,8.467,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,that,9.000,1035.7,255.8,792.7,0,486.0,864,50.0,29.6,True
+255,8.500,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,that,9.033,1034.8,255.6,791.8,0,486.0,864,50.0,29.6,True
+256,8.533,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,that,9.067,1033.8,255.5,790.8,0,486.0,864,50.0,29.6,True
+257,8.567,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,sticks,9.100,1032.7,255.3,789.7,0,486.0,864,50.0,29.6,True
+258,8.600,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,sticks,9.133,1031.6,255.2,788.6,0,486.0,864,50.0,29.5,True
+259,8.633,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,sticks,9.167,1030.4,255.0,787.4,0,486.0,864,50.0,29.5,True
+260,8.667,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,sticks,9.200,1029.1,254.9,786.1,0,486.0,864,50.0,29.5,True
+261,8.700,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,sticks,9.233,1027.8,254.7,784.8,0,486.0,864,50.0,29.5,True
+262,8.733,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,9.267,1026.5,254.6,783.5,0,486.0,864,50.0,29.5,True
+263,8.767,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,9.300,1025.1,254.5,782.1,0,486.0,864,50.0,29.5,True
+264,8.800,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,9.333,1023.8,254.3,780.8,0,486.0,864,50.0,29.4,True
+265,8.833,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,9.367,1022.4,254.2,779.4,0,486.0,864,50.0,29.4,True
+266,8.867,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,9.400,1021.0,254.0,778.0,0,486.0,864,50.0,29.4,True
+267,8.900,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,9.433,1019.7,253.9,776.7,0,486.0,864,50.0,29.4,True
+268,8.933,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,the,9.467,1018.5,253.7,775.5,0,486.0,864,50.0,29.4,True
+269,8.967,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,the,9.500,1017.2,253.6,774.2,0,486.0,864,50.0,29.4,True
+270,9.000,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,the,9.533,1016.1,253.5,773.1,0,486.0,864,50.0,29.3,True
+271,9.033,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,the,9.567,1015.0,253.3,772.0,0,486.0,864,50.0,29.3,True
+272,9.067,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,the,9.600,1014.0,253.2,771.0,0,486.0,864,50.0,29.3,True
+273,9.100,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,most,9.633,1013.1,253.1,770.1,0,486.0,864,50.0,29.3,True
+274,9.133,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,most,9.667,1012.2,253.0,769.2,0,486.0,864,50.0,29.3,True
+275,9.167,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,most,9.700,1011.5,252.9,768.5,0,486.0,864,50.0,29.3,True
+276,9.200,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,most,9.733,1010.9,252.8,767.9,0,486.0,864,50.0,29.3,True
+277,9.233,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,most,9.767,1010.3,252.7,767.3,0,486.0,864,50.0,29.2,True
+278,9.267,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,most,9.800,1009.8,252.6,766.8,0,486.0,864,50.0,29.2,True
+279,9.300,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,most,9.833,1009.5,252.6,766.5,0,486.0,864,50.0,29.2,True
+280,9.333,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,9.867,1009.2,252.6,766.2,0,486.0,864,50.0,29.2,True
+281,9.367,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,9.900,1009.0,252.6,766.0,0,486.0,864,50.0,29.2,True
+282,9.400,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,9.933,1008.9,252.6,765.9,0,486.0,864,50.0,29.2,True
+283,9.433,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,9.967,1008.8,252.6,765.8,0,486.0,864,50.0,29.2,True
+284,9.467,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,10.000,1008.8,252.7,765.8,0,486.0,864,50.0,29.2,True
+285,9.500,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,10.033,1008.8,252.7,765.8,0,486.0,864,50.0,29.2,True
+286,9.533,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,10.067,1008.9,252.8,765.9,0,486.0,864,50.0,29.3,True
+287,9.567,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,10.100,1009.1,252.9,766.1,0,486.0,864,50.0,29.3,True
+288,9.600,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,10.133,1009.2,253.0,766.2,0,486.0,864,50.0,29.3,True
+289,9.633,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,10.167,1009.4,253.1,766.4,0,486.0,864,50.0,29.3,True
+290,9.667,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,is,10.200,1009.6,253.3,766.6,0,486.0,864,50.0,29.3,True
+291,9.700,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.233,1009.8,253.4,766.8,0,486.0,864,50.0,29.3,True
+292,9.733,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.267,1010.1,253.6,767.1,0,486.0,864,50.0,29.4,True
+293,9.767,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.300,1010.3,253.8,767.3,0,486.0,864,50.0,29.4,True
+294,9.800,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.333,1010.5,254.1,767.5,0,486.0,864,50.0,29.4,True
+295,9.833,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.367,1010.8,254.3,767.8,0,486.0,864,50.0,29.4,True
+296,9.867,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.400,1011.0,254.6,768.0,0,486.0,864,50.0,29.5,True
+297,9.900,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.433,1011.2,254.9,768.2,0,486.0,864,50.0,29.5,True
+298,9.933,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.467,1011.3,255.2,768.3,0,486.0,864,50.0,29.5,True
+299,9.967,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.500,1011.5,255.5,768.5,0,486.0,864,50.0,29.6,True
+300,10.000,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.533,1011.6,255.9,768.6,0,486.0,864,50.0,29.6,True
+301,10.033,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Dr.,10.567,1011.7,256.3,768.7,0,486.0,864,50.0,29.7,True
+302,10.067,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.600,1011.7,256.7,768.7,0,486.0,864,50.0,29.7,True
+303,10.100,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.633,1011.7,257.2,768.7,0,486.0,864,50.0,29.8,True
+304,10.133,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.667,1011.7,257.6,768.7,0,486.0,864,50.0,29.8,True
+305,10.167,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.700,1011.6,258.1,768.6,0,486.0,864,50.0,29.9,True
+306,10.200,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.733,1011.5,258.6,768.5,0,486.0,864,50.0,29.9,True
+307,10.233,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.767,1011.3,259.2,768.3,0,486.0,864,50.0,30.0,True
+308,10.267,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.800,1011.1,259.7,768.1,0,486.0,864,50.0,30.1,True
+309,10.300,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.833,1010.8,260.2,767.8,0,486.0,864,50.0,30.1,True
+310,10.333,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.867,1010.5,260.8,767.5,0,486.0,864,50.0,30.2,True
+311,10.367,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.900,1010.1,261.3,767.1,0,486.0,864,50.0,30.2,True
+312,10.400,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.933,1009.7,261.9,766.7,0,486.0,864,50.0,30.3,True
+313,10.433,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,10.967,1009.3,262.4,766.3,0,486.0,864,50.0,30.4,True
+314,10.467,4,Cam A · guest close-up,Guest CU medium,guest,GUEST,Harrison.,11.000,1008.9,262.9,765.9,0,486.0,864,50.0,30.4,True
+315,10.500,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.033,1008.4,263.4,765.4,0,486.0,864,50.0,30.5,True
+316,10.533,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.067,1007.9,263.9,764.9,0,486.0,864,50.0,30.5,True
+317,10.567,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.100,1007.3,264.3,764.3,0,486.0,864,50.0,30.6,True
+318,10.600,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.133,1006.8,264.7,763.8,0,486.0,864,50.0,30.6,True
+319,10.633,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.167,1006.2,265.1,763.2,0,486.0,864,50.0,30.7,True
+320,10.667,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.200,1005.6,265.5,762.6,0,486.0,864,50.0,30.7,True
+321,10.700,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.233,1005.1,265.8,762.1,0,486.0,864,50.0,30.8,True
+322,10.733,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.267,1004.5,266.1,761.5,0,486.0,864,50.0,30.8,True
+323,10.767,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.300,1004.0,266.4,761.0,0,486.0,864,50.0,30.8,True
+324,10.800,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.333,1003.4,266.6,760.4,0,486.0,864,50.0,30.9,True
+325,10.833,4,Cam A · guest close-up,Guest CU medium,guest,(pause),,11.367,1002.9,266.8,759.9,0,486.0,864,50.0,30.9,True
+326,10.867,5,Cam A · guest close-up,Guest CU tight,guest,(pause),,11.900,1010.3,261.4,823.5,22.4,373.5,664,50.0,36.0,True
+327,10.900,5,Cam A · guest close-up,Guest CU tight,guest,(pause),,11.933,1010.4,261.4,823.6,22.4,373.5,664,50.0,36.0,True
+328,10.933,5,Cam A · guest close-up,Guest CU tight,guest,(pause),,11.967,1010.5,261.5,823.8,22.4,373.5,664,50.0,36.0,True
+329,10.967,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,He,12.000,1010.6,261.5,823.9,22.5,373.5,664,50.0,36.0,True
+330,11.000,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,He,12.033,1010.8,261.5,824.0,22.5,373.5,664,50.0,36.0,True
+331,11.033,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,He,12.067,1010.9,261.5,824.2,22.5,373.5,664,50.0,36.0,True
+332,11.067,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,He,12.100,1011.1,261.6,824.3,22.5,373.5,664,50.0,36.0,True
+333,11.100,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,He,12.133,1011.3,261.6,824.5,22.5,373.5,664,50.0,36.0,True
+334,11.133,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,He,12.167,1011.5,261.6,824.7,22.5,373.5,664,50.0,36.0,True
+335,11.167,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,He,12.200,1011.7,261.6,824.9,22.5,373.5,664,50.0,36.0,True
+336,11.200,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,He,12.233,1011.9,261.5,825.2,22.5,373.5,664,50.0,36.0,True
+337,11.233,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.267,1012.1,261.5,825.4,22.5,373.5,664,50.0,36.0,True
+338,11.267,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.300,1012.4,261.5,825.7,22.4,373.5,664,50.0,36.0,True
+339,11.300,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.333,1012.7,261.4,825.9,22.4,373.5,664,50.0,36.0,True
+340,11.333,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.367,1013.0,261.3,826.2,22.3,373.5,664,50.0,36.0,True
+341,11.367,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.400,1013.2,261.2,826.5,22.2,373.5,664,50.0,36.0,True
+342,11.400,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.433,1013.5,261.2,826.8,22.1,373.5,664,50.0,36.0,True
+343,11.433,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.467,1013.8,261.1,827.1,22.0,373.5,664,50.0,36.0,True
+344,11.467,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.500,1014.1,261.0,827.3,21.9,373.5,664,50.0,36.0,True
+345,11.500,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.533,1014.3,260.8,827.5,21.8,373.5,664,50.0,36.0,True
+346,11.533,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.567,1014.5,260.7,827.7,21.7,373.5,664,50.0,36.0,True
+347,11.567,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.600,1014.6,260.6,827.9,21.5,373.5,664,50.0,36.0,True
+348,11.600,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.633,1014.7,260.5,827.9,21.4,373.5,664,50.0,36.0,True
+349,11.633,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,blessed,12.667,1014.7,260.3,827.9,21.3,373.5,664,50.0,36.0,True
+350,11.667,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,12.700,1014.6,260.2,827.9,21.1,373.5,664,50.0,36.0,True
+351,11.700,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,12.733,1014.4,260.0,827.7,21.0,373.5,664,50.0,36.0,True
+352,11.733,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,12.767,1014.2,259.9,827.4,20.8,373.5,664,50.0,36.0,True
+353,11.767,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,12.800,1013.8,259.7,827.0,20.7,373.5,664,50.0,36.0,True
+354,11.800,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,12.833,1013.3,259.5,826.5,20.5,373.5,664,50.0,36.0,True
+355,11.833,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,12.867,1012.7,259.4,826.0,20.3,373.5,664,50.0,36.0,True
+356,11.867,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,12.900,1012.0,259.2,825.3,20.2,373.5,664,50.0,36.0,True
+357,11.900,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,12.933,1011.3,259.0,824.5,20.0,373.5,664,50.0,36.0,True
+358,11.933,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,12.967,1010.4,258.8,823.7,19.8,373.5,664,50.0,36.0,True
+359,11.967,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,in,13.000,1009.6,258.7,822.8,19.6,373.5,664,50.0,36.0,True
+360,12.000,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,in,13.033,1008.6,258.5,821.9,19.4,373.5,664,50.0,36.0,True
+361,12.033,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,in,13.067,1007.7,258.3,821.0,19.2,373.5,664,50.0,36.0,True
+362,12.067,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,in,13.100,1006.8,258.1,820.1,19.1,373.5,664,50.0,36.0,True
+363,12.100,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,in,13.133,1006.0,257.9,819.2,18.9,373.5,664,50.0,36.0,True
+364,12.133,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,in,13.167,1005.2,257.8,818.4,18.7,373.5,664,50.0,36.0,True
+365,12.167,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,in,13.200,1004.5,257.6,817.7,18.6,373.5,664,50.0,36.0,True
+366,12.200,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.233,1003.9,257.5,817.2,18.5,373.5,664,50.0,36.0,True
+367,12.233,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.267,1003.5,257.4,816.8,18.3,373.5,664,50.0,36.0,True
+368,12.267,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.300,1003.3,257.3,816.5,18.3,373.5,664,50.0,36.0,True
+369,12.300,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.333,1003.2,257.3,816.5,18.2,373.5,664,50.0,36.0,True
+370,12.333,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.367,1003.3,257.3,816.6,18.2,373.5,664,50.0,36.0,True
+371,12.367,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.400,1003.7,257.3,817.0,18.3,373.5,664,50.0,36.0,True
+372,12.400,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.433,1004.3,257.4,817.5,18.4,373.5,664,50.0,36.0,True
+373,12.433,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.467,1005.1,257.6,818.3,18.5,373.5,664,50.0,36.0,True
+374,12.467,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.500,1006.1,257.8,819.3,18.7,373.5,664,50.0,36.0,True
+375,12.500,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.533,1007.3,258.1,820.6,19.0,373.5,664,50.0,36.0,True
+376,12.533,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.567,1008.7,258.4,822.0,19.4,373.5,664,50.0,36.0,True
+377,12.567,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,tremendous,13.600,1010.3,258.8,823.6,19.8,373.5,664,50.0,36.0,True
+378,12.600,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.633,1012.1,259.3,825.3,20.3,373.5,664,50.0,36.0,True
+379,12.633,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.667,1013.9,259.8,827.2,20.8,373.5,664,50.0,36.0,True
+380,12.667,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.700,1015.9,260.5,829.2,21.4,373.5,664,50.0,36.0,True
+381,12.700,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.733,1018.0,261.1,831.3,22.1,373.5,664,50.0,36.0,True
+382,12.733,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.767,1020.2,261.8,833.4,22.8,373.5,664,50.0,36.0,True
+383,12.767,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.800,1022.4,262.6,835.6,23.6,373.5,664,50.0,36.0,True
+384,12.800,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.833,1024.5,263.4,837.8,24.4,373.5,664,50.0,36.0,True
+385,12.833,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.867,1026.7,264.3,840.0,25.2,373.5,664,50.0,36.0,True
+386,12.867,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.900,1028.9,265.1,842.1,26.1,373.5,664,50.0,36.0,True
+387,12.900,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.933,1030.9,266.0,844.2,27.0,373.5,664,50.0,36.0,True
+388,12.933,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,13.967,1032.9,266.9,846.2,27.9,373.5,664,50.0,36.0,True
+389,12.967,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,14.000,1034.9,267.8,848.1,28.8,373.5,664,50.0,36.0,True
+390,13.000,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,14.033,1036.7,268.7,849.9,29.6,373.5,664,50.0,36.0,True
+391,13.033,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,14.067,1038.3,269.5,851.6,30.5,373.5,664,50.0,36.0,True
+392,13.067,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,14.100,1039.9,270.3,853.2,31.3,373.5,664,50.0,36.0,True
+393,13.100,5,Cam A · guest close-up,Guest CU tight,guest,GUEST,ways.,14.133,1041.3,271.1,854.6,32.1,373.5,664,50.0,36.0,True
+394,13.133,5,Cam A · guest close-up,Guest CU tight,guest,(pause),,14.167,1042.7,271.9,855.9,32.8,373.5,664,50.0,36.0,True
+395,13.167,5,Cam A · guest close-up,Guest CU tight,guest,(pause),,14.200,1043.8,272.6,857.1,33.5,373.5,664,50.0,36.0,True
+396,13.200,5,Cam A · guest close-up,Guest CU tight,guest,(pause),,14.233,1044.9,273.2,858.2,34.2,373.5,664,50.0,36.0,True
+397,13.233,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,14.267,1043.2,275.8,800.2,0,486.0,864,50.0,31.9,True
+398,13.267,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,14.300,1042.1,275.6,799.1,0,486.0,864,50.0,31.9,True
+399,13.300,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,It,14.333,1040.9,275.2,797.9,0,486.0,864,50.0,31.9,True
+400,13.333,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,It,14.367,1039.6,274.9,796.6,0,486.0,864,50.0,31.8,True
+401,13.367,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,It,14.400,1038.2,274.5,795.2,0,486.0,864,50.0,31.8,True
+402,13.400,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,kind,14.433,1036.6,274.1,793.6,0,486.0,864,50.0,31.7,True
+403,13.433,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,kind,14.467,1035.0,273.6,792.0,0,486.0,864,50.0,31.7,True
+404,13.467,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,kind,14.500,1033.2,273.2,790.2,0,486.0,864,50.0,31.6,True
+405,13.500,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,kind,14.533,1031.3,272.7,788.3,0,486.0,864,50.0,31.6,True
+406,13.533,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,kind,14.567,1029.2,272.2,786.2,0,486.0,864,50.0,31.5,True
+407,13.567,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,kind,14.600,1027.1,271.7,784.1,0,486.0,864,50.0,31.4,True
+408,13.600,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,of,14.633,1024.8,271.2,781.8,0,486.0,864,50.0,31.4,True
+409,13.633,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,of,14.667,1022.4,270.7,779.4,0,486.0,864,50.0,31.3,True
+410,13.667,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,of,14.700,1019.9,270.2,776.9,0,486.0,864,50.0,31.3,True
+411,13.700,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,of,14.733,1017.2,269.7,774.2,0,486.0,864,50.0,31.2,True
+412,13.733,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,seemed,14.767,1014.5,269.2,771.5,0,486.0,864,50.0,31.2,True
+413,13.767,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,seemed,14.800,1011.7,268.7,768.7,0,486.0,864,50.0,31.1,True
+414,13.800,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,seemed,14.833,1008.8,268.3,765.8,0,486.0,864,50.0,31.0,True
+415,13.833,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,seemed,14.867,1005.8,267.9,762.8,0,486.0,864,50.0,31.0,True
+416,13.867,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,seemed,14.900,1002.8,267.5,759.8,0,486.0,864,50.0,31.0,True
+417,13.900,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,14.933,999.7,267.2,756.7,0,486.0,864,50.0,30.9,True
+418,13.933,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,14.967,996.5,266.9,753.5,0,486.0,864,50.0,30.9,True
+419,13.967,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,15.000,993.4,266.7,750.4,0,486.0,864,50.0,30.9,True
+420,14.000,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,15.033,990.2,266.5,747.2,0,486.0,864,50.0,30.8,True
+421,14.033,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,15.067,987.1,266.3,744.1,0,486.0,864,50.0,30.8,True
+422,14.067,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,15.100,983.9,266.2,740.9,0,486.0,864,50.0,30.8,True
+423,14.100,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,15.133,980.8,266.2,737.8,0,486.0,864,50.0,30.8,True
+424,14.133,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,15.167,977.7,266.2,734.7,0,486.0,864,50.0,30.8,True
+425,14.167,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,15.200,974.7,266.2,731.7,0,486.0,864,50.0,30.8,True
+426,14.200,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,15.233,971.7,266.3,728.7,0,486.0,864,50.0,30.8,True
+427,14.233,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,15.267,968.8,266.4,725.8,0,486.0,864,50.0,30.8,True
+428,14.267,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,15.300,966.0,266.6,723.0,0,486.0,864,50.0,30.9,True
+429,14.300,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,15.333,963.2,266.8,720.2,0,486.0,864,50.0,30.9,True
+430,14.333,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,15.367,960.5,267.0,717.5,0,486.0,864,50.0,30.9,True
+431,14.367,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,15.400,957.9,267.3,714.9,0,486.0,864,50.0,30.9,True
+432,14.400,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,Disney,15.433,955.4,267.5,712.4,0,486.0,864,50.0,31.0,True
+433,14.433,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,Disney,15.467,952.9,267.8,709.9,0,486.0,864,50.0,31.0,True
+434,14.467,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,Disney,15.500,950.5,268.1,707.5,0,486.0,864,50.0,31.0,True
+435,14.500,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,Disney,15.533,948.1,268.4,705.1,0,486.0,864,50.0,31.1,True
+436,14.533,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,Disney,15.567,945.8,268.8,702.8,0,486.0,864,50.0,31.1,True
+437,14.567,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,Disney,15.600,943.6,269.1,700.6,0,486.0,864,50.0,31.1,True
+438,14.600,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,Disney,15.633,941.4,269.5,698.4,0,486.0,864,50.0,31.2,True
+439,14.633,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,Disney,15.667,939.2,269.8,696.2,0,486.0,864,50.0,31.2,True
+440,14.667,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,movie,15.700,937.0,270.2,694.0,0,486.0,864,50.0,31.3,True
+441,14.700,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,movie,15.733,934.9,270.6,691.9,0,486.0,864,50.0,31.3,True
+442,14.733,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,movie,15.767,932.8,270.9,689.8,0,486.0,864,50.0,31.4,True
+443,14.767,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,movie,15.800,930.7,271.3,687.7,0,486.0,864,50.0,31.4,True
+444,14.800,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,movie,15.833,928.6,271.6,685.6,0,486.0,864,50.0,31.4,True
+445,14.833,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,movie,15.867,926.5,272.0,683.5,0,486.0,864,50.0,31.5,True
+446,14.867,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,movie,15.900,924.4,272.3,681.4,0,486.0,864,50.0,31.5,True
+447,14.900,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,movie,15.933,922.3,272.7,679.3,0,486.0,864,50.0,31.6,True
+448,14.933,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,movie,15.967,920.3,273.0,677.3,0,486.0,864,50.0,31.6,True
+449,14.967,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,at,16.000,918.2,273.3,675.2,0,486.0,864,50.0,31.6,True
+450,15.000,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,at,16.033,916.1,273.7,673.1,0,486.0,864,50.0,31.7,True
+451,15.033,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,at,16.067,914.1,274.0,671.1,0,486.0,864,50.0,31.7,True
+452,15.067,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,at,16.100,912.1,274.3,669.1,0,486.0,864,50.0,31.7,True
+453,15.100,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,at,16.133,910.1,274.6,667.1,0,486.0,864,50.0,31.8,True
+454,15.133,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,at,16.167,908.2,274.9,665.2,0,486.0,864,50.0,31.8,True
+455,15.167,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,at,16.200,906.3,275.2,663.3,0,486.0,864,50.0,31.8,True
+456,15.200,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,at,16.233,904.5,275.4,661.5,0,486.0,864,50.0,31.9,True
+457,15.233,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,one,16.267,902.8,275.7,659.8,0,486.0,864,50.0,31.9,True
+458,15.267,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,one,16.300,901.1,276.0,658.1,0,486.0,864,50.0,31.9,True
+459,15.300,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,one,16.333,899.5,276.3,656.5,0,486.0,864,50.0,32.0,True
+460,15.333,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,one,16.367,898.1,276.6,655.1,0,486.0,864,50.0,32.0,True
+461,15.367,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,one,16.400,896.7,276.9,653.7,0,486.0,864,50.0,32.0,True
+462,15.400,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,one,16.433,895.5,277.2,652.5,0,486.0,864,50.0,32.1,True
+463,15.433,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,point.,16.467,894.4,277.5,651.4,0,486.0,864,50.0,32.1,True
+464,15.467,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,point.,16.500,893.5,277.8,650.5,0,486.0,864,50.0,32.1,True
+465,15.500,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,point.,16.533,892.7,278.0,649.7,0,486.0,864,50.0,32.2,True
+466,15.533,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,point.,16.567,892.0,278.3,649.0,0,486.0,864,50.0,32.2,True
+467,15.567,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,point.,16.600,891.6,278.6,648.6,0,486.0,864,50.0,32.2,True
+468,15.600,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,point.,16.633,891.2,278.9,648.2,0,486.0,864,50.0,32.3,True
+469,15.633,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,point.,16.667,891.1,279.1,648.1,0,486.0,864,50.0,32.3,True
+470,15.667,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,point.,16.700,891.1,279.4,648.1,0,486.0,864,50.0,32.3,True
+471,15.700,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,point.,16.733,891.3,279.6,648.3,0,486.0,864,50.0,32.4,True
+472,15.733,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,point.,16.767,891.6,279.9,648.6,0,486.0,864,50.0,32.4,True
+473,15.767,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,16.800,892.1,280.1,649.1,0,486.0,864,50.0,32.4,True
+474,15.800,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,16.833,892.7,280.3,649.7,0,486.0,864,50.0,32.4,True
+475,15.833,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,16.867,893.5,280.5,650.5,0,486.0,864,50.0,32.5,True
+476,15.867,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,16.900,894.3,280.7,651.3,0,486.0,864,50.0,32.5,True
+477,15.900,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,16.933,895.3,280.9,652.3,0,486.0,864,50.0,32.5,True
+478,15.933,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,16.967,896.4,281.0,653.4,0,486.0,864,50.0,32.5,True
+479,15.967,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,17.000,897.6,281.2,654.6,0,486.0,864,50.0,32.5,True
+480,16.000,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,17.033,898.8,281.3,655.8,0,486.0,864,50.0,32.6,True
+481,16.033,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,17.067,900.1,281.5,657.1,0,486.0,864,50.0,32.6,True
+482,16.067,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,17.100,901.4,281.6,658.4,0,486.0,864,50.0,32.6,True
+483,16.100,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,17.133,902.7,281.8,659.7,0,486.0,864,50.0,32.6,True
+484,16.133,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,17.167,904.1,281.9,661.1,0,486.0,864,50.0,32.6,True
+485,16.167,6,Cam A · guest close-up,Guest CU medium,guest,(pause),,17.200,905.4,282.0,662.4,0,486.0,864,50.0,32.6,True
+486,16.200,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,17.233,906.8,282.1,663.8,0,486.0,864,50.0,32.6,True
+487,16.233,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,can,17.267,908.1,282.2,665.1,0,486.0,864,50.0,32.7,True
+488,16.267,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,can,17.300,909.4,282.3,666.4,0,486.0,864,50.0,32.7,True
+489,16.300,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,can,17.333,910.6,282.4,667.6,0,486.0,864,50.0,32.7,True
+490,16.333,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,can,17.367,911.8,282.4,668.8,0,486.0,864,50.0,32.7,True
+491,16.367,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,do,17.400,913.0,282.5,670.0,0,486.0,864,50.0,32.7,True
+492,16.400,6,Cam A · guest close-up,Guest CU medium,guest,GUEST,do,17.433,914.0,282.6,671.0,0,486.0,864,50.0,32.7,True
+493,16.433,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,do,17.467,1418.8,234.2,1216.3,0,405.0,720,50.0,32.5,True
+494,16.467,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,do,17.500,1419.2,234.1,1216.7,0,405.0,720,50.0,32.5,True
+495,16.500,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,nothing,17.533,1419.6,233.9,1217.1,0,405.0,720,50.0,32.5,True
+496,16.533,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,nothing,17.567,1419.9,233.8,1217.4,0,405.0,720,50.0,32.5,True
+497,16.567,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,nothing,17.600,1420.3,233.6,1217.8,0,405.0,720,50.0,32.4,True
+498,16.600,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,nothing,17.633,1420.7,233.5,1218.2,0,405.0,720,50.0,32.4,True
+499,16.633,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,nothing,17.667,1421.1,233.4,1218.6,0,405.0,720,50.0,32.4,True
+500,16.667,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,nothing,17.700,1421.5,233.3,1219.0,0,405.0,720,50.0,32.4,True
+501,16.700,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,17.733,1421.9,233.2,1219.4,0,405.0,720,50.0,32.4,True
+502,16.733,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,17.767,1422.2,233.1,1219.7,0,405.0,720,50.0,32.4,True
+503,16.767,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,17.800,1422.5,233.0,1220.0,0,405.0,720,50.0,32.4,True
+504,16.800,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,17.833,1422.8,233.0,1220.3,0,405.0,720,50.0,32.4,True
+505,16.833,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,17.867,1423.1,232.9,1220.6,0,405.0,720,50.0,32.4,True
+506,16.867,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,17.900,1423.4,232.9,1220.9,0,405.0,720,50.0,32.4,True
+507,16.900,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,17.933,1423.6,233.0,1221.1,0,405.0,720,50.0,32.4,True
+508,16.933,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,17.967,1423.8,233.0,1221.3,0,405.0,720,50.0,32.4,True
+509,16.967,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,but,18.000,1424.0,233.1,1221.5,0,405.0,720,50.0,32.4,True
+510,17.000,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,cry,18.033,1424.1,233.2,1221.6,0,405.0,720,50.0,32.4,True
+511,17.033,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,cry,18.067,1424.3,233.3,1221.8,0,405.0,720,50.0,32.4,True
+512,17.067,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,cry,18.100,1424.3,233.4,1221.8,0,405.0,720,50.0,32.4,True
+513,17.100,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,cry,18.133,1424.4,233.5,1221.9,0,405.0,720,50.0,32.4,True
+514,17.133,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,cry,18.167,1424.5,233.7,1222.0,0,405.0,720,50.0,32.5,True
+515,17.167,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,cry,18.200,1424.5,233.9,1222.0,0,405.0,720,50.0,32.5,True
+516,17.200,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,cry,18.233,1424.5,234.1,1222.0,0,405.0,720,50.0,32.5,True
+517,17.233,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,cry,18.267,1424.5,234.2,1222.0,0,405.0,720,50.0,32.5,True
+518,17.267,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,cry,18.300,1424.5,234.4,1222.0,0,405.0,720,50.0,32.6,True
+519,17.300,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,because,18.333,1424.5,234.6,1222.0,0,405.0,720,50.0,32.6,True
+520,17.333,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,because,18.367,1424.4,234.8,1221.9,0,405.0,720,50.0,32.6,True
+521,17.367,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,because,18.400,1424.4,235.0,1221.9,0,405.0,720,50.0,32.6,True
+522,17.400,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,because,18.433,1424.4,235.2,1221.9,0,405.0,720,50.0,32.7,True
+523,17.433,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,because,18.467,1424.3,235.4,1221.8,0,405.0,720,50.0,32.7,True
+524,17.467,7,Cam C · wide two-shot,Wide → guest,guest,GUEST,because,18.500,1424.3,235.5,1221.8,0,405.0,720,50.0,32.7,True
+525,17.500,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,because,19.067,1434.0,243.4,1265.2,27.4,337.5,600,50.0,36.0,True
+526,17.533,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,because,19.100,1433.7,243.3,1265.0,27.3,337.5,600,50.0,36.0,True
+527,17.567,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,because,19.133,1433.5,243.3,1264.7,27.3,337.5,600,50.0,36.0,True
+528,17.600,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,because,19.167,1433.2,243.2,1264.4,27.2,337.5,600,50.0,36.0,True
+529,17.633,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,because,19.200,1432.9,243.1,1264.2,27.1,337.5,600,50.0,36.0,True
+530,17.667,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,because,19.233,1432.6,243.1,1263.9,27.1,337.5,600,50.0,36.0,True
+531,17.700,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,because,19.267,1432.3,243.0,1263.6,27.0,337.5,600,50.0,36.0,True
+532,17.733,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,because,19.300,1432.0,242.9,1263.3,26.9,337.5,600,50.0,36.0,True
+533,17.767,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,because,19.333,1431.7,242.8,1262.9,26.8,337.5,600,50.0,36.0,True
+534,17.800,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,I've,19.367,1431.4,242.7,1262.6,26.7,337.5,600,50.0,36.0,True
+535,17.833,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,I've,19.400,1431.1,242.6,1262.3,26.6,337.5,600,50.0,36.0,True
+536,17.867,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,I've,19.433,1430.8,242.5,1262.1,26.5,337.5,600,50.0,36.0,True
+537,17.900,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,I've,19.467,1430.5,242.4,1261.8,26.4,337.5,600,50.0,36.0,True
+538,17.933,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,I've,19.500,1430.2,242.3,1261.5,26.3,337.5,600,50.0,36.0,True
+539,17.967,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,I've,19.533,1430.0,242.2,1261.2,26.2,337.5,600,50.0,36.0,True
+540,18.000,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,never,19.567,1429.8,242.1,1261.0,26.1,337.5,600,50.0,36.0,True
+541,18.033,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,never,19.600,1429.5,242.0,1260.8,26.0,337.5,600,50.0,36.0,True
+542,18.067,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,never,19.633,1429.3,241.8,1260.6,25.8,337.5,600,50.0,36.0,True
+543,18.100,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,never,19.667,1429.2,241.7,1260.4,25.7,337.5,600,50.0,36.0,True
+544,18.133,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,never,19.700,1429.0,241.6,1260.2,25.6,337.5,600,50.0,36.0,True
+545,18.167,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,seen,19.733,1428.8,241.5,1260.1,25.5,337.5,600,50.0,36.0,True
+546,18.200,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,seen,19.767,1428.7,241.3,1260.0,25.3,337.5,600,50.0,36.0,True
+547,18.233,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,seen,19.800,1428.6,241.2,1259.9,25.2,337.5,600,50.0,36.0,True
+548,18.267,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,seen,19.833,1428.5,241.1,1259.8,25.1,337.5,600,50.0,36.0,True
+549,18.300,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,seen,19.867,1428.4,241.0,1259.7,25.0,337.5,600,50.0,36.0,True
+550,18.333,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,seen,19.900,1428.4,240.9,1259.6,24.9,337.5,600,50.0,36.0,True
+551,18.367,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,seen,19.933,1428.3,240.7,1259.6,24.7,337.5,600,50.0,36.0,True
+552,18.400,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,seen,19.967,1428.3,240.6,1259.5,24.6,337.5,600,50.0,36.0,True
+553,18.433,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,nothing.,20.000,1428.2,240.5,1259.5,24.5,337.5,600,50.0,36.0,True
+554,18.467,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,nothing.,20.033,1428.2,240.4,1259.4,24.4,337.5,600,50.0,36.0,True
+555,18.500,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,nothing.,20.067,1428.1,240.3,1259.4,24.3,337.5,600,50.0,36.0,True
+556,18.533,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,nothing.,20.100,1428.1,240.2,1259.3,24.2,337.5,600,50.0,36.0,True
+557,18.567,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,nothing.,20.133,1428.0,240.1,1259.3,24.1,337.5,600,50.0,36.0,True
+558,18.600,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,nothing.,20.167,1428.0,240.0,1259.2,24.0,337.5,600,50.0,36.0,True
+559,18.633,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,nothing.,20.200,1427.9,239.9,1259.1,23.9,337.5,600,50.0,36.0,True
+560,18.667,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,nothing.,20.233,1427.8,239.8,1259.1,23.8,337.5,600,50.0,36.0,True
+561,18.700,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,nothing.,20.267,1427.7,239.7,1259.0,23.7,337.5,600,50.0,36.0,True
+562,18.733,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,nothing.,20.300,1427.7,239.6,1258.9,23.6,337.5,600,50.0,36.0,True
+563,18.767,8,Cam C · wide two-shot,Wide → guest tight,guest,(pause),,20.333,1427.6,239.6,1258.8,23.6,337.5,600,50.0,36.0,True
+564,18.800,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,Nothing,20.367,1427.5,239.5,1258.7,23.5,337.5,600,50.0,36.0,True
+565,18.833,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,Nothing,20.400,1427.4,239.4,1258.6,23.4,337.5,600,50.0,36.0,True
+566,18.867,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,Nothing,20.433,1427.3,239.3,1258.6,23.3,337.5,600,50.0,36.0,True
+567,18.900,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,Nothing,20.467,1427.2,239.2,1258.5,23.2,337.5,600,50.0,36.0,True
+568,18.933,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,Nothing,20.500,1427.1,239.1,1258.4,23.1,337.5,600,50.0,36.0,True
+569,18.967,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,Nothing,20.533,1427.1,239.0,1258.3,23.0,337.5,600,50.0,36.0,True
+570,19.000,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,Nothing,20.567,1427.0,238.9,1258.3,22.9,337.5,600,50.0,36.0,True
+571,19.033,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,Nothing,20.600,1427.0,238.8,1258.2,22.8,337.5,600,50.0,36.0,True
+572,19.067,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,Nothing,20.633,1426.9,238.7,1258.2,22.7,337.5,600,50.0,36.0,True
+573,19.100,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,ever,20.667,1426.9,238.5,1258.1,22.5,337.5,600,50.0,36.0,True
+574,19.133,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,ever,20.700,1426.9,238.4,1258.1,22.4,337.5,600,50.0,36.0,True
+575,19.167,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,ever,20.733,1426.8,238.3,1258.1,22.3,337.5,600,50.0,36.0,True
+576,19.200,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,ever,20.767,1426.8,238.2,1258.1,22.2,337.5,600,50.0,36.0,True
+577,19.233,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,ever,20.800,1426.8,238.1,1258.1,22.1,337.5,600,50.0,36.0,True
+578,19.267,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,ever,20.833,1426.8,238.0,1258.1,22.0,337.5,600,50.0,36.0,True
+579,19.300,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,ever,20.867,1426.8,237.9,1258.1,21.9,337.5,600,50.0,36.0,True
+580,19.333,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,happened,20.900,1426.8,237.8,1258.1,21.8,337.5,600,50.0,36.0,True
+581,19.367,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,happened,20.933,1426.8,237.7,1258.0,21.7,337.5,600,50.0,36.0,True
+582,19.400,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,happened,20.967,1426.8,237.6,1258.0,21.6,337.5,600,50.0,36.0,True
+583,19.433,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,happened,21.000,1426.7,237.5,1258.0,21.5,337.5,600,50.0,36.0,True
+584,19.467,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,happened,21.033,1426.6,237.4,1257.9,21.4,337.5,600,50.0,36.0,True
+585,19.500,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,to,21.067,1426.5,237.4,1257.8,21.4,337.5,600,50.0,36.0,True
+586,19.533,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,to,21.100,1426.4,237.4,1257.6,21.4,337.5,600,50.0,36.0,True
+587,19.567,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,to,21.133,1426.2,237.4,1257.4,21.4,337.5,600,50.0,36.0,True
+588,19.600,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,to,21.167,1425.9,237.4,1257.2,21.4,337.5,600,50.0,36.0,True
+589,19.633,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,to,21.200,1425.6,237.5,1256.8,21.5,337.5,600,50.0,36.0,True
+590,19.667,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,me,21.233,1425.2,237.7,1256.4,21.7,337.5,600,50.0,36.0,True
+591,19.700,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,like,21.267,1424.6,237.9,1255.9,21.9,337.5,600,50.0,36.0,True
+592,19.733,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,like,21.300,1424.0,238.2,1255.3,22.2,337.5,600,50.0,36.0,True
+593,19.767,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,like,21.333,1423.2,238.5,1254.5,22.5,337.5,600,50.0,36.0,True
+594,19.800,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,like,21.367,1422.3,239.0,1253.6,23.0,337.5,600,50.0,36.0,True
+595,19.833,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,like,21.400,1421.3,239.5,1252.5,23.5,337.5,600,50.0,36.0,True
+596,19.867,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,that,21.433,1420.0,240.2,1251.3,24.2,337.5,600,50.0,36.0,True
+597,19.900,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,that,21.467,1418.6,241.0,1249.8,25.0,337.5,600,50.0,36.0,True
+598,19.933,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,that,21.500,1416.9,241.9,1248.2,25.9,337.5,600,50.0,36.0,True
+599,19.967,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,that,21.533,1415.1,242.9,1246.3,26.9,337.5,600,50.0,36.0,True
+600,20.000,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,before.,21.567,1413.0,244.1,1244.2,28.1,337.5,600,50.0,36.0,True
+601,20.033,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,before.,21.600,1410.7,245.4,1241.9,29.4,337.5,600,50.0,36.0,True
+602,20.067,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,before.,21.633,1408.2,246.9,1239.4,30.9,337.5,600,50.0,36.0,True
+603,20.100,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,before.,21.667,1405.5,248.4,1236.7,32.4,337.5,600,50.0,36.0,True
+604,20.133,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,before.,21.700,1402.6,250.1,1233.9,34.1,337.5,600,50.0,36.0,True
+605,20.167,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,before.,21.733,1399.6,251.8,1230.9,35.8,337.5,600,50.0,36.0,True
+606,20.200,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,before.,21.767,1396.5,253.7,1227.8,37.7,337.5,600,50.0,36.0,True
+607,20.233,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,before.,21.800,1393.4,255.5,1224.7,39.5,337.5,600,50.0,36.0,True
+608,20.267,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,before.,21.833,1390.3,257.3,1221.5,41.3,337.5,600,50.0,36.0,True
+609,20.300,8,Cam C · wide two-shot,Wide → guest tight,guest,(pause),,21.867,1387.2,259.1,1218.5,43.1,337.5,600,50.0,36.0,True
+610,20.333,8,Cam C · wide two-shot,Wide → guest tight,guest,(pause),,21.900,1384.3,260.8,1215.6,44.8,337.5,600,50.0,36.0,True
+611,20.367,8,Cam C · wide two-shot,Wide → guest tight,guest,(pause),,21.933,1381.6,262.4,1212.9,46.4,337.5,600,50.0,36.0,True
+612,20.400,8,Cam C · wide two-shot,Wide → guest tight,guest,(pause),,21.967,1379.2,263.9,1210.5,47.9,337.5,600,50.0,36.0,True
+613,20.433,8,Cam C · wide two-shot,Wide → guest tight,guest,(pause),,22.000,1377.1,265.1,1208.4,49.1,337.5,600,50.0,36.0,True
+614,20.467,8,Cam C · wide two-shot,Wide → guest tight,guest,(pause),,22.033,1375.4,266.2,1206.7,50.2,337.5,600,50.0,36.0,True
+615,20.500,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,The,22.067,1374.1,266.9,1205.4,50.9,337.5,600,50.0,36.0,True
+616,20.533,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,The,22.100,1373.3,267.4,1204.6,51.4,337.5,600,50.0,36.0,True
+617,20.567,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,The,22.133,1373.0,267.6,1204.2,51.6,337.5,600,50.0,36.0,True
+618,20.600,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,The,22.167,1373.2,267.6,1204.4,51.6,337.5,600,50.0,36.0,True
+619,20.633,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,stuff,22.200,1373.8,267.2,1205.1,51.2,337.5,600,50.0,36.0,True
+620,20.667,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,stuff,22.233,1374.9,266.6,1206.2,50.6,337.5,600,50.0,36.0,True
+621,20.700,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,stuff,22.267,1376.5,265.7,1207.7,49.7,337.5,600,50.0,36.0,True
+622,20.733,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,stuff,22.300,1378.4,264.6,1209.7,48.6,337.5,600,50.0,36.0,True
+623,20.767,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,stuff,22.333,1380.7,263.3,1211.9,47.3,337.5,600,50.0,36.0,True
+624,20.800,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,stuff,22.367,1383.2,261.8,1214.5,45.8,337.5,600,50.0,36.0,True
+625,20.833,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,that,22.400,1385.9,260.2,1217.2,44.2,337.5,600,50.0,36.0,True
+626,20.867,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,that,22.433,1388.8,258.5,1220.1,42.5,337.5,600,50.0,36.0,True
+627,20.900,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,that,22.467,1391.8,256.8,1223.0,40.8,337.5,600,50.0,36.0,True
+628,20.933,8,Cam C · wide two-shot,Wide → guest tight,guest,GUEST,that,22.500,1394.7,255.1,1226.0,39.1,337.5,600,50.0,36.0,True
+629,20.967,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,that,22.533,998.9,275.7,755.9,0,486.0,864,50.0,31.9,True
+630,21.000,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,man,22.567,997.3,275.7,754.3,0,486.0,864,50.0,31.9,True
+631,21.033,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,man,22.600,995.6,275.8,752.6,0,486.0,864,50.0,31.9,True
+632,21.067,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,man,22.633,993.8,275.8,750.8,0,486.0,864,50.0,31.9,True
+633,21.100,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,man,22.667,991.9,275.9,748.9,0,486.0,864,50.0,31.9,True
+634,21.133,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,man,22.700,989.9,276.1,746.9,0,486.0,864,50.0,32.0,True
+635,21.167,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,has,22.733,987.9,276.2,744.9,0,486.0,864,50.0,32.0,True
+636,21.200,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,has,22.767,985.8,276.4,742.8,0,486.0,864,50.0,32.0,True
+637,21.233,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,has,22.800,983.6,276.6,740.6,0,486.0,864,50.0,32.0,True
+638,21.267,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,has,22.833,981.4,276.8,738.4,0,486.0,864,50.0,32.0,True
+639,21.300,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,has,22.867,979.3,277.0,736.3,0,486.0,864,50.0,32.1,True
+640,21.333,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,has,22.900,977.1,277.2,734.1,0,486.0,864,50.0,32.1,True
+641,21.367,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,done,22.933,975.0,277.5,732.0,0,486.0,864,50.0,32.1,True
+642,21.400,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,done,22.967,973.0,277.8,730.0,0,486.0,864,50.0,32.1,True
+643,21.433,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,done,23.000,971.0,278.0,728.0,0,486.0,864,50.0,32.2,True
+644,21.467,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,done,23.033,969.2,278.3,726.2,0,486.0,864,50.0,32.2,True
+645,21.500,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,done,23.067,967.4,278.5,724.4,0,486.0,864,50.0,32.2,True
+646,21.533,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,done,23.100,965.7,278.8,722.7,0,486.0,864,50.0,32.3,True
+647,21.567,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,for,23.133,964.2,279.0,721.2,0,486.0,864,50.0,32.3,True
+648,21.600,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,for,23.167,962.8,279.3,719.8,0,486.0,864,50.0,32.3,True
+649,21.633,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,for,23.200,961.5,279.5,718.5,0,486.0,864,50.0,32.3,True
+650,21.667,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,for,23.233,960.4,279.7,717.4,0,486.0,864,50.0,32.4,True
+651,21.700,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,for,23.267,959.4,279.8,716.4,0,486.0,864,50.0,32.4,True
+652,21.733,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,"me,",23.300,958.6,280.0,715.6,0,486.0,864,50.0,32.4,True
+653,21.767,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,"me,",23.333,957.9,280.1,714.9,0,486.0,864,50.0,32.4,True
+654,21.800,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,"me,",23.367,957.3,280.2,714.3,0,486.0,864,50.0,32.4,True
+655,21.833,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,"me,",23.400,956.8,280.3,713.8,0,486.0,864,50.0,32.4,True
+656,21.867,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,"me,",23.433,956.5,280.4,713.5,0,486.0,864,50.0,32.5,True
+657,21.900,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,23.467,956.2,280.4,713.2,0,486.0,864,50.0,32.5,True
+658,21.933,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,23.500,956.1,280.5,713.1,0,486.0,864,50.0,32.5,True
+659,21.967,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,23.533,956.0,280.5,713.0,0,486.0,864,50.0,32.5,True
+660,22.000,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,23.567,956.1,280.6,713.1,0,486.0,864,50.0,32.5,True
+661,22.033,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,23.600,956.2,280.6,713.2,0,486.0,864,50.0,32.5,True
+662,22.067,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,23.633,956.4,280.6,713.4,0,486.0,864,50.0,32.5,True
+663,22.100,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,23.667,956.6,280.7,713.6,0,486.0,864,50.0,32.5,True
+664,22.133,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,23.700,956.9,280.7,713.9,0,486.0,864,50.0,32.5,True
+665,22.167,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,23.733,957.2,280.7,714.2,0,486.0,864,50.0,32.5,True
+666,22.200,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,23.767,957.6,280.7,714.6,0,486.0,864,50.0,32.5,True
+667,22.233,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,23.800,958.0,280.7,715.0,0,486.0,864,50.0,32.5,True
+668,22.267,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,23.833,958.5,280.7,715.5,0,486.0,864,50.0,32.5,True
+669,22.300,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,23.867,959.0,280.7,716.0,0,486.0,864,50.0,32.5,True
+670,22.333,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,23.900,959.6,280.6,716.6,0,486.0,864,50.0,32.5,True
+671,22.367,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,23.933,960.2,280.5,717.2,0,486.0,864,50.0,32.5,True
+672,22.400,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,23.967,960.8,280.4,717.8,0,486.0,864,50.0,32.5,True
+673,22.433,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,24.000,961.5,280.3,718.5,0,486.0,864,50.0,32.4,True
+674,22.467,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,24.033,962.2,280.1,719.2,0,486.0,864,50.0,32.4,True
+675,22.500,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,24.067,962.9,279.9,719.9,0,486.0,864,50.0,32.4,True
+676,22.533,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,24.100,963.7,279.6,720.7,0,486.0,864,50.0,32.4,True
+677,22.567,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,24.133,964.5,279.3,721.5,0,486.0,864,50.0,32.3,True
+678,22.600,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,24.167,965.3,278.9,722.3,0,486.0,864,50.0,32.3,True
+679,22.633,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,24.200,966.1,278.5,723.1,0,486.0,864,50.0,32.2,True
+680,22.667,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,24.233,967.0,278.1,724.0,0,486.0,864,50.0,32.2,True
+681,22.700,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,would,24.267,967.9,277.5,724.9,0,486.0,864,50.0,32.1,True
+682,22.733,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,would,24.300,968.8,277.0,725.8,0,486.0,864,50.0,32.1,True
+683,22.767,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,would,24.333,969.8,276.4,726.8,0,486.0,864,50.0,32.0,True
+684,22.800,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,would,24.367,970.7,275.7,727.7,0,486.0,864,50.0,31.9,True
+685,22.833,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,think,24.400,971.7,275.0,728.7,0,486.0,864,50.0,31.8,True
+686,22.867,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,think,24.433,972.6,274.3,729.6,0,486.0,864,50.0,31.7,True
+687,22.900,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,think,24.467,973.6,273.5,730.6,0,486.0,864,50.0,31.7,True
+688,22.933,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,think,24.500,974.5,272.7,731.5,0,486.0,864,50.0,31.6,True
+689,22.967,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,think,24.533,975.4,271.9,732.4,0,486.0,864,50.0,31.5,True
+690,23.000,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,it,24.567,976.4,271.0,733.4,0,486.0,864,50.0,31.4,True
+691,23.033,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,it,24.600,977.2,270.2,734.2,0,486.0,864,50.0,31.3,True
+692,23.067,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,it,24.633,978.1,269.3,735.1,0,486.0,864,50.0,31.2,True
+693,23.100,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,would,24.667,978.9,268.5,735.9,0,486.0,864,50.0,31.1,True
+694,23.133,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,would,24.700,979.7,267.6,736.7,0,486.0,864,50.0,31.0,True
+695,23.167,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,would,24.733,980.5,266.8,737.5,0,486.0,864,50.0,30.9,True
+696,23.200,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,24.767,981.2,266.0,738.2,0,486.0,864,50.0,30.8,True
+697,23.233,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,24.800,981.9,265.2,738.9,0,486.0,864,50.0,30.7,True
+698,23.267,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,24.833,982.5,264.4,739.5,0,486.0,864,50.0,30.6,True
+699,23.300,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,24.867,983.1,263.6,740.1,0,486.0,864,50.0,30.5,True
+700,23.333,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,come,24.900,983.7,262.8,740.7,0,486.0,864,50.0,30.4,True
+701,23.367,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,come,24.933,984.3,262.0,741.3,0,486.0,864,50.0,30.3,True
+702,23.400,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,come,24.967,984.8,261.3,741.8,0,486.0,864,50.0,30.2,True
+703,23.433,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,come,25.000,985.4,260.6,742.4,0,486.0,864,50.0,30.2,True
+704,23.467,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,come,25.033,985.9,259.8,742.9,0,486.0,864,50.0,30.1,True
+705,23.500,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,come,25.067,986.4,259.1,743.4,0,486.0,864,50.0,30.0,True
+706,23.533,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,come,25.100,987.0,258.4,744.0,0,486.0,864,50.0,29.9,True
+707,23.567,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,from,25.133,987.6,257.6,744.6,0,486.0,864,50.0,29.8,True
+708,23.600,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,from,25.167,988.2,256.9,745.2,0,486.0,864,50.0,29.7,True
+709,23.633,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,from,25.200,988.8,256.2,745.8,0,486.0,864,50.0,29.7,True
+710,23.667,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,from,25.233,989.5,255.5,746.5,0,486.0,864,50.0,29.6,True
+711,23.700,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,from,25.267,990.3,254.8,747.3,0,486.0,864,50.0,29.5,True
+712,23.733,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,from,25.300,991.1,254.1,748.1,0,486.0,864,50.0,29.4,True
+713,23.767,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.333,991.9,253.4,748.9,0,486.0,864,50.0,29.3,True
+714,23.800,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.367,992.8,252.7,749.8,0,486.0,864,50.0,29.2,True
+715,23.833,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.400,993.8,252.1,750.8,0,486.0,864,50.0,29.2,True
+716,23.867,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.433,994.9,251.4,751.9,0,486.0,864,50.0,29.1,True
+717,23.900,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.467,996.0,250.8,753.0,0,486.0,864,50.0,29.0,True
+718,23.933,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.500,997.1,250.2,754.1,0,486.0,864,50.0,29.0,True
+719,23.967,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.533,998.3,249.7,755.3,0,486.0,864,50.0,28.9,True
+720,24.000,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.567,999.6,249.2,756.6,0,486.0,864,50.0,28.8,True
+721,24.033,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.600,1000.8,248.7,757.8,0,486.0,864,50.0,28.8,True
+722,24.067,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.633,1002.1,248.2,759.1,0,486.0,864,50.0,28.7,True
+723,24.100,9,Cam A · guest close-up,Guest CU medium,guest,GUEST,family.,25.667,1003.4,247.8,760.4,0,486.0,864,50.0,28.7,True
+724,24.133,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,25.700,1004.7,247.5,761.7,0,486.0,864,50.0,28.6,True
+725,24.167,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,25.733,1006.0,247.1,763.0,0,486.0,864,50.0,28.6,True
+726,24.200,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,25.767,1007.2,246.8,764.2,0,486.0,864,50.0,28.6,True
+727,24.233,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,25.800,1008.5,246.6,765.5,0,486.0,864,50.0,28.5,True
+728,24.267,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,25.833,1009.7,246.3,766.7,0,486.0,864,50.0,28.5,True
+729,24.300,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,25.867,1010.8,246.1,767.8,0,486.0,864,50.0,28.5,True
+730,24.333,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,25.900,1011.9,246.0,768.9,0,486.0,864,50.0,28.5,True
+731,24.367,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,25.933,1012.9,245.8,769.9,0,486.0,864,50.0,28.5,True
+732,24.400,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,25.967,1013.8,245.7,770.8,0,486.0,864,50.0,28.4,True
+733,24.433,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,26.000,1014.7,245.6,771.7,0,486.0,864,50.0,28.4,True
+734,24.467,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,26.033,1015.5,245.4,772.5,0,486.0,864,50.0,28.4,True
+735,24.500,9,Cam A · guest close-up,Guest CU medium,guest,(pause),,26.067,1016.3,245.4,773.3,0,486.0,864,50.0,28.4,True
+736,24.533,10,Cam A · guest close-up,Guest CU tight,guest,(pause),,26.100,1024.9,245.6,838.1,6.6,373.5,664,50.0,36.0,True
+737,24.567,10,Cam A · guest close-up,Guest CU tight,guest,(pause),,26.133,1025.0,245.7,838.3,6.7,373.5,664,50.0,36.0,True
+738,24.600,10,Cam A · guest close-up,Guest CU tight,guest,(pause),,26.167,1025.1,245.8,838.4,6.8,373.5,664,50.0,36.0,True
+739,24.633,10,Cam A · guest close-up,Guest CU tight,guest,(pause),,26.200,1025.2,245.9,838.5,6.9,373.5,664,50.0,36.0,True
+740,24.667,10,Cam A · guest close-up,Guest CU tight,guest,(pause),,26.233,1025.3,246.0,838.6,7.0,373.5,664,50.0,36.0,True
+741,24.700,10,Cam A · guest close-up,Guest CU tight,guest,(pause),,26.267,1025.4,246.1,838.6,7.1,373.5,664,50.0,36.0,True
+742,24.733,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,This,26.300,1025.4,246.2,838.6,7.1,373.5,664,50.0,36.0,True
+743,24.767,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,This,26.333,1025.4,246.2,838.6,7.2,373.5,664,50.0,36.0,True
+744,24.800,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,This,26.367,1025.4,246.2,838.6,7.2,373.5,664,50.0,36.0,True
+745,24.833,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,This,26.400,1025.3,246.2,838.6,7.2,373.5,664,50.0,36.0,True
+746,24.867,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,This,26.433,1025.2,246.2,838.5,7.1,373.5,664,50.0,36.0,True
+747,24.900,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,This,26.467,1025.2,246.1,838.4,7.0,373.5,664,50.0,36.0,True
+748,24.933,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,man,26.500,1025.1,245.9,838.3,6.9,373.5,664,50.0,36.0,True
+749,24.967,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,man,26.533,1025.0,245.8,838.3,6.7,373.5,664,50.0,36.0,True
+750,25.000,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,man,26.567,1024.9,245.5,838.2,6.5,373.5,664,50.0,36.0,True
+751,25.033,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,man,26.600,1024.9,245.2,838.1,6.2,373.5,664,50.0,36.0,True
+752,25.067,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,man,26.633,1024.8,244.9,838.0,5.8,373.5,664,50.0,36.0,True
+753,25.100,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,man,26.667,1024.7,244.5,838.0,5.4,373.5,664,50.0,36.0,True
+754,25.133,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,man,26.700,1024.7,244.0,838.0,5.0,373.5,664,50.0,36.0,True
+755,25.167,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,barely,26.733,1024.7,243.5,837.9,4.4,373.5,664,50.0,36.0,True
+756,25.200,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,barely,26.767,1024.7,242.9,837.9,3.8,373.5,664,50.0,36.0,True
+757,25.233,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,barely,26.800,1024.7,242.2,837.9,3.2,373.5,664,50.0,36.0,True
+758,25.267,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,barely,26.833,1024.7,241.6,837.9,2.5,373.5,664,50.0,36.0,True
+759,25.300,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,barely,26.867,1024.7,240.8,837.9,1.8,373.5,664,50.0,36.0,True
+760,25.333,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,barely,26.900,1024.7,240.1,837.9,1.0,373.5,664,50.0,36.0,True
+761,25.367,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,barely,26.933,1024.6,239.3,837.9,0.2,373.5,664,50.0,36.0,True
+762,25.400,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,barely,26.967,1024.5,238.5,837.8,0,373.5,664,50.0,35.9,True
+763,25.433,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,barely,27.000,1024.4,237.7,837.6,0,373.5,664,50.0,35.8,True
+764,25.467,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,even,27.033,1024.2,236.9,837.4,0,373.5,664,50.0,35.7,True
+765,25.500,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,even,27.067,1023.9,236.1,837.1,0,373.5,664,50.0,35.6,True
+766,25.533,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,even,27.100,1023.5,235.4,836.7,0,373.5,664,50.0,35.5,True
+767,25.567,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,even,27.133,1023.0,234.7,836.2,0,373.5,664,50.0,35.3,True
+768,25.600,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,even,27.167,1022.4,234.1,835.6,0,373.5,664,50.0,35.3,True
+769,25.633,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,even,27.200,1021.6,233.5,834.9,0,373.5,664,50.0,35.2,True
+770,25.667,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,even,27.233,1020.7,233.0,834.0,0,373.5,664,50.0,35.1,True
+771,25.700,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,knew,27.267,1019.7,232.6,833.0,0,373.5,664,50.0,35.0,True
+772,25.733,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,knew,27.300,1018.5,232.3,831.8,0,373.5,664,50.0,35.0,True
+773,25.767,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,knew,27.333,1017.2,232.1,830.4,0,373.5,664,50.0,35.0,True
+774,25.800,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,knew,27.367,1015.7,231.9,829.0,0,373.5,664,50.0,34.9,True
+775,25.833,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,knew,27.400,1014.1,231.9,827.3,0,373.5,664,50.0,34.9,True
+776,25.867,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,knew,27.433,1012.3,232.0,825.6,0,373.5,664,50.0,34.9,True
+777,25.900,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,knew,27.467,1010.5,232.2,823.7,0,373.5,664,50.0,35.0,True
+778,25.933,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,knew,27.500,1008.5,232.4,821.7,0,373.5,664,50.0,35.0,True
+779,25.967,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.533,1006.4,232.8,819.7,0,373.5,664,50.0,35.1,True
+780,26.000,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.567,1004.2,233.2,817.5,0,373.5,664,50.0,35.1,True
+781,26.033,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.600,1002.0,233.7,815.3,0,373.5,664,50.0,35.2,True
+782,26.067,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.633,999.8,234.3,813.0,0,373.5,664,50.0,35.3,True
+783,26.100,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.667,997.5,234.9,810.7,0,373.5,664,50.0,35.4,True
+784,26.133,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.700,995.2,235.6,808.4,0,373.5,664,50.0,35.5,True
+785,26.167,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.733,992.9,236.3,806.2,0,373.5,664,50.0,35.6,True
+786,26.200,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.767,990.7,237.1,803.9,0,373.5,664,50.0,35.7,True
+787,26.233,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.800,988.5,237.8,801.7,0,373.5,664,50.0,35.8,True
+788,26.267,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.833,986.4,238.6,799.6,0,373.5,664,50.0,35.9,True
+789,26.300,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,me,27.867,984.3,239.3,797.6,0.3,373.5,664,50.0,36.0,True
+790,26.333,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,27.900,982.4,240.1,795.6,1.0,373.5,664,50.0,36.0,True
+791,26.367,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,27.933,980.5,240.8,793.8,1.7,373.5,664,50.0,36.0,True
+792,26.400,10,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,27.967,978.8,241.5,792.1,2.4,373.5,664,50.0,36.0,True
+793,26.433,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.600,972.2,252.6,729.2,0,486.0,864,50.0,29.2,True
+794,26.467,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.633,972.6,252.8,729.6,0,486.0,864,50.0,29.3,True
+795,26.500,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.667,973.1,253.1,730.1,0,486.0,864,50.0,29.3,True
+796,26.533,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.700,973.7,253.3,730.7,0,486.0,864,50.0,29.3,True
+797,26.567,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.733,974.3,253.5,731.3,0,486.0,864,50.0,29.3,True
+798,26.600,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.767,975.1,253.7,732.1,0,486.0,864,50.0,29.4,True
+799,26.633,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.800,975.9,253.9,732.9,0,486.0,864,50.0,29.4,True
+800,26.667,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.833,976.8,254.0,733.8,0,486.0,864,50.0,29.4,True
+801,26.700,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.867,977.8,254.2,734.8,0,486.0,864,50.0,29.4,True
+802,26.733,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.900,978.9,254.3,735.9,0,486.0,864,50.0,29.4,True
+803,26.767,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.933,980.0,254.4,737.0,0,486.0,864,50.0,29.4,True
+804,26.800,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,28.967,981.3,254.4,738.3,0,486.0,864,50.0,29.4,True
+805,26.833,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,29.000,982.6,254.4,739.6,0,486.0,864,50.0,29.4,True
+806,26.867,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,29.033,984.0,254.4,741.0,0,486.0,864,50.0,29.4,True
+807,26.900,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,29.067,985.4,254.3,742.4,0,486.0,864,50.0,29.4,True
+808,26.933,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,29.100,986.9,254.2,743.9,0,486.0,864,50.0,29.4,True
+809,26.967,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.133,988.4,254.0,745.4,0,486.0,864,50.0,29.4,True
+810,27.000,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.167,989.9,253.9,746.9,0,486.0,864,50.0,29.4,True
+811,27.033,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.200,991.5,253.7,748.5,0,486.0,864,50.0,29.4,True
+812,27.067,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.233,993.0,253.4,750.0,0,486.0,864,50.0,29.3,True
+813,27.100,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.267,994.5,253.2,751.5,0,486.0,864,50.0,29.3,True
+814,27.133,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.300,996.0,253.0,753.0,0,486.0,864,50.0,29.3,True
+815,27.167,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.333,997.4,252.8,754.4,0,486.0,864,50.0,29.3,True
+816,27.200,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.367,998.8,252.5,755.8,0,486.0,864,50.0,29.2,True
+817,27.233,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.400,1000.1,252.3,757.1,0,486.0,864,50.0,29.2,True
+818,27.267,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.433,1001.2,252.2,758.2,0,486.0,864,50.0,29.2,True
+819,27.300,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.467,1002.3,252.0,759.3,0,486.0,864,50.0,29.2,True
+820,27.333,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.500,1003.3,251.9,760.3,0,486.0,864,50.0,29.2,True
+821,27.367,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.533,1004.1,251.8,761.1,0,486.0,864,50.0,29.1,True
+822,27.400,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.567,1004.8,251.8,761.8,0,486.0,864,50.0,29.1,True
+823,27.433,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.600,1005.4,251.8,762.4,0,486.0,864,50.0,29.1,True
+824,27.467,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,blessed,29.633,1005.9,251.9,762.9,0,486.0,864,50.0,29.2,True
+825,27.500,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,29.667,1006.2,252.0,763.2,0,486.0,864,50.0,29.2,True
+826,27.533,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,29.700,1006.4,252.2,763.4,0,486.0,864,50.0,29.2,True
+827,27.567,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,29.733,1006.4,252.4,763.4,0,486.0,864,50.0,29.2,True
+828,27.600,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,29.767,1006.3,252.7,763.3,0,486.0,864,50.0,29.2,True
+829,27.633,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,29.800,1006.1,253.0,763.1,0,486.0,864,50.0,29.3,True
+830,27.667,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,29.833,1005.8,253.4,762.8,0,486.0,864,50.0,29.3,True
+831,27.700,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,29.867,1005.4,253.8,762.4,0,486.0,864,50.0,29.4,True
+832,27.733,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,29.900,1004.9,254.2,761.9,0,486.0,864,50.0,29.4,True
+833,27.767,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,29.933,1004.3,254.7,761.3,0,486.0,864,50.0,29.5,True
+834,27.800,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,with,29.967,1003.7,255.1,760.7,0,486.0,864,50.0,29.5,True
+835,27.833,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,with,30.000,1003.0,255.6,760.0,0,486.0,864,50.0,29.6,True
+836,27.867,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,with,30.033,1002.2,256.1,759.2,0,486.0,864,50.0,29.6,True
+837,27.900,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,with,30.067,1001.5,256.5,758.5,0,486.0,864,50.0,29.7,True
+838,27.933,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,with,30.100,1000.7,256.9,757.7,0,486.0,864,50.0,29.7,True
+839,27.967,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,with,30.133,999.9,257.3,756.9,0,486.0,864,50.0,29.8,True
+840,28.000,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,with,30.167,999.2,257.7,756.2,0,486.0,864,50.0,29.8,True
+841,28.033,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,with,30.200,998.5,258.0,755.5,0,486.0,864,50.0,29.9,True
+842,28.067,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,with,30.233,997.9,258.3,754.9,0,486.0,864,50.0,29.9,True
+843,28.100,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,with,30.267,997.4,258.5,754.4,0,486.0,864,50.0,29.9,True
+844,28.133,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,not,30.300,996.9,258.6,753.9,0,486.0,864,50.0,29.9,True
+845,28.167,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,not,30.333,996.6,258.6,753.6,0,486.0,864,50.0,29.9,True
+846,28.200,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,not,30.367,996.3,258.6,753.3,0,486.0,864,50.0,29.9,True
+847,28.233,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,not,30.400,996.2,258.5,753.2,0,486.0,864,50.0,29.9,True
+848,28.267,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,not,30.433,996.2,258.4,753.2,0,486.0,864,50.0,29.9,True
+849,28.300,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,not,30.467,996.4,258.1,753.4,0,486.0,864,50.0,29.9,True
+850,28.333,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,not,30.500,996.6,257.8,753.6,0,486.0,864,50.0,29.8,True
+851,28.367,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,not,30.533,997.1,257.4,754.1,0,486.0,864,50.0,29.8,True
+852,28.400,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,not,30.567,997.6,257.0,754.6,0,486.0,864,50.0,29.7,True
+853,28.433,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,30.600,998.3,256.5,755.3,0,486.0,864,50.0,29.7,True
+854,28.467,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,30.633,999.2,255.9,756.2,0,486.0,864,50.0,29.6,True
+855,28.500,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,30.667,1000.2,255.3,757.2,0,486.0,864,50.0,29.6,True
+856,28.533,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,30.700,1001.3,254.7,758.3,0,486.0,864,50.0,29.5,True
+857,28.567,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,30.733,1002.6,254.0,759.6,0,486.0,864,50.0,29.4,True
+858,28.600,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,30.767,1003.9,253.4,760.9,0,486.0,864,50.0,29.3,True
+859,28.633,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,30.800,1005.4,252.7,762.4,0,486.0,864,50.0,29.2,True
+860,28.667,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,30.833,1006.9,251.9,763.9,0,486.0,864,50.0,29.2,True
+861,28.700,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,only,30.867,1008.5,251.2,765.5,0,486.0,864,50.0,29.1,True
+862,28.733,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,just,30.900,1010.1,250.5,767.1,0,486.0,864,50.0,29.0,True
+863,28.767,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,just,30.933,1011.8,249.9,768.8,0,486.0,864,50.0,28.9,True
+864,28.800,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,just,30.967,1013.6,249.2,770.6,0,486.0,864,50.0,28.8,True
+865,28.833,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,just,31.000,1015.3,248.6,772.3,0,486.0,864,50.0,28.8,True
+866,28.867,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,just,31.033,1017.0,248.0,774.0,0,486.0,864,50.0,28.7,True
+867,28.900,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,just,31.067,1018.6,247.4,775.6,0,486.0,864,50.0,28.6,True
+868,28.933,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,just,31.100,1020.3,246.9,777.3,0,486.0,864,50.0,28.6,True
+869,28.967,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,just,31.133,1021.8,246.5,778.8,0,486.0,864,50.0,28.5,True
+870,29.000,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,just,31.167,1023.3,246.1,780.3,0,486.0,864,50.0,28.5,True
+871,29.033,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,just,31.200,1024.7,245.7,781.7,0,486.0,864,50.0,28.4,True
+872,29.067,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.233,1026.0,245.4,783.0,0,486.0,864,50.0,28.4,True
+873,29.100,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.267,1027.1,245.2,784.1,0,486.0,864,50.0,28.4,True
+874,29.133,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.300,1028.2,245.1,785.2,0,486.0,864,50.0,28.4,True
+875,29.167,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.333,1029.1,245.0,786.1,0,486.0,864,50.0,28.4,True
+876,29.200,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.367,1030.0,244.9,787.0,0,486.0,864,50.0,28.3,True
+877,29.233,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.400,1030.7,244.9,787.7,0,486.0,864,50.0,28.3,True
+878,29.267,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.433,1031.2,245.0,788.2,0,486.0,864,50.0,28.4,True
+879,29.300,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.467,1031.7,245.2,788.7,0,486.0,864,50.0,28.4,True
+880,29.333,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.500,1032.0,245.3,789.0,0,486.0,864,50.0,28.4,True
+881,29.367,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.533,1032.3,245.6,789.3,0,486.0,864,50.0,28.4,True
+882,29.400,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.567,1032.4,245.8,789.4,0,486.0,864,50.0,28.5,True
+883,29.433,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.600,1032.5,246.1,789.5,0,486.0,864,50.0,28.5,True
+884,29.467,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.633,1032.5,246.5,789.5,0,486.0,864,50.0,28.5,True
+885,29.500,11,Cam A · guest close-up,Guest CU medium,guest,GUEST,"scholarships,",31.667,1032.4,246.8,789.4,0,486.0,864,50.0,28.6,True
+886,29.533,11,Cam A · guest close-up,Guest CU medium,guest,(pause),,31.700,1032.2,247.2,789.2,0,486.0,864,50.0,28.6,True
+887,29.567,11,Cam A · guest close-up,Guest CU medium,guest,(pause),,31.733,1032.0,247.6,789.0,0,486.0,864,50.0,28.7,True
+888,29.600,11,Cam A · guest close-up,Guest CU medium,guest,(pause),,31.767,1031.8,248.0,788.8,0,486.0,864,50.0,28.7,True
+889,29.633,11,Cam A · guest close-up,Guest CU medium,guest,(pause),,31.800,1031.5,248.4,788.5,0,486.0,864,50.0,28.8,True
+890,29.667,11,Cam A · guest close-up,Guest CU medium,guest,(pause),,31.833,1031.2,248.8,788.2,0,486.0,864,50.0,28.8,True
+891,29.700,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,33.167,1025.1,250.9,838.4,11.9,373.5,664,50.0,36.0,True
+892,29.733,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,33.200,1024.7,251.1,838.0,12.1,373.5,664,50.0,36.0,True
+893,29.767,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,things,33.233,1024.3,251.3,837.6,12.3,373.5,664,50.0,36.0,True
+894,29.800,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,things,33.267,1023.9,251.5,837.2,12.5,373.5,664,50.0,36.0,True
+895,29.833,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,things,33.300,1023.5,251.7,836.8,12.7,373.5,664,50.0,36.0,True
+896,29.867,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,things,33.333,1023.2,251.9,836.4,12.9,373.5,664,50.0,36.0,True
+897,29.900,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,33.367,1022.9,252.2,836.1,13.1,373.5,664,50.0,36.0,True
+898,29.933,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,33.400,1022.6,252.4,835.8,13.3,373.5,664,50.0,36.0,True
+899,29.967,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,33.433,1022.3,252.6,835.5,13.6,373.5,664,50.0,36.0,True
+900,30.000,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,33.467,1022.0,252.8,835.3,13.8,373.5,664,50.0,36.0,True
+901,30.033,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,33.500,1021.8,253.1,835.1,14.0,373.5,664,50.0,36.0,True
+902,30.067,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,33.533,1021.6,253.3,834.8,14.3,373.5,664,50.0,36.0,True
+903,30.100,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.567,1021.4,253.5,834.6,14.5,373.5,664,50.0,36.0,True
+904,30.133,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.600,1021.2,253.8,834.4,14.7,373.5,664,50.0,36.0,True
+905,30.167,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.633,1021.0,254.0,834.2,15.0,373.5,664,50.0,36.0,True
+906,30.200,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.667,1020.8,254.2,834.0,15.2,373.5,664,50.0,36.0,True
+907,30.233,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.700,1020.6,254.5,833.8,15.4,373.5,664,50.0,36.0,True
+908,30.267,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.733,1020.3,254.7,833.6,15.7,373.5,664,50.0,36.0,True
+909,30.300,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.767,1020.1,254.9,833.3,15.9,373.5,664,50.0,36.0,True
+910,30.333,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.800,1019.8,255.2,833.1,16.1,373.5,664,50.0,36.0,True
+911,30.367,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.833,1019.6,255.4,832.8,16.4,373.5,664,50.0,36.0,True
+912,30.400,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.867,1019.3,255.6,832.6,16.6,373.5,664,50.0,36.0,True
+913,30.433,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.900,1019.0,255.8,832.3,16.8,373.5,664,50.0,36.0,True
+914,30.467,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.933,1018.7,256.1,832.0,17.0,373.5,664,50.0,36.0,True
+915,30.500,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",33.967,1018.4,256.3,831.7,17.2,373.5,664,50.0,36.0,True
+916,30.533,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,"needed,",34.000,1018.1,256.4,831.4,17.4,373.5,664,50.0,36.0,True
+917,30.567,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.033,1017.8,256.6,831.1,17.6,373.5,664,50.0,36.0,True
+918,30.600,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.067,1017.5,256.8,830.8,17.7,373.5,664,50.0,36.0,True
+919,30.633,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.100,1017.3,256.9,830.5,17.9,373.5,664,50.0,36.0,True
+920,30.667,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.133,1017.0,257.0,830.2,18.0,373.5,664,50.0,36.0,True
+921,30.700,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.167,1016.7,257.1,830.0,18.1,373.5,664,50.0,36.0,True
+922,30.733,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.200,1016.5,257.2,829.7,18.2,373.5,664,50.0,36.0,True
+923,30.767,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.233,1016.3,257.3,829.5,18.2,373.5,664,50.0,36.0,True
+924,30.800,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.267,1016.0,257.3,829.3,18.2,373.5,664,50.0,36.0,True
+925,30.833,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.300,1015.8,257.2,829.1,18.2,373.5,664,50.0,36.0,True
+926,30.867,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.333,1015.7,257.2,828.9,18.2,373.5,664,50.0,36.0,True
+927,30.900,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.367,1015.5,257.1,828.7,18.1,373.5,664,50.0,36.0,True
+928,30.933,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,34.400,1015.3,257.0,828.6,18.0,373.5,664,50.0,36.0,True
+929,30.967,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,place,34.433,1015.2,256.9,828.5,17.8,373.5,664,50.0,36.0,True
+930,31.000,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,place,34.467,1015.1,256.7,828.3,17.7,373.5,664,50.0,36.0,True
+931,31.033,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,place,34.500,1015.0,256.5,828.2,17.5,373.5,664,50.0,36.0,True
+932,31.067,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,34.533,1014.9,256.3,828.1,17.3,373.5,664,50.0,36.0,True
+933,31.100,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,34.567,1014.8,256.1,828.0,17.1,373.5,664,50.0,36.0,True
+934,31.133,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,34.600,1014.7,255.9,828.0,16.9,373.5,664,50.0,36.0,True
+935,31.167,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,34.633,1014.7,255.7,827.9,16.6,373.5,664,50.0,36.0,True
+936,31.200,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,34.667,1014.7,255.5,827.9,16.4,373.5,664,50.0,36.0,True
+937,31.233,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,34.700,1014.7,255.3,827.9,16.2,373.5,664,50.0,36.0,True
+938,31.267,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,34.733,1014.7,255.1,828.0,16.1,373.5,664,50.0,36.0,True
+939,31.300,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,34.767,1014.8,255.0,828.1,15.9,373.5,664,50.0,36.0,True
+940,31.333,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,34.800,1014.9,254.8,828.2,15.8,373.5,664,50.0,36.0,True
+941,31.367,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,34.833,1015.1,254.8,828.3,15.7,373.5,664,50.0,36.0,True
+942,31.400,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,34.867,1015.3,254.7,828.5,15.7,373.5,664,50.0,36.0,True
+943,31.433,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,34.900,1015.5,254.7,828.7,15.7,373.5,664,50.0,36.0,True
+944,31.467,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,34.933,1015.7,254.8,829.0,15.7,373.5,664,50.0,36.0,True
+945,31.500,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,34.967,1016.0,254.9,829.2,15.8,373.5,664,50.0,36.0,True
+946,31.533,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,35.000,1016.2,255.0,829.5,16.0,373.5,664,50.0,36.0,True
+947,31.567,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,35.033,1016.5,255.2,829.7,16.1,373.5,664,50.0,36.0,True
+948,31.600,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,35.067,1016.7,255.4,830.0,16.3,373.5,664,50.0,36.0,True
+949,31.633,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,35.100,1016.9,255.6,830.2,16.6,373.5,664,50.0,36.0,True
+950,31.667,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,35.133,1017.1,255.9,830.4,16.8,373.5,664,50.0,36.0,True
+951,31.700,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,35.167,1017.3,256.2,830.5,17.1,373.5,664,50.0,36.0,True
+952,31.733,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,stay.,35.200,1017.4,256.5,830.6,17.4,373.5,664,50.0,36.0,True
+953,31.767,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,35.233,1017.4,256.8,830.7,17.7,373.5,664,50.0,36.0,True
+954,31.800,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,35.267,1017.4,257.1,830.7,18.0,373.5,664,50.0,36.0,True
+955,31.833,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,35.300,1017.4,257.3,830.6,18.3,373.5,664,50.0,36.0,True
+956,31.867,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,35.333,1017.2,257.6,830.5,18.6,373.5,664,50.0,36.0,True
+957,31.900,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,35.367,1017.0,257.8,830.3,18.8,373.5,664,50.0,36.0,True
+958,31.933,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,35.400,1016.8,258.0,830.0,19.0,373.5,664,50.0,36.0,True
+959,31.967,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,35.433,1016.4,258.2,829.7,19.2,373.5,664,50.0,36.0,True
+960,32.000,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,35.467,1016.1,258.3,829.3,19.3,373.5,664,50.0,36.0,True
+961,32.033,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,35.500,1015.6,258.3,828.9,19.3,373.5,664,50.0,36.0,True
+962,32.067,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,His,35.533,1015.2,258.3,828.4,19.3,373.5,664,50.0,36.0,True
+963,32.100,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,His,35.567,1014.7,258.3,827.9,19.2,373.5,664,50.0,36.0,True
+964,32.133,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,wife,35.600,1014.2,258.1,827.4,19.1,373.5,664,50.0,36.0,True
+965,32.167,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,wife,35.633,1013.7,257.9,826.9,18.9,373.5,664,50.0,36.0,True
+966,32.200,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,wife,35.667,1013.2,257.7,826.4,18.6,373.5,664,50.0,36.0,True
+967,32.233,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,wife,35.700,1012.7,257.4,826.0,18.3,373.5,664,50.0,36.0,True
+968,32.267,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,wife,35.733,1012.3,257.0,825.5,18.0,373.5,664,50.0,36.0,True
+969,32.300,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,wife,35.767,1011.9,256.6,825.1,17.6,373.5,664,50.0,36.0,True
+970,32.333,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,wife,35.800,1011.5,256.2,824.8,17.2,373.5,664,50.0,36.0,True
+971,32.367,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,wife,35.833,1011.2,255.7,824.5,16.7,373.5,664,50.0,36.0,True
+972,32.400,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,was,35.867,1011.0,255.3,824.3,16.2,373.5,664,50.0,36.0,True
+973,32.433,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,was,35.900,1010.8,254.8,824.1,15.8,373.5,664,50.0,36.0,True
+974,32.467,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,was,35.933,1010.7,254.3,824.0,15.3,373.5,664,50.0,36.0,True
+975,32.500,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,was,35.967,1010.7,253.9,823.9,14.9,373.5,664,50.0,36.0,True
+976,32.533,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,was,36.000,1010.7,253.5,823.9,14.4,373.5,664,50.0,36.0,True
+977,32.567,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,was,36.033,1010.7,253.1,824.0,14.0,373.5,664,50.0,36.0,True
+978,32.600,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,was,36.067,1010.8,252.7,824.1,13.7,373.5,664,50.0,36.0,True
+979,32.633,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.100,1011.0,252.4,824.2,13.4,373.5,664,50.0,36.0,True
+980,32.667,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.133,1011.1,252.2,824.4,13.1,373.5,664,50.0,36.0,True
+981,32.700,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.167,1011.4,252.0,824.6,12.9,373.5,664,50.0,36.0,True
+982,32.733,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.200,1011.6,251.8,824.8,12.8,373.5,664,50.0,36.0,True
+983,32.767,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.233,1011.9,251.7,825.1,12.7,373.5,664,50.0,36.0,True
+984,32.800,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.267,1012.1,251.7,825.4,12.7,373.5,664,50.0,36.0,True
+985,32.833,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.300,1012.4,251.8,825.7,12.7,373.5,664,50.0,36.0,True
+986,32.867,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.333,1012.7,251.8,825.9,12.8,373.5,664,50.0,36.0,True
+987,32.900,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.367,1013.0,252.0,826.2,13.0,373.5,664,50.0,36.0,True
+988,32.933,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.400,1013.3,252.2,826.5,13.1,373.5,664,50.0,36.0,True
+989,32.967,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.433,1013.6,252.4,826.8,13.4,373.5,664,50.0,36.0,True
+990,33.000,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.467,1013.9,252.7,827.1,13.6,373.5,664,50.0,36.0,True
+991,33.033,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.500,1014.2,253.0,827.4,13.9,373.5,664,50.0,36.0,True
+992,33.067,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.533,1014.5,253.3,827.7,14.3,373.5,664,50.0,36.0,True
+993,33.100,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.567,1014.8,253.6,828.0,14.6,373.5,664,50.0,36.0,True
+994,33.133,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.600,1015.0,253.9,828.3,14.9,373.5,664,50.0,36.0,True
+995,33.167,12,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome.,36.633,1015.4,254.3,828.6,15.2,373.5,664,50.0,36.0,True
+996,33.200,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,36.667,1015.7,254.6,828.9,15.6,373.5,664,50.0,36.0,True
+997,33.233,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,36.700,1016.0,254.9,829.2,15.9,373.5,664,50.0,36.0,True
+998,33.267,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,36.733,1016.3,255.2,829.5,16.1,373.5,664,50.0,36.0,True
+999,33.300,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,36.767,1016.6,255.5,829.8,16.4,373.5,664,50.0,36.0,True
+1000,33.333,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,36.800,1016.9,255.7,830.2,16.7,373.5,664,50.0,36.0,True
+1001,33.367,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,36.833,1017.2,255.9,830.5,16.9,373.5,664,50.0,36.0,True
+1002,33.400,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,36.867,1017.5,256.1,830.8,17.1,373.5,664,50.0,36.0,True
+1003,33.433,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,36.900,1017.8,256.3,831.1,17.2,373.5,664,50.0,36.0,True
+1004,33.467,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,36.933,1018.1,256.4,831.4,17.3,373.5,664,50.0,36.0,True
+1005,33.500,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,36.967,1018.4,256.5,831.6,17.4,373.5,664,50.0,36.0,True
+1006,33.533,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,37.000,1018.7,256.6,831.9,17.5,373.5,664,50.0,36.0,True
+1007,33.567,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,37.033,1018.9,256.6,832.2,17.6,373.5,664,50.0,36.0,True
+1008,33.600,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,37.067,1019.1,256.7,832.4,17.6,373.5,664,50.0,36.0,True
+1009,33.633,12,Cam A · guest close-up,Guest CU tight,guest,(pause),,37.100,1019.3,256.7,832.6,17.6,373.5,664,50.0,36.0,True
+1010,33.667,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,37.133,1017.2,253.1,774.2,0,486.0,864,50.0,29.3,True
+1011,33.700,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,37.167,1016.8,253.3,773.8,0,486.0,864,50.0,29.3,True
+1012,33.733,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,37.200,1016.5,253.4,773.5,0,486.0,864,50.0,29.3,True
+1013,33.767,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,37.233,1016.2,253.6,773.2,0,486.0,864,50.0,29.3,True
+1014,33.800,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,37.267,1015.9,253.7,772.9,0,486.0,864,50.0,29.4,True
+1015,33.833,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,37.300,1015.6,253.8,772.6,0,486.0,864,50.0,29.4,True
+1016,33.867,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,37.333,1015.3,254.0,772.3,0,486.0,864,50.0,29.4,True
+1017,33.900,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,They,37.367,1015.0,254.1,772.0,0,486.0,864,50.0,29.4,True
+1018,33.933,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,They,37.400,1014.8,254.1,771.8,0,486.0,864,50.0,29.4,True
+1019,33.967,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,They,37.433,1014.6,254.2,771.6,0,486.0,864,50.0,29.4,True
+1020,34.000,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,treated,37.467,1014.4,254.2,771.4,0,486.0,864,50.0,29.4,True
+1021,34.033,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,treated,37.500,1014.2,254.2,771.2,0,486.0,864,50.0,29.4,True
+1022,34.067,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,treated,37.533,1014.1,254.1,771.1,0,486.0,864,50.0,29.4,True
+1023,34.100,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,treated,37.567,1014.0,254.0,771.0,0,486.0,864,50.0,29.4,True
+1024,34.133,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,treated,37.600,1013.9,253.9,770.9,0,486.0,864,50.0,29.4,True
+1025,34.167,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,treated,37.633,1013.8,253.7,770.8,0,486.0,864,50.0,29.4,True
+1026,34.200,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,treated,37.667,1013.8,253.5,770.8,0,486.0,864,50.0,29.3,True
+1027,34.233,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,37.700,1013.7,253.3,770.7,0,486.0,864,50.0,29.3,True
+1028,34.267,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,37.733,1013.7,253.0,770.7,0,486.0,864,50.0,29.3,True
+1029,34.300,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,37.767,1013.7,252.7,770.7,0,486.0,864,50.0,29.2,True
+1030,34.333,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,37.800,1013.7,252.4,770.7,0,486.0,864,50.0,29.2,True
+1031,34.367,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,me,37.833,1013.7,252.1,770.7,0,486.0,864,50.0,29.2,True
+1032,34.400,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,37.867,1013.7,251.7,770.7,0,486.0,864,50.0,29.1,True
+1033,34.433,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,37.900,1013.7,251.4,770.7,0,486.0,864,50.0,29.1,True
+1034,34.467,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,37.933,1013.7,251.0,770.7,0,486.0,864,50.0,29.1,True
+1035,34.500,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,37.967,1013.6,250.7,770.6,0,486.0,864,50.0,29.0,True
+1036,34.533,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,38.000,1013.6,250.4,770.6,0,486.0,864,50.0,29.0,True
+1037,34.567,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,38.033,1013.5,250.0,770.5,0,486.0,864,50.0,28.9,True
+1038,34.600,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,38.067,1013.5,249.7,770.5,0,486.0,864,50.0,28.9,True
+1039,34.633,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,like,38.100,1013.4,249.4,770.4,0,486.0,864,50.0,28.9,True
+1040,34.667,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.133,1013.3,249.1,770.3,0,486.0,864,50.0,28.8,True
+1041,34.700,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.167,1013.2,248.9,770.2,0,486.0,864,50.0,28.8,True
+1042,34.733,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.200,1013.2,248.6,770.2,0,486.0,864,50.0,28.8,True
+1043,34.767,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.233,1013.1,248.3,770.1,0,486.0,864,50.0,28.7,True
+1044,34.800,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.267,1013.0,248.0,770.0,0,486.0,864,50.0,28.7,True
+1045,34.833,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.300,1012.9,247.8,769.9,0,486.0,864,50.0,28.7,True
+1046,34.867,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.333,1012.8,247.5,769.8,0,486.0,864,50.0,28.6,True
+1047,34.900,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.367,1012.7,247.2,769.7,0,486.0,864,50.0,28.6,True
+1048,34.933,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.400,1012.7,246.9,769.7,0,486.0,864,50.0,28.6,True
+1049,34.967,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.433,1012.6,246.6,769.6,0,486.0,864,50.0,28.5,True
+1050,35.000,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.467,1012.5,246.2,769.5,0,486.0,864,50.0,28.5,True
+1051,35.033,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.500,1012.4,245.9,769.4,0,486.0,864,50.0,28.5,True
+1052,35.067,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,38.533,1012.2,245.6,769.2,0,486.0,864,50.0,28.4,True
+1053,35.100,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,was,38.567,1012.1,245.2,769.1,0,486.0,864,50.0,28.4,True
+1054,35.133,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,was,38.600,1011.9,244.8,768.9,0,486.0,864,50.0,28.3,True
+1055,35.167,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,was,38.633,1011.7,244.5,768.7,0,486.0,864,50.0,28.3,True
+1056,35.200,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,was,38.667,1011.4,244.1,768.4,0,486.0,864,50.0,28.3,True
+1057,35.233,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,38.700,1011.1,243.7,768.1,0,486.0,864,50.0,28.2,True
+1058,35.267,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,38.733,1010.7,243.4,767.7,0,486.0,864,50.0,28.2,True
+1059,35.300,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,38.767,1010.3,243.0,767.3,0,486.0,864,50.0,28.1,True
+1060,35.333,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,a,38.800,1009.8,242.7,766.8,0,486.0,864,50.0,28.1,True
+1061,35.367,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,second,38.833,1009.3,242.4,766.3,0,486.0,864,50.0,28.1,True
+1062,35.400,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,second,38.867,1008.7,242.2,765.7,0,486.0,864,50.0,28.0,True
+1063,35.433,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,second,38.900,1008.0,242.0,765.0,0,486.0,864,50.0,28.0,True
+1064,35.467,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,second,38.933,1007.3,241.8,764.3,0,486.0,864,50.0,28.0,True
+1065,35.500,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,second,38.967,1006.6,241.7,763.6,0,486.0,864,50.0,28.0,True
+1066,35.533,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,second,39.000,1005.8,241.6,762.8,0,486.0,864,50.0,28.0,True
+1067,35.567,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,second,39.033,1005.1,241.5,762.1,0,486.0,864,50.0,28.0,True
+1068,35.600,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,second,39.067,1004.3,241.5,761.3,0,486.0,864,50.0,28.0,True
+1069,35.633,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,second,39.100,1003.5,241.6,760.5,0,486.0,864,50.0,28.0,True
+1070,35.667,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.133,1002.7,241.7,759.7,0,486.0,864,50.0,28.0,True
+1071,35.700,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.167,1001.9,241.8,758.9,0,486.0,864,50.0,28.0,True
+1072,35.733,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.200,1001.2,242.0,758.2,0,486.0,864,50.0,28.0,True
+1073,35.767,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.233,1000.5,242.2,757.5,0,486.0,864,50.0,28.0,True
+1074,35.800,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.267,999.8,242.5,756.8,0,486.0,864,50.0,28.1,True
+1075,35.833,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.300,999.2,242.8,756.2,0,486.0,864,50.0,28.1,True
+1076,35.867,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.333,998.7,243.1,755.7,0,486.0,864,50.0,28.1,True
+1077,35.900,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.367,998.2,243.4,755.2,0,486.0,864,50.0,28.2,True
+1078,35.933,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.400,997.8,243.7,754.8,0,486.0,864,50.0,28.2,True
+1079,35.967,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.433,997.4,244.1,754.4,0,486.0,864,50.0,28.2,True
+1080,36.000,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.467,997.2,244.4,754.2,0,486.0,864,50.0,28.3,True
+1081,36.033,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.500,996.9,244.7,753.9,0,486.0,864,50.0,28.3,True
+1082,36.067,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.533,996.8,245.0,753.8,0,486.0,864,50.0,28.4,True
+1083,36.100,13,Cam A · guest close-up,Guest CU medium,guest,GUEST,"child,",39.567,996.7,245.4,753.7,0,486.0,864,50.0,28.4,True
+1084,36.133,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,39.600,996.6,245.6,753.6,0,486.0,864,50.0,28.4,True
+1085,36.167,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,39.633,996.6,245.9,753.6,0,486.0,864,50.0,28.5,True
+1086,36.200,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,39.667,996.6,246.2,753.6,0,486.0,864,50.0,28.5,True
+1087,36.233,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,39.700,996.7,246.4,753.7,0,486.0,864,50.0,28.5,True
+1088,36.267,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,39.733,996.7,246.6,753.7,0,486.0,864,50.0,28.5,True
+1089,36.300,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,39.767,996.8,246.8,753.8,0,486.0,864,50.0,28.6,True
+1090,36.333,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,39.800,996.9,247.0,753.9,0,486.0,864,50.0,28.6,True
+1091,36.367,13,Cam A · guest close-up,Guest CU medium,guest,(pause),,39.833,997.1,247.1,754.1,0,486.0,864,50.0,28.6,True
+1092,36.400,14,Cam A · guest close-up,Guest CU tight,guest,(pause),,39.867,989.5,248.3,802.8,9.3,373.5,664,50.0,36.0,True
+1093,36.433,14,Cam A · guest close-up,Guest CU tight,guest,(pause),,39.900,989.1,248.4,802.3,9.3,373.5,664,50.0,36.0,True
+1094,36.467,14,Cam A · guest close-up,Guest CU tight,guest,(pause),,39.933,988.6,248.4,801.9,9.4,373.5,664,50.0,36.0,True
+1095,36.500,14,Cam A · guest close-up,Guest CU tight,guest,(pause),,39.967,988.2,248.5,801.4,9.4,373.5,664,50.0,36.0,True
+1096,36.533,14,Cam A · guest close-up,Guest CU tight,guest,(pause),,40.000,987.7,248.5,800.9,9.5,373.5,664,50.0,36.0,True
+1097,36.567,14,Cam A · guest close-up,Guest CU tight,guest,(pause),,40.033,987.2,248.6,800.5,9.5,373.5,664,50.0,36.0,True
+1098,36.600,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,40.067,986.7,248.6,800.0,9.6,373.5,664,50.0,36.0,True
+1099,36.633,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,40.100,986.3,248.7,799.5,9.7,373.5,664,50.0,36.0,True
+1100,36.667,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,40.133,985.9,248.8,799.1,9.7,373.5,664,50.0,36.0,True
+1101,36.700,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,40.167,985.5,248.9,798.7,9.8,373.5,664,50.0,36.0,True
+1102,36.733,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,40.200,985.1,248.9,798.4,9.9,373.5,664,50.0,36.0,True
+1103,36.767,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,40.233,984.8,249.0,798.1,9.9,373.5,664,50.0,36.0,True
+1104,36.800,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,40.267,984.6,249.0,797.9,9.9,373.5,664,50.0,36.0,True
+1105,36.833,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,40.300,984.5,249.0,797.8,9.9,373.5,664,50.0,36.0,True
+1106,36.867,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,40.333,984.5,249.0,797.7,9.9,373.5,664,50.0,36.0,True
+1107,36.900,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,40.367,984.6,248.9,797.8,9.9,373.5,664,50.0,36.0,True
+1108,36.933,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,40.400,984.8,248.8,798.1,9.8,373.5,664,50.0,36.0,True
+1109,36.967,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,40.433,985.2,248.7,798.4,9.7,373.5,664,50.0,36.0,True
+1110,37.000,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,40.467,985.7,248.6,798.9,9.6,373.5,664,50.0,36.0,True
+1111,37.033,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,40.500,986.4,248.4,799.6,9.4,373.5,664,50.0,36.0,True
+1112,37.067,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,feel,40.533,987.2,248.2,800.5,9.2,373.5,664,50.0,36.0,True
+1113,37.100,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,feel,40.567,988.2,248.0,801.5,9.0,373.5,664,50.0,36.0,True
+1114,37.133,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,feel,40.600,989.5,247.8,802.7,8.8,373.5,664,50.0,36.0,True
+1115,37.167,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,feel,40.633,990.9,247.6,804.1,8.5,373.5,664,50.0,36.0,True
+1116,37.200,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,feel,40.667,992.5,247.3,805.7,8.3,373.5,664,50.0,36.0,True
+1117,37.233,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,like,40.700,994.3,247.0,807.6,8.0,373.5,664,50.0,36.0,True
+1118,37.267,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,like,40.733,996.3,246.8,809.6,7.7,373.5,664,50.0,36.0,True
+1119,37.300,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,like,40.767,998.5,246.5,811.8,7.5,373.5,664,50.0,36.0,True
+1120,37.333,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,40.800,1000.9,246.3,814.1,7.3,373.5,664,50.0,36.0,True
+1121,37.367,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,40.833,1003.5,246.1,816.7,7.0,373.5,664,50.0,36.0,True
+1122,37.400,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,40.867,1006.2,245.9,819.4,6.9,373.5,664,50.0,36.0,True
+1123,37.433,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,40.900,1009.0,245.7,822.3,6.7,373.5,664,50.0,36.0,True
+1124,37.467,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,40.933,1012.0,245.6,825.3,6.6,373.5,664,50.0,36.0,True
+1125,37.500,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,was,40.967,1015.1,245.5,828.4,6.5,373.5,664,50.0,36.0,True
+1126,37.533,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,was,41.000,1018.3,245.4,831.6,6.4,373.5,664,50.0,36.0,True
+1127,37.567,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,was,41.033,1021.6,245.4,834.8,6.3,373.5,664,50.0,36.0,True
+1128,37.600,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.067,1024.9,245.4,838.1,6.3,373.5,664,50.0,36.0,True
+1129,37.633,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.100,1028.2,245.4,841.5,6.3,373.5,664,50.0,36.0,True
+1130,37.667,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.133,1031.5,245.4,844.8,6.4,373.5,664,50.0,36.0,True
+1131,37.700,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.167,1034.8,245.5,848.1,6.4,373.5,664,50.0,36.0,True
+1132,37.733,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.200,1038.1,245.6,851.3,6.5,373.5,664,50.0,36.0,True
+1133,37.767,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.233,1041.3,245.7,854.5,6.6,373.5,664,50.0,36.0,True
+1134,37.800,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.267,1044.4,245.8,857.6,6.8,373.5,664,50.0,36.0,True
+1135,37.833,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.300,1047.4,245.9,860.6,6.9,373.5,664,50.0,36.0,True
+1136,37.867,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.333,1050.3,246.1,863.5,7.1,373.5,664,50.0,36.0,True
+1137,37.900,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.367,1053.1,246.3,866.3,7.3,373.5,664,50.0,36.0,True
+1138,37.933,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.400,1055.7,246.5,869.0,7.5,373.5,664,50.0,36.0,True
+1139,37.967,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,awesome,41.433,1058.2,246.8,871.5,7.7,373.5,664,50.0,36.0,True
+1140,38.000,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.467,1060.6,247.0,873.9,8.0,373.5,664,50.0,36.0,True
+1141,38.033,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.500,1062.9,247.3,876.1,8.3,373.5,664,50.0,36.0,True
+1142,38.067,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.533,1065.0,247.7,878.2,8.7,373.5,664,50.0,36.0,True
+1143,38.100,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.567,1067.0,248.1,880.2,9.1,373.5,664,50.0,36.0,True
+1144,38.133,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.600,1068.8,248.5,882.1,9.5,373.5,664,50.0,36.0,True
+1145,38.167,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.633,1070.6,249.0,883.8,10.0,373.5,664,50.0,36.0,True
+1146,38.200,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.667,1072.2,249.6,885.5,10.6,373.5,664,50.0,36.0,True
+1147,38.233,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.700,1073.7,250.2,887.0,11.2,373.5,664,50.0,36.0,True
+1148,38.267,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.733,1075.2,250.8,888.4,11.8,373.5,664,50.0,36.0,True
+1149,38.300,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.767,1076.5,251.5,889.7,12.5,373.5,664,50.0,36.0,True
+1150,38.333,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,because,41.800,1077.7,252.3,891.0,13.2,373.5,664,50.0,36.0,True
+1151,38.367,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,41.833,1078.8,253.1,892.1,14.0,373.5,664,50.0,36.0,True
+1152,38.400,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,41.867,1079.9,253.9,893.1,14.8,373.5,664,50.0,36.0,True
+1153,38.433,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,41.900,1080.9,254.7,894.1,15.6,373.5,664,50.0,36.0,True
+1154,38.467,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,41.933,1081.7,255.5,895.0,16.5,373.5,664,50.0,36.0,True
+1155,38.500,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,41.967,1082.6,256.3,895.8,17.3,373.5,664,50.0,36.0,True
+1156,38.533,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,42.000,1083.3,257.2,896.5,18.1,373.5,664,50.0,36.0,True
+1157,38.567,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,42.033,1084.0,258.0,897.2,19.0,373.5,664,50.0,36.0,True
+1158,38.600,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,42.067,1084.6,258.8,897.8,19.8,373.5,664,50.0,36.0,True
+1159,38.633,14,Cam A · guest close-up,Guest CU tight,guest,GUEST,I,42.100,1085.1,259.6,898.3,20.5,373.5,664,50.0,36.0,True
+1160,38.667,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,42.867,1040.8,298.9,797.8,0,486.0,864,50.0,34.6,True
+1161,38.700,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,42.900,1038.7,299.1,795.7,0,486.0,864,50.0,34.6,True
+1162,38.733,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,42.933,1036.8,299.2,793.8,0,486.0,864,50.0,34.6,True
+1163,38.767,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,42.967,1035.3,299.1,792.3,0,486.0,864,50.0,34.6,True
+1164,38.800,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,43.000,1034.1,298.7,791.1,0,486.0,864,50.0,34.6,True
+1165,38.833,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,43.033,1033.2,298.2,790.2,0,486.0,864,50.0,34.5,True
+1166,38.867,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,43.067,1032.7,297.4,789.7,0,486.0,864,50.0,34.4,True
+1167,38.900,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,43.100,1032.5,296.4,789.5,0,486.0,864,50.0,34.3,True
+1168,38.933,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,I,43.133,1032.6,295.2,789.6,0,486.0,864,50.0,34.2,True
+1169,38.967,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,really,43.167,1033.0,293.8,790.0,0,486.0,864,50.0,34.0,True
+1170,39.000,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,really,43.200,1033.7,292.2,790.7,0,486.0,864,50.0,33.8,True
+1171,39.033,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,really,43.233,1034.6,290.5,791.6,0,486.0,864,50.0,33.6,True
+1172,39.067,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,really,43.267,1035.6,288.8,792.6,0,486.0,864,50.0,33.4,True
+1173,39.100,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,really,43.300,1036.8,286.9,793.8,0,486.0,864,50.0,33.2,True
+1174,39.133,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,really,43.333,1038.0,285.0,795.0,0,486.0,864,50.0,33.0,True
+1175,39.167,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,really,43.367,1039.2,283.1,796.2,0,486.0,864,50.0,32.8,True
+1176,39.200,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,needed,43.400,1040.4,281.2,797.4,0,486.0,864,50.0,32.5,True
+1177,39.233,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,needed,43.433,1041.5,279.3,798.5,0,486.0,864,50.0,32.3,True
+1178,39.267,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,needed,43.467,1042.5,277.5,799.5,0,486.0,864,50.0,32.1,True
+1179,39.300,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,needed,43.500,1043.4,275.8,800.4,0,486.0,864,50.0,31.9,True
+1180,39.333,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,needed,43.533,1044.1,274.2,801.1,0,486.0,864,50.0,31.7,True
+1181,39.367,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,needed,43.567,1044.7,272.6,801.7,0,486.0,864,50.0,31.6,True
+1182,39.400,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,needed,43.600,1045.1,271.2,802.1,0,486.0,864,50.0,31.4,True
+1183,39.433,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,needed,43.633,1045.3,269.9,802.3,0,486.0,864,50.0,31.2,True
+1184,39.467,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,it.,43.667,1045.4,268.7,802.4,0,486.0,864,50.0,31.1,True
+1185,39.500,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,it.,43.700,1045.4,267.7,802.4,0,486.0,864,50.0,31.0,True
+1186,39.533,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,it.,43.733,1045.1,266.7,802.1,0,486.0,864,50.0,30.9,True
+1187,39.567,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,it.,43.767,1044.8,265.9,801.8,0,486.0,864,50.0,30.8,True
+1188,39.600,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,it.,43.800,1044.4,265.1,801.4,0,486.0,864,50.0,30.7,True
+1189,39.633,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,it.,43.833,1043.9,264.4,800.9,0,486.0,864,50.0,30.6,True
+1190,39.667,15,Cam A · guest close-up,Guest CU medium,guest,GUEST,it.,43.867,1043.3,263.9,800.3,0,486.0,864,50.0,30.5,True
+1191,39.700,15,Cam A · guest close-up,Guest CU medium,guest,(pause),,43.900,1042.7,263.4,799.7,0,486.0,864,50.0,30.5,True
+1192,39.733,15,Cam A · guest close-up,Guest CU medium,guest,(pause),,43.933,1042.1,262.9,799.1,0,486.0,864,50.0,30.4,True
+1193,39.767,16,Cam B · host close-up,Host CU (listening),host,(pause),,46.600,906.1,225.4,663.1,0,486.0,864,50.0,26.1,True
+1194,39.800,16,Cam B · host close-up,Host CU (listening),host,(pause),,46.633,906.6,225.8,663.6,0,486.0,864,50.0,26.1,True
+1195,39.833,16,Cam B · host close-up,Host CU (listening),host,(pause),,46.667,907.2,226.2,664.2,0,486.0,864,50.0,26.2,True
+1196,39.867,16,Cam B · host close-up,Host CU (listening),host,(pause),,46.700,907.9,226.8,664.9,0,486.0,864,50.0,26.2,True
+1197,39.900,16,Cam B · host close-up,Host CU (listening),host,(pause),,46.733,908.7,227.4,665.7,0,486.0,864,50.0,26.3,True
+1198,39.933,16,Cam B · host close-up,Host CU (listening),host,(pause),,46.767,909.6,228.0,666.6,0,486.0,864,50.0,26.4,True
+1199,39.967,16,Cam B · host close-up,Host CU (listening),host,GUEST,There,46.800,910.5,228.7,667.5,0,486.0,864,50.0,26.5,True
+1200,40.000,16,Cam B · host close-up,Host CU (listening),host,GUEST,There,46.833,911.4,229.4,668.4,0,486.0,864,50.0,26.5,True
+1201,40.033,16,Cam B · host close-up,Host CU (listening),host,GUEST,There,46.867,912.4,230.0,669.4,0,486.0,864,50.0,26.6,True
+1202,40.067,16,Cam B · host close-up,Host CU (listening),host,GUEST,There,46.900,913.4,230.6,670.4,0,486.0,864,50.0,26.7,True
+1203,40.100,16,Cam B · host close-up,Host CU (listening),host,GUEST,are,46.933,914.3,231.1,671.3,0,486.0,864,50.0,26.8,True
+1204,40.133,16,Cam B · host close-up,Host CU (listening),host,GUEST,are,46.967,915.2,231.6,672.2,0,486.0,864,50.0,26.8,True
+1205,40.167,16,Cam B · host close-up,Host CU (listening),host,GUEST,are,47.000,916.0,231.9,673.0,0,486.0,864,50.0,26.8,True
+1206,40.200,16,Cam B · host close-up,Host CU (listening),host,GUEST,are,47.033,916.7,232.2,673.7,0,486.0,864,50.0,26.9,True
+1207,40.233,16,Cam B · host close-up,Host CU (listening),host,GUEST,are,47.067,917.4,232.5,674.4,0,486.0,864,50.0,26.9,True
+1208,40.267,16,Cam B · host close-up,Host CU (listening),host,GUEST,good,47.100,918.0,232.6,675.0,0,486.0,864,50.0,26.9,True
+1209,40.300,16,Cam B · host close-up,Host CU (listening),host,GUEST,good,47.133,918.4,232.8,675.4,0,486.0,864,50.0,26.9,True
+1210,40.333,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,good,47.167,970.2,284.0,727.2,0,486.0,864,50.0,32.9,True
+1211,40.367,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,good,47.200,969.6,284.1,726.6,0,486.0,864,50.0,32.9,True
+1212,40.400,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,good,47.233,969.0,284.3,726.0,0,486.0,864,50.0,32.9,True
+1213,40.433,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,good,47.267,968.4,284.4,725.4,0,486.0,864,50.0,32.9,True
+1214,40.467,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,good,47.300,967.9,284.6,724.9,0,486.0,864,50.0,32.9,True
+1215,40.500,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,people,47.333,967.3,284.8,724.3,0,486.0,864,50.0,33.0,True
+1216,40.533,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,people,47.367,966.8,285.1,723.8,0,486.0,864,50.0,33.0,True
+1217,40.567,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,people,47.400,966.3,285.3,723.3,0,486.0,864,50.0,33.0,True
+1218,40.600,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,people,47.433,965.8,285.6,722.8,0,486.0,864,50.0,33.1,True
+1219,40.633,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,people,47.467,965.3,285.9,722.3,0,486.0,864,50.0,33.1,True
+1220,40.667,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,people,47.500,964.8,286.2,721.8,0,486.0,864,50.0,33.1,True
+1221,40.700,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,people,47.533,964.4,286.5,721.4,0,486.0,864,50.0,33.2,True
+1222,40.733,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,people,47.567,964.0,286.8,721.0,0,486.0,864,50.0,33.2,True
+1223,40.767,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,47.600,963.6,287.2,720.6,0,486.0,864,50.0,33.2,True
+1224,40.800,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,47.633,963.3,287.6,720.3,0,486.0,864,50.0,33.3,True
+1225,40.833,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,47.667,962.9,288.0,719.9,0,486.0,864,50.0,33.3,True
+1226,40.867,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,47.700,962.6,288.4,719.6,0,486.0,864,50.0,33.4,True
+1227,40.900,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,47.733,962.2,288.8,719.2,0,486.0,864,50.0,33.4,True
+1228,40.933,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,out,47.767,961.9,289.2,718.9,0,486.0,864,50.0,33.5,True
+1229,40.967,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,there,47.800,961.6,289.7,718.6,0,486.0,864,50.0,33.5,True
+1230,41.000,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,there,47.833,961.3,290.1,718.3,0,486.0,864,50.0,33.6,True
+1231,41.033,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,there,47.867,961.0,290.6,718.0,0,486.0,864,50.0,33.6,True
+1232,41.067,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,there,47.900,960.8,291.0,717.8,0,486.0,864,50.0,33.7,True
+1233,41.100,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,there,47.933,960.5,291.5,717.5,0,486.0,864,50.0,33.7,True
+1234,41.133,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,there,47.967,960.2,291.9,717.2,0,486.0,864,50.0,33.8,True
+1235,41.167,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,there,48.000,960.0,292.4,717.0,0,486.0,864,50.0,33.8,True
+1236,41.200,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,there,48.033,959.8,292.8,716.8,0,486.0,864,50.0,33.9,True
+1237,41.233,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,there,48.067,959.5,293.2,716.5,0,486.0,864,50.0,33.9,True
+1238,41.267,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,that,48.100,959.3,293.6,716.3,0,486.0,864,50.0,34.0,True
+1239,41.300,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,that,48.133,959.1,294.0,716.1,0,486.0,864,50.0,34.0,True
+1240,41.333,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,that,48.167,959.0,294.4,716.0,0,486.0,864,50.0,34.1,True
+1241,41.367,17,Cam A · guest close-up,Guest CU medium,guest,GUEST,that,48.200,958.8,294.8,715.8,0,486.0,864,50.0,34.1,True
+1242,41.400,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,48.700,957.8,301.3,771.1,62.2,373.5,664,50.0,36.0,True
+1243,41.433,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,48.733,957.7,301.4,770.9,62.4,373.5,664,50.0,36.0,True
+1244,41.467,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,48.767,957.5,301.6,770.7,62.5,373.5,664,50.0,36.0,True
+1245,41.500,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,48.800,957.3,301.7,770.6,62.7,373.5,664,50.0,36.0,True
+1246,41.533,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,48.833,957.1,301.9,770.4,62.8,373.5,664,50.0,36.0,True
+1247,41.567,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,48.867,956.9,302.0,770.1,63.0,373.5,664,50.0,36.0,True
+1248,41.600,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,48.900,956.7,302.2,769.9,63.1,373.5,664,50.0,36.0,True
+1249,41.633,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,48.933,956.5,302.3,769.7,63.3,373.5,664,50.0,36.0,True
+1250,41.667,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,48.967,956.2,302.5,769.5,63.4,373.5,664,50.0,36.0,True
+1251,41.700,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,actually,49.000,956.0,302.6,769.3,63.5,373.5,664,50.0,36.0,True
+1252,41.733,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,actually,49.033,955.8,302.7,769.1,63.7,373.5,664,50.0,36.0,True
+1253,41.767,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,actually,49.067,955.6,302.8,768.9,63.8,373.5,664,50.0,36.0,True
+1254,41.800,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,actually,49.100,955.4,302.9,768.7,63.8,373.5,664,50.0,36.0,True
+1255,41.833,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,actually,49.133,955.2,302.9,768.5,63.9,373.5,664,50.0,36.0,True
+1256,41.867,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,actually,49.167,955.1,303.0,768.3,63.9,373.5,664,50.0,36.0,True
+1257,41.900,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,actually,49.200,954.9,303.0,768.1,63.9,373.5,664,50.0,36.0,True
+1258,41.933,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,actually,49.233,954.8,303.0,768.0,63.9,373.5,664,50.0,36.0,True
+1259,41.967,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,care,49.267,954.6,303.0,767.9,63.9,373.5,664,50.0,36.0,True
+1260,42.000,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,care,49.300,954.5,302.9,767.8,63.9,373.5,664,50.0,36.0,True
+1261,42.033,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,care,49.333,954.5,302.9,767.7,63.8,373.5,664,50.0,36.0,True
+1262,42.067,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,care,49.367,954.4,302.8,767.6,63.7,373.5,664,50.0,36.0,True
+1263,42.100,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,care,49.400,954.4,302.7,767.6,63.6,373.5,664,50.0,36.0,True
+1264,42.133,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,care,49.433,954.4,302.6,767.6,63.5,373.5,664,50.0,36.0,True
+1265,42.167,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,about,49.467,954.4,302.5,767.6,63.4,373.5,664,50.0,36.0,True
+1266,42.200,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,about,49.500,954.4,302.3,767.7,63.3,373.5,664,50.0,36.0,True
+1267,42.233,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,about,49.533,954.5,302.2,767.7,63.2,373.5,664,50.0,36.0,True
+1268,42.267,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,about,49.567,954.6,302.1,767.8,63.1,373.5,664,50.0,36.0,True
+1269,42.300,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,about,49.600,954.7,302.0,767.9,62.9,373.5,664,50.0,36.0,True
+1270,42.333,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,about,49.633,954.8,301.9,768.1,62.8,373.5,664,50.0,36.0,True
+1271,42.367,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,your,49.667,955.0,301.7,768.2,62.7,373.5,664,50.0,36.0,True
+1272,42.400,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,your,49.700,955.1,301.6,768.4,62.6,373.5,664,50.0,36.0,True
+1273,42.433,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,your,49.733,955.3,301.6,768.6,62.5,373.5,664,50.0,36.0,True
+1274,42.467,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,your,49.767,955.5,301.5,768.8,62.4,373.5,664,50.0,36.0,True
+1275,42.500,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,your,49.800,955.7,301.4,769.0,62.4,373.5,664,50.0,36.0,True
+1276,42.533,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,well,49.833,955.9,301.4,769.2,62.3,373.5,664,50.0,36.0,True
+1277,42.567,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,well,49.867,956.1,301.3,769.3,62.3,373.5,664,50.0,36.0,True
+1278,42.600,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,well,49.900,956.3,301.3,769.5,62.3,373.5,664,50.0,36.0,True
+1279,42.633,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,well,49.933,956.5,301.3,769.7,62.3,373.5,664,50.0,36.0,True
+1280,42.667,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,-being,49.967,956.7,301.3,769.9,62.3,373.5,664,50.0,36.0,True
+1281,42.700,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,-being,50.000,956.8,301.3,770.1,62.3,373.5,664,50.0,36.0,True
+1282,42.733,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,-being,50.033,957.0,301.4,770.2,62.3,373.5,664,50.0,36.0,True
+1283,42.767,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,-being,50.067,957.1,301.4,770.4,62.4,373.5,664,50.0,36.0,True
+1284,42.800,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,-being,50.100,957.2,301.5,770.5,62.5,373.5,664,50.0,36.0,True
+1285,42.833,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,-being,50.133,957.3,301.6,770.5,62.5,373.5,664,50.0,36.0,True
+1286,42.867,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,-being,50.167,957.4,301.7,770.6,62.6,373.5,664,50.0,36.0,True
+1287,42.900,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,-being,50.200,957.4,301.7,770.7,62.7,373.5,664,50.0,36.0,True
+1288,42.933,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,50.233,957.4,301.8,770.7,62.8,373.5,664,50.0,36.0,True
+1289,42.967,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,50.267,957.4,301.9,770.7,62.9,373.5,664,50.0,36.0,True
+1290,43.000,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,50.300,957.4,302.0,770.6,63.0,373.5,664,50.0,36.0,True
+1291,43.033,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,50.333,957.3,302.2,770.6,63.1,373.5,664,50.0,36.0,True
+1292,43.067,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,50.367,957.3,302.3,770.5,63.2,373.5,664,50.0,36.0,True
+1293,43.100,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,50.400,957.2,302.4,770.4,63.3,373.5,664,50.0,36.0,True
+1294,43.133,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,50.433,957.1,302.5,770.3,63.5,373.5,664,50.0,36.0,True
+1295,43.167,18,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,50.467,957.0,302.6,770.2,63.6,373.5,664,50.0,36.0,True
+1296,43.200,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,51.000,956.4,306.2,713.4,0,486.0,864,50.0,35.4,True
+1297,43.233,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,51.033,956.3,306.1,713.3,0,486.0,864,50.0,35.4,True
+1298,43.267,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,51.067,956.3,306.0,713.3,0,486.0,864,50.0,35.4,True
+1299,43.300,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,51.100,956.3,305.9,713.3,0,486.0,864,50.0,35.4,True
+1300,43.333,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,51.133,956.3,305.8,713.3,0,486.0,864,50.0,35.4,True
+1301,43.367,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,51.167,956.3,305.7,713.3,0,486.0,864,50.0,35.4,True
+1302,43.400,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,51.200,956.3,305.5,713.3,0,486.0,864,50.0,35.4,True
+1303,43.433,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,51.233,956.4,305.3,713.4,0,486.0,864,50.0,35.3,True
+1304,43.467,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,51.267,956.5,305.2,713.5,0,486.0,864,50.0,35.3,True
+1305,43.500,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,51.300,956.6,305.0,713.6,0,486.0,864,50.0,35.3,True
+1306,43.533,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,have,51.333,956.7,304.7,713.7,0,486.0,864,50.0,35.3,True
+1307,43.567,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,have,51.367,956.9,304.5,713.9,0,486.0,864,50.0,35.2,True
+1308,43.600,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,have,51.400,957.0,304.2,714.0,0,486.0,864,50.0,35.2,True
+1309,43.633,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,have,51.433,957.2,303.9,714.2,0,486.0,864,50.0,35.2,True
+1310,43.667,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,to,51.467,957.5,303.6,714.5,0,486.0,864,50.0,35.1,True
+1311,43.700,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,to,51.500,957.7,303.3,714.7,0,486.0,864,50.0,35.1,True
+1312,43.733,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,to,51.533,958.0,303.0,715.0,0,486.0,864,50.0,35.1,True
+1313,43.767,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,"know,",51.567,958.3,302.7,715.3,0,486.0,864,50.0,35.0,True
+1314,43.800,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,"know,",51.600,958.6,302.4,715.6,0,486.0,864,50.0,35.0,True
+1315,43.833,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,"know,",51.633,958.9,302.0,715.9,0,486.0,864,50.0,35.0,True
+1316,43.867,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,"know,",51.667,959.3,301.7,716.3,0,486.0,864,50.0,34.9,True
+1317,43.900,19,Cam A · guest close-up,Guest CU medium,guest,(pause),,51.700,959.6,301.3,716.6,0,486.0,864,50.0,34.9,True
+1318,43.933,19,Cam A · guest close-up,Guest CU medium,guest,(pause),,51.733,960.0,301.0,717.0,0,486.0,864,50.0,34.8,True
+1319,43.967,19,Cam A · guest close-up,Guest CU medium,guest,(pause),,51.767,960.3,300.6,717.3,0,486.0,864,50.0,34.8,True
+1320,44.000,19,Cam A · guest close-up,Guest CU medium,guest,(pause),,51.800,960.7,300.3,717.7,0,486.0,864,50.0,34.8,True
+1321,44.033,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,you,51.833,961.1,300.0,718.1,0,486.0,864,50.0,34.7,True
+1322,44.067,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,have,51.867,961.4,299.7,718.4,0,486.0,864,50.0,34.7,True
+1323,44.100,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,have,51.900,961.8,299.3,718.8,0,486.0,864,50.0,34.6,True
+1324,44.133,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,have,51.933,962.1,299.0,719.1,0,486.0,864,50.0,34.6,True
+1325,44.167,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,to,51.967,962.5,298.7,719.5,0,486.0,864,50.0,34.6,True
+1326,44.200,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,to,52.000,962.9,298.4,719.9,0,486.0,864,50.0,34.5,True
+1327,44.233,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,to,52.033,963.2,298.1,720.2,0,486.0,864,50.0,34.5,True
+1328,44.267,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,realize,52.067,963.6,297.8,720.6,0,486.0,864,50.0,34.5,True
+1329,44.300,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,realize,52.100,963.9,297.6,720.9,0,486.0,864,50.0,34.4,True
+1330,44.333,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,realize,52.133,964.2,297.3,721.2,0,486.0,864,50.0,34.4,True
+1331,44.367,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,realize,52.167,964.6,297.0,721.6,0,486.0,864,50.0,34.4,True
+1332,44.400,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,realize,52.200,964.9,296.8,721.9,0,486.0,864,50.0,34.3,True
+1333,44.433,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,realize,52.233,965.2,296.5,722.2,0,486.0,864,50.0,34.3,True
+1334,44.467,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,realize,52.267,965.5,296.3,722.5,0,486.0,864,50.0,34.3,True
+1335,44.500,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,when,52.300,965.8,296.1,722.8,0,486.0,864,50.0,34.3,True
+1336,44.533,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,when,52.333,966.1,295.8,723.1,0,486.0,864,50.0,34.2,True
+1337,44.567,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,when,52.367,966.4,295.6,723.4,0,486.0,864,50.0,34.2,True
+1338,44.600,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,when,52.400,966.7,295.4,723.7,0,486.0,864,50.0,34.2,True
+1339,44.633,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,when,52.433,967.0,295.3,724.0,0,486.0,864,50.0,34.2,True
+1340,44.667,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,when,52.467,967.3,295.1,724.3,0,486.0,864,50.0,34.2,True
+1341,44.700,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,you're,52.500,967.6,295.0,724.6,0,486.0,864,50.0,34.1,True
+1342,44.733,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,you're,52.533,967.8,294.8,724.8,0,486.0,864,50.0,34.1,True
+1343,44.767,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,you're,52.567,968.1,294.7,725.1,0,486.0,864,50.0,34.1,True
+1344,44.800,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,you're,52.600,968.3,294.6,725.3,0,486.0,864,50.0,34.1,True
+1345,44.833,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,you're,52.633,968.6,294.5,725.6,0,486.0,864,50.0,34.1,True
+1346,44.867,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,being,52.667,968.8,294.4,725.8,0,486.0,864,50.0,34.1,True
+1347,44.900,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,being,52.700,969.0,294.3,726.0,0,486.0,864,50.0,34.1,True
+1348,44.933,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,being,52.733,969.3,294.2,726.3,0,486.0,864,50.0,34.1,True
+1349,44.967,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,being,52.767,969.5,294.2,726.5,0,486.0,864,50.0,34.0,True
+1350,45.000,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,being,52.800,969.7,294.1,726.7,0,486.0,864,50.0,34.0,True
+1351,45.033,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,being,52.833,969.9,294.0,726.9,0,486.0,864,50.0,34.0,True
+1352,45.067,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,helped,52.867,970.1,294.0,727.1,0,486.0,864,50.0,34.0,True
+1353,45.100,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,helped,52.900,970.3,293.9,727.3,0,486.0,864,50.0,34.0,True
+1354,45.133,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,helped,52.933,970.5,293.8,727.5,0,486.0,864,50.0,34.0,True
+1355,45.167,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,helped,52.967,970.7,293.7,727.7,0,486.0,864,50.0,34.0,True
+1356,45.200,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,helped,53.000,970.9,293.7,727.9,0,486.0,864,50.0,34.0,True
+1357,45.233,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,helped,53.033,971.0,293.6,728.0,0,486.0,864,50.0,34.0,True
+1358,45.267,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,helped,53.067,971.2,293.5,728.2,0,486.0,864,50.0,34.0,True
+1359,45.300,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,helped,53.100,971.4,293.4,728.4,0,486.0,864,50.0,34.0,True
+1360,45.333,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,helped,53.133,971.5,293.4,728.5,0,486.0,864,50.0,34.0,True
+1361,45.367,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,53.167,971.6,293.3,728.6,0,486.0,864,50.0,33.9,True
+1362,45.400,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,53.200,971.7,293.2,728.7,0,486.0,864,50.0,33.9,True
+1363,45.433,19,Cam A · guest close-up,Guest CU medium,guest,GUEST,and,53.233,971.9,293.2,728.9,0,486.0,864,50.0,33.9,True
+1364,45.467,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,53.867,979.0,288.2,792.3,49.2,373.5,664,50.0,36.0,True
+1365,45.500,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,53.900,979.0,288.4,792.3,49.3,373.5,664,50.0,36.0,True
+1366,45.533,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,53.933,979.0,288.5,792.2,49.5,373.5,664,50.0,36.0,True
+1367,45.567,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,53.967,979.0,288.7,792.2,49.7,373.5,664,50.0,36.0,True
+1368,45.600,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,54.000,979.0,288.8,792.2,49.8,373.5,664,50.0,36.0,True
+1369,45.633,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,54.033,979.0,289.0,792.3,49.9,373.5,664,50.0,36.0,True
+1370,45.667,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,54.067,979.0,289.1,792.3,50.0,373.5,664,50.0,36.0,True
+1371,45.700,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,54.100,979.1,289.2,792.4,50.1,373.5,664,50.0,36.0,True
+1372,45.733,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,have,54.133,979.2,289.3,792.4,50.2,373.5,664,50.0,36.0,True
+1373,45.767,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,have,54.167,979.3,289.3,792.5,50.3,373.5,664,50.0,36.0,True
+1374,45.800,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,have,54.200,979.4,289.3,792.7,50.3,373.5,664,50.0,36.0,True
+1375,45.833,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,have,54.233,979.6,289.3,792.9,50.3,373.5,664,50.0,36.0,True
+1376,45.867,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,54.267,979.8,289.3,793.1,50.2,373.5,664,50.0,36.0,True
+1377,45.900,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,54.300,980.1,289.2,793.3,50.2,373.5,664,50.0,36.0,True
+1378,45.933,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,54.333,980.4,289.1,793.6,50.1,373.5,664,50.0,36.0,True
+1379,45.967,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,54.367,980.7,288.9,793.9,49.9,373.5,664,50.0,36.0,True
+1380,46.000,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,to,54.400,981.1,288.8,794.3,49.7,373.5,664,50.0,36.0,True
+1381,46.033,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,take,54.433,981.5,288.6,794.7,49.5,373.5,664,50.0,36.0,True
+1382,46.067,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,take,54.467,981.9,288.3,795.2,49.3,373.5,664,50.0,36.0,True
+1383,46.100,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,take,54.500,982.4,288.0,795.7,49.0,373.5,664,50.0,36.0,True
+1384,46.133,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,take,54.533,983.0,287.7,796.2,48.7,373.5,664,50.0,36.0,True
+1385,46.167,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,take,54.567,983.6,287.4,796.8,48.4,373.5,664,50.0,36.0,True
+1386,46.200,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,take,54.600,984.2,287.1,797.4,48.0,373.5,664,50.0,36.0,True
+1387,46.233,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,54.633,984.8,286.7,798.1,47.7,373.5,664,50.0,36.0,True
+1388,46.267,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,54.667,985.5,286.4,798.8,47.3,373.5,664,50.0,36.0,True
+1389,46.300,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,54.700,986.2,286.0,799.5,47.0,373.5,664,50.0,36.0,True
+1390,46.333,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,54.733,987.0,285.6,800.2,46.6,373.5,664,50.0,36.0,True
+1391,46.367,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,54.767,987.8,285.3,801.0,46.2,373.5,664,50.0,36.0,True
+1392,46.400,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,54.800,988.6,284.9,801.8,45.8,373.5,664,50.0,36.0,True
+1393,46.433,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,54.833,989.4,284.5,802.7,45.5,373.5,664,50.0,36.0,True
+1394,46.467,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,54.867,990.3,284.1,803.6,45.1,373.5,664,50.0,36.0,True
+1395,46.500,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,that,54.900,991.2,283.8,804.5,44.7,373.5,664,50.0,36.0,True
+1396,46.533,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,54.933,992.2,283.4,805.4,44.4,373.5,664,50.0,36.0,True
+1397,46.567,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,54.967,993.2,283.0,806.4,44.0,373.5,664,50.0,36.0,True
+1398,46.600,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.000,994.2,282.7,807.5,43.6,373.5,664,50.0,36.0,True
+1399,46.633,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.033,995.3,282.3,808.6,43.3,373.5,664,50.0,36.0,True
+1400,46.667,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.067,996.5,282.0,809.7,42.9,373.5,664,50.0,36.0,True
+1401,46.700,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.100,997.7,281.6,810.9,42.6,373.5,664,50.0,36.0,True
+1402,46.733,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.133,998.9,281.3,812.2,42.2,373.5,664,50.0,36.0,True
+1403,46.767,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.167,1000.2,280.9,813.5,41.9,373.5,664,50.0,36.0,True
+1404,46.800,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.200,1001.6,280.6,814.9,41.6,373.5,664,50.0,36.0,True
+1405,46.833,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.233,1003.1,280.3,816.3,41.2,373.5,664,50.0,36.0,True
+1406,46.867,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.267,1004.6,279.9,817.9,40.9,373.5,664,50.0,36.0,True
+1407,46.900,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.300,1006.2,279.6,819.5,40.6,373.5,664,50.0,36.0,True
+1408,46.933,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.333,1007.9,279.3,821.1,40.2,373.5,664,50.0,36.0,True
+1409,46.967,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,and,55.367,1009.6,278.9,822.8,39.9,373.5,664,50.0,36.0,True
+1410,47.000,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.400,1011.4,278.6,824.6,39.6,373.5,664,50.0,36.0,True
+1411,47.033,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.433,1013.2,278.3,826.5,39.3,373.5,664,50.0,36.0,True
+1412,47.067,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.467,1015.1,278.1,828.3,39.0,373.5,664,50.0,36.0,True
+1413,47.100,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.500,1017.0,277.8,830.3,38.7,373.5,664,50.0,36.0,True
+1414,47.133,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.533,1018.9,277.5,832.2,38.5,373.5,664,50.0,36.0,True
+1415,47.167,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.567,1020.9,277.3,834.1,38.2,373.5,664,50.0,36.0,True
+1416,47.200,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.600,1022.8,277.1,836.0,38.0,373.5,664,50.0,36.0,True
+1417,47.233,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.633,1024.7,276.9,838.0,37.8,373.5,664,50.0,36.0,True
+1418,47.267,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.667,1026.6,276.7,839.8,37.7,373.5,664,50.0,36.0,True
+1419,47.300,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.700,1028.4,276.6,841.6,37.5,373.5,664,50.0,36.0,True
+1420,47.333,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.733,1030.1,276.5,843.4,37.4,373.5,664,50.0,36.0,True
+1421,47.367,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.767,1031.8,276.4,845.0,37.4,373.5,664,50.0,36.0,True
+1422,47.400,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.800,1033.3,276.4,846.5,37.4,373.5,664,50.0,36.0,True
+1423,47.433,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,pay,55.833,1034.7,276.4,848.0,37.4,373.5,664,50.0,36.0,True
+1424,47.467,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,it,55.867,1036.0,276.5,849.2,37.4,373.5,664,50.0,36.0,True
+1425,47.500,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,it,55.900,1037.1,276.5,850.4,37.5,373.5,664,50.0,36.0,True
+1426,47.533,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,it,55.933,1038.1,276.7,851.4,37.6,373.5,664,50.0,36.0,True
+1427,47.567,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,it,55.967,1038.9,276.8,852.2,37.8,373.5,664,50.0,36.0,True
+1428,47.600,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,it,56.000,1039.6,277.0,852.8,38.0,373.5,664,50.0,36.0,True
+1429,47.633,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,forward.,56.033,1040.1,277.2,853.3,38.2,373.5,664,50.0,36.0,True
+1430,47.667,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,forward.,56.067,1040.4,277.4,853.7,38.4,373.5,664,50.0,36.0,True
+1431,47.700,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,forward.,56.100,1040.6,277.7,853.8,38.6,373.5,664,50.0,36.0,True
+1432,47.733,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,forward.,56.133,1040.6,277.9,853.8,38.9,373.5,664,50.0,36.0,True
+1433,47.767,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,forward.,56.167,1040.4,278.1,853.7,39.1,373.5,664,50.0,36.0,True
+1434,47.800,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,forward.,56.200,1040.1,278.4,853.4,39.3,373.5,664,50.0,36.0,True
+1435,47.833,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,forward.,56.233,1039.7,278.6,853.0,39.5,373.5,664,50.0,36.0,True
+1436,47.867,20,Cam A · guest close-up,Guest CU tight,guest,GUEST,forward.,56.267,1039.2,278.7,852.5,39.7,373.5,664,50.0,36.0,True
+1437,47.900,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.300,1038.6,278.8,851.8,39.8,373.5,664,50.0,36.0,True
+1438,47.933,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.333,1037.9,278.9,851.1,39.9,373.5,664,50.0,36.0,True
+1439,47.967,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.367,1037.1,278.9,850.4,39.9,373.5,664,50.0,36.0,True
+1440,48.000,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.400,1036.3,278.9,849.6,39.8,373.5,664,50.0,36.0,True
+1441,48.033,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.433,1035.5,278.8,848.7,39.7,373.5,664,50.0,36.0,True
+1442,48.067,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.467,1034.6,278.6,847.9,39.6,373.5,664,50.0,36.0,True
+1443,48.100,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.500,1033.8,278.4,847.1,39.3,373.5,664,50.0,36.0,True
+1444,48.133,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.533,1033.0,278.1,846.2,39.0,373.5,664,50.0,36.0,True
+1445,48.167,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.567,1032.2,277.7,845.4,38.7,373.5,664,50.0,36.0,True
+1446,48.200,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.600,1031.4,277.3,844.6,38.3,373.5,664,50.0,36.0,True
+1447,48.233,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.633,1030.7,276.9,843.9,37.9,373.5,664,50.0,36.0,True
+1448,48.267,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.667,1030.0,276.4,843.2,37.4,373.5,664,50.0,36.0,True
+1449,48.300,20,Cam A · guest close-up,Guest CU tight,guest,(pause),,56.700,1029.4,275.9,842.6,36.9,373.5,664,50.0,36.0,True
