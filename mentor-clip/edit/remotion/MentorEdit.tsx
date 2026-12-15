@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame } from 'remotion';
 import { SettleShot } from '../components/SettleShot';
 import { DrawPath } from '../components/Diagrams';
 import { Grain, Vignette, DotGrid } from '../textures/Textures';
@@ -62,6 +62,26 @@ const Lockup: React.FC<{ setup?: string; hero?: string; at: number; heroAt: numb
     </div>
   );
 };
+
+/* generated image plate with slow push-in */
+const Plate: React.FC<{ src: string; b: Block; from?: number; to?: number; origin?: string; style?: React.CSSProperties }> = ({ src, b, from = 1.0, to = 1.07, origin = '50% 50%', style }) => {
+  const f = useCurrentFrame(); const k = interpolate(f, [0, b.f1 - b.f0], [from, to], clamp);
+  return <Img src={staticFile('assets/' + src)} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`, transformOrigin: origin, ...style }} />;
+};
+const TSHADOW = '0 4px 14px rgba(0,0,0,.6), 0 0 40px rgba(0,0,0,.45)';
+const TopLockup: React.FC<{ setup: string; hero: string; heroAt: number; top: number; size?: number; color?: string }> = ({ setup, hero, heroAt, top, size = 170, color = C.white }) => (
+  <div style={{ position: 'absolute', top, width: '100%', textShadow: TSHADOW }}><Lockup setup={setup} hero={hero} at={0} heroAt={heroAt} size={size} color={color} /></div>
+);
+/* retro OS window (from the user's .exe reference) */
+const RetroWindow: React.FC<{ title: string; x: number; y: number; w: number; h: number; scale?: number; children?: React.ReactNode }> = ({ title, x, y, w, h, scale = 1, children }) => (
+  <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, background: '#C9C6C0', border: '3px solid #F4F2EE', borderRightColor: '#55524D', borderBottomColor: '#55524D',
+    boxShadow: '0 14px 30px rgba(0,0,0,.45)', transform: `scale(${scale})`, fontFamily: "'Courier New', monospace" }}>
+    <div style={{ height: 34, background: 'linear-gradient(90deg, #8E1A24, #C3242F)', color: '#fff', fontSize: 22, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 8px' }}>
+      <span>{title}</span><span style={{ display: 'flex', gap: 4 }}>{['_', '□', '×'].map((c) => <span key={c} style={{ width: 22, height: 20, background: '#C9C6C0', color: '#111', fontSize: 16, display: 'grid', placeItems: 'center', border: '2px solid #F4F2EE', borderRightColor: '#55524D', borderBottomColor: '#55524D' }}>{c}</span>)}</span>
+    </div>
+    <div style={{ position: 'absolute', top: 34, left: 0, right: 0, bottom: 0, display: 'grid', placeItems: 'center' }}>{children}</div>
+  </div>
+);
 
 /* ---------- captions on footage ---------- */
 type Cue = { in_f: number; out_f: number; words: readonly { word: string; hero: boolean; in_f: number }[] };
@@ -128,8 +148,8 @@ const NameTag: React.FC<{ b: Block }> = ({ b }) => {
 const Poster: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0; const s = interpolate(f, [0, 8], [1.25, 1], { ...clamp, easing: easeOut });
   const holes = Array.from({ length: 16 }, (_, i) => i);
-  return (<AbsoluteFill><Spotlight />
-    <div style={{ position: 'absolute', left: 150, top: 300, width: 780, height: 1160, background: '#0d0b0c', transform: `scale(${s}) rotate(2deg)`, boxShadow: '0 40px 80px rgba(0,0,0,.6)' }}>
+  return (<AbsoluteFill style={{ background: '#3d7fd6' }}><Plate src="castle.png" b={b} from={1.0} to={1.06} origin="50% 30%" />
+    <div style={{ position: 'absolute', left: 150, top: 300, width: 780, height: 1160, background: '#0d0b0c', transform: `translateY(330px) scale(${s * 0.72}) rotate(3deg)`, transformOrigin: '50% 50%', boxShadow: '0 40px 80px rgba(0,0,0,.6)' }}>
       {[24, 724].map((x) => holes.map((i) => <div key={x + '-' + i} style={{ position: 'absolute', left: x, top: 30 + i * 70, width: 32, height: 40, borderRadius: 6, background: C.cream, opacity: 0.85 }} />))}
       <div style={{ position: 'absolute', left: 80, right: 80, top: 40, bottom: 40, overflow: 'hidden' }}>
         <Footage from={b.f0} gray={1} style={{ transform: 'scale(1.15)' }} /><Halftone opacity={0.3} />
@@ -155,8 +175,9 @@ const Stamp: React.FC<{ b: Block }> = ({ b }) => {
 const TypeCardScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0;
   return (<AbsoluteFill style={{ background: C.black }}>
-    <div style={{ position: 'absolute', left: 90, top: 520, width: 900, height: 880, transform: 'rotate(-2deg)', boxShadow: '0 40px 90px rgba(0,0,0,.6)' }}>
-      <PaperTex /><Tape x={-30} y={-16} rot={-24} /><Tape x={760} y={830} rot={-20} />
+    <Plate src="dinner.png" b={b} from={1.08} to={1.0} style={{ filter: 'brightness(.8)' }} />
+    <div style={{ position: 'absolute', left: 130, top: 600, width: 820, height: 720, transform: 'rotate(-2deg)', boxShadow: '0 40px 90px rgba(0,0,0,.6)' }}>
+      <PaperTex /><Tape x={-30} y={-16} rot={-24} /><Tape x={680} y={670} rot={-20} />
       <div style={{ position: 'absolute', inset: 70, display: 'grid', placeContent: 'center', textAlign: 'center' }}>
         <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 64, color: C.char, lineHeight: 1.1, ...blurIn(f, 0, 6) }}>{b.props.setup}</div>
         <div style={{ fontFamily: HEAVY, fontSize: 250, color: C.red, lineHeight: 1, marginTop: 20, ...blurIn(f, at, 6) }}>{b.props.hero}</div>
@@ -169,8 +190,8 @@ const Notes: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame();
   const spots = [[110, 640, -6], [420, 930, 4], [150, 1230, -3]];
   return (<AbsoluteFill style={{ background: C.char }}>
-    <AbsoluteFill style={{ background: `radial-gradient(90% 70% at 50% 35%, #3a3538 0%, ${C.black} 100%)` }} />
-    <DotGrid color={C.cream} opacity={0.08} spacing={30} size={2} />
+    <Plate src="desk.png" b={b} from={1.0} to={1.06} style={{ filter: 'brightness(.7)' }} />
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,8,11,.7) 0%, transparent 35%)' }} />
     <div style={{ position: 'absolute', top: 330, width: '100%' }}><Lockup setup="blessed me with" hero="NOT ONLY" at={0} heroAt={fr(28.12) - b.f0} size={150} /></div>
     {b.props.items.map(([t, s]: [string, number], i: number) => {
       const at = fr(s) - b.f0 - 3; const p = pop(f, at, 7); const [x, y, r] = spots[i];
@@ -225,7 +246,49 @@ const EndCard: React.FC<{ b: Block }> = ({ b }) => {
     <Grain opacity={0.09} />
   </AbsoluteFill>);
 };
-const INSERTS: Partial<Record<string, React.FC<{ b: Block }>>> = { path: PathScene, nametag: NameTag, poster: Poster, stamp: Stamp, typecard: TypeCardScene, notes: Notes, polaroid: Polaroid, redcard: RedCard, endcard: EndCard };
+const ChessScene: React.FC<{ b: Block }> = ({ b }) => {
+  const at = fr(b.props.at) - b.f0;
+  return (<AbsoluteFill style={{ background: C.black }}>
+    <Plate src="chess.png" b={b} from={1.0} to={1.08} origin="50% 55%" />
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,8,11,.55) 0%, transparent 30%)' }} />
+    <TopLockup setup="I had a few, but" hero="THE ONE" heroAt={at} top={190} size={190} />
+    <Grain opacity={0.07} />
+  </AbsoluteFill>);
+};
+const ComputerScene: React.FC<{ b: Block }> = ({ b }) => {
+  const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0;
+  const name: string = b.props.name; const n = Math.floor(interpolate(f, [at + 4, at + 4 + name.length * 1.2], [0, name.length], clamp));
+  const cursor = Math.floor(f / 8) % 2 === 0;
+  return (<AbsoluteFill style={{ background: '#0F3825' }}>
+    <Plate src="computer.png" b={b} from={1.04} to={1.0} origin="50% 45%" />
+    <div style={{ position: 'absolute', top: 300, width: '100%', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, color: C.cream, textShadow: TSHADOW, ...blurIn(f, 0, 6) }}>the one that sticks out the most</div>
+    {f >= at && <RetroWindow title="mentor.exe" x={318} y={700} w={442} h={322} scale={pop(f, at, 6)}>
+      <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: 22, color: '#333', marginBottom: 8 }}>{"C:\\MENTORS> open"}</div>
+        <div style={{ fontFamily: HEAVY, fontSize: 78, color: C.red, lineHeight: 1 }}>{name.slice(0, n)}<span style={{ opacity: cursor ? 1 : 0, color: C.black }}>_</span></div>
+      </div>
+    </RetroWindow>}
+    <Grain opacity={0.08} />
+  </AbsoluteFill>);
+};
+const GiftScene: React.FC<{ b: Block }> = ({ b }) => {
+  const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0;
+  return (<AbsoluteFill style={{ background: C.red }}>
+    <Plate src="gift.png" b={b} from={1.0} to={1.08} origin="50% 75%" />
+    <TopLockup setup="he blessed me in" hero="TREMENDOUS" heroAt={at} top={300} size={175} />
+    <div style={{ position: 'absolute', top: 300 + 175 * 1.32, width: '100%', textAlign: 'center', fontFamily: HEAVY, fontSize: 175, lineHeight: 0.92, color: C.cream, textShadow: TSHADOW, ...blurIn(f, fr(12.6) - b.f0, 6) }}>WAYS</div>
+    <Grain opacity={0.07} />
+  </AbsoluteFill>);
+};
+const HandsScene: React.FC<{ b: Block }> = ({ b }) => {
+  const at = fr(b.props.at) - b.f0;
+  return (<AbsoluteFill style={{ background: '#2a6fd0' }}>
+    <Plate src="hands.png" b={b} from={1.02} to={1.1} origin="45% 45%" />
+    <TopLockup setup="realize when you're being" hero="HELPED" heroAt={at} top={1040} size={210} />
+    <Grain opacity={0.09} />
+  </AbsoluteFill>);
+};
+const INSERTS: Partial<Record<string, React.FC<{ b: Block }>>> = { path: PathScene, nametag: NameTag, chess: ChessScene, computer: ComputerScene, gift: GiftScene, hands: HandsScene, poster: Poster, stamp: Stamp, typecard: TypeCardScene, notes: Notes, polaroid: Polaroid, redcard: RedCard, endcard: EndCard };
 
 /* ---------- footage block with treatments ---------- */
 const FootageBlock: React.FC<{ b: Block }> = ({ b }) => {
