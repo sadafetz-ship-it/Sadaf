@@ -6,7 +6,7 @@ import cuesJson from './cues.json';
 
 const cues = cuesJson as unknown as Cue[];
 export const TOTAL = 940;
-const GREEN = ((getInputProps() as any).accent as string) || '#8BFF3D';
+const GREEN = ((getInputProps() as any).accent as string) || '#2F5BFF';
 const shade = (hex: string, k: number) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 const DEEP = shade(GREEN, 0.38);
 const RED = '#E8382E';
@@ -289,7 +289,7 @@ const S12: React.FC<SP> = ({ at }) => {
       <div key={t} style={{ position: 'absolute', left: x, top: y, width: 400, height: 280, background: c, transform: `rotate(${r}deg)`, boxShadow: '0 14px 26px rgba(0,0,0,.35)', display: 'grid', placeItems: 'center', ...pop(f, a) }}>
         <div style={{ fontFamily: 'Caveat', fontSize: 100, color: '#222', position: 'relative' }}>{t}
           {m === 'x' ? <div style={{ position: 'absolute', left: -20, right: -20, top: '52%', height: 10, background: RED, borderRadius: 5, transform: `rotate(-6deg) scaleX(${prog(f, a + 8, 6)})`, transformOrigin: 'left' }} />
-            : <svg style={{ position: 'absolute', left: -50, top: -30, overflow: 'visible' }} width={10} height={10}><ellipse cx={170} cy={90} rx={200} ry={85} fill="none" stroke="#0E8A3A" strokeWidth={8} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(f, a + 8, 8)} /></svg>}
+            : <svg style={{ position: 'absolute', left: -50, top: -30, overflow: 'visible' }} width={10} height={10}><ellipse cx={170} cy={90} rx={200} ry={85} fill="none" stroke={GREEN} strokeWidth={8} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(f, a + 8, 8)} /></svg>}
         </div></div>); })}
     <Grain o={0.1} /><Vig a={0.45} />
   </AbsoluteFill>;
