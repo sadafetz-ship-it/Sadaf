@@ -240,27 +240,33 @@ const S9: React.FC<SP> = ({ at }) => {
   const n = Math.round(interpolate(f, [y, y + 16], [0, 20], clamp));
   const g = (i: number) => staticFile(`grid/g${i}.jpg`);
   // AI newspaper (assets/newspaper.png, 1536x1024) with keyed photo holes; photos sit behind it
-  const K = 0.76, NX = -50, NY = 600;
+  const K = 0.74, NX = -36, NY = 700;
   const hole = (x: number, y0: number, w: number, h: number, child: React.ReactNode) =>
     <div style={{ position: 'absolute', left: x - 6, top: y0 - 6, width: w + 12, height: h + 12, overflow: 'hidden', background: '#222' }}>{child}</div>;
   return <AbsoluteFill style={{ background: '#1a0f08' }}>
     <Plate src="study.jpg" style={{ filter: 'blur(4px) brightness(.72) sepia(.15)' }} />
-    <Cutout at={at} style={{ top: -70, left: 0, WebkitMaskImage: 'none' }} />
+    {/* AI picture of the speaker (FLUX Kontext), same placement as the reference woman */}
+    <Img src={A('spk_study.jpg')} style={{ position: 'absolute', left: 130, top: 150, width: 830, height: 1152, filter: 'blur(0.8px) brightness(.9)',
+      WebkitMaskImage: 'radial-gradient(48% 52% at 50% 45%,#000 62%,transparent 100%)' }} />
     <div style={{ position: 'absolute', left: NX, top: NY, width: 1536, height: 1024, transform: `scale(${K}) rotate(-0.6deg)`, transformOrigin: '0 0', filter: 'drop-shadow(0 18px 30px rgba(0,0,0,.5))', opacity: prog(f, 0, 4) }}>
-      {hole(799, 222, 594, 365, <Footage at={at} style={{ objectPosition: '50% 28%', filter: 'sepia(.35) contrast(1.05) brightness(.95)' }} />)}
-      {hole(401, 451, 327, 190, <Img src={g(8)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'sepia(.3) contrast(1.05)' }} />)}
-      {hole(399, 679, 326, 191, <Img src={g(6)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'sepia(.3) contrast(1.05)' }} />)}
+      {hole(799, 222, 594, 365, <Img src={A('spk_news1.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'sepia(.35) contrast(1.05)' }} />)}
+      {hole(401, 451, 327, 190, <Img src={A('spk_tv.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'sepia(.35) contrast(1.05)' }} />)}
+      {hole(399, 679, 326, 191, <Img src={A('spk_portrait.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'sepia(.35) contrast(1.05)' }} />)}
       <Img src={A('newspaper.png')} style={{ position: 'absolute', left: 0, top: 0, width: 1536, height: 1024 }} />
     </div>
     {/* desk in front of the paper */}
-    <div style={{ position: 'absolute', left: 0, top: 1335, width: 1080, height: 590, overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', left: 0, top: 1420, width: 1080, height: 500, overflow: 'hidden' }}>
       <Img src={A('study.jpg')} style={{ position: 'absolute', left: 0, top: -1225, width: 1080, height: 1920, filter: 'blur(4px) brightness(.8) sepia(.15)' }} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 40, background: 'linear-gradient(180deg,rgba(0,0,0,.45),transparent)' }} />
     </div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', ...blurIn(f, 0) }}><span style={{ ...serif(70, '#F4ECDA'), textShadow: '0 4px 18px rgba(0,0,0,.6)' }}>I've been a presenter for</span></div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 240, textAlign: 'center', opacity: f >= y ? 1 : 0 }}><span style={cream(200)}>{n} YEARS</span></div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 1500, textAlign: 'center', ...blurIn(f, 546 - at) }}><span style={cream(230)}>ON TV.</span></div>
-    <Grain o={0.16} /><Vig a={0.65} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 110, textAlign: 'center', ...blurIn(f, 0) }}><span style={{ ...serif(70, '#F4ECDA'), textShadow: '0 4px 18px rgba(0,0,0,.6)' }}>I've been a presenter for</span></div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 195, textAlign: 'center', opacity: f >= y ? 1 : 0 }}><span style={cream(200)}>{n} YEARS</span></div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 1560, textAlign: 'center', ...blurIn(f, 546 - at) }}><span style={cream(230)}>ON TV.</span></div>
+    {/* reference texture: warm faded film, haze, heavy grain */}
+    <AbsoluteFill style={{ background: '#C8823A', mixBlendMode: 'soft-light', opacity: 0.45 }} />
+    <AbsoluteFill style={{ background: 'radial-gradient(60% 45% at 50% 40%,rgba(255,214,160,.16),rgba(0,0,0,0) 70%)', mixBlendMode: 'screen' }} />
+    <AbsoluteFill style={{ background: 'rgba(40,24,12,.10)', mixBlendMode: 'lighten' }} />
+    <Grain o={0.26} /><Vig a={0.7} />
   </AbsoluteFill>;
 };
 
