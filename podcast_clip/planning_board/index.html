@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planning board</title>
+<meta name="claude:search" content="A planning board for a 31-second vertical podcast short, split into tabs for the overall plan, a shot list, an asset checklist and design rules. Each shot card shows its time, frames, camera, the spoken line, a storyboard frame and a recommendation, with a notes box and a tray where you paste or drop reference images. Dark editorial look, like a director's shot list or storyboard tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0d14;--card:#11151f;--line:#232a3a;--ink:#eef1f7;--mut:#9aa3b8;--acc:#2F5BFF;--acc2:#9db2ff;--chip:#161c2a}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:0 max(16px,4vw)}
+nav a{flex:none;color:var(--mut);text-decoration:none;font-weight:600;padding:16px 14px;border-bottom:2px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--acc)}
+main{max-width:980px;margin:0 auto;padding:24px max(16px,4vw) 80px}
+h1{font:400 italic clamp(36px,6vw,52px)/1.05 'Instrument Serif',serif;margin:8px 0 8px}
+h2{font:400 italic 40px/1.05 'Instrument Serif',serif;margin:40px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+p.lead{color:var(--mut);margin:0 0 20px;max-width:62ch}
+label.h{display:block;font-weight:600;margin:18px 0 8px}
+textarea{width:100%;min-height:96px;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;resize:vertical}
+textarea:focus,.tray:focus{outline:2px solid var(--acc);outline-offset:2px}
+.tray{margin-top:12px;border:1.5px dashed #3a4a7a;border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;cursor:text}
+.tray.drag{border-color:var(--acc);background:#121a33}
+.tray .hint{flex:1 1 220px;color:var(--mut);font-size:15px}
+.tray button,.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+.thumbs:empty{display:none}
+.th{position:relative;width:110px}
+.th img{width:110px;height:150px;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--line)}
+.th button{position:absolute;top:4px;right:4px;width:30px;height:30px;min-height:0;padding:0;border-radius:15px;background:#000a;border:0;color:#fff;font-size:16px;line-height:30px}
+.shot{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:18px;padding:20px;margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.meta b{font-size:18px}.meta span{color:var(--mut);font-variant-numeric:tabular-nums}
+.who{color:var(--mut);margin:4px 0 10px}
+.quote{font:400 italic clamp(24px,4vw,30px)/1.2 'Instrument Serif',serif;margin:6px 0 14px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start}
+.frame img{width:150px;border-radius:12px;border:1px solid var(--line);display:block}
+.frame small{color:var(--mut);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.chip b{color:var(--acc2);margin-right:4px}
+.rec{border-top:1px solid var(--line);padding-top:12px}
+.rec h4{margin:0 0 8px;color:var(--acc2);font-size:16px}
+.rec .t{display:flex;gap:12px;align-items:flex-start}
+.tag{flex:none;background:var(--acc2);color:#0a0d14;font-weight:700;font-size:13px;border-radius:8px;padding:4px 10px}
+.rec small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.mine{margin:14px 0 26px}
+.mine textarea{min-height:80px}
+.status{font-size:13px;color:var(--mut);margin-left:auto}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:14px}
+td input{width:22px;height:22px;accent-color:var(--acc)}
+.sw{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:8px;border:1px solid var(--line)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.dcard h3{margin:0 0 8px;font-size:16px;color:var(--acc2)}
+.sample{font:400 italic 34px/1 'Instrument Serif',serif}.sample b{display:block;font:700 46px/1 Inter;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-style:normal;text-transform:uppercase;color:#fff;margin-top:6px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.row{grid-template-columns:1fr}.frame img{width:160px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="scroll" id="nav">
+  <a href="#overall" class="on">Overall</a><a href="#shots">Shots</a><a href="#assets">Asset checklist</a><a href="#design">Design</a>
+</nav>
+<main>
+  <section id="overall">
+    <h1>Overall plan</h1>
+    <p class="lead">Hook idea, music, pacing, thumbnail, anything for Claude. Paste references for the whole video into the tray.</p>
+    <label class="h" for="t-overall">Your overall notes</label>
+    <textarea id="t-overall" data-k="overall" placeholder="e.g. Music: soft piano bed, lift on 'another level'. Thumbnail: guest close-up + 'TIKTOK SHOP NOW?'"></textarea>
+    <div class="tray" tabindex="0" data-k="overall"><span class="hint">References for Claude: click here and paste images (Ctrl/Cmd+V), drop them in, or add files.</span><button type="button">Add image</button><div class="thumbs"></div></div>
+    <p class="status" id="status">Connecting…</p>
+  </section>
+
+  <section id="shots"><h2>Shots</h2><div id="shotlist"></div></section>
+
+  <section id="assets"><h2>Asset checklist</h2>
+    <p class="lead">Tick each asset when it is final. Photo plates were made with Figma AI; speaker cut-outs come from the footage.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Done</th><th>Asset</th><th>Used in</th><th>Source</th></tr></thead><tbody id="assetrows"></tbody></table></div>
+  </section>
+
+  <section id="design"><h2>Design</h2>
+    <div class="dgrid">
+      <div class="dcard"><h3>Captions</h3><div class="sample">in the age of<b>Social</b></div><p class="lead" style="margin-top:12px">Instrument Serif italic for the spoken line, Anton caps for the key word on its own line.</p></div>
+      <div class="dcard"><h3>Accent</h3><p><span class="sw" style="background:#2F5BFF"></span>Studio LED Blue #2F5BFF</p><p class="lead">From the blue LED behind the foam wall. Used on key words, scribbles and 3D type depth.</p></div>
+      <div class="dcard"><h3>Motion</h3><p class="lead">Smooth and gentle: slow push-ins (about 6% over a scene), soft blur-ins of 6–8 frames, steady framing on the speakers. No fast whips, shakes or heavy moves.</p></div>
+      <div class="dcard"><h3>Audio</h3><p class="lead">Cleaned voice (gentle de-echo), loudness −14 LUFS. Music and sound effects to be chosen.</p></div>
+    </div>
+  </section>
+</main>
+<script>
+{
+const S=[
+ {n:1,a:0,b:56,who:'Host speaking · Host cam in a lamp-lit mirror',q:'What do you think if you had your eye on',g:['Win95 “question.exe” dialog types the question'],s:['Soft room tone'],tag:'HEAD-UI',rec:'Keep the host in the mirror; the dialog types his question word by word and settles in.',land:'Dialog lands on “What” at frame 0'},
+ {n:2,a:56,b:77,who:'Host speaking · Graphic',q:'social shopping',g:['Retro computer on green halftone','“social / SHOPPING” selected on screen'],s:['Mouse click on select'],tag:'UI',rec:'Text on the white screen gets selection handles, like the $60M reference.',land:'Lands on “social” at frame 56'},
+ {n:3,a:77,b:133,who:'Host speaking · Host cam',q:'today? What that looks like now',g:['NOW in Anton','Blue scribble under NOW'],s:[],tag:'HEAD-HERO',rec:'Stay on the host; NOW blurs in big, the scribble draws on under it.',land:'Lands on “now” at frame 123'},
+ {n:4,a:133,b:210,who:'Host speaking · Graphic',q:'in the age of social, with Whatnot and TikTok Shop.',g:['Red spotlight beam','Whatnot tile → TikTok Shop tile'],s:['Soft whoosh on tile swap'],tag:'PROP',rec:'One tile under the beam at a time; Whatnot swaps to TikTok Shop on the word.',land:'Swap on “TikTok” at frame 186'},
+ {n:5,a:210,b:261,who:'Host asks, guest answers · Guest cam',q:'Have you seen this? Oh my god,',g:['Torn paper strip “OH MY GOD”'],s:['Paper rustle'],tag:'HEAD-PROP',rec:'Guest laughs on camera; the taped paper strip drops in on “Oh”.',land:'Lands on “Oh” at frame 233'},
+ {n:6,a:261,b:364,who:'Guest speaking · Cut-out over meadow',q:'if I had TikTok Shop now, it would just be on another level.',g:['Mountain meadow plate','ANOTHER LEVEL in 3D type'],s:['Rising swell'],tag:'COMPOSITE',rec:'Cut-out over the sky; the 3D headline rises gently into place.',land:'Lands on “another” at frame 329'},
+ {n:7,a:364,b:451,who:'Guest speaking · Graphic',q:'Somebody the other day was like, why don’t we just start doing this TikTok thing,',g:['Note taped on teal lockers','START? in Anton'],s:[],tag:'PROP',rec:'Slow push-in on the locker note; each line writes on as it is said.',land:'START on frame 403'},
+ {n:8,a:451,b:500,who:'Guest speaking · Guest cam (dimmed)',q:'and I’m like, I don’t know, I mean…',g:['I DON’T KNOW motion-blur type'],s:[],tag:'TYPE',rec:'Dim the footage; the words drift sideways slowly with a soft trail.',land:'Lands on “I don’t” at frame 470'},
+ {n:9,a:500,b:564,who:'Guest speaking · Guest on a 70s TV',q:'I’ve been a presenter for 20 years on TV.',g:['Wood-panel room with CRT','20 YEARS counter','ON AIR light'],s:['Gentle TV hum'],tag:'COMPOSITE',rec:'Guest plays inside the CRT; 20 YEARS counts up from 0.',land:'Counter starts at frame 524'},
+ {n:10,a:564,b:648,who:'Guest speaking · Cut-out on dark type wall',q:'You have to keep repeating the features and benefits over and over again',g:['Blurred REPEATING rows','OVER & OVER + glowing scribble'],s:[],tag:'TYPE',rec:'Rows drift slowly behind the cut-out; OVER & OVER blurs in on the word.',land:'Lands on “over” at frame 618'},
+ {n:11,a:648,b:712,who:'Guest speaking · Wide cam as taped print',q:'in a different capacity, in a different way.',g:['Taped photo print'],s:[],tag:'HEAD',rec:'The wide angle as a printed photo with a slow push-in.',land:'Caption lands at frame 648'},
+ {n:12,a:712,b:787,who:'Guest speaking · Graphic',q:'And you have to pick and choose what those features and benefits are',g:['Cutting mat plate','PICK & CHOOSE','Sticky notes crossed / circled'],s:['Marker squeak'],tag:'PROP',rec:'Notes land one by one; two get crossed out, two circled in blue.',land:'Headline on “pick” at frame 719'},
+ {n:13,a:787,b:855,who:'Guest speaking · Grid of camera angles',q:'and then continue to hit it from different angles.',g:['3×3 angle grid','Red box on the live angle','ANGLES'],s:[],tag:'GRID',rec:'Grid fades in tile by tile; the live centre tile gets the red box.',land:'ANGLES on frame 818'},
+ {n:14,a:855,b:940,who:'Guest speaking · Cut-out under clipped note',q:'And that’s what I carry now into real estate.',g:['Torn note on binder clip','REAL ESTATE'],s:['Soft outro hit'],tag:'COMPOSITE',rec:'The clipped note sways slightly; REAL ESTATE blurs in as the last word.',land:'Lands on “real estate” at frame 899'}];
+const A=[
+ ['mirror','Lamp-lit room with mirror','Shot 1','Figma AI'],['computer','Retro computer, green halftone','Shot 2','Figma AI'],['beam','Red spotlight beam','Shot 4','Figma AI'],
+ ['strip','Torn paper strip with tape','Shot 5','Figma AI'],['meadow','Mountain meadow','Shot 6','Figma AI'],['lockers','Teal lockers with taped note','Shot 7','Figma AI'],
+ ['tv','70s room with CRT TV','Shot 9','Figma AI'],['mat','Green cutting mat','Shot 12','Figma AI'],['clip','Torn note on binder clip','Shot 14','Figma AI'],
+ ['cutouts','Speaker cut-outs (per frame)','Shots 6, 10, 14','MODNet matte of footage'],['music','Music bed','Whole video','To choose'],['sfx','Sound effects','Shots 2, 4, 5, 9, 12, 14','To choose']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tc=f=>{const s=f/30;return '0:'+String(Math.floor(s)).padStart(2,'0')+'.'+String(Math.round((s%1)*100)).padStart(2,'0')};
+document.getElementById('shotlist').innerHTML=S.map(x=>`
+<article class="shot" id="shot-${x.n}">
+ <div class="meta"><b>Shot ${x.n}</b><span>${tc(x.a)}—${tc(x.b)}</span><span>frames ${x.a}—${x.b-1}</span></div>
+ <div class="who">${esc(x.who)}</div>
+ <div class="quote">“${esc(x.q)}”</div>
+ <div class="row"><div class="frame"><img src="frames/s${String(x.n).padStart(2,'0')}.jpg" alt="Storyboard frame for shot ${x.n}" loading="lazy"><small>storyboard still</small></div>
+  <div><div class="chips">${x.g.map((t,i)=>`<span class="chip"><b>G${i+1}</b>${esc(t)}</span>`).join('')}${x.s.map((t,i)=>`<span class="chip"><b>S${i+1}</b>${esc(t)}</span>`).join('')}</div>
+   <div class="rec"><h4>Claude's recommendation</h4><div class="t"><span class="tag">${x.tag}</span><div>${esc(x.rec)}<small>${esc(x.land)}</small></div></div></div></div></div>
+</article>
+<div class="mine"><textarea id="t-shot-${x.n}" data-k="shot-${x.n}" aria-label="Your notes for shot ${x.n}" placeholder="Your notes for shot ${x.n}"></textarea>
+<div class="tray" tabindex="0" data-k="shot-${x.n}"><span class="hint">Click here and paste an image, or drop one in</span><button type="button">Add image</button><div class="thumbs"></div></div></div>`).join('');
+document.getElementById('assetrows').innerHTML=A.map(a=>`<tr><td><input type="checkbox" id="c-${a[0]}" data-c="${a[0]}" aria-label="Done: ${a[1]}"></td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td></tr>`).join('');
+
+// local fallback state
+const st={}; // path -> data
+let db=null, assets=null;
+const status=document.getElementById('status');
+const setStatus=t=>{status.textContent=t};
+const LK='pb-local';
+let local={};try{local=JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(local))}catch(e){}};
+
+function render(k){
+  const d=st['plan/'+k]||local[k]||{};
+  const ta=document.querySelector(`textarea[data-k="${k}"]`);
+  if(ta&&document.activeElement!==ta&&typeof d.text==='string'&&ta.value!==d.text)ta.value=d.text;
+  const tr=document.querySelector(`.tray[data-k="${k}"] .thumbs`);
+  if(tr){const imgs=d.images||[];tr.replaceChildren(...imgs.map(id=>{const w=document.createElement('div');w.className='th';const im=document.createElement('img');im.src='/_blob/'+encodeURIComponent(id);im.alt='Reference image';const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove image');b.onclick=()=>write(k,{images:imgs.filter(i=>i!==id)});w.append(im,b);return w}))}
+}
+function renderChecks(){const d=st['plan/checklist']||local.checklist||{};const done=d.done||{};document.querySelectorAll('[data-c]').forEach(c=>{c.checked=!!done[c.dataset.c]})}
+async function write(k,patch){
+  const p='plan/'+k;const cur=st[p]||local[k]||{};const next={...cur,...patch};
+  st[p]=next;local[k]=next;saveLocal();render(k);if(k==='checklist')renderChecks();
+  if(!db)return;
+  try{setStatus('Saving…');await db.doc(p).set(next);setStatus('Saved')}catch(e){setStatus('Could not save: '+(e&&e.message||'error'))}
+}
+const timers={};
+document.querySelectorAll('textarea[data-k]').forEach(ta=>{
+  ta.addEventListener('input',()=>{clearTimeout(timers[ta.dataset.k]);timers[ta.dataset.k]=setTimeout(()=>write(ta.dataset.k,{text:ta.value}),600)});
+});
+document.querySelectorAll('[data-c]').forEach(c=>c.addEventListener('change',()=>{const d=st['plan/checklist']||local.checklist||{};write('checklist',{done:{...(d.done||{}),[c.dataset.c]:c.checked}})}));
+
+async function addFiles(k,files){
+  const imgs=[...files].filter(f=>f.type.startsWith('image/'));if(!imgs.length)return;
+  if(!assets){setStatus('Image upload is only available to editors of this board.');return}
+  for(const f of imgs){
+    try{setStatus('Uploading image…');const r=await assets.upload(f);const d=st['plan/'+k]||local[k]||{};await write(k,{images:[...(d.images||[]),r.id]})}
+    catch(e){setStatus('Upload failed: '+(e&&e.message||'error'))}
+  }
+}
+document.querySelectorAll('.tray').forEach(tr=>{
+  const k=tr.dataset.k;const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.hidden=true;tr.append(inp);
+  tr.querySelector('button').addEventListener('click',e=>{e.stopPropagation();inp.click()});
+  inp.addEventListener('change',()=>{addFiles(k,inp.files);inp.value=''});
+  tr.addEventListener('click',()=>tr.focus());
+  tr.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);if(fs.length){e.preventDefault();addFiles(k,fs)}});
+  tr.addEventListener('dragover',e=>{e.preventDefault();tr.classList.add('drag')});
+  tr.addEventListener('dragleave',()=>tr.classList.remove('drag'));
+  tr.addEventListener('drop',e=>{e.preventDefault();tr.classList.remove('drag');addFiles(k,e.dataTransfer.files)});
+});
+['overall',...S.map(x=>'shot-'+x.n)].forEach(render);renderChecks();
+
+// tabs
+const tabs=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main>section').forEach(s=>io.observe(s));
+
+(async()=>{
+  const to=setTimeout(()=>setStatus('Saving on this device only for now.'),10000);
+  try{
+    const c=window.claude;
+    if(!c||!c.use){clearTimeout(to);setStatus('Saving on this device only.');return}
+    c.use('assets').then(a=>{assets=a}).catch(()=>{});
+    db=await c.use('db');
+    if(!db){clearTimeout(to);setStatus('Saving on this device only.');return}
+    db.collection('plan').onSnapshot(snap=>{
+      clearTimeout(to);
+      snap.docs.forEach(d=>{st['plan/'+d.id]={...d.data()}});
+      ['overall',...S.map(x=>'shot-'+x.n)].forEach(render);renderChecks();
+      setStatus('Saved to the board · Claude can read it');
+    },e=>{clearTimeout(to);setStatus('Could not load saved notes.')});
+  }catch(e){clearTimeout(to);setStatus('Saving on this device only.')}
+})();
+}
+</script>
+</body>
+</html>
