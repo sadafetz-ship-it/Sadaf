@@ -70,15 +70,18 @@ const Caption: React.FC<{ y?: number; dark?: boolean; hideHero?: boolean }> = ({
   const ws = cue.words.filter((w) => !(hideHero && w.hero));
   if (!ws.length) return null;
   const out = prog(f, cue.out_f - 3, 3);
+  const hi = ws.findIndex((w) => w.hero);
+  const before = hi >= 0 ? ws.slice(0, hi) : ws, hero = hi >= 0 ? ws[hi] : null, after = hi >= 0 ? ws.slice(hi + 1) : [];
+  const ink = dark ? '#111' : '#fff';
+  const sh = dark ? 'none' : '0 4px 24px rgba(0,0,0,.6)';
+  const word = (w: typeof ws[number]) => { const p = prog(f, w.in_f, 4); const on = f >= w.in_f;
+    return <span key={w.word + w.in_f} style={{ display: 'inline-block', marginRight: 18, opacity: on ? p : 0, filter: `blur(${(1 - p) * 6}px)` }}>{w.word}</span>; };
+  const hp = hero ? prog(f, hero.in_f, 6) : 0;
   return (
-    <div style={{ position: 'absolute', left: 60, right: 60, top: y, textAlign: 'center', opacity: 1 - out }}>
-      {ws.map((w) => {
-        const p = prog(f, w.in_f, 4); const on = f >= w.in_f;
-        return <span key={w.word + w.in_f} style={{ display: 'inline-block', marginRight: 16, opacity: on ? p : 0, transform: `translateY(${(1 - p) * 10}px)`,
-          fontFamily: w.hero ? 'Anton' : 'Inter', fontWeight: w.hero ? 400 : 800, fontSize: w.hero ? 74 : 56, textTransform: w.hero ? 'uppercase' : 'none',
-          color: w.hero ? GREEN : dark ? '#111' : '#fff', letterSpacing: '-0.01em',
-          textShadow: dark ? 'none' : '0 3px 0 rgba(0,0,0,.55), 0 0 24px rgba(0,0,0,.45)' }}>{w.word}</span>;
-      })}
+    <div style={{ position: 'absolute', left: 40, right: 40, top: y, textAlign: 'center', opacity: 1 - out, filter: `blur(${out * 8}px)` }}>
+      {before.length > 0 && <div style={{ ...serif(84, ink), textShadow: sh }}>{before.map(word)}</div>}
+      {hero && <div style={{ ...anton(170, ink), textShadow: sh, whiteSpace: 'nowrap', opacity: f >= hero.in_f ? hp : 0, filter: `blur(${(1 - hp) * 18}px)`, transform: `scale(${1.06 - 0.06 * hp})`, marginTop: 6 }}>{hero.word}</div>}
+      {after.length > 0 && <div style={{ ...serif(70, ink), textShadow: sh, marginTop: 6 }}>{after.map(word)}</div>}
     </div>
   );
 };
@@ -118,11 +121,11 @@ const S2: React.FC<SP> = ({ at }) => {
     <div style={{ position: 'absolute', left: 276, top: 933, width: 356, height: 273, background: '#F2F2EE', display: 'grid', placeItems: 'center' }}>
       <div style={{ textAlign: 'center' }}>
         <div style={{ position: 'relative', display: 'inline-block', padding: '6px 14px', ...blurIn(f, 0, 6) }}>
-          <div style={{ fontFamily: 'Inter', fontWeight: 800, fontStyle: 'normal', fontSize: 46, color: '#123F12', letterSpacing: '-0.03em', lineHeight: 1 }}>Social<br />Shopping</div>
+          <div style={{ ...serif(40, '#123F12') }}>social</div><div style={{ ...anton(64, '#123F12') }}>SHOPPING</div>
           <div style={{ position: 'absolute', inset: 0, border: '1.5px solid #333', opacity: sel }} />
           {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <div key={i} style={{ position: 'absolute', left: `calc(${x * 100}% - 5px)`, top: `calc(${y * 100}% - 5px)`, width: 10, height: 10, background: '#111', opacity: sel }} />)}
         </div>
-        <div style={{ fontFamily: 'Inter', fontWeight: 500, fontSize: 18, color: '#333', marginTop: 10 }}>today?</div>
+        <div style={{ ...serif(26, '#333'), marginTop: 8 }}>today?</div>
       </div>
     </div>
     <Plate src="computer_green.png" />
@@ -199,10 +202,10 @@ const S7: React.FC<SP> = ({ at }) => {
     <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: '50% 45%' }}>
       <Plate src="lockers.jpg" />
       <div style={{ position: 'absolute', left: 325, top: 600, width: 420, textAlign: 'center', transform: 'rotate(-1deg)', mixBlendMode: 'multiply' }}>
-        <div style={{ fontFamily: 'Inter', fontWeight: 500, fontSize: 26, color: '#444', letterSpacing: '0.1em', ...blurIn(f, 0) }}>SOMEBODY THE OTHER DAY</div>
-        <div style={{ fontFamily: 'Inter', fontWeight: 500, fontSize: 40, color: '#333', marginTop: 40, ...blurIn(f, 391 - at) }}>why don't we just</div>
-        <div style={{ fontFamily: 'Inter', fontWeight: 800, fontSize: 120, color: '#1d1d1d', letterSpacing: '-0.04em', lineHeight: 1, ...blurIn(f, st) }}>START?</div>
-        <div style={{ fontFamily: 'Inter', fontWeight: 500, fontSize: 30, color: '#555', marginTop: 24, ...blurIn(f, 421 - at) }}>doing this TikTok thing</div>
+        <div style={{ ...serif(40, '#444'), ...blurIn(f, 0) }}>somebody the other day…</div>
+        <div style={{ ...serif(52, '#333'), marginTop: 36, ...blurIn(f, 391 - at) }}>why don't we just</div>
+        <div style={{ ...anton(150, '#1d1d1d'), ...blurIn(f, st) }}>START?</div>
+        <div style={{ ...serif(40, '#555'), marginTop: 18, ...blurIn(f, 421 - at) }}>doing this TikTok thing</div>
       </div>
     </AbsoluteFill>
     <Grain o={0.12} /><Vig a={0.6} />
@@ -249,7 +252,7 @@ const S10: React.FC<SP> = ({ at }) => {
     {rows.map((i) => <div key={i} style={{ position: 'absolute', left: -200, right: -200, top: 60 + i * 250, whiteSpace: 'nowrap', textAlign: 'center',
       transform: `translateX(${(i % 2 ? 1 : -1) * (f * 3 + 60)}px)`, opacity: prog(f, r + i * 2, 4) * 0.5, filter: 'blur(3px)', ...anton(220, 'rgba(255,255,255,.35)') }}>REPEATING REPEATING REPEATING</div>)}
     <Cutout at={at} style={{ top: 640, left: 80, filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.6)) brightness(.95)' }} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', ...blurIn(f, 589 - at) }}><span style={{ fontFamily: 'Inter', fontWeight: 500, fontSize: 52, color: '#fff' }}>&lt; the features and benefits &gt;</span></div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', ...blurIn(f, 589 - at) }}><span style={serif(80)}>the features and benefits</span></div>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 440, textAlign: 'center', ...blurIn(f, o) }}><span style={{ ...anton(190, '#fff'), textShadow: `0 0 30px ${GREEN}55` }}>OVER & OVER</span></div>
     <Scribble w={640} at={o + 5} f={f} style={{ left: 220, top: 640, filter: `drop-shadow(0 0 10px ${GREEN})` }} />
     <Grain o={0.12} /><Vig />
@@ -313,8 +316,8 @@ const S14: React.FC<SP> = ({ at }) => {
     <Plate src="clipnote.jpg" style={{ transform: `scale(${interpolate(f, [0, 85], [1.0, 1.06])})` }} />
     <div style={{ position: 'absolute', left: 225, top: 330, width: 615, height: 390, display: 'grid', placeItems: 'center', textAlign: 'center', mixBlendMode: 'multiply' }}>
       <div><div style={{ ...serif(70, '#333'), ...blurIn(f, 0) }}>and that's what I carry</div>
-        <div style={{ fontFamily: 'Inter', fontWeight: 500, fontSize: 40, color: '#444', marginTop: 10, ...blurIn(f, r - 6) }}>now into</div>
-        <div style={{ fontFamily: 'Inter', fontWeight: 800, fontSize: 96, letterSpacing: '-0.04em', color: '#1a1a1a', lineHeight: 1, ...blurIn(f, r) }}>Real Estate</div></div>
+        <div style={{ ...serif(56, '#444'), marginTop: 6, ...blurIn(f, r - 6) }}>now into</div>
+        <div style={{ ...anton(118, '#1a1a1a'), whiteSpace: 'nowrap', ...blurIn(f, r) }}>REAL ESTATE</div></div>
     </div>
     <Cutout at={at} style={{ top: 760, left: 160 }} />
     <Grain o={0.1} /><Vig a={0.45} />
