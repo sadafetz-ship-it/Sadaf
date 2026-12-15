@@ -91,49 +91,51 @@ const Caption: React.FC<{ y?: number; dark?: boolean; hideHero?: boolean }> = ({
 // ---------------- scenes (all frames local to the scene) ----------------
 type SP = { at: number; dur: number };
 
-// 1 · host inside a moody mirror + Win95 dialog
+// 1 · moody landscape (ref: sky/mountain field + pink panel), host cut-out, Win95 dialog
 const S1: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame();
   const text = 'What do you think if you had your eye on…';
   const n = Math.round(interpolate(f, [2, 54], [0, text.length], clamp));
-  const push = interpolate(f, [0, 56], [1.0, 1.06]);
-  return <AbsoluteFill style={{ background: '#000' }}>
+  const push = interpolate(f, [0, 56], [1.0, 1.04]);
+  return <AbsoluteFill style={{ background: '#061018' }}>
     <AbsoluteFill style={{ transform: `scale(${push})` }}>
-      <InHole at={at} box={[325, 524, 701, 1212]} pos="50% 20%" style={{ filter: 'sepia(.25) brightness(.9)' }} />
-      <Plate src="mirror.png" />
+      <Plate src="meadow.jpg" style={{ filter: 'saturate(.7) brightness(.5) contrast(1.15) hue-rotate(-10deg)' }} />
+      <AbsoluteFill style={{ background: 'linear-gradient(180deg,rgba(2,10,20,.92) 0%,rgba(4,20,35,.55) 22%,transparent 45%,transparent 75%,rgba(0,0,0,.6) 100%)' }} />
+      <div style={{ position: 'absolute', left: 0, top: 330, width: 620, height: 690, background: 'linear-gradient(160deg,#FBEDE6 0%,#F6B9A3 55%,#EE8A72 100%)', boxShadow: '0 20px 50px rgba(0,0,0,.35)' }} />
+      <Cutout at={at} style={{ top: 560, left: 60, transform: 'scale(.92)', transformOrigin: '50% 100%' }} />
     </AbsoluteFill>
-    <div style={{ position: 'absolute', left: 120, right: 120, top: 1230, background: '#C3C3C3', border: '4px solid', borderColor: '#fff #404040 #404040 #fff', boxShadow: '0 30px 60px rgba(0,0,0,.6)', ...pop(f, 0, 8) }}>
+    <div style={{ position: 'absolute', left: 80, right: 80, top: 470, background: '#C3C3C3', border: '4px solid', borderColor: '#fff #404040 #404040 #fff', boxShadow: '0 30px 60px rgba(0,0,0,.6)', ...pop(f, 0, 8) }}>
       <div style={{ background: 'linear-gradient(90deg,#000A7A,#1084D0)', color: '#fff', fontFamily: 'Inter', fontWeight: 700, fontSize: 30, padding: '8px 14px', display: 'flex', justifyContent: 'space-between' }}>
         <span>question.exe</span><span style={{ background: '#C3C3C3', color: '#000', padding: '0 12px', border: '3px solid', borderColor: '#fff #404040 #404040 #fff' }}>✕</span></div>
       <div style={{ padding: '30px 34px 10px', fontFamily: 'Anton', fontSize: 70, lineHeight: 1.02, color: '#000', textTransform: 'uppercase', minHeight: 230 }}>{text.slice(0, n)}<span style={{ opacity: f % 16 < 8 ? 1 : 0 }}>▌</span></div>
       <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 0 26px' }}>
         <div style={{ fontFamily: 'Inter', fontWeight: 700, fontSize: 32, padding: '8px 70px', border: '3px solid #000', outline: '2px dotted #000', outlineOffset: -8 }}>Done</div></div>
     </div>
-    <Grain o={0.12} /><Vig a={0.5} />
+    <Grain o={0.14} /><Vig a={0.6} />
   </AbsoluteFill>;
 };
 
-// 2 · retro computer on green halftone: "Social Shopping" selected on the white screen
+// 2 · retro computer exactly like the $60M reference: selected word on the white CRT
 const S2: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame();
   const sel = prog(f, 6, 6);
-  return <AbsoluteFill style={{ background: '#5E8A2A' }}>
-    <svg width={420} height={420} viewBox="-50 -50 100 100" style={{ position: 'absolute', left: 560, top: 640, transform: `rotate(${12 + f * 0.4}deg) scale(${prog(f, 0, 8)})` }}>
-      <polygon points="0,-48 11,-15 46,-15 18,6 28,40 0,19 -28,40 -18,6 -46,-15 -11,-15" fill="#1F7A12" stroke="#9BD45A" strokeWidth={1.2} /></svg>
-    <div style={{ position: 'absolute', left: 276, top: 933, width: 356, height: 273, background: '#F2F2EE', display: 'grid', placeItems: 'center' }}>
+  return <AbsoluteFill style={{ background: '#6E9A2E' }}>
+    <div style={{ position: 'absolute', left: 282, top: 466, width: 516, height: 399, background: 'radial-gradient(90% 90% at 50% 45%,#FAFAF7,#E4E4DE)', display: 'grid', placeItems: 'center' }}>
       <div style={{ textAlign: 'center' }}>
-        <div style={{ position: 'relative', display: 'inline-block', padding: '6px 14px', ...blurIn(f, 0, 6) }}>
-          <div style={{ ...serif(40, '#123F12') }}>social</div><div style={{ ...anton(64, '#123F12') }}>SHOPPING</div>
+        <div style={{ ...serif(40, '#1d3a12'), ...blurIn(f, 0, 6) }}>social</div>
+        <div style={{ position: 'relative', display: 'inline-block', padding: '4px 18px', marginTop: 4, ...blurIn(f, 0, 6) }}>
+          <div style={{ ...anton(104, '#0F3A10') }}>SHOPPING</div>
           <div style={{ position: 'absolute', inset: 0, border: '1.5px solid #333', opacity: sel }} />
-          {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <div key={i} style={{ position: 'absolute', left: `calc(${x * 100}% - 5px)`, top: `calc(${y * 100}% - 5px)`, width: 10, height: 10, background: '#111', opacity: sel }} />)}
+          {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <div key={i} style={{ position: 'absolute', left: `calc(${x * 100}% - 6px)`, top: `calc(${y * 100}% - 6px)`, width: 12, height: 12, background: '#111', opacity: sel }} />)}
+          <svg width={26} height={34} viewBox="0 0 13 17" style={{ position: 'absolute', left: -14, bottom: -30, opacity: sel }}><path d="M1 1 L1 14 L4.5 10.5 L7 16 L9 15 L6.5 9.5 L11 9.5 Z" fill="#fff" stroke="#111" strokeWidth={1.1} /></svg>
         </div>
-        <div style={{ ...serif(26, '#333'), marginTop: 8 }}>today?</div>
+        <div style={{ ...serif(30, '#444'), marginTop: 14 }}>today?</div>
+        <div style={{ width: 300, height: 1, background: 'rgba(0,0,0,.08)', margin: '16px auto 0' }} /><div style={{ width: 300, height: 1, background: 'rgba(0,0,0,.08)', margin: '30px auto 0' }} />
       </div>
     </div>
-    <Plate src="computer_green.png" />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 380, textAlign: 'center', ...blurIn(f, 0) }}><span style={serif(96, '#EAF5D0')}>if you had your eye on</span></div>
-    <AbsoluteFill style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,.22) 1px, transparent 1.6px)', backgroundSize: '6px 6px', mixBlendMode: 'multiply', opacity: 0.6 }} />
-    <Grain o={0.12} /><Vig a={0.45} />
+    <Plate src="computer2.png" />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', ...blurIn(f, 0) }}><span style={{ ...serif(86, '#F2F7E6'), textShadow: '0 4px 20px rgba(0,0,0,.35)' }}>if you had your eye on</span></div>
+    <Grain o={0.12} /><Vig a={0.5} />
   </AbsoluteFill>;
 };
 
@@ -141,10 +143,10 @@ const S2: React.FC<SP> = ({ at }) => {
 const S3: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame(); const h = 123 - at;
   return <AbsoluteFill><Footage at={at} /><Vig />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 1090, textAlign: 'center', ...blurIn(f, h) }}>
-      <span style={{ ...anton(300), textShadow: '0 10px 40px rgba(0,0,0,.5)' }}>NOW</span>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 1150, textAlign: 'center', ...blurIn(f, h) }}>
+      <span style={{ ...anton(260), textShadow: '0 10px 40px rgba(0,0,0,.5)' }}>NOW</span>
     </div>
-    <Scribble w={520} at={h + 4} f={f} style={{ left: 280, top: 1370 }} />
+    <Scribble w={440} at={h + 4} f={f} style={{ left: 320, top: 1385 }} />
     <Grain />
   </AbsoluteFill>;
 };
@@ -184,8 +186,9 @@ const S5: React.FC<SP> = ({ at }) => {
 const S6: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame(); const h = 329 - at; const t = 271 - at;
   return <AbsoluteFill><Plate src="meadow.jpg" />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center' }}>
-      <div style={{ ...blurIn(f, t), ...serif(96, '#fff'), textShadow: '0 4px 20px rgba(0,0,80,.35)' }}>if I had TikTok Shop now…</div>
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg,rgba(5,20,50,.7) 0%,rgba(5,20,50,.35) 18%,transparent 34%)' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center' }}>
+      <div style={{ ...blurIn(f, t), ...serif(104, '#fff'), textShadow: '0 3px 0 rgba(0,0,0,.35), 0 0 30px rgba(0,15,45,.9), 0 0 60px rgba(0,15,45,.6)' }}>if I had TikTok Shop now…</div>
       <div style={{ ...blurIn(f, h), marginTop: 30 }}>
         <div style={{ ...anton(230, '#fff'), textShadow: extrude(18, '#1B3E8A') }}>ANOTHER</div>
         <div style={{ ...anton(230, GREEN), textShadow: extrude(18, DEEP) }}>LEVEL</div>
@@ -214,57 +217,80 @@ const S7: React.FC<SP> = ({ at }) => {
   </AbsoluteFill>;
 };
 
-// 8 · "I don't know, I mean…" motion-blur type
+// 8 · "I don't know, I mean…" small motion-blur type, speaker visible
 const S8: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame(); const h = 470 - at;
-  const x = interpolate(f, [h, h + 30], [-30, 30], clamp);
-  return <AbsoluteFill><Footage at={at} style={{ filter: 'brightness(.55) blur(2px)' }} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 620, textAlign: 'center', opacity: prog(f, h, 4) }}>
-      <div style={{ position: 'relative', height: 440 }}>
-      {[-70, -35, 0].map((o, i) => <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: 0, transform: `translateX(${x + o}px)`, opacity: i < 2 ? 0.22 : 1, filter: i < 2 ? 'blur(7px)' : 'none' }}>
-        <div style={anton(230)}>I DON'T</div><div style={anton(230)}>KNOW</div></div>)}</div>
-      <div style={{ ...serif(100), marginTop: 30, opacity: prog(f, 490 - at, 5) }}>I mean…</div>
+  const x = interpolate(f, [h, h + 30], [-14, 14], clamp);
+  return <AbsoluteFill><Footage at={at} style={{ filter: 'brightness(.9)' }} />
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55) 85%)' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 1330, textAlign: 'center', opacity: prog(f, h, 4) }}>
+      <div style={{ position: 'relative', height: 120 }}>
+      {[-34, -17, 0].map((o, i) => <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: 0, transform: `translateX(${x + o}px)`, opacity: i < 2 ? 0.22 : 1, filter: i < 2 ? 'blur(5px)' : 'none' }}>
+        <div style={{ ...anton(120), textShadow: '0 4px 20px rgba(0,0,0,.5)' }}>I DON'T KNOW</div></div>)}</div>
+      <div style={{ ...serif(70), marginTop: 10, opacity: prog(f, 490 - at, 5), textShadow: '0 4px 20px rgba(0,0,0,.6)' }}>I mean…</div>
     </div>
-    <Grain o={0.12} /><Vig />
+    <Grain o={0.1} /><Vig a={0.4} />
   </AbsoluteFill>;
 };
 
-// 9 · guest on a 70s CRT: presenter · 20 YEARS · on TV
+// 9 · newspaper reference: guest behind a newspaper in a warm study, big cream 3D type
+const cream = (size: number): React.CSSProperties => ({ fontFamily: 'Archivo Black', fontSize: size, lineHeight: 0.95, color: '#F4ECDA', textTransform: 'uppercase', letterSpacing: '-0.02em',
+  textShadow: Array.from({ length: 12 }, (_, i) => `${i * 0.6}px ${i + 1}px 0 #4A2E18`).join(',') + ', 0 24px 40px rgba(0,0,0,.6)' });
 const S9: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame(); const y = 524 - at;
   const n = Math.round(interpolate(f, [y, y + 16], [0, 20], clamp));
-  return <AbsoluteFill style={{ background: '#000' }}>
-    <InHole at={at} box={[277, 819, 706, 1161]} pos="50% 28%" style={{ filter: 'saturate(.8) contrast(1.1) sepia(.15)' }} />
-    <div style={{ position: 'absolute', left: 277, top: 819, width: 429, height: 342, background: 'repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px)' }} />
-    <Plate src="tv.png" />
-    <div style={{ position: 'absolute', left: 300, top: 840, fontFamily: 'Inter', fontWeight: 800, fontSize: 22, color: '#fff', background: RED, padding: '3px 10px', borderRadius: 4, opacity: f % 30 < 20 ? 1 : 0.4 }}>● ON AIR</div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', ...blurIn(f, 0) }}><div style={serif(88, '#F5E6C8')}>I've been a presenter for</div></div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 290, textAlign: 'center', opacity: f >= y ? 1 : 0 }}>
-      <span style={{ ...anton(280, GREEN), textShadow: extrude(14, DEEP) }}>{n} YEARS</span></div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 1500, textAlign: 'center', ...blurIn(f, 546 - at) }}><span style={serif(120, '#F5E6C8')}>on TV.</span></div>
-    <Grain o={0.12} /><Vig a={0.55} />
+  const g = (i: number) => staticFile(`grid/g${i}.jpg`);
+  const lines = (k: number, w = '100%') => Array.from({ length: k }, (_, i) => <div key={i} style={{ height: 7, background: '#9b968c', opacity: 0.55, margin: '7px 0', width: i === k - 1 ? '60%' : w }} />);
+  return <AbsoluteFill style={{ background: '#1a0f08' }}>
+    <Plate src="study.jpg" style={{ filter: 'blur(3px) brightness(.85)' }} />
+    <Cutout at={at} style={{ top: 280, left: 0, transform: 'scale(1.0)', WebkitMaskImage: 'none' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 260, textAlign: 'center', ...blurIn(f, 0) }}><span style={serif(70, '#F4ECDA')}>I've been a presenter for</span></div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 350, textAlign: 'center', opacity: f >= y ? 1 : 0 }}><span style={cream(190)}>{n} YEARS</span></div>
+    <div style={{ position: 'absolute', left: 60, top: 1020, width: 960, height: 520, display: 'flex', boxShadow: '0 30px 60px rgba(0,0,0,.55)', transform: 'perspective(1400px) rotateX(6deg)', ...pop(f, 0, 9) }}>
+      {[0, 1].map((pg) => <div key={pg} style={{ flex: 1, background: pg ? 'linear-gradient(90deg,#d8d3c7,#efebe2 8%)' : 'linear-gradient(270deg,#d8d3c7,#efebe2 8%)', padding: '22px 22px', fontFamily: 'Playfair Display', color: '#1e1c19', overflow: 'hidden' }}>
+        {pg === 0 ? <>
+          <div style={{ fontWeight: 700, fontStyle: 'italic', fontSize: 30, lineHeight: 1.05 }}>A presenter on a mission to sell on social</div>
+          <div style={{ display: 'flex', gap: 12, marginTop: 10 }}><div style={{ flex: 1 }}>{lines(6)}</div><Img src={g(8)} style={{ width: 170, height: 150, objectFit: 'cover', filter: 'grayscale(1) contrast(1.1)' }} /></div>
+          <div style={{ fontFamily: 'Inter', fontWeight: 800, fontSize: 15, marginTop: 10 }}>FROM TV STUDIO TO TIKTOK SHOP</div>
+          <div style={{ display: 'flex', gap: 12, marginTop: 6 }}><Img src={g(6)} style={{ width: 150, height: 140, objectFit: 'cover', filter: 'grayscale(1)' }} /><div style={{ flex: 1 }}>{lines(6)}</div></div>
+        </> : <>
+          <div style={{ fontFamily: 'Archivo Black', fontSize: 40, lineHeight: 1, letterSpacing: '-0.02em', borderBottom: '2px solid #1e1c19', paddingBottom: 6 }}>TV & SHOPPING NEWS</div>
+          <div style={{ fontFamily: 'Inter', fontSize: 12, letterSpacing: '.2em', textAlign: 'center', margin: '6px 0' }}>• LIVE SELLING • REAL RESULTS •</div>
+          <div style={{ height: 190, overflow: 'hidden' }}><Footage at={at} style={{ objectPosition: '50% 30%', filter: 'sepia(.3) contrast(1.05)' }} /></div>
+          <div style={{ fontWeight: 700, fontSize: 21, lineHeight: 1.15, marginTop: 8 }}>Twenty years on air taught her to repeat the features and benefits</div>
+          {lines(3)}
+        </>}
+      </div>)}
+    </div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 1600, textAlign: 'center', ...blurIn(f, 546 - at) }}><span style={cream(150)}>ON TV.</span></div>
+    <Grain o={0.14} /><Vig a={0.6} />
   </AbsoluteFill>;
 };
 
-// 10 · dark repeated type: REPEATING… OVER & OVER, guest cut out
+// 10 · "nobody says" reference: dark wall of blurred repeating type, bracketed line, blue glowing scribble
 const S10: React.FC<SP> = ({ at }) => {
-  const f = useCurrentFrame(); const r = 564 - at; const o = 618 - at;
-  const rows = [0, 1, 2, 3, 4, 5, 6];
-  return <AbsoluteFill style={{ background: '#0A0A0A' }}>
-    {rows.map((i) => <div key={i} style={{ position: 'absolute', left: -200, right: -200, top: 60 + i * 250, whiteSpace: 'nowrap', textAlign: 'center',
-      transform: `translateX(${(i % 2 ? 1 : -1) * (f * 3 + 60)}px)`, opacity: prog(f, r + i * 2, 4) * 0.5, filter: 'blur(3px)', ...anton(220, 'rgba(255,255,255,.35)') }}>REPEATING REPEATING REPEATING</div>)}
-    <Cutout at={at} style={{ top: 640, left: 80, filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.6)) brightness(.95)' }} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', ...blurIn(f, 589 - at) }}><span style={serif(80)}>the features and benefits</span></div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 440, textAlign: 'center', ...blurIn(f, o) }}><span style={{ ...anton(190, '#fff'), textShadow: `0 0 30px ${GREEN}55` }}>OVER & OVER</span></div>
-    <Scribble w={640} at={o + 5} f={f} style={{ left: 220, top: 640, filter: `drop-shadow(0 0 10px ${GREEN})` }} />
-    <Grain o={0.12} /><Vig />
+  const f = useCurrentFrame(); const r = 564 - at; const b = 589 - at; const o = 618 - at;
+  const rowsTop = [60, 260, 460], rowsBot = [1300, 1500, 1700];
+  const word = (i: number) => <div key={i} style={{ position: 'absolute', left: -300, right: -300, top: [...rowsTop, ...rowsBot][i], whiteSpace: 'nowrap', textAlign: 'center',
+    transform: `translateX(${(i % 2 ? 1 : -1) * (f * 1.6 + 40)}px)`, opacity: prog(f, r + i * 2, 6) * (0.38 - (i % 3) * 0.08), filter: `blur(${7 + (i % 3) * 3}px)`,
+    fontFamily: 'Inter', fontWeight: 800, fontSize: 200, letterSpacing: '-0.05em', color: '#bdbdbd' }}>OVER AND OVER AND OVER</div>;
+  const second = f >= o;
+  return <AbsoluteFill style={{ background: 'radial-gradient(70% 50% at 50% 50%,#141414,#070707)' }}>
+    {[0, 1, 2, 3, 4, 5].map(word)}
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 900, textAlign: 'center', fontFamily: 'Inter', fontWeight: 500, fontSize: 60, letterSpacing: '-0.045em', color: '#f2f2f2', ...blurIn(f, second ? o : b, 6) }}>
+      {second ? '< over and over again >' : '< the features and benefits >'}</div>
+    <Scribble w={430} at={(second ? o : b) + 6} f={f} color="#4D7BFF" style={{ left: 470, top: 975, filter: 'drop-shadow(0 0 6px #2F5BFF) drop-shadow(0 0 18px #2F5BFF)' }} />
+    <AbsoluteFill style={{ background: 'radial-gradient(30% 12% at 62% 52%,rgba(47,91,255,.18),transparent 70%)' }} />
+    <Grain o={0.1} />
   </AbsoluteFill>;
 };
 
 // 11 · wide shot as a printed photo: in a different way
 const S11: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill style={{ background: '#E9E4D8' }}>
+  return <AbsoluteFill style={{ background: 'radial-gradient(75% 60% at 50% 45%,#ECECEA 0%,#C9C9C6 55%,#7E7E7B 100%)' }}>
+    <AbsoluteFill style={{ opacity: 0.55, mixBlendMode: 'multiply' }}><svg width="100%" height="100%"><filter id="rp"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={4} seed={7} /><feColorMatrix type="saturate" values="0" /><feComponentTransfer><feFuncA type="linear" slope="0.6" /></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#rp)" /></svg></AbsoluteFill>
+    <AbsoluteFill style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,.18) 1px, transparent 1.4px)', backgroundSize: '5px 5px', opacity: 0.5 }} />
     <div style={{ position: 'absolute', left: 70, top: 220, width: 940, height: 1260, background: '#fff', padding: 28, paddingBottom: 140, transform: 'rotate(-2deg)', boxShadow: '0 30px 60px rgba(0,0,0,.3)', ...pop(f, 0, 9) }}>
       <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}><Footage at={at} /></div>
       <div style={{ ...serif(70, '#222'), marginTop: 26, textAlign: 'center' }}>in a different capacity…</div>
@@ -274,24 +300,24 @@ const S11: React.FC<SP> = ({ at }) => {
   </AbsoluteFill>;
 };
 
-// 12 · cutting mat with sticky notes: PICK & CHOOSE
+// 12 · sticky notes like the "YOU NEED TO BE PREPARED" reference, around the footage
 const S12: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame(); const p = 719 - at;
-  const notes: [string, number, number, number, string, 'x' | 'o'][] = [
-    ['price', 90, 1000, -6, '#FFE873', 'x'], ['story', 560, 980, 5, '#FF9EC4', 'o'], ['features', 110, 1330, 4, '#9EE7FF', 'o'], ['specs', 590, 1360, -5, '#B8F28A', 'x']];
+  const notes: [string, number, number, number, string, '' | 'x' | 'o'][] = [
+    ['Features', 50, 560, -5, '#F6E33A', 'o'], ['Benefits', 790, 520, 6, '#5DD3EA', 'o'], ['Price', 70, 900, 4, '#5DD3EA', 'x'],
+    ['Story', 800, 880, -4, '#F6E33A', ''], ['Specs', 170, 1250, -3, '#F6E33A', 'x'], ['Angles', 720, 1240, 5, '#FF4FA3', '']];
   return <AbsoluteFill style={{ background: '#1F6B4B' }}>
-    <Plate src="mat.jpg" />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', ...blurIn(f, p) }}><span style={{ ...anton(180, '#fff'), textShadow: extrude(12, '#0B3324'), whiteSpace: 'nowrap' }}>PICK & CHOOSE</span></div>
-    <div style={{ position: 'absolute', left: 300, top: 480, width: 480, height: 440, background: '#fff', padding: 18, transform: 'rotate(-3deg)', boxShadow: '0 20px 40px rgba(0,0,0,.4)', ...pop(f, 0) }}>
+    <Plate src="mat.jpg" style={{ filter: 'blur(2px) brightness(.8)' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 190, textAlign: 'center', ...blurIn(f, p) }}><span style={{ ...anton(180, '#fff'), textShadow: extrude(12, '#0B3324'), whiteSpace: 'nowrap' }}>PICK & CHOOSE</span></div>
+    <div style={{ position: 'absolute', left: 290, top: 520, width: 500, height: 640, background: '#fff', padding: 18, transform: 'rotate(-2deg)', boxShadow: '0 20px 40px rgba(0,0,0,.45)', ...pop(f, 0) }}>
       <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}><Footage at={at} style={{ objectPosition: '50% 25%' }} /></div></div>
-    <Tape x={450} y={455} r={-4} />
-    {notes.map(([t, x, y, r, c, m], i) => { const a = 738 - at + i * 8; return (
-      <div key={t} style={{ position: 'absolute', left: x, top: y, width: 400, height: 280, background: c, transform: `rotate(${r}deg)`, boxShadow: '0 14px 26px rgba(0,0,0,.35)', display: 'grid', placeItems: 'center', ...pop(f, a) }}>
-        <div style={{ fontFamily: 'Caveat', fontSize: 100, color: '#222', position: 'relative' }}>{t}
-          {m === 'x' ? <div style={{ position: 'absolute', left: -20, right: -20, top: '52%', height: 10, background: RED, borderRadius: 5, transform: `rotate(-6deg) scaleX(${prog(f, a + 8, 6)})`, transformOrigin: 'left' }} />
-            : <svg style={{ position: 'absolute', left: -50, top: -30, overflow: 'visible' }} width={10} height={10}><ellipse cx={170} cy={90} rx={200} ry={85} fill="none" stroke={GREEN} strokeWidth={8} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(f, a + 8, 8)} /></svg>}
+    {notes.map(([t, x, y, r, c, m], i) => { const a = 738 - at + i * 5; return (
+      <div key={t} style={{ position: 'absolute', left: x, top: y, width: 250, height: 250, background: `linear-gradient(170deg,${c},${c} 80%,rgba(0,0,0,.12))`, transform: `rotate(${r}deg)`, boxShadow: '0 12px 22px rgba(0,0,0,.4)', display: 'grid', placeItems: 'center', ...pop(f, a) }}>
+        <div style={{ fontFamily: 'Caveat', fontSize: 84, lineHeight: 0.9, color: '#2a2a2a', position: 'relative', textAlign: 'center' }}>{t}
+          {m === 'x' ? <div style={{ position: 'absolute', left: -14, right: -14, top: '50%', height: 9, background: RED, borderRadius: 5, transform: `rotate(-8deg) scaleX(${prog(f, a + 10, 6)})`, transformOrigin: 'left' }} />
+            : m === 'o' ? <svg style={{ position: 'absolute', left: '50%', top: '50%', overflow: 'visible' }} width={1} height={1}><ellipse cx={0} cy={0} rx={120} ry={62} fill="none" stroke={GREEN} strokeWidth={7} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(f, a + 10, 8)} /></svg> : null}
         </div></div>); })}
-    <Grain o={0.1} /><Vig a={0.45} />
+    <Grain o={0.12} /><Vig a={0.5} />
   </AbsoluteFill>;
 };
 
@@ -311,25 +337,29 @@ const S13: React.FC<SP> = ({ at }) => {
   </AbsoluteFill>;
 };
 
-// 14 · payoff: clipped torn note "REAL ESTATE", guest cut out
+// 14 · "Paid Ads" reference: blurred background, clipped torn note in the middle, no speaker
 const S14: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame(); const r = 899 - at;
-  return <AbsoluteFill style={{ background: '#22301c' }}>
-    <Plate src="clipnote.jpg" style={{ transform: `scale(${interpolate(f, [0, 85], [1.0, 1.06])})` }} />
-    <div style={{ position: 'absolute', left: 225, top: 330, width: 615, height: 390, display: 'grid', placeItems: 'center', textAlign: 'center', mixBlendMode: 'multiply' }}>
-      <div><div style={{ ...serif(70, '#333'), ...blurIn(f, 0) }}>and that's what I carry</div>
-        <div style={{ ...serif(56, '#444'), marginTop: 6, ...blurIn(f, r - 6) }}>now into</div>
-        <div style={{ ...anton(118, '#1a1a1a'), whiteSpace: 'nowrap', ...blurIn(f, r) }}>REAL ESTATE</div></div>
+  const sway = Math.sin(f / 18) * 0.8;
+  return <AbsoluteFill style={{ background: '#1b2416' }}>
+    <Plate src="clipnote.jpg" style={{ filter: 'blur(22px) brightness(.7) saturate(.9)', transform: 'scale(1.15)' }} />
+    <AbsoluteFill style={{ background: 'radial-gradient(70% 55% at 50% 48%,transparent 40%,rgba(0,0,0,.55) 100%)' }} />
+    <div style={{ position: 'absolute', left: 0, top: 460, width: 1080, height: 1920, transform: `scale(1.3) rotate(${sway}deg)`, transformOrigin: '536px 500px', WebkitMaskImage: 'linear-gradient(180deg,transparent 0px,#000 160px)', opacity: prog(f, 0, 4) }}>
+      <Img src={staticFile('assets/clipnote_cut.png')} style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, filter: 'drop-shadow(0 18px 24px rgba(0,0,0,.45))' }} />
+      <div style={{ position: 'absolute', left: 236, top: 330, width: 600, height: 370, display: 'grid', placeItems: 'center', textAlign: 'center', mixBlendMode: 'multiply' }}>
+        <div><div style={{ ...serif(62, '#333'), ...blurIn(f, 0) }}>and that's what I carry</div>
+          <div style={{ ...serif(50, '#444'), marginTop: 4, ...blurIn(f, r - 6) }}>now into</div>
+          <div style={{ ...anton(116, '#1a1a1a'), whiteSpace: 'nowrap', ...blurIn(f, r) }}>REAL ESTATE</div></div>
+      </div>
     </div>
-    <Cutout at={at} style={{ top: 760, left: 160 }} />
-    <Grain o={0.1} /><Vig a={0.45} />
+    <Grain o={0.14} />
   </AbsoluteFill>;
 };
 
-export const STORY: { id: number; in_f: number; out_f: number; C: React.FC<SP>; hold: number; title: string; caption?: 'hide' | 'nohero' | 'dark' }[] = [
+export const STORY: { id: number; in_f: number; out_f: number; C: React.FC<SP>; hold: number; title: string; caption?: 'hide' | 'nohero' | 'dark'; capY?: number }[] = [
   { id: 1, in_f: 0, out_f: 56, C: S1, hold: 50, title: 'Host inside a moody mirror, Win95 dialog types the question', caption: 'hide' },
   { id: 2, in_f: 56, out_f: 77, C: S2, hold: 74, title: 'SOCIAL SHOPPING: retro computer on a sky desktop, LIVE footage on screen', caption: 'hide' },
-  { id: 3, in_f: 77, out_f: 133, C: S3, hold: 129, title: 'Guest laughs: "today?… looks like NOW" + green scribble', caption: 'nohero' },
+  { id: 3, in_f: 77, out_f: 133, C: S3, hold: 129, title: 'Host: "today?… looks like NOW" + blue scribble', caption: 'nohero', capY: 1450 },
   { id: 4, in_f: 133, out_f: 210, C: S4, hold: 200, title: 'Red beam: "in the age of SOCIAL", Whatnot + TikTok Shop tiles pop', caption: 'hide' },
   { id: 5, in_f: 210, out_f: 261, C: S5, hold: 255, title: 'Guest: "Have you seen this?" → torn paper "OH MY GOD"' },
   { id: 6, in_f: 261, out_f: 364, C: S6, hold: 355, title: 'Guest cut out on the sky: "ANOTHER LEVEL" extruded', caption: 'hide' },
@@ -349,6 +379,6 @@ export const Story: React.FC = () => {
   return <AbsoluteFill style={{ background: '#000' }}>
     <Audio src={staticFile('input.mp4')} />
     {STORY.map((s) => <Sequence key={s.id} from={s.in_f} durationInFrames={s.out_f - s.in_f}><s.C at={s.in_f} dur={s.out_f - s.in_f} /></Sequence>)}
-    {sc && sc.caption !== 'hide' && <Caption hideHero={sc.caption === 'nohero'} dark={sc.caption === 'dark'} y={sc.caption === 'dark' ? 1560 : 1560} />}
+    {sc && sc.caption !== 'hide' && <Caption hideHero={sc.caption === 'nohero'} dark={sc.caption === 'dark'} y={sc.capY ?? 1560} />}
   </AbsoluteFill>;
 };
