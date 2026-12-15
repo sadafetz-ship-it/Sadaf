@@ -118,12 +118,12 @@ const S1: React.FC<SP> = ({ at }) => {
 const S2: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame();
   const sel = prog(f, 6, 6);
-  return <AbsoluteFill style={{ background: '#6E9A2E' }}>
+  return <AbsoluteFill style={{ background: GREEN }}>
     <div style={{ position: 'absolute', left: 282, top: 466, width: 516, height: 399, background: 'radial-gradient(90% 90% at 50% 45%,#FAFAF7,#E4E4DE)', display: 'grid', placeItems: 'center' }}>
       <div style={{ textAlign: 'center' }}>
-        <div style={{ ...serif(40, '#1d3a12'), ...blurIn(f, 0, 6) }}>social</div>
+        <div style={{ ...serif(40, DEEP), ...blurIn(f, 0, 6) }}>social</div>
         <div style={{ position: 'relative', display: 'inline-block', padding: '4px 18px', marginTop: 4, ...blurIn(f, 0, 6) }}>
-          <div style={{ ...anton(104, '#0F3A10') }}>SHOPPING</div>
+          <div style={{ ...anton(104, GREEN) }}>SHOPPING</div>
           <div style={{ position: 'absolute', inset: 0, border: '1.5px solid #333', opacity: sel }} />
           {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <div key={i} style={{ position: 'absolute', left: `calc(${x * 100}% - 6px)`, top: `calc(${y * 100}% - 6px)`, width: 12, height: 12, background: '#111', opacity: sel }} />)}
           <svg width={26} height={34} viewBox="0 0 13 17" style={{ position: 'absolute', left: -14, bottom: -30, opacity: sel }}><path d="M1 1 L1 14 L4.5 10.5 L7 16 L9 15 L6.5 9.5 L11 9.5 Z" fill="#fff" stroke="#111" strokeWidth={1.1} /></svg>
@@ -133,7 +133,7 @@ const S2: React.FC<SP> = ({ at }) => {
       </div>
     </div>
     <Plate src="computer2.png" />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', ...blurIn(f, 0) }}><span style={{ ...serif(86, '#F2F7E6'), textShadow: '0 4px 20px rgba(0,0,0,.35)' }}>if you had your eye on</span></div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', ...blurIn(f, 0) }}><span style={{ ...serif(86, '#fff'), textShadow: '0 4px 20px rgba(0,0,0,.35)' }}>if you had your eye on</span></div>
     <Grain o={0.12} /><Vig a={0.5} />
   </AbsoluteFill>;
 };
