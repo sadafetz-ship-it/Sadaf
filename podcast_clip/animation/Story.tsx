@@ -91,7 +91,7 @@ const Caption: React.FC<{ y?: number; dark?: boolean; hideHero?: boolean }> = ({
 // ---------------- scenes (all frames local to the scene) ----------------
 type SP = { at: number; dur: number };
 
-// 1 · moody landscape (ref: sky/mountain field + pink panel), host cut-out, Win95 dialog
+// 1 · moody landscape (ref: sky/mountain field), host cut-out, Win95 dialog
 const S1: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame();
   const text = 'What do you think if you had your eye on…';
@@ -101,7 +101,6 @@ const S1: React.FC<SP> = ({ at }) => {
     <AbsoluteFill style={{ transform: `scale(${push})` }}>
       <Plate src="meadow.jpg" style={{ filter: 'saturate(.7) brightness(.5) contrast(1.15) hue-rotate(-10deg)' }} />
       <AbsoluteFill style={{ background: 'linear-gradient(180deg,rgba(2,10,20,.92) 0%,rgba(4,20,35,.55) 22%,transparent 45%,transparent 75%,rgba(0,0,0,.6) 100%)' }} />
-      <div style={{ position: 'absolute', left: 0, top: 330, width: 620, height: 690, background: 'linear-gradient(160deg,#FBEDE6 0%,#F6B9A3 55%,#EE8A72 100%)', boxShadow: '0 20px 50px rgba(0,0,0,.35)' }} />
       <Cutout at={at} style={{ top: 560, left: 60, transform: 'scale(.92)', transformOrigin: '50% 100%' }} />
     </AbsoluteFill>
     <div style={{ position: 'absolute', left: 80, right: 80, top: 470, background: '#C3C3C3', border: '4px solid', borderColor: '#fff #404040 #404040 #fff', boxShadow: '0 30px 60px rgba(0,0,0,.6)', ...pop(f, 0, 8) }}>
