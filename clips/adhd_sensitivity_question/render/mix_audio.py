@@ -37,6 +37,14 @@ def blip(f0=1000,f1=180,d=0.09,seed=0):
     click=nz*np.exp(-t/0.0018)*0.35
     x=body+click; x[-int(.01*SR):]*=np.linspace(1,0,int(.01*SR)); x/=np.abs(x).max()
     return np.stack([x,x],1).astype(np.float32)
+def dash_draw(d=0.36,rate=26.0):
+    # frame 7 connector drawing on: soft airy noise pulsed at the dash rate, swelling then easing out like the line (eio over 10 f)
+    n=int(SR*d); t=np.arange(n)/SR; x=np.random.default_rng(7).normal(0,1,n)
+    x=x-np.convolve(x,np.ones(8)/8,'same'); x=np.convolve(x,np.ones(3)/3,'same')
+    puls=0.55+0.45*(np.sin(2*np.pi*rate*t)>0)
+    env=np.sin(np.pi*np.clip(t/d,0,1))**1.5
+    y=x*puls*env; y/=np.abs(y).max(); return np.stack([y,y*0.92],1).astype(np.float32)
+S['dash_draw']=dash_draw()
 for k in range(5): S[f'blip{k}']=blip(1000*(0.97+0.015*k),180*(0.97+0.015*k),seed=k)   # tiny variation word to word
 S['blip_h']=blip(900,150,0.11,seed=9)                                                     # hero line: a touch lower/fuller
 LOCK_ENDS=json.load(open(R+'render/lock_ends.json'))
@@ -85,7 +93,8 @@ cues=[
  cue('28',18.38),                                             # 7: dialog leaves
  cue('18',at('attention',18.4)-0.1),cue('18',at('deficit',18.4)-0.1),
  cue('13',at('hyperactivity',18.4)-0.1),cue('19',at('disorder',18.4)-0.1),   #    pieces lock in; last one completes the word: badge pop
- cue('05',20.60),cue('14',21.633),                            # 8: cut to head, "dumb." hits: impact
+ *[('dash_draw',at(w_,18.4)-F_,-20.0) for w_ in ('attention','deficit','hyperactivity','disorder')],  # 7: dashed connectors draw out to the full words
+ cue('05',21.00),cue('14',21.633),                            # 8: cut to head, "dumb." hits: impact
  cue('01',22.60),cue('08',22.53+33*F_),cue('09',22.53+40*F_), # 9a: speaker rises (swish), halo flicks (sparkle ticks)
  cue('13',24.98),                                             #    "those symptoms." lands: tick
  cue('07',25.90),                                          # 9b: low-mid swell into the orbs, "attention deficit." impact (a touch softer)

@@ -323,7 +323,7 @@ b=B('4'); C4['4']=[Cap4(b['t0'],b['t1'],"the most logical","place to start.",'se
               extras=[(red_dash(860),(110,1790),(find('start.',8.0) or 9.0)+6*F,'wipe')])]
 b=B('2b'); C4['2b']=[Cap4(b['t0'],b['t1'],"the link between","ADHD and sensitivity.",'serif_d','ext_ink',72,124,1380,1560,hero_lines=[2])]
 b=B('5'); C4['5']=[Cap4(b['t0'],b['t1'],"ADHD, for","a long time",'serif_c','ext_cream',80,150,310,520)]
-b=B('8'); C4['8']=[Cap4(20.6,22.05,"the name is","dumb.",'serif_c','ext_red',96,300,1300,250,behind=True),
+b=B('8'); C4['8']=[Cap4(21.0,22.05,"the name is","dumb.",'serif_c','ext_red',96,300,1300,250,behind=True),
                    Cap4(22.05,b['t1'],"","I hate it.",'serif_c','serif_c',96,190,1300,1330)]
 b=B('9a'); C4['9a']=[Cap4(b['t0'],b['t1'],"not everybody presents with","those symptoms.",'serif_d','ext_ink',60,116,240,380)]
 def green_scrap(w,h):
@@ -567,6 +567,82 @@ def shot10(t):
     for L,(cx,cy),tn in NOTES10: paste_stick(im,L,cx,cy,t,tn-SAPP*F)
     return np.array(im.convert('RGB'))
 
+# ---------------- frame 7: ADHD full form. Each piece lands on its word, then a dashed connector draws out
+# to the full word in a corner (ref: glowing dashed L-curve ending into the text, markup_9101515467105558371.jpg)
+B('7')['t1']=21.0; B('8')['t0']=21.0          # hold 7 through "Disorder," (20.40-20.92); "the name" starts ~21.3
+INK7=(58,36,24); ACC7=(196,118,66)
+def _bez(P0,P1,P2,P3,n=500):
+    u=np.linspace(0,1,n)[:,None]; P=[np.array(p_,np.float32) for p_ in (P0,P1,P2,P3)]
+    pts=(1-u)**3*P[0]+3*(1-u)**2*u*P[1]+3*(1-u)*u**2*P[2]+u**3*P[3]
+    seg=np.r_[0,np.cumsum(np.hypot(*np.diff(pts,axis=0).T))]; return pts,seg
+def word7(w,size,maxw):
+    d=ImageDraw.Draw(Image.new('L',(1,1)))
+    while True:
+        f=ImageFont.truetype(XB,size); tr=-0.03*size
+        if tw(d,w,f,tr)<=maxw or size<60: break
+        size-=4
+    L=Image.new('RGBA',(int(tw(d,w,f,tr))+60,int(size*1.45)),(0,0,0,0)); dd=ImageDraw.Draw(L)
+    tdraw(dd,20,8,w[0],f,ACC7+(255,),tr); x1=20+tw(d,w[0],f,tr)+tr
+    tdraw(dd,x1,8,w[1:],f,INK7+(255,),tr)
+    return L.crop(L.getbbox())
+LINES7=[]
+_bb=[]
+for i in range(4):
+    L=Image.new('RGBA',(W,H),(0,0,0,0)); RS.puzzle(L,W/2,1170,250,4,"ADHD",only=i); _bb.append(L.getbbox())
+#            piece  side  corner x  end y   word            text anchor
+SPEC7=[(0,-1,130, 760,"Attention",   'bl'),
+       (1, 1,950, 585,"Deficit",     'br'),
+       (2,-1,130,1495,"Hyperactivity",'tl'),
+       (3, 1,950,1665,"Disorder",    'tr')]
+for (pi,sd,xc,ye,wd,an) in SPEC7:
+    x0,y0,x1,y1=_bb[pi]; cyp=(y0+y1)/2+(18 if pi<2 else -18)
+    P0=(x0-16 if sd<0 else x1+16, cyp)
+    pts,seg=_bez(P0,(xc,cyp),(xc,cyp),(xc,ye))
+    WL=word7(wd,124,W-170)
+    if an=='bl': pos=(70,ye-22-WL.size[1])
+    elif an=='br': pos=(W-70-WL.size[0],ye-22-WL.size[1])
+    elif an=='tl': pos=(70,ye+22)
+    else: pos=(W-70-WL.size[0],ye+22)
+    wt=find(wd,18.4) if wd!='Disorder' else (find('Disorder,',18.4) or 20.4)
+    LINES7.append(dict(pts=pts,seg=seg,word=WL,pos=pos,wt=wt,up=ye<cyp))
+def dashes7(d,pts,seg,upto,col,w,phase=0.0,DL=24,GP=15):
+    k=phase
+    while k<upto:
+        a,b_=k,min(k+DL,upto)
+        if b_>a+1:
+            i0,i1=np.searchsorted(seg,[a,b_]); sub=pts[i0:max(i1,i0+2)]
+            d.line([tuple(p_) for p_ in sub],fill=col,width=w,joint='curve')
+            for e_ in (sub[0],sub[-1]): d.ellipse([e_[0]-w/2,e_[1]-w/2,e_[0]+w/2,e_[1]+w/2],fill=col)
+        k+=DL+GP
+def shot7(t):
+    lt=t-18.4; im=BG7.copy(); bob=6*math.sin(2*math.pi*lt/2.0)
+    SIDES=[(-900,0,-25),(0,-1100,20),(0,1100,-20),(900,0,25)]
+    G=Image.new('RGBA',(W,H),(0,0,0,0)); Ln=Image.new('RGBA',(W,H),(0,0,0,0))
+    dg=ImageDraw.Draw(G); dl=ImageDraw.Draw(Ln); words=[]
+    for i,(L,(cx,cy)) in enumerate(PIECES):
+        D=LINES7[i]; wt=D['wt']
+        if wt is None: continue
+        st=wt-7*F
+        if t<st: continue
+        p=E_OUT((t-st)/(7*F)); ox,oy,rot=SIDES[i]; bl=6*(1-p) if p<0.95 else 0
+        Lr=L.rotate(rot*(1-p),resample=Image.BICUBIC,expand=True) if p<0.999 else L
+        paste_c(im,Lr,cx+ox*(1-p),cy+oy*(1-p)+bob,1.0,min(1,p*3),bl)
+        q=eio(clamp((t-(wt-1*F))/(10*F)))                     # connector draws on over 10 f from the landing
+        if q>0:
+            tot=D['seg'][-1]; upto=tot*q; ph=-((t*60)%39)      # dashes crawl slowly toward the word
+            dashes7(dg,D['pts'],D['seg'],upto,ACC7+(150,),15,ph)
+            dashes7(dl,D['pts'],D['seg'],upto,ACC7+(255,),7,ph)
+            if q<1:                                            # bright tip while drawing
+                e_=D['pts'][np.searchsorted(D['seg'],upto)-1]; dl.ellipse([e_[0]-7,e_[1]-7,e_[0]+7,e_[1]+7],fill=(255,240,220,255))
+        r=clamp((t-(wt+6*F))/(8*F))                            # word blur-ins at the line end
+        if r>0: words.append((D,r))
+    im.alpha_composite(G.filter(ImageFilter.GaussianBlur(7))); im.alpha_composite(Ln)
+    for D,r in words:
+        p=E_OUT(r); WL=D['word']; x,y=D['pos']; dy=(1-p)*(26 if D['up'] else -26)
+        paste_c(im,WL,x+WL.size[0]/2,y+WL.size[1]/2+dy,0.94+0.06*p,min(1,p*1.6),8*(1-p))
+    return np.array(im.convert('RGB'))
+print('frame 7 connectors ready')
+
 def frame_v4(i,src):
     t=i/FPS; b=beat_at(t); n=b['n']; lt=t-b['t0']
     m=None
@@ -575,6 +651,7 @@ def frame_v4(i,src):
     elif n=='11': a=shot11(t)
     elif n=='9a': a=shot9a(t,lt)
     elif n=='10': a=shot10(t)
+    elif n=='7': a=shot7(t)
     elif n=='13':
         im=rgba(PL13)
         for k_,((L,(cx,cy)),st_) in enumerate(zip(NOTES,NOTE_ST)):
