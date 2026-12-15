@@ -19,6 +19,7 @@ INS = [
  (9.45, 10.87, 'computer', {'name': 'DR. HARRISON', 'at': 9.68}, ('UI / screen', 'Beige retro computer on a green studio backdrop. A retro window "mentor.exe" opens on the screen and types DR. HARRISON.', 'DR. HARRISON', 'Window pops on "Dr.", name types on')),
  (10.87, 12.90, 'gift', {'at': 12.20}, ('3D prop / object', 'Halftone cut-out gift box (red ribbon the only colour) with sparkle doodles on dark charcoal. Setup line at the top, TREMENDOUS WAYS blurs in.', 'he blessed me in TREMENDOUS WAYS', 'Push-in; hero blur-in on "tremendous"')),
  (14.10, 15.80, 'poster', {'title': 'LIKE A MOVIE', 'at': 14.55}, ('Composite / collage', 'SKY SCENE 1: fairy-tale castle on the clouds; his black-and-white shot as a film poster floating in front; five stars.', 'LIKE A MOVIE', 'Poster slams in over the castle, title on "movie"')),
+ (15.80, 16.95, 'stickies', {'notes': [['at one point', 15.80, 'hand'], ['I can do', 16.18, 'hand'], ['NOTHING', 16.50, 'heavy'], ['but…', 16.70, 'hand']]}, ('List', 'Dark background with dot grid. Paper-texture sticky notes pin on one by one with his words: at one point / I can do / NOTHING (red note) / but… Then cut back to his black-and-white shot on CRY.', 'I can do NOTHING but…', 'Each note pops 0→110→100 % on its word, slight shake')),
  (19.85, 20.97, 'stamp', {'text': 'NEVER BEFORE', 'at': 19.92}, ('Talking head + hero word', 'Wide shot kept bright and clear; a red ink stamp hits low in the frame.', 'NEVER BEFORE', 'Stamp scale 140→100 % with shake on "before"')),
  (23.00, 24.53, 'typecard', {'setup': 'you would think it would only come from', 'hero': 'FAMILY', 'at': 23.70}, ('Type card', 'Warm family dinner table from above (hands only); a taped cream card with a huge red FAMILY.', 'only come from FAMILY', 'Setup types on; FAMILY blurs in on its word')),
  (28.60, 31.75, 'notes', {'title': 'BLESSED ME WITH', 'items': [['Scholarships', 29.00], ['Things I needed', 29.72], ['A place to stay', 30.92]]}, ('List', 'Dark desk with cash stacks, grad cap, diploma and a house key under a lamp; three paper notes pin on, one per item, as he says them.', 'Scholarships · Things I needed · A place to stay', 'Each note pops 0→110→100 % on its word')),
@@ -31,7 +32,7 @@ INS = [
 TREAT = {'dull': [[3.40, 4.33], [31.75, 33.67]], 'gray': [[16.95, 17.50], [19.85, 20.97]], 'punch': [6.62, 16.98, 39.18, 44.24], 'focus': [43.95, 44.24]}
 HEROES = {'mentor', 'process', 'definitely', 'few', 'blessed', 'tremendous', 'cry', 'never', 'stuff', 'done', 'barely', 'knew',
           'awesome', 'treated', 'needed', 'care', 'well-being', 'know', 'realize', 'helped', 'take', 'sticks', 'disney'}
-TEXT_INSERTS = {'path', 'chess', 'computer', 'gift', 'poster', 'stamp', 'typecard', 'notes', 'polaroid', 'redcard', 'hands', 'endcard'}
+TEXT_INSERTS = {'stickies', 'path', 'chess', 'computer', 'gift', 'poster', 'stamp', 'typecard', 'notes', 'polaroid', 'redcard', 'hands', 'endcard'}
 
 # blocks: footage split at raw shot boundaries and insert edges
 edges = sorted({0.0, shots[-1]['t1']} | {s['t0'] for s in shots} | {i[0] for i in INS} | {i[1] for i in INS})
@@ -72,6 +73,8 @@ for k, p in enumerate(phr):
     cues.append({'in_f': min(x['in_f'] for x in items), 'out_f': f(end), 'words': items})
 cues[0]['in_f'] = 0
 ins_starts = {f(i[0]) for i in INS if i[2] in TEXT_INSERTS}
+cues.append({'in_f': f(16.95), 'out_f': f(17.28), 'words': [{'word': 'cry', 'hero': True, 'in_f': f(16.95)}]})
+cues.sort(key=lambda c: c['in_f'])
 cues = [c for c in cues if not (c['out_f'] - c['in_f'] < 6 and c['out_f'] in ins_starts)]
 
 total = f(shots[-1]['t1'])

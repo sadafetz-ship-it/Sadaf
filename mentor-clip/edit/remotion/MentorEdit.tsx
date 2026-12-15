@@ -321,7 +321,21 @@ const HandsScene: React.FC<{ b: Block }> = ({ b }) => {
     <Grain opacity={0.09} />
   </AbsoluteFill>);
 };
-const INSERTS: Partial<Record<string, React.FC<{ b: Block }>>> = { path: PathScene, nametag: NameTag, chess: ChessScene, computer: ComputerScene, gift: GiftScene, hands: HandsScene, poster: Poster, stamp: Stamp, typecard: TypeCardScene, notes: Notes, polaroid: Polaroid, redcard: RedCard, endcard: EndCard };
+const STICKY_SPOTS = [[90, 330, -6, 520, 230], [470, 640, 5, 500, 230], [130, 930, -3, 820, 330], [560, 1300, 6, 400, 210]];
+const StickyScene: React.FC<{ b: Block }> = ({ b }) => {
+  const f = useCurrentFrame();
+  return (<AbsoluteFill style={{ background: C.black }}>
+    <Plate src="desk_dark.png" b={b} from={1.0} to={1.05} />
+    {b.props.notes.map(([t, at, kind]: [string, number, string], i: number) => {
+      const a = fr(at) - b.f0 - 2; const [x, y, r, w, h] = STICKY_SPOTS[i]; const heavy = kind === 'heavy';
+      return <Sticky key={t} x={x} y={y} w={w} h={h} rot={r} scale={f >= a ? pop(f, a, 6) : 0}>
+        <div style={heavy ? { fontFamily: HEAVY, fontSize: 200, color: C.red, lineHeight: 1 } : { fontFamily: HAND, fontSize: 100, color: C.black }}>{t}</div>
+      </Sticky>;
+    })}
+    <Grain opacity={0.07} />
+  </AbsoluteFill>);
+};
+const INSERTS: Partial<Record<string, React.FC<{ b: Block }>>> = { path: PathScene, stickies: StickyScene, nametag: NameTag, chess: ChessScene, computer: ComputerScene, gift: GiftScene, hands: HandsScene, poster: Poster, stamp: Stamp, typecard: TypeCardScene, notes: Notes, polaroid: Polaroid, redcard: RedCard, endcard: EndCard };
 
 /* ---------- footage block with treatments ---------- */
 const FootageBlock: React.FC<{ b: Block }> = ({ b }) => {
