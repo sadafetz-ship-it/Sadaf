@@ -1,0 +1,20 @@
+{
+ "whoosh_soft": 0.71,
+ "whoosh": 1.075,
+ "whip": 0.115,
+ "riser": 2.49,
+ "impact": 0.414,
+ "impact_big": 0.917,
+ "boom_ring": 0.174,
+ "pop": 0.02,
+ "pop_long": 0.03,
+ "paper": 0.357,
+ "newspaper": 0.15,
+ "tape": 0.2,
+ "tick": 0.016,
+ "sparkle": 0.2,
+ "click": 0.105,
+ "typing": 0.19,
+ "glitch": 0.018,
+ "scribble": 0.1
+}
