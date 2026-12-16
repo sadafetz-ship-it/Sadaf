@@ -70,20 +70,16 @@ def dialog(a):
     return R.paste_rgba(a, L)
 
 _BG3 = None
-def s03(k, f, m):          # frames 87-185: sky + floating apartment building (option 3A), closer and duller
+def s03(k, f, m):          # frames 87-185: low-angle street view up at the worn apartment building, blue sky, crows (user ref)
     global _BG3
     if _BG3 is None:
-        a = R.cover(AI + "p03a_sky_building.png", 1.0)
-        lum = a.mean(2, keepdims=True)
-        a = a * 0.55 + lum * 0.45                      # duller: pull colour toward grey
-        a = (a - 128) * 0.82 + 128 - 8                 # lower contrast, a touch darker
-        _BG3 = np.clip(a, 0, 255)
-    z = 1.32 + 0.05 * k / 98                           # closer on the building, slow push
-    bob = 10 * math.sin(k / 9)                         # gentle float
-    cx, cy = 540, 640
-    M = np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z) + bob]])
+        _BG3 = R.cover(AI + "p03d_lowangle_building.png", 1.0)
+    # camera: settle in from 1.10, then keep a slow push + tilt up toward the sky (building sinks slightly)
+    z = 1.10 - 0.07 * eo(k / 18) + 0.03 * k / 98
+    ty = 30 * k / 98
+    M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 1200 * (1 - z) + ty]])
     a = cv2.warpAffine(_BG3, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
-    return fin(settle(a, k), k, 3)
+    return fin(a, k, 3)
 
 def s04(k, f, m):          # 185-206
     bg = R.grad_bg((10, 14, 40), (4, 6, 16))
