@@ -1,5 +1,5 @@
 """Shot 9 (0:18.40-0:19.70): grey relief map of the US with a red pin and a highlighted label, in the user's reference style."""
-import json, math, os, numpy as np
+import json, math, os, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from scipy.ndimage import gaussian_filter, distance_transform_edt
 
@@ -86,7 +86,33 @@ def background():
     g.ellipse((-400, -400, 500, 500), fill=150); g.ellipse((600, 1450, 1500, 2350), fill=150)
     bg.paste(ICE, (0, 0), glow.filter(ImageFilter.GaussianBlur(160)))
     return bg
-BG = background()
+STYLE = os.environ.get("MAPSTYLE", "A")       # A relief map on black, B halftone-dot map, C glowing outline + grid
+def background_black():
+    bg = Image.new("RGB", (W, H), (6, 7, 10))
+    glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse((90, 330, 990, 1000), fill=60)
+    bg.paste((40, 52, 90), (0, 0), glow.filter(ImageFilter.GaussianBlur(200)))
+    return bg
+BG = background_black()
+INK = (244, 244, 248)                       # text is light on the black background
+def _dots(rgba):
+    a = np.asarray(rgba, np.float32); al = a[..., 3] / 255; lum = a[..., :3].mean(2) / 255
+    hh, ww = al.shape; yy, xx = np.mgrid[0:hh, 0:ww]; cell = 9
+    du = (xx % cell) - cell / 2; dv = (yy % cell) - cell / 2; d = np.sqrt(du * du + dv * dv) / (cell * 0.5)
+    ink = np.clip((np.sqrt(0.25 + 0.75 * lum) - d) * 4 + 0.5, 0, 1) * al
+    out = np.zeros_like(a); out[..., :3] = np.array(ICE, np.float32); out[..., 3] = ink * 255
+    return Image.fromarray(out.astype(np.uint8), "RGBA")
+def _outline(rgba):
+    al = np.asarray(rgba.getchannel("A"), np.float32) / 255
+    e = cv2.morphologyEx((al > 0.5).astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((5, 5), np.uint8)).astype(np.float32)
+    glow = cv2.GaussianBlur(e, (0, 0), 6) * 0.9
+    hh, ww = al.shape; g = np.zeros((hh, ww), np.float32); g[:, ::24] = 0.35; g[::24, :] = 0.35
+    fill = (al > 0.5) * (0.10 + g)
+    lvl = np.clip(np.maximum(np.maximum(e, glow), fill), 0, 1)
+    out = np.zeros((hh, ww, 4), np.float32); out[..., :3] = np.array(ICE, np.float32); out[..., 3] = lvl * 255
+    return Image.fromarray(out.astype(np.uint8), "RGBA")
+import cv2
+if STYLE == "B": MAP = _dots(MAP)
+if STYLE == "C": MAP = _outline(MAP)
 
 def frame(k):
     t = (F0 + k + 0.5) / FPS
@@ -97,7 +123,7 @@ def frame(k):
     blur = max(0, 7 - k) * 1.6
     if blur: mp = mp.filter(ImageFilter.GaussianBlur(blur))
     mx, my = (W - mw) // 2, 520 - (mh - MH) // 2
-    im.paste((40, 44, 60), (mx + 14, my + 26), sh.point(lambda v: v * 0.45))
+    if STYLE == "A": im.paste((0, 0, 0), (mx + 14, my + 26), sh.point(lambda v: v * 0.6))
     im.paste(mp, (mx, my), mp)
     # pin drops in at frame 6 with an overshoot
     px, py = proj(*PIN_LL); px = mx + px * z; py = my + py * z
@@ -131,15 +157,17 @@ def frame(k):
         sl = Image.new("L", (W, H), 0); sd = ImageDraw.Draw(sl)
         x0, x1 = 80, 80 + (hw + 40) * sw
         sd.polygon([(x0, 1500), (x1, 1478), (x1 + 6, 1592), (x0 + 4, 1612)], fill=210)
-        im.paste(ICE, (0, 0), sl.filter(ImageFilter.GaussianBlur(2)))
+        im.paste((40, 70, 140), (0, 0), sl.filter(ImageFilter.GaussianBlur(2)))   # deep-blue highlighter on black
     ha = ease((t - (HERO_ON - 4 / FPS)) / 0.2)
     if ha > 0:
         tl = Image.new("L", (W, H), 0); ImageDraw.Draw(tl).text((96, 1575), hero, font=fh, fill=int(255 * ha), anchor="ls")
         if ha < 1: tl = tl.filter(ImageFilter.GaussianBlur((1 - ha) * 10))
-        im.paste(INK, (0, 0), tl)
+        im.paste((255, 255, 255), (0, 0), tl)
     return im
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "preview":
+        frame(36).save(f"rd/map_{STYLE}.jpg", quality=92); raise SystemExit
     os.makedirs("map", exist_ok=True)
     for k in range(F1 - F0): frame(k).save(f"map/m_{k:03d}.png")
     print(F1 - F0, "frames; map", MW, "x", MH)

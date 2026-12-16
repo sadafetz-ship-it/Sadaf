@@ -342,7 +342,9 @@ def whip(top, under, off, off_prev, sgn, enter=True):
     return out
 
 SEG = []
-_talk = [not any(a <= k < e for a, e in [(356, 449), (552, 591), (1006, 1082)] + [(a, b) for _, a, b, _ in I.SCENES]) for k in range(1300)]
+# reference-style redesign shots (rdanim.py): replace the talking-head footage for these ranges
+RD = [(1, 0, 42), (3, 87, 185), (4, 185, 206), (6, 293, 356), (10, 591, 628), (15, 895, 956), (16, 956, 1006), (18, 1082, 1209), (19, 1209, 1266)]
+_talk = [not any(a <= k < e for a, e in [(356, 449), (552, 591), (1006, 1082)] + [(a, b) for _, a, b, _ in I.SCENES] + [(a, b) for _, a, b in RD]) for k in range(1300)]
 _st = None
 for k in range(1300):
     if _talk[k] and _st is None: _st = k
@@ -374,7 +376,8 @@ def main(frames=None, out=None):
     src = "/home/user/Sadaf/clip/clip_40s.mp4"
     M = None
     K = [("kin/k1_{:03d}.png", 356, 449), ("map/m_{:03d}.png", 552, 591), ("kin/k2_{:03d}.png", 1006, 1082)] + \
-        [(f"ins/{nm}_{{:03d}}.png", a, b) for nm, a, b, _ in I.SCENES]
+        [(f"ins/{nm}_{{:03d}}.png", a, b) for nm, a, b, _ in I.SCENES] + \
+        [(f"rd/seq/s{n:02d}_{{:03d}}.png", a, b) for n, a, b in RD]
     rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     wr = None
     if out:
@@ -416,7 +419,7 @@ def main(frames=None, out=None):
             fr = fr * (1 - 0.55 * g) + red * 0.55 * g
         # massive: darken for neon
         ms = P[PI["massive"]]["hero"][1] - 0.2
-        if t >= ms: fr = fr * (1 - 0.35 * cl((t - ms) / 0.3))
+        if t >= ms and k < 1209: fr = fr * (1 - 0.35 * cl((t - ms) / 0.3))   # redesigned shot 19 keeps its own look
         behind = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         base = Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)).convert("RGBA")
