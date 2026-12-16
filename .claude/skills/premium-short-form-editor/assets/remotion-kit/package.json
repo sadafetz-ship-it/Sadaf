@@ -1,0 +1,35 @@
+{
+  "name": "premium-short-form-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion kit for the premium short-form house style (captions, settle shots, defocus transitions, diagrams, textures).",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts Edit out/edit.mp4 --props=props.json",
+    "still": "remotion still src/index.ts Edit out/still.png --frame=60",
+    "postinstall": "node scripts/copy-fonts.mjs",
+    "showcase": "remotion render src/index.ts Showcase out/showcase.mp4"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.0.0",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/bodoni-moda": "^5.0.0",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/montserrat": "^5.0.0",
+    "@fontsource/oswald": "^5.0.0",
+    "@fontsource/pinyon-script": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
+    "@fontsource/quicksand": "^5.3.1",
+    "@remotion/cli": "4.0.549",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
