@@ -109,3 +109,16 @@ These are all the measured numbers behind the skill. They come from the 14 cropp
 |V12|0.23|0.28|0.37|S4 DATA 12, S6 DATA 12, S7 DATA 12|83.5|
 |V13|0.5|0.24|0.47|S3 BROLL 34, S4 BROLL 25, S6 COMPOSITE 41, S7 PROP 22|152.0|
 |V14|0.32|0.45|0.33|S2 DATA 45, S4 DATA 25, S6 DATA 28|33.5|
+
+## Reference 15 (added Dec 2026): faceless story-board edit, measured with the same scripts
+| Metric | Value |
+|---|---|
+| Length / frames | 38.37 s / 1,151 f (IG end card f1034+ ignored) |
+| Hard scenes (measure_scenes) | 18; but the camera moves continuously inside each board |
+| Talking-head share | 0 % (voice-over only) |
+| Camera | push-ins 10-27 %, pull-outs up to 47 %, roll +/-25 deg, whip-pans; 107 % cumulative zoom on the CTA board |
+| Caption lead (caption_sync) | median -0.21 s (text lands ~6 f AFTER the word), p10 -0.41, p90 +0.08; hero share 76 %; 3 words on screen; caption centre y 0.41; coverage 0.48 |
+| Board colours | grey #D9DCDB, lime #6E9207, red #6B180F, walnut #39251A, sky #1266AE, near-black #0C0F0E, yellow #DCB002, neon lime #B6E61A |
+| Music | ~121 BPM dark beat, sub kick on the beat, ~8 dB under the voice, swells 27-30 s, ends 33.4 s |
+| SFX | ~30 events: whoosh-risers on every board change, impacts on hard cuts, glitch clicks on inverted / pixel frames, ticks for digits and the clock, a 1.3 s boom into black before the CTA, a ~1 s riser into the final smear |
+Full study: `references/ref15_story_board.md`.

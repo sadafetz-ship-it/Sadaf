@@ -39,4 +39,7 @@ These are screenshots the user sent per frame. They are not bundled (third-party
 | Halo behind a man over a crowd, B&W + yellow | "those symptoms" light grade (§7) |
 | Beige CRT on a messy desk, "YOU NEED TO BE / PREPARED", sticky notes around it | words on a CRT screen (§6) |
 | Three paper notes taped under a monitor at night ("Attention / connection / Trust") | paper notes sticking on one per word (§2) |
-| Wood + torn photo cut-out + big white word with a red dashed slash ("NVIDIA / $3trillion") | requested for frame 12 ("hyperactive"); the user's animation video for it was not yet received |
+| Wood + torn photo cut-out + big white word with a red dashed slash ("NVIDIA / $3trillion") | built for frame 12 ("hyperactive") from the still; the full animation video arrived later: see Reference 15 below |
+
+## Reference 15: NVIDIA "$20 billion, he said no" story edit (hb_1797166648798.mp4, Dec 2026)
+The animation video the user mentioned for frame 12 "hyperactive" (wood board, torn photo, white word + red dashed slash) and for the S/L-curve dashed connector in frame 7. Faceless voice-over; 17 boards; studied every frame (20 contact sheets) plus measure_scenes / OCR / caption_sync / Demucs SFX map. Became `story_board_style.md` and `scripts/board_fx.py`. Raw files: repo `reference_analysis/hb_1797166648798/`.

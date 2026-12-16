@@ -159,6 +159,12 @@ So about half the runtime is the speaker (36–78 % per clip, median 58 %). The 
 - **Numbers:** 0.33–0.43 s / 0.35 s per shot, hard cuts only.
 - **See:** V11 21.7–24.6 s.
 
+### 14. BOARD: faceless story set (reference 15)
+**Use** when there is no usable A-roll (voice-over story, documentary explainer) or the user asks for the "story board" look.
+**Build** one designed set per sentence: a colour field or plate in the line's symbolic colour, cut-out props that *are* the nouns (cash envelope, two hands = a deal, a torn photo of the subject, a funnel for "safe exit", a clock for "timeline"), and one heavy word lockup. A virtual camera flies over the set (push 10-27 %, re-frame jump cuts on stressed words), and the next board arrives through a graphic transition (inverted frame, pixel glitch, whip-rotate, object wipe).
+**Durations** 0.5-6 s (median ~2 s); montage clips 0.5 s stitched by 1-frame white blur flashes.
+**Reference** ref15 0.0-34.4 s. Recipes and code: `ref15_story_board.md`, video-motion-study `scripts/board_fx.py`.
+
 ## Punctuation (bridges, not scenes)
 
 | Type | What | Length | See |

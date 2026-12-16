@@ -1,0 +1,1 @@
+done measure/ocr.json 576

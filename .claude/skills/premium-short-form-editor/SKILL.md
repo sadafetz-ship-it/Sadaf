@@ -160,6 +160,7 @@ STYLE  world: dark teal cinematic | accent #D6AD7A sand | hero: italic Didone (P
 - `references/design_system.md`: palettes (measured hex per reference), type pairings, textures, layout zones and safe areas. Read it at step 2.
 - `references/animation_library.md`: every move with frame counts and easing, transitions, camera, and Remotion snippets. Read it at step 4.
 - `references/timing_psychology.md`: how visuals sync to the voice, and *why* each pattern holds attention. Read it when you need to justify or adapt a rule.
+- `references/ref15_story_board.md`: reference 15, a **faceless voice-over "story board" edit** (no talking head; one designed board per sentence; virtual camera flying over boards; text lands ~6 f AFTER the word; graphic transitions). Use it when the user wants that look or has no usable A-roll. The code for its moves is in the video-motion-study skill: `scripts/board_fx.py`.
 - `references/measurements.md`: all measured numbers, per clip and per type, with method. Use it to calibrate or extend.
 - `assets/remotion-kit/`: the Remotion project (themes, components, textures, the Edit and Showcase compositions, font loader). Its README documents the props.
 - `scripts/plan_timeline.py`: transcript + plan → timeline JSON (with `--theme`), CHECK report and `.ass` caption preview.

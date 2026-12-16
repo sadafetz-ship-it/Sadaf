@@ -1,0 +1,1414 @@
+{
+ "summary": {
+  "lead_all": {
+   "n": 50,
+   "median": -0.2,
+   "p10": -0.397,
+   "p25": -0.3,
+   "p75": -0.029,
+   "p90": 0.15
+  },
+  "lead_setup": {
+   "n": 12,
+   "median": -0.153,
+   "p10": -0.372,
+   "p25": -0.265,
+   "p75": 0.032,
+   "p90": 0.281
+  },
+  "lead_hero": {
+   "n": 38,
+   "median": -0.21,
+   "p10": -0.405,
+   "p25": -0.3,
+   "p75": -0.049,
+   "p90": 0.077
+  },
+  "dwell_all": {
+   "n": 50,
+   "median": 0.77,
+   "p10": -0.088,
+   "p25": 0.24,
+   "p75": 1.397,
+   "p90": 2.309
+  },
+  "dwell_hero": {
+   "n": 38,
+   "median": 0.77,
+   "p10": 0.035,
+   "p25": 0.25,
+   "p75": 1.298,
+   "p90": 2.167
+  },
+  "coverage": 0.48
+ },
+ "clips": [
+  {
+   "video": "ref.mp4",
+   "spoken_words": 104,
+   "coverage": 0.48,
+   "median_caption_h_px": 39.0,
+   "lead_all": {
+    "n": 50,
+    "median": -0.2,
+    "p25": -0.3,
+    "p75": -0.029
+   },
+   "lead_setup": {
+    "n": 12,
+    "median": -0.153,
+    "p25": -0.265,
+    "p75": 0.032
+   },
+   "lead_hero": {
+    "n": 38,
+    "median": -0.21,
+    "p25": -0.3,
+    "p75": -0.049
+   },
+   "dwell_all": {
+    "n": 50,
+    "median": 0.77,
+    "p25": 0.24,
+    "p75": 1.397
+   },
+   "dwell_hero": {
+    "n": 38,
+    "median": 0.77,
+    "p25": 0.25,
+    "p75": 1.298
+   },
+   "hero_share": 0.76,
+   "hero_words": [
+    "billion",
+    "he",
+    "said",
+    "2008",
+    "not",
+    "because",
+    "it",
+    "enough",
+    "because",
+    "15",
+    "years",
+    "later",
+    "nvidia",
+    "trillion",
+    "valuable",
+    "on",
+    "built",
+    "single",
+    "no",
+    "heres",
+    "what",
+    "nobody",
+    "says",
+    "conviction",
+    "looks",
+    "exactly",
+    "like",
+    "stubbornness",
+    "whats",
+    "the",
+    "offer",
+    "you",
+    "need",
+    "to",
+    "editors",
+    "visit",
+    "now",
+    "it"
+   ],
+   "words_on_screen": {
+    "n": 570,
+    "median": 3.0,
+    "p25": 2.0,
+    "p75": 9.0
+   },
+   "caption_y": {
+    "n": 50,
+    "median": 0.409,
+    "p25": 0.24,
+    "p75": 0.609
+   },
+   "hero_y": {
+    "n": 38,
+    "median": 0.505,
+    "p25": 0.277,
+    "p75": 0.668
+   },
+   "hero_colours": [
+    {
+     "word": "billion",
+     "hex": "#6D9004"
+    },
+    {
+     "word": "he",
+     "hex": "#9D3D37"
+    },
+    {
+     "word": "said",
+     "hex": "#982D25"
+    },
+    {
+     "word": "2008",
+     "hex": "#C9C0BF"
+    },
+    {
+     "word": "not",
+     "hex": "#D2C0A7"
+    },
+    {
+     "word": "because",
+     "hex": "#D2C0A7"
+    },
+    {
+     "word": "it",
+     "hex": "#D4BA92"
+    },
+    {
+     "word": "enough",
+     "hex": "#C5AA85"
+    },
+    {
+     "word": "because",
+     "hex": "#D2C0A7"
+    },
+    {
+     "word": "15",
+     "hex": "#75665B"
+    },
+    {
+     "word": "years",
+     "hex": "#372217"
+    },
+    {
+     "word": "later",
+     "hex": "#C6BCB9"
+    }
+   ],
+   "words": [
+    {
+     "w": "$20",
+     "t": 0.0,
+     "seen": false
+    },
+    {
+     "w": "billion",
+     "t": 0.4,
+     "end": 0.72,
+     "seen": true,
+     "appear": 0.533,
+     "lead_s": -0.133,
+     "dwell_s": 1.013,
+     "h": 218,
+     "y_share": 0.534,
+     "hero": true,
+     "box": [
+      296,
+      916,
+      710,
+      218
+     ],
+     "f": 16
+    },
+    {
+     "w": "dollars",
+     "t": 0.72,
+     "seen": false
+    },
+    {
+     "w": "on",
+     "t": 1.24,
+     "seen": false
+    },
+    {
+     "w": "the",
+     "t": 1.4,
+     "seen": false
+    },
+    {
+     "w": "table",
+     "t": 1.54,
+     "seen": false
+    },
+    {
+     "w": "he",
+     "t": 2.08,
+     "end": 2.18,
+     "seen": true,
+     "appear": 2.133,
+     "lead_s": -0.053,
+     "dwell_s": 0.887,
+     "h": 150,
+     "y_share": 0.244,
+     "hero": true,
+     "box": [
+      180,
+      394,
+      240,
+      150
+     ],
+     "f": 64
+    },
+    {
+     "w": "said",
+     "t": 2.18,
+     "end": 2.36,
+     "seen": true,
+     "appear": 2.333,
+     "lead_s": -0.153,
+     "dwell_s": 0.707,
+     "h": 134,
+     "y_share": 0.246,
+     "hero": true,
+     "box": [
+      176,
+      406,
+      723,
+      134
+     ],
+     "f": 70
+    },
+    {
+     "w": "no",
+     "t": 2.36,
+     "seen": false
+    },
+    {
+     "w": "that",
+     "t": 2.84,
+     "seen": false
+    },
+    {
+     "w": "was",
+     "t": 2.9,
+     "seen": false
+    },
+    {
+     "w": "intels",
+     "t": 3.04,
+     "seen": false
+    },
+    {
+     "w": "offer",
+     "t": 3.52,
+     "seen": false
+    },
+    {
+     "w": "for",
+     "t": 3.7,
+     "seen": false
+    },
+    {
+     "w": "nvidia",
+     "t": 3.96,
+     "seen": false
+    },
+    {
+     "w": "in",
+     "t": 4.2,
+     "seen": false
+    },
+    {
+     "w": "2008",
+     "t": 4.58,
+     "end": 5.34,
+     "seen": true,
+     "appear": 5.133,
+     "lead_s": -0.553,
+     "dwell_s": 1.193,
+     "h": 363,
+     "y_share": 0.243,
+     "hero": true,
+     "box": [
+      126,
+      285,
+      814,
+      363
+     ],
+     "f": 154
+    },
+    {
+     "w": "jensen",
+     "t": 5.78,
+     "seen": false
+    },
+    {
+     "w": "huang",
+     "t": 5.92,
+     "seen": false
+    },
+    {
+     "w": "turned",
+     "t": 6.32,
+     "seen": false
+    },
+    {
+     "w": "it",
+     "t": 6.64,
+     "seen": false
+    },
+    {
+     "w": "down",
+     "t": 6.84,
+     "seen": false
+    },
+    {
+     "w": "not",
+     "t": 7.36,
+     "end": 7.46,
+     "seen": true,
+     "appear": 7.733,
+     "lead_s": -0.373,
+     "dwell_s": 0.34,
+     "h": 112,
+     "y_share": 0.681,
+     "hero": true,
+     "box": [
+      288,
+      1252,
+      500,
+      112
+     ],
+     "f": 232
+    },
+    {
+     "w": "because",
+     "t": 7.46,
+     "end": 7.7,
+     "seen": true,
+     "appear": 7.733,
+     "lead_s": -0.273,
+     "dwell_s": 1.3,
+     "h": 112,
+     "y_share": 0.681,
+     "hero": true,
+     "box": [
+      288,
+      1252,
+      500,
+      112
+     ],
+     "f": 232
+    },
+    {
+     "w": "it",
+     "t": 7.7,
+     "end": 7.86,
+     "seen": true,
+     "appear": 8.2,
+     "lead_s": -0.5,
+     "dwell_s": 0.407,
+     "h": 94,
+     "y_share": 0.718,
+     "hero": true,
+     "box": [
+      273,
+      1332,
+      528,
+      94
+     ],
+     "f": 246
+    },
+    {
+     "w": "wasnt",
+     "t": 7.86,
+     "end": 8.12,
+     "seen": true,
+     "appear": 8.067,
+     "lead_s": -0.207,
+     "dwell_s": 0.28,
+     "h": 70,
+     "y_share": 0.721,
+     "hero": false,
+     "box": [
+      327,
+      1350,
+      216,
+      70
+     ],
+     "f": 242
+    },
+    {
+     "w": "enough",
+     "t": 8.12,
+     "end": 8.44,
+     "seen": true,
+     "appear": 8.133,
+     "lead_s": -0.013,
+     "dwell_s": 0.56,
+     "h": 72,
+     "y_share": 0.728,
+     "hero": true,
+     "box": [
+      544,
+      1362,
+      256,
+      72
+     ],
+     "f": 244
+    },
+    {
+     "w": "because",
+     "t": 8.64,
+     "end": 8.86,
+     "seen": true,
+     "appear": 7.733,
+     "lead_s": 0.907,
+     "dwell_s": 0.14,
+     "h": 112,
+     "y_share": 0.681,
+     "hero": true,
+     "box": [
+      288,
+      1252,
+      500,
+      112
+     ],
+     "f": 232
+    },
+    {
+     "w": "he",
+     "t": 8.86,
+     "seen": false
+    },
+    {
+     "w": "could",
+     "t": 9.0,
+     "seen": false
+    },
+    {
+     "w": "see",
+     "t": 9.14,
+     "seen": false
+    },
+    {
+     "w": "something",
+     "t": 9.34,
+     "seen": false
+    },
+    {
+     "w": "nobody",
+     "t": 9.64,
+     "seen": false
+    },
+    {
+     "w": "else",
+     "t": 9.94,
+     "seen": false
+    },
+    {
+     "w": "had",
+     "t": 10.32,
+     "seen": false
+    },
+    {
+     "w": "language",
+     "t": 10.54,
+     "seen": false
+    },
+    {
+     "w": "for",
+     "t": 10.84,
+     "seen": false
+    },
+    {
+     "w": "yet",
+     "t": 11.24,
+     "seen": false
+    },
+    {
+     "w": "15",
+     "t": 11.82,
+     "end": 12.08,
+     "seen": true,
+     "appear": 12.067,
+     "lead_s": -0.247,
+     "dwell_s": 0.187,
+     "h": 90,
+     "y_share": 0.768,
+     "hero": true,
+     "box": [
+      38,
+      1430,
+      93,
+      90
+     ],
+     "f": 362
+    },
+    {
+     "w": "years",
+     "t": 12.08,
+     "end": 12.32,
+     "seen": true,
+     "appear": 12.267,
+     "lead_s": -0.187,
+     "dwell_s": 0.547,
+     "h": 132,
+     "y_share": 0.782,
+     "hero": true,
+     "box": [
+      15,
+      1436,
+      333,
+      132
+     ],
+     "f": 368
+    },
+    {
+     "w": "later",
+     "t": 12.32,
+     "end": 12.72,
+     "seen": true,
+     "appear": 12.4,
+     "lead_s": -0.08,
+     "dwell_s": -0.187,
+     "h": 166,
+     "y_share": 0.628,
+     "hero": true,
+     "box": [
+      129,
+      1122,
+      681,
+      166
+     ],
+     "f": 372
+    },
+    {
+     "w": "nvidia",
+     "t": 12.94,
+     "end": 13.2,
+     "seen": true,
+     "appear": 13.333,
+     "lead_s": -0.393,
+     "dwell_s": 2.133,
+     "h": 406,
+     "y_share": 0.151,
+     "hero": true,
+     "box": [
+      166,
+      86,
+      912,
+      406
+     ],
+     "f": 400
+    },
+    {
+     "w": "crossed",
+     "t": 13.2,
+     "seen": false
+    },
+    {
+     "w": "$3",
+     "t": 13.62,
+     "seen": false
+    },
+    {
+     "w": "trillion",
+     "t": 14.1,
+     "end": 14.5,
+     "seen": true,
+     "appear": 14.4,
+     "lead_s": -0.3,
+     "dwell_s": 0.633,
+     "h": 132,
+     "y_share": 0.184,
+     "hero": true,
+     "box": [
+      604,
+      288,
+      328,
+      132
+     ],
+     "f": 432
+    },
+    {
+     "w": "the",
+     "t": 15.04,
+     "end": 15.22,
+     "seen": true,
+     "appear": 15.6,
+     "lead_s": -0.56,
+     "dwell_s": 0.847,
+     "h": 58,
+     "y_share": 0.179,
+     "hero": false,
+     "box": [
+      102,
+      314,
+      142,
+      58
+     ],
+     "f": 468
+    },
+    {
+     "w": "most",
+     "t": 15.22,
+     "end": 15.42,
+     "seen": true,
+     "appear": 15.6,
+     "lead_s": -0.38,
+     "dwell_s": 0.513,
+     "h": 66,
+     "y_share": 0.191,
+     "hero": false,
+     "box": [
+      278,
+      333,
+      250,
+      66
+     ],
+     "f": 468
+    },
+    {
+     "w": "valuable",
+     "t": 15.42,
+     "end": 15.9,
+     "seen": true,
+     "appear": 15.733,
+     "lead_s": -0.313,
+     "dwell_s": 0.5,
+     "h": 72,
+     "y_share": 0.191,
+     "hero": true,
+     "box": [
+      555,
+      330,
+      454,
+      72
+     ],
+     "f": 472
+    },
+    {
+     "w": "company",
+     "t": 15.9,
+     "end": 16.38,
+     "seen": true,
+     "appear": 15.933,
+     "lead_s": -0.033,
+     "dwell_s": 1.42,
+     "h": 66,
+     "y_share": 0.222,
+     "hero": false,
+     "box": [
+      82,
+      393,
+      438,
+      66
+     ],
+     "f": 478
+    },
+    {
+     "w": "on",
+     "t": 16.38,
+     "end": 16.7,
+     "seen": true,
+     "appear": 16.067,
+     "lead_s": 0.313,
+     "dwell_s": -0.1,
+     "h": 82,
+     "y_share": 0.227,
+     "hero": true,
+     "box": [
+      542,
+      394,
+      146,
+      82
+     ],
+     "f": 482
+    },
+    {
+     "w": "earth",
+     "t": 16.7,
+     "end": 16.94,
+     "seen": true,
+     "appear": 16.8,
+     "lead_s": -0.1,
+     "dwell_s": -0.073,
+     "h": 66,
+     "y_share": 0.207,
+     "hero": false,
+     "box": [
+      88,
+      364,
+      915,
+      66
+     ],
+     "f": 504
+    },
+    {
+     "w": "built",
+     "t": 17.26,
+     "end": 17.36,
+     "seen": true,
+     "appear": 17.8,
+     "lead_s": -0.54,
+     "dwell_s": 1.573,
+     "h": 210,
+     "y_share": 0.072,
+     "hero": true,
+     "box": [
+      56,
+      34,
+      975,
+      210
+     ],
+     "f": 534
+    },
+    {
+     "w": "on",
+     "t": 17.36,
+     "end": 17.58,
+     "seen": true,
+     "appear": 17.333,
+     "lead_s": 0.027,
+     "dwell_s": -0.18,
+     "h": 60,
+     "y_share": 0.207,
+     "hero": false,
+     "box": [
+      82,
+      368,
+      912,
+      60
+     ],
+     "f": 520
+    },
+    {
+     "w": "single",
+     "t": 17.74,
+     "end": 18.04,
+     "seen": true,
+     "appear": 17.933,
+     "lead_s": -0.193,
+     "dwell_s": 0.893,
+     "h": 112,
+     "y_share": 0.218,
+     "hero": true,
+     "box": [
+      144,
+      363,
+      532,
+      112
+     ],
+     "f": 538
+    },
+    {
+     "w": "no",
+     "t": 18.04,
+     "end": 18.4,
+     "seen": true,
+     "appear": 18.067,
+     "lead_s": -0.027,
+     "dwell_s": -0.2,
+     "h": 123,
+     "y_share": 0.239,
+     "hero": true,
+     "box": [
+      696,
+      398,
+      231,
+      123
+     ],
+     "f": 542
+    },
+    {
+     "w": "heres",
+     "t": 18.7,
+     "end": 18.94,
+     "seen": true,
+     "appear": 19.133,
+     "lead_s": -0.433,
+     "dwell_s": 1.327,
+     "h": 81,
+     "y_share": 0.509,
+     "hero": true,
+     "box": [
+      99,
+      936,
+      258,
+      81
+     ],
+     "f": 574
+    },
+    {
+     "w": "what",
+     "t": 18.94,
+     "end": 19.04,
+     "seen": true,
+     "appear": 19.2,
+     "lead_s": -0.26,
+     "dwell_s": 0.227,
+     "h": 120,
+     "y_share": 0.509,
+     "hero": true,
+     "box": [
+      99,
+      918,
+      429,
+      120
+     ],
+     "f": 576
+    },
+    {
+     "w": "nobody",
+     "t": 19.04,
+     "end": 19.28,
+     "seen": true,
+     "appear": 19.333,
+     "lead_s": -0.293,
+     "dwell_s": 0.987,
+     "h": 116,
+     "y_share": 0.507,
+     "hero": true,
+     "box": [
+      106,
+      915,
+      664,
+      116
+     ],
+     "f": 580
+    },
+    {
+     "w": "says",
+     "t": 19.28,
+     "end": 19.66,
+     "seen": true,
+     "appear": 19.467,
+     "lead_s": -0.187,
+     "dwell_s": 0.54,
+     "h": 136,
+     "y_share": 0.503,
+     "hero": true,
+     "box": [
+      105,
+      898,
+      819,
+      136
+     ],
+     "f": 584
+    },
+    {
+     "w": "the",
+     "t": 19.96,
+     "seen": false
+    },
+    {
+     "w": "people",
+     "t": 20.02,
+     "seen": false
+    },
+    {
+     "w": "who",
+     "t": 20.32,
+     "seen": false
+    },
+    {
+     "w": "took",
+     "t": 20.54,
+     "seen": false
+    },
+    {
+     "w": "the",
+     "t": 20.68,
+     "seen": false
+    },
+    {
+     "w": "safe",
+     "t": 20.86,
+     "seen": false
+    },
+    {
+     "w": "exit",
+     "t": 21.1,
+     "seen": false
+    },
+    {
+     "w": "you",
+     "t": 21.74,
+     "seen": false
+    },
+    {
+     "w": "dont",
+     "t": 21.86,
+     "seen": false
+    },
+    {
+     "w": "know",
+     "t": 22.0,
+     "seen": false
+    },
+    {
+     "w": "their",
+     "t": 22.12,
+     "seen": false
+    },
+    {
+     "w": "names",
+     "t": 22.28,
+     "seen": false
+    },
+    {
+     "w": "conviction",
+     "t": 22.98,
+     "end": 23.22,
+     "seen": true,
+     "appear": 23.267,
+     "lead_s": -0.287,
+     "dwell_s": 2.247,
+     "h": 123,
+     "y_share": 0.507,
+     "hero": true,
+     "box": [
+      136,
+      912,
+      621,
+      123
+     ],
+     "f": 698
+    },
+    {
+     "w": "looks",
+     "t": 23.22,
+     "end": 23.54,
+     "seen": true,
+     "appear": 23.533,
+     "lead_s": -0.313,
+     "dwell_s": 0.193,
+     "h": 160,
+     "y_share": 0.495,
+     "hero": true,
+     "box": [
+      114,
+      870,
+      862,
+      160
+     ],
+     "f": 706
+    },
+    {
+     "w": "exactly",
+     "t": 23.54,
+     "end": 24.02,
+     "seen": true,
+     "appear": 23.8,
+     "lead_s": -0.26,
+     "dwell_s": 1.447,
+     "h": 78,
+     "y_share": 0.553,
+     "hero": true,
+     "box": [
+      144,
+      1023,
+      219,
+      78
+     ],
+     "f": 714
+    },
+    {
+     "w": "like",
+     "t": 24.02,
+     "end": 24.44,
+     "seen": true,
+     "appear": 24.067,
+     "lead_s": -0.047,
+     "dwell_s": 0.16,
+     "h": 141,
+     "y_share": 0.541,
+     "hero": true,
+     "box": [
+      142,
+      969,
+      362,
+      141
+     ],
+     "f": 722
+    },
+    {
+     "w": "stubbornness",
+     "t": 24.44,
+     "end": 25.08,
+     "seen": true,
+     "appear": 24.4,
+     "lead_s": 0.04,
+     "dwell_s": 0.32,
+     "h": 132,
+     "y_share": 0.535,
+     "hero": true,
+     "box": [
+      164,
+      962,
+      753,
+      132
+     ],
+     "f": 732
+    },
+    {
+     "w": "until",
+     "t": 25.08,
+     "seen": false
+    },
+    {
+     "w": "the",
+     "t": 25.36,
+     "seen": false
+    },
+    {
+     "w": "timeline",
+     "t": 25.52,
+     "seen": false
+    },
+    {
+     "w": "catches",
+     "t": 25.88,
+     "seen": false
+    },
+    {
+     "w": "up",
+     "t": 26.26,
+     "seen": false
+    },
+    {
+     "w": "so",
+     "t": 26.9,
+     "seen": false
+    },
+    {
+     "w": "whats",
+     "t": 26.9,
+     "end": 27.14,
+     "seen": true,
+     "appear": 27.2,
+     "lead_s": -0.3,
+     "dwell_s": 2.593,
+     "h": 82,
+     "y_share": 0.393,
+     "hero": true,
+     "box": [
+      228,
+      714,
+      206,
+      82
+     ],
+     "f": 816
+    },
+    {
+     "w": "the",
+     "t": 27.14,
+     "end": 27.24,
+     "seen": true,
+     "appear": 27.267,
+     "lead_s": -0.127,
+     "dwell_s": 1.827,
+     "h": 96,
+     "y_share": 0.392,
+     "hero": true,
+     "box": [
+      224,
+      705,
+      302,
+      96
+     ],
+     "f": 818
+    },
+    {
+     "w": "$20",
+     "t": 27.24,
+     "seen": false
+    },
+    {
+     "w": "billion",
+     "t": 27.52,
+     "seen": false
+    },
+    {
+     "w": "dollar",
+     "t": 27.86,
+     "seen": false
+    },
+    {
+     "w": "offer",
+     "t": 28.26,
+     "end": 28.44,
+     "seen": true,
+     "appear": 27.733,
+     "lead_s": 0.527,
+     "dwell_s": 1.293,
+     "h": 129,
+     "y_share": 0.37,
+     "hero": true,
+     "box": [
+      195,
+      646,
+      688,
+      129
+     ],
+     "f": 832
+    },
+    {
+     "w": "you",
+     "t": 28.44,
+     "end": 28.64,
+     "seen": true,
+     "appear": 28.667,
+     "lead_s": -0.227,
+     "dwell_s": 1.093,
+     "h": 136,
+     "y_share": 0.407,
+     "hero": true,
+     "box": [
+      182,
+      714,
+      712,
+      136
+     ],
+     "f": 860
+    },
+    {
+     "w": "need",
+     "t": 28.64,
+     "end": 28.8,
+     "seen": true,
+     "appear": 28.667,
+     "lead_s": -0.027,
+     "dwell_s": 0.933,
+     "h": 136,
+     "y_share": 0.407,
+     "hero": true,
+     "box": [
+      182,
+      714,
+      712,
+      136
+     ],
+     "f": 860
+    },
+    {
+     "w": "to",
+     "t": 28.8,
+     "end": 28.9,
+     "seen": true,
+     "appear": 28.667,
+     "lead_s": 0.133,
+     "dwell_s": 0.833,
+     "h": 136,
+     "y_share": 0.407,
+     "hero": true,
+     "box": [
+      182,
+      714,
+      712,
+      136
+     ],
+     "f": 860
+    },
+    {
+     "w": "send",
+     "t": 28.9,
+     "seen": false
+    },
+    {
+     "w": "me",
+     "t": 29.06,
+     "seen": false
+    },
+    {
+     "w": "editors",
+     "t": 29.7,
+     "end": 30.06,
+     "seen": true,
+     "appear": 30.067,
+     "lead_s": -0.367,
+     "dwell_s": 2.94,
+     "h": 123,
+     "y_share": 0.412,
+     "hero": true,
+     "box": [
+      242,
+      730,
+      600,
+      123
+     ],
+     "f": 902
+    },
+    {
+     "w": "project",
+     "t": 30.48,
+     "end": 30.7,
+     "seen": true,
+     "appear": 30.733,
+     "lead_s": -0.253,
+     "dwell_s": 2.3,
+     "h": 68,
+     "y_share": 0.35,
+     "hero": false,
+     "box": [
+      213,
+      638,
+      178,
+      68
+     ],
+     "f": 922
+    },
+    {
+     "w": "files",
+     "t": 30.7,
+     "end": 31.12,
+     "seen": true,
+     "appear": 31.0,
+     "lead_s": -0.3,
+     "dwell_s": 1.88,
+     "h": 68,
+     "y_share": 0.308,
+     "hero": false,
+     "box": [
+      200,
+      558,
+      318,
+      68
+     ],
+     "f": 930
+    },
+    {
+     "w": "on",
+     "t": 31.12,
+     "end": 31.46,
+     "seen": true,
+     "appear": 31.333,
+     "lead_s": -0.213,
+     "dwell_s": 0.473,
+     "h": 62,
+     "y_share": 0.296,
+     "hero": false,
+     "box": [
+      189,
+      537,
+      390,
+      62
+     ],
+     "f": 940
+    },
+    {
+     "w": "earnedits",
+     "t": 31.46,
+     "end": 32.08,
+     "seen": true,
+     "appear": 29.467,
+     "lead_s": 1.993,
+     "dwell_s": 2.387,
+     "h": 39,
+     "y_share": 0.726,
+     "hero": false,
+     "box": [
+      130,
+      1374,
+      201,
+      39
+     ],
+     "f": 884
+    },
+    {
+     "w": "com",
+     "t": 32.08,
+     "seen": false
+    },
+    {
+     "w": "visit",
+     "t": 33.0,
+     "end": 33.04,
+     "seen": true,
+     "appear": 33.133,
+     "lead_s": -0.133,
+     "dwell_s": 5.293,
+     "h": 82,
+     "y_share": 0.712,
+     "hero": true,
+     "box": [
+      711,
+      1326,
+      153,
+      82
+     ],
+     "f": 994
+    },
+    {
+     "w": "now",
+     "t": 33.04,
+     "end": 33.38,
+     "seen": true,
+     "appear": 33.333,
+     "lead_s": -0.293,
+     "dwell_s": 0.087,
+     "h": 94,
+     "y_share": 0.709,
+     "hero": true,
+     "box": [
+      712,
+      1314,
+      195,
+      94
+     ],
+     "f": 1000
+    },
+    {
+     "w": "and",
+     "t": 33.38,
+     "end": 33.64,
+     "seen": true,
+     "appear": 33.333,
+     "lead_s": 0.047,
+     "dwell_s": -0.24,
+     "h": 26,
+     "y_share": 0.165,
+     "hero": false,
+     "box": [
+      566,
+      304,
+      176,
+      26
+     ],
+     "f": 1000
+    },
+    {
+     "w": "download",
+     "t": 33.64,
+     "end": 33.92,
+     "seen": true,
+     "appear": 33.333,
+     "lead_s": 0.307,
+     "dwell_s": 4.413,
+     "h": 33,
+     "y_share": 0.42,
+     "hero": false,
+     "box": [
+      432,
+      790,
+      284,
+      33
+     ],
+     "f": 1000
+    },
+    {
+     "w": "it",
+     "t": 33.92,
+     "end": 34.42,
+     "seen": true,
+     "appear": 33.867,
+     "lead_s": 0.053,
+     "dwell_s": -0.087,
+     "h": 111,
+     "y_share": 0.738,
+     "hero": true,
+     "box": [
+      496,
+      1362,
+      399,
+      111
+     ],
+     "f": 1016
+    }
+   ]
+  }
+ ]
+}

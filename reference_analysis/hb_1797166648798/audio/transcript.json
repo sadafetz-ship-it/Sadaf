@@ -1,0 +1,892 @@
+{
+"text": " $20 billion dollars. On the table, he said no. That was Intel's offer for Nvidia in 2008. Jensen Huang turned it down. Not because it wasn't enough, because he could see something nobody else had language for yet. 15 years later, Nvidia crossed $3 trillion, the most valuable company on earth. Built on a single no. Here's what nobody says, the people who took the safe exit, you don't know their names. Conviction looks exactly like stubbornness until the timeline catches up. So what's the $20 billion dollar offer you need to send me? Editors. Project files on earnedits.com. Visit now and download it.",
+"segments": [
+{
+"id": 0,
+"seek": 0,
+"start": 0.0,
+"end": 5.34,
+"text": " $20 billion dollars. On the table, he said no. That was Intel's offer for Nvidia in 2008.",
+"tokens": [
+50363,
+720,
+1238,
+2997,
+5054,
+13,
+1550,
+262,
+3084,
+11,
+339,
+531,
+645,
+13,
+1320,
+373,
+8180,
+338,
+2897,
+329,
+27699,
+287,
+3648,
+13,
+50639
+],
+"temperature": 0.0,
+"avg_logprob": -0.1419001294855486,
+"compression_ratio": 1.5346534653465347,
+"no_speech_prob": 0.5570160150527954,
+"words": [
+{
+"word": " $20",
+"start": 0.0,
+"end": 0.4,
+"probability": 0.6129405945539474
+},
+{
+"word": " billion",
+"start": 0.4,
+"end": 0.72,
+"probability": 0.700107753276825
+},
+{
+"word": " dollars.",
+"start": 0.72,
+"end": 1.24,
+"probability": 0.32152020931243896
+},
+{
+"word": " On",
+"start": 1.24,
+"end": 1.4,
+"probability": 0.9343429803848267
+},
+{
+"word": " the",
+"start": 1.4,
+"end": 1.54,
+"probability": 0.9940739274024963
+},
+{
+"word": " table,",
+"start": 1.54,
+"end": 1.86,
+"probability": 0.9937744140625
+},
+{
+"word": " he",
+"start": 2.08,
+"end": 2.18,
+"probability": 0.9792295098304749
+},
+{
+"word": " said",
+"start": 2.18,
+"end": 2.36,
+"probability": 0.9969832301139832
+},
+{
+"word": " no.",
+"start": 2.36,
+"end": 2.6,
+"probability": 0.7427971959114075
+},
+{
+"word": " That",
+"start": 2.84,
+"end": 2.9,
+"probability": 0.9883792400360107
+},
+{
+"word": " was",
+"start": 2.9,
+"end": 3.04,
+"probability": 0.998591959476471
+},
+{
+"word": " Intel's",
+"start": 3.04,
+"end": 3.52,
+"probability": 0.9783021211624146
+},
+{
+"word": " offer",
+"start": 3.52,
+"end": 3.7,
+"probability": 0.9958788156509399
+},
+{
+"word": " for",
+"start": 3.7,
+"end": 3.96,
+"probability": 0.9933916330337524
+},
+{
+"word": " Nvidia",
+"start": 3.96,
+"end": 4.2,
+"probability": 0.46381837129592896
+},
+{
+"word": " in",
+"start": 4.2,
+"end": 4.58,
+"probability": 0.9897329211235046
+},
+{
+"word": " 2008.",
+"start": 4.58,
+"end": 5.34,
+"probability": 0.9942447543144226
+}
+]
+},
+{
+"id": 1,
+"seek": 0,
+"start": 5.78,
+"end": 9.64,
+"text": " Jensen Huang turned it down. Not because it wasn't enough, because he could see something",
+"tokens": [
+50639,
+32623,
+31663,
+2900,
+340,
+866,
+13,
+1892,
+780,
+340,
+2492,
+470,
+1576,
+11,
+780,
+339,
+714,
+766,
+1223,
+50843
+],
+"temperature": 0.0,
+"avg_logprob": -0.1419001294855486,
+"compression_ratio": 1.5346534653465347,
+"no_speech_prob": 0.5570160150527954,
+"words": [
+{
+"word": " Jensen",
+"start": 5.78,
+"end": 5.92,
+"probability": 0.9398218989372253
+},
+{
+"word": " Huang",
+"start": 5.92,
+"end": 6.32,
+"probability": 0.6655835509300232
+},
+{
+"word": " turned",
+"start": 6.32,
+"end": 6.64,
+"probability": 0.9869645833969116
+},
+{
+"word": " it",
+"start": 6.64,
+"end": 6.84,
+"probability": 0.997865617275238
+},
+{
+"word": " down.",
+"start": 6.84,
+"end": 7.12,
+"probability": 0.9988226294517517
+},
+{
+"word": " Not",
+"start": 7.36,
+"end": 7.46,
+"probability": 0.9932888150215149
+},
+{
+"word": " because",
+"start": 7.46,
+"end": 7.7,
+"probability": 0.9970498085021973
+},
+{
+"word": " it",
+"start": 7.7,
+"end": 7.86,
+"probability": 0.9980356097221375
+},
+{
+"word": " wasn't",
+"start": 7.86,
+"end": 8.12,
+"probability": 0.9981804490089417
+},
+{
+"word": " enough,",
+"start": 8.12,
+"end": 8.44,
+"probability": 0.9996774196624756
+},
+{
+"word": " because",
+"start": 8.64,
+"end": 8.86,
+"probability": 0.9526494145393372
+},
+{
+"word": " he",
+"start": 8.86,
+"end": 9.0,
+"probability": 0.9963527917861938
+},
+{
+"word": " could",
+"start": 9.0,
+"end": 9.14,
+"probability": 0.9951347708702087
+},
+{
+"word": " see",
+"start": 9.14,
+"end": 9.34,
+"probability": 0.9936652183532715
+},
+{
+"word": " something",
+"start": 9.34,
+"end": 9.64,
+"probability": 0.9922800064086914
+}
+]
+},
+{
+"id": 2,
+"seek": 0,
+"start": 9.64,
+"end": 15.9,
+"text": " nobody else had language for yet. 15 years later, Nvidia crossed $3 trillion, the most valuable",
+"tokens": [
+50843,
+8168,
+2073,
+550,
+3303,
+329,
+1865,
+13,
+1315,
+812,
+1568,
+11,
+27699,
+12606,
+720,
+18,
+12989,
+11,
+262,
+749,
+8119,
+51163
+],
+"temperature": 0.0,
+"avg_logprob": -0.1419001294855486,
+"compression_ratio": 1.5346534653465347,
+"no_speech_prob": 0.5570160150527954,
+"words": [
+{
+"word": " nobody",
+"start": 9.64,
+"end": 9.94,
+"probability": 0.982632040977478
+},
+{
+"word": " else",
+"start": 9.94,
+"end": 10.32,
+"probability": 0.9962202906608582
+},
+{
+"word": " had",
+"start": 10.32,
+"end": 10.54,
+"probability": 0.991457998752594
+},
+{
+"word": " language",
+"start": 10.54,
+"end": 10.84,
+"probability": 0.9945726990699768
+},
+{
+"word": " for",
+"start": 10.84,
+"end": 11.24,
+"probability": 0.9963635802268982
+},
+{
+"word": " yet.",
+"start": 11.24,
+"end": 11.54,
+"probability": 0.9875606894493103
+},
+{
+"word": " 15",
+"start": 11.82,
+"end": 12.08,
+"probability": 0.7441107630729675
+},
+{
+"word": " years",
+"start": 12.08,
+"end": 12.32,
+"probability": 0.9728339314460754
+},
+{
+"word": " later,",
+"start": 12.32,
+"end": 12.72,
+"probability": 0.9987115859985352
+},
+{
+"word": " Nvidia",
+"start": 12.94,
+"end": 13.2,
+"probability": 0.9823118448257446
+},
+{
+"word": " crossed",
+"start": 13.2,
+"end": 13.62,
+"probability": 0.9734523892402649
+},
+{
+"word": " $3",
+"start": 13.62,
+"end": 14.1,
+"probability": 0.8765312731266022
+},
+{
+"word": " trillion,",
+"start": 14.1,
+"end": 14.5,
+"probability": 0.9775140285491943
+},
+{
+"word": " the",
+"start": 15.04,
+"end": 15.22,
+"probability": 0.980506181716919
+},
+{
+"word": " most",
+"start": 15.22,
+"end": 15.42,
+"probability": 0.9979240894317627
+},
+{
+"word": " valuable",
+"start": 15.42,
+"end": 15.9,
+"probability": 0.9957608580589294
+}
+]
+},
+{
+"id": 3,
+"seek": 0,
+"start": 15.9,
+"end": 21.1,
+"text": " company on earth. Built on a single no. Here's what nobody says, the people who took the safe",
+"tokens": [
+51163,
+1664,
+319,
+4534,
+13,
+28477,
+319,
+257,
+2060,
+645,
+13,
+3423,
+338,
+644,
+8168,
+1139,
+11,
+262,
+661,
+508,
+1718,
+262,
+3338,
+51419
+],
+"temperature": 0.0,
+"avg_logprob": -0.1419001294855486,
+"compression_ratio": 1.5346534653465347,
+"no_speech_prob": 0.5570160150527954,
+"words": [
+{
+"word": " company",
+"start": 15.9,
+"end": 16.38,
+"probability": 0.9985418319702148
+},
+{
+"word": " on",
+"start": 16.38,
+"end": 16.7,
+"probability": 0.9936341047286987
+},
+{
+"word": " earth.",
+"start": 16.7,
+"end": 16.94,
+"probability": 0.6035165786743164
+},
+{
+"word": " Built",
+"start": 17.26,
+"end": 17.36,
+"probability": 0.9813113808631897
+},
+{
+"word": " on",
+"start": 17.36,
+"end": 17.58,
+"probability": 0.9976447224617004
+},
+{
+"word": " a",
+"start": 17.58,
+"end": 17.74,
+"probability": 0.9983164072036743
+},
+{
+"word": " single",
+"start": 17.74,
+"end": 18.04,
+"probability": 0.9890562295913696
+},
+{
+"word": " no.",
+"start": 18.04,
+"end": 18.4,
+"probability": 0.4764327108860016
+},
+{
+"word": " Here's",
+"start": 18.7,
+"end": 18.94,
+"probability": 0.9913019239902496
+},
+{
+"word": " what",
+"start": 18.94,
+"end": 19.04,
+"probability": 0.9984671473503113
+},
+{
+"word": " nobody",
+"start": 19.04,
+"end": 19.28,
+"probability": 0.99599289894104
+},
+{
+"word": " says,",
+"start": 19.28,
+"end": 19.66,
+"probability": 0.9974853992462158
+},
+{
+"word": " the",
+"start": 19.96,
+"end": 20.02,
+"probability": 0.8412852883338928
+},
+{
+"word": " people",
+"start": 20.02,
+"end": 20.32,
+"probability": 0.9969146251678467
+},
+{
+"word": " who",
+"start": 20.32,
+"end": 20.54,
+"probability": 0.9954146146774292
+},
+{
+"word": " took",
+"start": 20.54,
+"end": 20.68,
+"probability": 0.9984532594680786
+},
+{
+"word": " the",
+"start": 20.68,
+"end": 20.86,
+"probability": 0.9863935112953186
+},
+{
+"word": " safe",
+"start": 20.86,
+"end": 21.1,
+"probability": 0.9882444143295288
+}
+]
+},
+{
+"id": 4,
+"seek": 0,
+"start": 21.1,
+"end": 25.88,
+"text": " exit, you don't know their names. Conviction looks exactly like stubbornness until the timeline",
+"tokens": [
+51419,
+8420,
+11,
+345,
+836,
+470,
+760,
+511,
+3891,
+13,
+34872,
+2867,
+3073,
+3446,
+588,
+24444,
+1108,
+1566,
+262,
+15264,
+51663
+],
+"temperature": 0.0,
+"avg_logprob": -0.1419001294855486,
+"compression_ratio": 1.5346534653465347,
+"no_speech_prob": 0.5570160150527954,
+"words": [
+{
+"word": " exit,",
+"start": 21.1,
+"end": 21.5,
+"probability": 0.9964189529418945
+},
+{
+"word": " you",
+"start": 21.74,
+"end": 21.86,
+"probability": 0.9812660813331604
+},
+{
+"word": " don't",
+"start": 21.86,
+"end": 22.0,
+"probability": 0.999190628528595
+},
+{
+"word": " know",
+"start": 22.0,
+"end": 22.12,
+"probability": 0.9981371164321899
+},
+{
+"word": " their",
+"start": 22.12,
+"end": 22.28,
+"probability": 0.9969906806945801
+},
+{
+"word": " names.",
+"start": 22.28,
+"end": 22.56,
+"probability": 0.9986769556999207
+},
+{
+"word": " Conviction",
+"start": 22.98,
+"end": 23.22,
+"probability": 0.963631272315979
+},
+{
+"word": " looks",
+"start": 23.22,
+"end": 23.54,
+"probability": 0.9976229071617126
+},
+{
+"word": " exactly",
+"start": 23.54,
+"end": 24.02,
+"probability": 0.9935603141784668
+},
+{
+"word": " like",
+"start": 24.02,
+"end": 24.44,
+"probability": 0.9987566471099854
+},
+{
+"word": " stubbornness",
+"start": 24.44,
+"end": 25.08,
+"probability": 0.9956470131874084
+},
+{
+"word": " until",
+"start": 25.08,
+"end": 25.36,
+"probability": 0.9242183566093445
+},
+{
+"word": " the",
+"start": 25.36,
+"end": 25.52,
+"probability": 0.9976918697357178
+},
+{
+"word": " timeline",
+"start": 25.52,
+"end": 25.88,
+"probability": 0.9417631030082703
+}
+]
+},
+{
+"id": 5,
+"seek": 2588,
+"start": 25.88,
+"end": 30.7,
+"text": " catches up. So what's the $20 billion dollar offer you need to send me? Editors. Project",
+"tokens": [
+50367,
+17591,
+510,
+13,
+1406,
+644,
+338,
+262,
+720,
+1238,
+2997,
+8872,
+2897,
+345,
+761,
+284,
+3758,
+502,
+30,
+48073,
+13,
+4935,
+50607
+],
+"temperature": 0.0,
+"avg_logprob": -0.23620684146881105,
+"compression_ratio": 1.1680672268907564,
+"no_speech_prob": 0.1357305645942688,
+"words": [
+{
+"word": " catches",
+"start": 25.88,
+"end": 26.26,
+"probability": 0.0026015148032456636
+},
+{
+"word": " up.",
+"start": 26.26,
+"end": 26.7,
+"probability": 0.9284550547599792
+},
+{
+"word": " So",
+"start": 26.9,
+"end": 26.9,
+"probability": 0.9623017907142639
+},
+{
+"word": " what's",
+"start": 26.9,
+"end": 27.14,
+"probability": 0.9153562784194946
+},
+{
+"word": " the",
+"start": 27.14,
+"end": 27.24,
+"probability": 0.9960804581642151
+},
+{
+"word": " $20",
+"start": 27.24,
+"end": 27.52,
+"probability": 0.6928639560937881
+},
+{
+"word": " billion",
+"start": 27.52,
+"end": 27.86,
+"probability": 0.8983907103538513
+},
+{
+"word": " dollar",
+"start": 27.86,
+"end": 28.26,
+"probability": 0.19686777889728546
+},
+{
+"word": " offer",
+"start": 28.26,
+"end": 28.44,
+"probability": 0.9854698181152344
+},
+{
+"word": " you",
+"start": 28.44,
+"end": 28.64,
+"probability": 0.9853678345680237
+},
+{
+"word": " need",
+"start": 28.64,
+"end": 28.8,
+"probability": 0.9920375347137451
+},
+{
+"word": " to",
+"start": 28.8,
+"end": 28.9,
+"probability": 0.9945788383483887
+},
+{
+"word": " send",
+"start": 28.9,
+"end": 29.06,
+"probability": 0.44384291768074036
+},
+{
+"word": " me?",
+"start": 29.06,
+"end": 29.28,
+"probability": 0.2993451654911041
+},
+{
+"word": " Editors.",
+"start": 29.7,
+"end": 30.06,
+"probability": 0.7374784350395203
+},
+{
+"word": " Project",
+"start": 30.48,
+"end": 30.7,
+"probability": 0.9810307025909424
+}
+]
+},
+{
+"id": 6,
+"seek": 2588,
+"start": 30.7,
+"end": 34.42,
+"text": " files on earnedits.com. Visit now and download it.",
+"tokens": [
+50607,
+3696,
+319,
+5160,
+276,
+896,
+13,
+785,
+13,
+16440,
+783,
+290,
+4321,
+340,
+13,
+50779
+],
+"temperature": 0.0,
+"avg_logprob": -0.23620684146881105,
+"compression_ratio": 1.1680672268907564,
+"no_speech_prob": 0.1357305645942688,
+"words": [
+{
+"word": " files",
+"start": 30.7,
+"end": 31.12,
+"probability": 0.7620552182197571
+},
+{
+"word": " on",
+"start": 31.12,
+"end": 31.46,
+"probability": 0.9934491515159607
+},
+{
+"word": " earnedits",
+"start": 31.46,
+"end": 32.08,
+"probability": 0.6995671888192495
+},
+{
+"word": ".com.",
+"start": 32.08,
+"end": 32.74,
+"probability": 0.9907862842082977
+},
+{
+"word": " Visit",
+"start": 33.0,
+"end": 33.04,
+"probability": 0.9939479827880859
+},
+{
+"word": " now",
+"start": 33.04,
+"end": 33.38,
+"probability": 0.9937386512756348
+},
+{
+"word": " and",
+"start": 33.38,
+"end": 33.64,
+"probability": 0.982120931148529
+},
+{
+"word": " download",
+"start": 33.64,
+"end": 33.92,
+"probability": 0.9971501231193542
+},
+{
+"word": " it.",
+"start": 33.92,
+"end": 34.42,
+"probability": 0.9943422079086304
+}
+]
+}
+],
+"language": "en"
+}
