@@ -121,7 +121,7 @@ def frame(k):
     t = (F0 + k + 0.5) / FPS
     im = BG.copy()
     # map: settle 106 -> 100 %, defocus-in over 7 frames, then a slow push
-    z = 1.06 - 0.06 * ease(k / 14) + 0.012 * k / 39
+    z = 1.0 + 0.06 * 0.88 ** k + 0.012 * k / 39
     mw, mh = int(MW * z), int(MH * z); mp = MAP.resize((mw, mh), Image.LANCZOS); sh = SHADOW.resize((mw, mh))
     blur = max(0, 7 - k) * 1.6
     if blur: mp = mp.filter(ImageFilter.GaussianBlur(blur))

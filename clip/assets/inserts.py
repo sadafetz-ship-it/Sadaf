@@ -8,6 +8,8 @@ FONT = "/tmp/claude-0/s/379116401015/scratchpad/fonts/sat/"
 ICE = (0x9E, 0xC6, 0xFF); RED = (214, 52, 60)
 def B(s): return ImageFont.truetype(FONT + "Satoshi-Bold.otf", s)
 def ease(x): x = min(1, max(0, x)); return 1 - (1 - x) ** 3
+DEC = 0.82                                   # measured on the reference: remaining distance x0.82 per frame
+def xo(k): return 0.0 if k <= 0 else 1 - DEC ** k
 
 _cache = {}
 def img(name):
@@ -17,7 +19,7 @@ def img(name):
     return _cache[name]
 
 def kenburns(im, k, n, z0=1.08, z1=1.0, drift=0.02, cy=0.5):
-    z = z0 + (z1 - z0) * ease(k / 16) + drift * k / n
+    z = z1 + (z0 - z1) * 0.88 ** k + drift * k / n   # expo settle + constant push (never stops)
     w, h = int(W * z), int(H * z); s = im.resize((w, h), Image.BICUBIC)
     l = (w - W) // 2; t = int((h - H) * cy)
     out = s.crop((l, t, l + W, t + H))
@@ -134,14 +136,15 @@ def layered(name, k, n, z0=1.08, z1=1.0, drift=0.02, cy=0.5, box=None, k0=3, ris
     out = kenburns(bg, k, n, z0, z1, drift, cy).convert("RGB")
     sb = kenburns(subj, k, n, z0, z1, drift, cy)
     _LAST_A[0] = None
-    q = (k - k0) / 6.0
-    if q > 0:
-        e = eob(q); e_prev = eob((k - 1 - k0) / 6.0); v = abs(e - e_prev) * rise
-        dy = rise * (1 - e); sc = 1.0 + 0.05 * (k / max(n, 1))
+    q = (k - k0) / 4.0
+    rise = rise * 1.8
+    if k > k0:
+        e = xo(k - k0); v = (xo(k - k0) - xo(k - k0 - 1)) * rise
+        dy = rise * (1 - e) - 0.6 * (k - k0); sc = 1.0 + 0.05 * (k / max(n, 1))
         M = np.float32([[sc, 0, ax * (1 - sc)], [0, sc, ay * (1 - sc) + dy]])
         arr = cv2.warpAffine(np.asarray(sb), M, (W, H), flags=cv2.INTER_LINEAR)
         if v > 2:
-            L = int(v * 1.4) | 1; arr = cv2.filter2D(arr, -1, np.ones((L, 1), np.float32) / L)
+            L = min(int(v * 1.2), 151) | 1; arr = cv2.filter2D(arr, -1, np.ones((L, 1), np.float32) / L)
         alpha = 1.0 if k0 == 0 else min(1, q * 3)
         arr = arr.astype(np.float32); arr[..., 3] *= alpha
         sp = Image.fromarray(arr.astype(np.uint8), "RGBA"); out.paste(sp, (0, 0), sp)
@@ -202,7 +205,7 @@ def s05(k, n):
     hm = np.asarray(halo.filter(ImageFilter.GaussianBlur(14)), np.float32)[..., None] / 255
     a = np.asarray(im, np.float32); hm = hm * np.clip((a.mean(2, keepdims=True) - 120) / 60, 0, 1); a = a * (1 - hm) + a * np.array([1.0, 0.93, 0.48], np.float32) * 1.08 * hm
     im = streaks(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), k, y0=780)
-    return bottom_shade(glitch(im, max(0, 1 - k / 7)), 110)
+    return bottom_shade(im, 110)
 # ---- shot 8: swinging lamp + golden orbs (user reference) ----
 import cv2
 from scipy.ndimage import gaussian_filter
@@ -420,27 +423,27 @@ def _halo_glow(a, k):
 def s05(k, n):
     L = _s05_layers()
     # 1. wall plate whips down from above (0-5 f) with motion blur
-    e = _eo(k / 5); v = (_eo(k / 5) - _eo((k - 1) / 5)) * 900
+    e = xo(k + 1); v = (xo(k + 1) - xo(k)) * 900
     plate = L["plate"] - L["glow"] * (1 - _glow_level(k))
     a = _vblur(_shift(plate, -900 * (1 - e)), v * 1.2)
     # 2. man emerges slowly from the bottom of the crowd (K_RISE), smooth ease-out, no overshoot
     q = (k - K_RISE[0]) / (K_RISE[1] - K_RISE[0])
     if q > 0:
-        em = _eo(q); vm = abs(em - _eo(q - 1 / (K_RISE[1] - K_RISE[0]))) * 520
+        j = k - K_RISE[0]; em = 1 - 0.86 ** j; vm = (0.86 ** (j - 1) - 0.86 ** j) * 520 if j > 0 else 0
         ax, ay = L["anchor"]; sc = 1 + 0.05 * k / n
         M = np.float32([[sc, 0, ax * (1 - sc)], [0, sc, ay * (1 - sc) + 520 * (1 - em)]])
         man = _vblur(cv2.warpAffine(L["man"], M, (W, H)), vm * 1.3)
         al = man[..., 3:] / 255; a = a * (1 - al) + man[..., :3] * al
     # 3. crowd rises from below (1-7 f) and keeps drifting up slowly (parallax)
-    qc = (k - 1) / 6; ec = eob(qc, 1.2) if qc > 0 else 0
-    vc = abs(ec - (eob((k - 2) / 6, 1.2) if k > 1 else 0)) * 760
+    qc = (k - 1) / 6; ec = xo(k - 1)
+    vc = (xo(k - 1) - xo(k - 2)) * 760
     cr = _vblur(_shift(L["crowd"], 760 * (1 - ec) - 0.6 * k), vc * 1.3)
     al = cr[..., 3:] / 255; a = a * (1 - al) + cr[..., :3] * al
     # rings: on halo pop and on "defined"
     a = _ring(a, k, K_GLOW[-1], (255, 236, 170)); a = _ring(a, k, K_DEF, (158, 198, 255))
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     # 4. camera: settle out, then snap in on "defined" (3 f, blur), slow push, shake on "became?"
-    z = 1.08 - 0.08 * _eo(k / 14)
+    z = 1.0 + 0.08 * 0.88 ** k + 0.0006 * k
     sx = sy = 0
     cx, cy = 540, 700
     M = np.float32([[z, 0, cx * (1 - z) + sx], [0, z, cy * (1 - z) + sy]])
@@ -459,7 +462,7 @@ def s05(k, n):
     if k == K_DEF:                                              # 1-frame cyan invert flash cut
         inv = 255 - np.asarray(im, np.float32); im = Image.fromarray(np.clip(inv * np.array([0.55, 1.0, 1.0]), 0, 255).astype(np.uint8))
     im = streaks(im, k, y0=780)
-    return bottom_shade(glitch(im, max(0, 1 - k / 7) + (0.6 if K_DEF <= k < K_DEF + 2 else 0)), 110)
+    return bottom_shade(im, 110)
 
 def _paper_tex(h, w, seed, tone=(238, 234, 226)):
     r = np.random.default_rng(seed)

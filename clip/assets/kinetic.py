@@ -67,8 +67,8 @@ def render(name, out_dir):
     vign = vign.filter(ImageFilter.GaussianBlur(160))
     navy = Image.new("RGB", (W, H), (14, 10, 70))
     import cv2
-    def eob(x, c=1.6):
-        x = min(max(x, 0), 1); return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+    def rem(j, d=0.82):              # measured reference ease-out: remaining distance x0.82 per frame
+        return 1.0 if j <= 0 else d ** j
     def blur_axis(m, v, axis):
         if v <= 2: return m
         L = int(v) | 1; ker = np.ones((L, 1) if axis == 0 else (1, L), np.float32) / L
@@ -81,13 +81,12 @@ def render(name, out_dir):
         # background rows: whip in from alternating sides (staggered), constant drift, speed burst on the hero word, whip out at the end
         bgl = Image.new("L", (W, H), 0)
         for i, (y, dirn) in enumerate(rows):
-            q = (k - i * 0.7) / 6
-            enter = 1100 * (1 - eob(q, 0.8)) if q < 1 else 0
-            burst = 260 * (1 - (1 - min(max((k - kd) / 5, 0), 1)) ** 3) if k >= kd else 0
+            enter = 1100 * rem(k + 1 - i * 0.7)
+            burst = 260 * (1 - rem(k - kd + 1, 0.8)) if k >= kd else 0
             leave = 1300 * ((max(0, k - (n - 6)) / 6) ** 2)
             off = i * 173 + k * 4 * dirn + dirn * burst
             x = -dirn * enter + dirn * leave
-            v = abs(x - vel_prev[i]) + (abs(burst - (260 * (1 - (1 - min(max((k - 1 - kd) / 5, 0), 1)) ** 3) if k - 1 >= kd else 0)))
+            v = abs(x - vel_prev[i]) + (abs(burst - (260 * (1 - rem(k - kd, 0.8)) if k - 1 >= kd else 0)))
             vel_prev[i] = x
             o = int(off % uw)
             row = strip.crop((o, 0, o + W, strip.size[1]))
@@ -99,16 +98,16 @@ def render(name, out_dir):
         im.paste((8, 8, 12), (0, 0), fade.filter(ImageFilter.GaussianBlur(90)).point(lambda v: v * 0.9))
         # centre line: brackets slide in from the sides, each word flies up on its onset (back-ease + vertical blur)
         txt = Image.new("L", (W, H), 0)
-        qb = k / 5; bx = 600 * (1 - eob(qb, 0.6)); vb = 600 * abs(eob(qb, 0.6) - eob((k - 1) / 5, 0.6)) if k else 0
+        bx = 600 * rem(k + 1); vb = 600 * (rem(k) - rem(k + 1)) if k else 0
         br = Image.new("L", (W, H), 0); db = ImageDraw.Draw(br)
         db.text((lx - bx, ly), "<", font=f, fill=255, anchor="ls")
         db.text((xs[-1] + f.getlength(words[-1] + " ") + bx, ly), ">", font=f, fill=255, anchor="ls")
         txt = ImageChops.lighter(txt, blur_axis(br, vb, 1))
         for (w, on), x in zip(S["words"], xs):
             kw = on * FPS - S["f0"] - 2                   # start 2 f before the spoken onset
-            q = (k - kw) / 5
+            q = (k - kw) / 4
             if q <= 0: continue
-            e = eob(q); dy = 110 * (1 - e); v = 110 * abs(e - eob((k - 1 - kw) / 5)) * 1.4
+            dy = 150 * rem(k - kw); v = 150 * (rem(k - 1 - kw) - rem(k - kw)) * 1.2
             wl = Image.new("L", (W, H), 0)
             ImageDraw.Draw(wl).text((x, ly + dy), w, font=f, fill=int(255 * min(1, q * 2.5)), anchor="ls")
             txt = ImageChops.lighter(txt, blur_axis(wl, v, 0))
@@ -116,7 +115,7 @@ def render(name, out_dir):
         pr = ease((t - S["draw_at"]) / 0.5)
         scribble(und, hx0, hx1, ly + 22, pr); scribble(core, hx0, hx1, ly + 22, pr, 0.4)
         # camera: settle 104->100 % at the start, zoom punch on the hero word, line flies up and out at the end
-        sc = 1.04 - 0.04 * ease(k / 10)
+        sc = 1.0 + 0.04 * 0.88 ** k + 0.0006 * k
         up = 700 * ((max(0, k - (n - 6)) / 6) ** 2); vup = up - 700 * ((max(0, k - 1 - (n - 6)) / 6) ** 2)
         def z(m):
             arr = np.asarray(m)
@@ -135,7 +134,7 @@ def render(name, out_dir):
         arr = np.clip(arr, 0, 255)
         out = Image.fromarray(arr.astype(np.uint8))
         out.paste((255, 255, 255), (0, 0), txt); out.paste(ICE, (0, 0), und); out.paste((232, 242, 255), (0, 0), core)
-        if flash:                                         # 1-frame ice invert flash cut on the hero word
+        if False:                                         # (no mid-shot flash: smooth like the reference)
             a2 = 255 - np.asarray(out, np.float32); out = Image.fromarray(np.clip(a2 * np.array([0.62, 0.78, 1.0]), 0, 255).astype(np.uint8))
         out.save(f"{out_dir}/{name}_{k:03d}.png")
     return n

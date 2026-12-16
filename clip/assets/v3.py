@@ -359,11 +359,14 @@ def camera(fr, k):
     zoom punch on every hero word, shake on the two hardest words"""
     seg = next(((a, b) for a, b in SEG if a <= k < b), None)
     if seg is None: return fr
-    a, b = seg; push = 1.0 + 0.05 * (k - a) / max(b - a, 1)
+    a, b = seg
+    # reference camera: expo settle at the shot start (x0.88/frame) + constant slow push that never stops
+    push = 1.0 + 0.05 * 0.88 ** (k - a) + 0.0007 * (k - a)
+    # wide/close reframes per phrase as a smooth eased camera move (ease-in-out over 14 f), not a jump cut
     i = max([j for j, f in enumerate(PH_ON) if f <= k], default=0)
-    close = 1.13 if i % 2 else 1.0; prevc = 1.0 if i % 2 else 1.13
-    p = 1.0                                  # wide/close change is a straight cut: no zoom snap, punch or shake
-    fz = close
+    close = 1.10 if i % 2 else 1.0; prevc = 1.0 if i % 2 else 1.10
+    st = max(PH_ON[i], a); p = min(max((k - st) / 14, 0), 1); p = p * p * (3 - 2 * p)
+    fz = close if st == a else prevc + (close - prevc) * p
     s = push * fz
     dx = dy = 0.0
     M = np.float32([[s, 0, CX * (1 - s) + dx], [0, s, CY * (1 - s) + dy]])
@@ -399,21 +402,23 @@ def main(frames=None, out=None):
             if a <= k < e:
                 im = np.asarray(Image.open(pat.format(k - a)).convert("RGB")).astype(np.float32)
                 if (a, e) in INS and (a, e) != (846, 895):   # shot 14 enters/leaves with its own paper flip
-                    q = (k - a) / 5.0
-                    if q < 1:  # whip in from below over whatever was on screen (5 f, motion blur)
+                    q = (k - a) / 16.0
+                    if q < 1:  # rises in from below over whatever was on screen: measured expo-out (x0.82/frame), blur ~ speed
                         under = fr
                         for p2, a2, e2 in K:
                             if e2 == a: under = np.asarray(Image.open(p2.format(e2 - a2 - 1)).convert("RGB")).astype(np.float32)
-                        im = whip(im, under, 1 - eo(q), 1 - eo(q + 0.2), +1)
-                    r = (k - (e - 4)) / 4.0
+                        j = k - a + 1
+                        im = whip(im, under, 0.82 ** j, 0.82 ** (j - 1), +1)
+                    r = (k - (e - 6)) / 6.0
                     if r >= 0 and not any(a2 == e for _, a2, _ in K):  # whip out upward, revealing the speaker
-                        im = whip(im, fr, -eo(r + 0.25), -eo(r), -1, enter=False)
+                        r1 = (k + 1 - (e - 6)) / 6.0   # leaves upward accelerating (ease-in), blur ~ speed
+                        im = whip(im, fr, -min(r1, 1) ** 2.2, -max(r, 0) ** 2.2, -1, enter=False)
                 fr = im
         t = k / FPS
         # chaos grade: red tint from chaos onset through crime phrase
         cs, ce = CHAOS_T, P[PI["crime"]]["t1"]
         if cs <= t <= ce:
-            g = cl((t - cs) / 0.1) * (1 - cl((t - (ce - 0.2)) / 0.2))
+            g = cl((t - cs) / 0.3) * (1 - cl((t - (ce - 0.3)) / 0.3))
             lum = fr.mean(2, keepdims=True)
             red = np.concatenate([lum * 1.15 + 18, lum * 0.32, lum * 0.34], 2)
             fr = fr * (1 - 0.55 * g) + red * 0.55 * g
@@ -433,7 +438,7 @@ def main(frames=None, out=None):
                 base = Image.fromarray((orig * m + bb * (1 - m)).astype(np.uint8)).convert("RGBA")
         base.alpha_composite(L)
         o = np.asarray(base.convert("RGB")).copy()
-        if k in FLASH or k in (INV_F, INV_F + 1):
+        if k in FLASH:
             o = 255 - o; o[..., 0] = (o[..., 0] * 0.6).astype(np.uint8)  # cyan-ish invert like ref
         if wr: wr.stdin.write(o.tobytes())
         else: Image.fromarray(o).save(f"v3s/f{k:04d}.jpg", quality=88)

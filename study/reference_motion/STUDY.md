@@ -74,3 +74,12 @@ v3 had long static talking-head stretches and soft cross-fades — no bursts.
 - **Layered inserts**: subject matted (u2net human-seg) and rises +160…380 px with back-ease over 6 f; background blurred plate; slow 1.00→1.05 scale about feet for parallax. s05 man rises from behind the crowd layer; s14 boy rises inside the torn-paper hole.
 - **Camera on talking heads**: per-phrase snap between wide (1.00) and close (1.13) in 3 f with blur 7→0; 1.00→1.05 push per segment; zoom punch 4.5 % on every hero word; shake on "clawing"/"chaos".
 - **Flash cuts**: 1-frame cyan invert at 206, 628, 846 (plus existing chaos invert 1152).
+
+## 6. Smooth-motion pass (measured curves)
+Template-tracked on the reference at 540×960 (positions in 1080 px):
+- **Person rising in (5.9–6.9 s):** starts ~960 px below its rest position; the remaining distance shrinks to ×0.82 each frame, so it lands in ~25 f. Blur is large in the first frames and fades with speed. After landing it keeps drifting up ~3 px/f and never stops.
+- **Envelope drop (1.5–2.1 s):** hovers, then eases down in ~6 f with a ~14 px bounce that settles within 6 f.
+- **Camera:** every shot keeps a slow push/rotation. Reframes are eased moves of ~10–14 f, never jump cuts.
+- **Export:** the reference has 20 unique frames per second (every 3rd frame is a duplicate). Ours renders all 30 for smoother motion.
+
+Applied: every element entrance uses `1 - 0.82**k`. Every camera settle uses `1 + a*0.88**k` plus a constant push. Insert plates rise in on the same curve and leave on an ease-in. Talking-head wide/close changes are 14 f smoothstep moves. Removed: back-ease pops, 5 f whips, mid-shot invert flashes and entry glitches.

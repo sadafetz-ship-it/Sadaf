@@ -16,34 +16,41 @@ def element(a, fn):
     m = cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
     return c, m
 
-def pop(a, fn, k, k0, cx, cy, dur=6):
+# ---- reference motion (measured on the user's green reference, 30 fps) ----
+# entrances: exponential ease-out, remaining distance x0.82 every frame (lands in ~20-25 f), motion blur ~ speed,
+# opacity up in the first 4 f; after landing nothing stops: a slow constant drift keeps going.
+DEC = 0.82
+def xo(k):                       # 0 -> 1, measured expo-out
+    return 0.0 if k <= 0 else 1 - DEC ** k
+def _blur_dir(img, v, vert=True):
+    L = int(abs(v)) | 1
+    if L < 3: return img
+    L = min(L, 151); ker = np.ones((L, 1) if vert else (1, L), np.float32) / L
+    return cv2.filter2D(img, -1, ker)
+
+def pop(a, fn, k, k0, cx, cy, dur=None, dy0=170, s0=0.9, drift=0.5):
+    """element glides up into place: expo-out from dy0 px below and scale s0, vertical blur ~ speed, then keeps drifting up"""
     if k < k0: return a
-    q = (k - k0) / dur
-    if q >= 1: return fn(a)
+    j = k - k0; e = xo(j); v = dy0 * (xo(j) - xo(j - 1))
     c, m = element(a, fn)
-    s = 0.6 + 0.4 * eob(q, 2.2); al = min(1.0, q * 2.5)
-    M = np.float32([[s, 0, cx * (1 - s)], [0, s, cy * (1 - s)]])
+    dy = dy0 * (1 - e) - drift * j; s = s0 + (1 - s0) * e; al = min(1.0, j / 4 + 0.15)
+    M = np.float32([[s, 0, cx * (1 - s)], [0, s, cy * (1 - s) + dy]])
     cw = cv2.warpAffine(c, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     mw = cv2.warpAffine(m, M, (W, H)) * al
+    cw = _blur_dir(cw, v * 1.2); mw = _blur_dir(mw, v * 1.2)
     return a * (1 - mw[..., None]) + cw * mw[..., None]
 
-def slide(a, fn, k, k0, dy0=140, dur=8):
-    if k < k0: return a
-    q = (k - k0) / dur
-    if q >= 1: return fn(a)
-    c, m = element(a, fn); dy = dy0 * (1 - eo(q)); al = min(1.0, q * 1.8)
-    M = np.float32([[1, 0, 0], [0, 1, dy]])
-    cw = cv2.warpAffine(c, M, (W, H), borderMode=cv2.BORDER_REPLICATE); mw = cv2.warpAffine(m, M, (W, H)) * al
-    return a * (1 - mw[..., None]) + cw * mw[..., None]
+def slide(a, fn, k, k0, dy0=140, dur=None):
+    return pop(a, fn, k, k0, W / 2, H / 2, dy0=dy0, s0=1.0, drift=0.3)
 
-def settle(a, k, z0=1.05, dur=12):
-    z = z0 - (z0 - 1) * eo(k / dur)
-    if z <= 1.0005: return a
+def settle(a, k, z0=1.05, dur=None, push=0.0007):
+    """camera: expo settle from z0 (x0.88/frame) plus a constant slow push that never stops"""
+    z = 1 + (z0 - 1) * 0.88 ** k + push * k
     M = np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]])
     return cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
-def rise(k, k0=0, dur=7, d0=300):
-    return d0 * (1 - eob((k - k0) / dur, 1.4)) if k >= k0 else d0
+def rise(k, k0=0, dur=None, d0=300):
+    return d0 * (1 - xo(k - k0))
 
 def fin(a, k, seed):
     return R.finish(a, seed * 1000 + k)
@@ -75,7 +82,7 @@ def s03(k, f, m):          # frames 87-185: low-angle street view up at the worn
     if _BG3 is None:
         _BG3 = R.cover(AI + "p03d_lowangle_building.png", 1.0)
     # camera: settle in from 1.10, then keep a slow push + tilt up toward the sky (building sinks slightly)
-    z = 1.10 - 0.07 * eo(k / 18) + 0.03 * k / 98
+    z = 1.03 + 0.07 * 0.88 ** k + 0.03 * k / 98
     ty = 30 * k / 98
     M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 1200 * (1 - z) + ty]])
     a = cv2.warpAffine(_BG3, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
