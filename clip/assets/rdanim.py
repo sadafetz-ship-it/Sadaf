@@ -70,17 +70,19 @@ def dialog(a):
     return R.paste_rgba(a, L)
 
 _BG3 = None
-def s03(k, f, m):          # frames 87-185
+def s03(k, f, m):          # frames 87-185: sky + floating apartment building (option 3A), closer and duller
     global _BG3
     if _BG3 is None:
-        bg = R.cover(AI + "s02_growing_up.png", 1.15); bg = cv2.GaussianBlur(R.bw(bg, 1.1, -30), (0, 0), 14); _BG3 = R.halftone(bg, 6, 0.12)
-    fg, mm = R.place(R.bw(f, 1.35, 5), m, 0.72, 0, 40 + rise(k))
-    a = R.comp(_BG3, fg, mm, 0.6)
-    F0 = 87
-    if k + F0 < 148:
-        a = pop(a, lambda x: R.tag(x, (540, 1290), [("low income", 86), ("neighborhoods", 44)], rot=-4), k, 109 - 3 - F0, 540, 1290)
-    else:
-        a = pop(a, lambda x: R.tag(x, (540, 1290), [("fighting & clawing", 78)], bg=RED, fg=(250, 245, 240), rot=3), k, 149 - 3 - F0, 540, 1290)
+        a = R.cover(AI + "p03a_sky_building.png", 1.0)
+        lum = a.mean(2, keepdims=True)
+        a = a * 0.55 + lum * 0.45                      # duller: pull colour toward grey
+        a = (a - 128) * 0.82 + 128 - 8                 # lower contrast, a touch darker
+        _BG3 = np.clip(a, 0, 255)
+    z = 1.32 + 0.05 * k / 98                           # closer on the building, slow push
+    bob = 10 * math.sin(k / 9)                         # gentle float
+    cx, cy = 540, 640
+    M = np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z) + bob]])
+    a = cv2.warpAffine(_BG3, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     return fin(settle(a, k), k, 3)
 
 def s04(k, f, m):          # 185-206
@@ -136,10 +138,10 @@ def s15(k, f, m):          # 895-956
     global _BG15
     F0 = 895
     if _BG15 is None:
-        bg = R.cover(AI + "s12_gang.png", 1.1); bg = cv2.GaussianBlur(R.bw(bg, 1.2, -40), (0, 0), 10)
-        _BG15 = R.halftone(bg * np.array([1.0, 0.85, 0.85]), 6, 0.12)
-    fg, mm = R.place(R.bw(f, 1.35), m, 0.70, 0, 40 + rise(k))
-    a = R.comp(_BG15, fg, mm, 0.6)
+        bg = R.cover(AI + "s12_gang.png", 1.1); bg = cv2.GaussianBlur(R.bw(bg, 1.1, 40), (0, 0), 8)
+        _BG15 = R.halftone(bg * np.array([1.05, 0.85, 0.85]), 6, 0.10)          # brighter (user: too dark)
+    fg, mm = R.place(np.clip(R.bw(f, 1.2, 55) * 1.15, 0, 255), m, 0.70, 0, 40 + rise(k))
+    a = R.comp(_BG15, fg, mm, 0.45)
     a = pop(a, lambda x: R.tag(x, (520, 1300), [("a gang.", 96)], bg=RED, fg=(250, 245, 240), rot=3), k, 924 - 3 - F0, 520, 1300)
     return fin(settle(a, k), k, 15)
 
@@ -172,7 +174,7 @@ def s19(k, f, m):          # 1209-1266
     return fin(settle(a, k), k, 19)
 
 # shot -> (first frame, end frame, fn, needs speaker matte)
-SHOTS = {1: (0, 42, s01, False), 3: (87, 185, s03, True), 4: (185, 206, s04, True), 6: (293, 356, s06, True),
+SHOTS = {1: (0, 42, s01, False), 3: (87, 185, s03, False), 4: (185, 206, s04, True), 6: (293, 356, s06, True),
          10: (591, 628, s10, False), 15: (895, 956, s15, True), 16: (956, 1006, s16, False),
          18: (1082, 1209, s18, False), 19: (1209, 1266, s19, True)}
 

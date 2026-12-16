@@ -86,11 +86,14 @@ def background():
     g.ellipse((-400, -400, 500, 500), fill=150); g.ellipse((600, 1450, 1500, 2350), fill=150)
     bg.paste(ICE, (0, 0), glow.filter(ImageFilter.GaussianBlur(160)))
     return bg
-STYLE = os.environ.get("MAPSTYLE", "A")       # A relief map on black, B halftone-dot map, C glowing outline + grid
+STYLE = os.environ.get("MAPSTYLE", "C")       # A relief map on black, B halftone-dot map, C glowing outline + grid
 def background_black():
     bg = Image.new("RGB", (W, H), (6, 7, 10))
-    glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse((90, 330, 990, 1000), fill=60)
-    bg.paste((40, 52, 90), (0, 0), glow.filter(ImageFilter.GaussianBlur(200)))
+    glow = Image.new("L", (W, H), 0); g = ImageDraw.Draw(glow)
+    g.ellipse((-400, -400, 500, 500), fill=170); g.ellipse((600, 1450, 1500, 2350), fill=170)   # blue haze corners (as the original)
+    bg.paste((70, 110, 200), (0, 0), glow.filter(ImageFilter.GaussianBlur(170)))
+    g2 = Image.new("L", (W, H), 0); ImageDraw.Draw(g2).ellipse((90, 330, 990, 1000), fill=60)
+    bg.paste((40, 52, 90), (0, 0), g2.filter(ImageFilter.GaussianBlur(200)))
     return bg
 BG = background_black()
 INK = (244, 244, 248)                       # text is light on the black background

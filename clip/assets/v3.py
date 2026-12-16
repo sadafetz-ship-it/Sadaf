@@ -343,7 +343,7 @@ def whip(top, under, off, off_prev, sgn, enter=True):
 
 SEG = []
 # reference-style redesign shots (rdanim.py): replace the talking-head footage for these ranges
-RD = [(1, 0, 42), (3, 87, 185), (4, 185, 206), (6, 293, 356), (10, 591, 628), (15, 895, 956), (16, 956, 1006), (18, 1082, 1209), (19, 1209, 1266)]
+RD = [(1, 0, 42), (3, 87, 185), (10, 591, 628), (15, 895, 956), (16, 956, 1006), (18, 1082, 1209)]   # 4, 6, 13, 19: plain speaker + captions
 _talk = [not any(a <= k < e for a, e in [(356, 449), (552, 591), (1006, 1082)] + [(a, b) for _, a, b, _ in I.SCENES] + [(a, b) for _, a, b in RD]) for k in range(1300)]
 _st = None
 for k in range(1300):
@@ -419,7 +419,7 @@ def main(frames=None, out=None):
             fr = fr * (1 - 0.55 * g) + red * 0.55 * g
         # massive: darken for neon
         ms = P[PI["massive"]]["hero"][1] - 0.2
-        if t >= ms and k < 1209: fr = fr * (1 - 0.35 * cl((t - ms) / 0.3))   # redesigned shot 19 keeps its own look
+        if t >= ms: fr = fr * (1 - 0.35 * cl((t - ms) / 0.3))
         behind = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         base = Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)).convert("RGBA")
