@@ -1,5 +1,7 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame } from 'remotion';
+import { CameraMotionBlur } from '@remotion/motion-blur';
+import { MATTE } from './matte';
 import { SettleShot } from '../components/SettleShot';
 import { DrawPath } from '../components/Diagrams';
 import { Grain, Vignette, DotGrid } from '../textures/Textures';
@@ -96,10 +98,24 @@ const RetroWindow: React.FC<{ title: string; x: number; y: number; w: number; h:
 
 /* ---------- captions on footage ---------- */
 type Cue = { in_f: number; out_f: number; words: readonly { word: string; hero: boolean; in_f: number }[] };
+const cueAt = (f: number) => (DATA.cues as readonly Cue[]).find((c) => f >= c.in_f && f < c.out_f);
+const isBehind = (f: number) => MATTE.has(f);
+const heroSize = (w: string) => Math.min(400, Math.round(1010 / (0.47 * Math.max(3, w.length))));
+/* big hero word placed behind the speaker's head (rendered inside the footage block, under the cut-out) */
+const HeroBehind: React.FC<{ abs: number }> = ({ abs }) => {
+  const cue = cueAt(abs); if (!cue || !isBehind(abs)) return null;
+  const hero = cue.words.find((w) => w.hero); if (!hero) return null;
+  const out = prog(abs, cue.out_f - 4, 4); const k = prog(abs, hero.in_f - 4, 7);
+  const word = hero.word.replace(/[?.,!]/g, '').toUpperCase();
+  return <div style={{ position: 'absolute', top: 250, width: '100%', textAlign: 'center', fontFamily: HEAVY, fontSize: heroSize(word), lineHeight: 0.9, color: C.white,
+    letterSpacing: '-0.01em', textShadow: '0 10px 40px rgba(0,0,0,.35)', opacity: (abs >= hero.in_f - 4 ? k : 0) * (1 - out),
+    filter: `blur(${(1 - k) * 22 + out * 10}px)`, transform: `translateY(${(1 - k) * 60}px) scale(${1.12 - 0.12 * k})` }}>{word}</div>;
+};
 const CaptionTrack: React.FC = () => {
   const f = useCurrentFrame();
-  const cue = (DATA.cues as readonly Cue[]).find((c) => f >= c.in_f && f < c.out_f);
+  const cue = cueAt(f);
   if (!cue) return null;
+  const behind = isBehind(f);
   const hi = cue.words.findIndex((w) => w.hero);
   const setup = hi >= 0 ? cue.words.slice(0, hi) : cue.words;
   const hero = hi >= 0 ? cue.words[hi] : null;
@@ -113,9 +129,9 @@ const CaptionTrack: React.FC = () => {
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'flex-start', top: '56%', opacity: 1 - out, filter: `blur(${out * 8}px)` }}>
       <div style={{ position: 'absolute', top: -110, width: 1300, height: 520, background: 'radial-gradient(ellipse at center, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 42%, transparent 70%)' }} />
-      {setup.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 72, color: C.white, textShadow: shadow, whiteSpace: 'nowrap', position: 'relative' }}>
+      {setup.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 72, color: C.white, textShadow: shadow, whiteSpace: 'nowrap', position: behind ? 'absolute' : 'relative', top: behind ? 190 - 0.56 * 1920 : undefined }}>
         {setup.map((w) => word(w, 72))}</div>}
-      {hero && <div style={{ fontFamily: HEAVY, fontSize: 176, lineHeight: 0.95, color: C.white, textTransform: 'uppercase', textShadow: shadow, WebkitTextStroke: '7px rgba(10,8,11,.55)', paintOrder: 'stroke fill',
+      {hero && !behind && <div style={{ fontFamily: HEAVY, fontSize: 176, lineHeight: 0.95, color: C.white, textTransform: 'uppercase', textShadow: shadow, WebkitTextStroke: '7px rgba(10,8,11,.55)', paintOrder: 'stroke fill',
         whiteSpace: 'nowrap', position: 'relative', ...blurIn(f, hero.in_f, 6) }}>{hero.word}</div>}
       {tail.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 58, color: C.white, textShadow: shadow, position: 'relative', marginTop: 6 }}>
         {tail.map((w) => word(w, 58))}</div>}
@@ -129,7 +145,7 @@ const POSTIT = { yellow: '#EBD55E', blue: '#86C6DA', pink: '#EC8DB0' };
 const slap = (f: number, at: number) => {
   if (f < at) return { s: 0, dr: 0, bl: 0, o: 0 };
   const t = f - at;
-  return { s: interpolate(t, [0, 3, 5, 8], [1.55, 0.94, 1.02, 1], clamp), dr: interpolate(t, [0, 3, 8], [14, -2, 0], clamp), bl: interpolate(t, [0, 3], [14, 0], clamp), o: interpolate(t, [0, 1], [0.4, 1], clamp) };
+  return { s: interpolate(t, [0, 3, 5, 8], [1.55, 0.94, 1.02, 1], clamp), dr: interpolate(t, [0, 3, 8], [14, -2, 0], clamp), bl: interpolate(t, [0, 2], [6, 0], clamp), o: interpolate(t, [0, 1], [0.4, 1], clamp) };
 };
 const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number; at: number; color?: string; children: React.ReactNode }> = ({ x, y, w, h, rot, at, color, children }) => {
   const f = useCurrentFrame(); const k = slap(f, at);
@@ -185,9 +201,10 @@ const NameTag: React.FC<{ b: Block }> = ({ b }) => {
 };
 const Poster: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0; const s = interpolate(f, [0, 8], [1.25, 1], { ...clamp, easing: easeOut });
+  const ry = interpolate(f, [0, 9, 12, 15], [-540, 8, -2, 0], { ...clamp, easing: easeOut }); const tz = interpolate(f, [0, 9], [-900, 0], { ...clamp, easing: easeOut });
   const holes = Array.from({ length: 16 }, (_, i) => i);
   return (<AbsoluteFill style={{ background: '#3d7fd6' }}><Plate src="castle.png" b={b} from={1.0} to={1.06} origin="50% 30%" />
-    <div style={{ position: 'absolute', left: 150, top: 300, width: 780, height: 1160, background: '#0d0b0c', transform: `translateY(330px) scale(${s * 0.72}) rotate(3deg)`, transformOrigin: '50% 50%', boxShadow: '0 40px 80px rgba(0,0,0,.6)' }}>
+    <div style={{ position: 'absolute', left: 150, top: 300, width: 780, height: 1160, background: '#0d0b0c', transform: `perspective(1600px) translateY(330px) translateZ(${tz}px) rotateY(${ry}deg) scale(${s * 0.72}) rotate(3deg)`, transformOrigin: '50% 50%', boxShadow: '0 40px 80px rgba(0,0,0,.6)', backfaceVisibility: 'visible' }}>
       {[24, 724].map((x) => holes.map((i) => <div key={x + '-' + i} style={{ position: 'absolute', left: x, top: 30 + i * 70, width: 32, height: 40, borderRadius: 6, background: C.cream, opacity: 0.85 }} />))}
       <div style={{ position: 'absolute', left: 80, right: 80, top: 40, bottom: 40, overflow: 'hidden' }}>
         <Footage from={b.f0} gray={1} style={{ transform: 'scale(1.15)' }} /><Halftone opacity={0.3} />
@@ -231,6 +248,8 @@ const Notes: React.FC<{ b: Block }> = ({ b }) => {
     <Plate src="desk.png" b={b} from={1.0} to={1.06} style={{ filter: 'brightness(.7)' }} />
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,8,11,.7) 0%, transparent 35%)' }} />
     <div style={{ position: 'absolute', top: 330, width: '100%' }}><Lockup setup="blessed me with" hero="NOT ONLY" at={0} heroAt={fr(28.12) - b.f0} size={150} /></div>
+    <svg width={1080} height={1920} style={{ position: 'absolute' }}><g strokeDasharray="1 22"><DrawPath d="M 820 520 C 900 600 880 700 760 760" at={fr(28.9) - b.f0 - 8} dur={8} stroke={C.cream} width={10} /></g>
+      <DrawPath d="M 790 730 L 752 764 L 800 778" at={fr(28.9) - b.f0} dur={3} stroke={C.cream} width={10} /></svg>
     {b.props.items.map(([t, s]: [string, number], i: number) => {
       const at = fr(s) - b.f0 - 3; const [x, y, r] = spots[i];
       return <Sticky key={t} x={x} y={y} w={400} h={380} rot={r} at={at} color={[POSTIT.yellow, POSTIT.pink, POSTIT.blue][i]}><div style={{ fontFamily: HAND, fontSize: t.length > 11 && !t.includes(' ') ? 74 : 96, color: C.black, lineHeight: 1.05 }}>{t}</div></Sticky>;
@@ -247,7 +266,7 @@ const Polaroid: React.FC<{ b: Block }> = ({ b }) => {
     <AbsoluteFill style={{ background: 'radial-gradient(90% 70% at 50% 45%, transparent 40%, rgba(0,0,0,.55) 100%)' }} />
     <div style={{ position: 'absolute', left: 210, top: 420, width: 640, height: 780, background: `#efe7dc url(${TEX('crumple')}) center / 760px 1350px`, transform: 'rotate(9deg)', filter: 'blur(3px) brightness(.6)' }} />
     <div style={{ position: 'absolute', left: 150, top: 360, width: 780, height: 980, background: `#f3ece2 url(${TEX('crumple')}) center / 760px 1350px`, padding: '40px 40px 220px', boxShadow: '0 40px 90px rgba(0,0,0,.65)',
-      transform: `translateY(${dy}px) rotate(${-3 + Math.min(1, f / 8) * 0}deg)`, filter: dbl > 0.05 ? `url(#mby${Math.round(dbl)})` : undefined }}>
+      transform: `perspective(1800px) translateY(${dy}px) rotateX(${interpolate(f, [0, 6, 9, 12], [65, -6, 2, 0], clamp)}deg) rotate(${interpolate(f, [0, 8], [-14, -3], clamp)}deg)`, transformOrigin: '50% 0%' }}>
       <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}><Footage from={b.f0} gray={0.85} style={{ transform: 'scale(1.2) translateY(6%)', filter: 'grayscale(.85) sepia(.35) contrast(1.1)' }} /></div>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 50, textAlign: 'center', fontFamily: HAND, fontSize: 110, color: C.red, clipPath: `inset(0 ${100 - write}% 0 0)` }}>{b.props.text}</div>
       <Tape x={300} y={-22} rot={2} />
@@ -349,6 +368,9 @@ const StickyScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame();
   return (<AbsoluteFill style={{ background: C.black }}>
     <Plate src="desk_dark.png" b={b} from={1.0} to={1.05} />
+    {(() => { const n = b.props.notes.findIndex((x: any) => x[2] === 'heavy'); if (n < 0) return null; const [x, y, , w, h] = STICKY_SPOTS[n]; const a = fr(b.props.notes[n][1]) - b.f0 + 4;
+      const cx = x + w / 2, cy = y + h / 2, rx = w * 0.66, ry = h * 0.62;
+      return <svg width={1080} height={1920} style={{ position: 'absolute', zIndex: 5 }}><DrawPath d={`M ${cx + rx * 0.2} ${cy - ry} C ${cx + rx * 1.15} ${cy - ry * 0.9} ${cx + rx * 1.1} ${cy + ry} ${cx} ${cy + ry} S ${cx - rx * 1.1} ${cy + ry * 0.2} ${cx - rx * 0.8} ${cy - ry * 0.6} S ${cx + rx * 0.1} ${cy - ry * 1.15} ${cx + rx * 0.5} ${cy - ry * 0.85}`} at={a} dur={9} stroke={C.redHi} width={14} /></svg>; })()}
     {b.props.notes.map(([t, at, kind]: [string, number, string], i: number) => {
       const a = fr(at) - b.f0 - 2; const [x, y, r, w, h] = STICKY_SPOTS[i]; const heavy = kind === 'heavy';
       return <Sticky key={t} x={x} y={y} w={w} h={h} rot={r} at={a} color={STICKY_COLS[i]}>
@@ -362,7 +384,7 @@ const INSERTS: Partial<Record<string, React.FC<{ b: Block }>>> = { path: PathSce
 
 /* ---------- reference-style entrances (fly in with motion blur, overshoot, settle) ---------- */
 type Move = 'whip' | 'rise' | 'spin' | 'slide' | 'zoom' | 'drop';
-const ENTRY: Partial<Record<string, Move>> = { path: 'rise', chess: 'whip', computer: 'rise', gift: 'zoom', poster: 'spin', stickies: 'whip', typecard: 'slide', notes: 'rise', redcard: 'zoom', hands: 'zoom' };
+const ENTRY: Partial<Record<string, Move>> = { path: 'rise', chess: 'whip', computer: 'rise', gift: 'zoom', poster: 'zoom', stickies: 'whip', typecard: 'slide', notes: 'rise', redcard: 'zoom', hands: 'zoom' };
 const MB = [0, 1, 2, 3, 4, 5, 6, 7, 8];                          // motion-blur strengths (x 12 px)
 const BlurDefs: React.FC = () => (
   <svg width={0} height={0} style={{ position: 'absolute' }}><defs>
@@ -370,7 +392,7 @@ const BlurDefs: React.FC = () => (
     {MB.slice(1).map((k) => <filter key={'y' + k} id={'mby' + k} x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation={`0 ${k * 12}`} /></filter>)}
   </defs></svg>
 );
-const mb = (axis: 'x' | 'y', v: number) => { const k = Math.min(8, Math.round(Math.abs(v) / 40)); return k > 0 ? `url(#mb${axis}${k})` : undefined; };
+const mb = (_axis: 'x' | 'y', _v: number): string | undefined => undefined;   // real motion blur now comes from CameraMotionBlur
 const moveStyle = (m: Move, f: number): React.CSSProperties => {
   const t = f; if (t > 10) return {};
   const path = (a: number[]) => interpolate(t, [0, 3, 6, 10], a, clamp);
@@ -393,11 +415,30 @@ const exitStyle = (m: Move | undefined, f: number, dur: number): React.CSSProper
   if (m === 'rise') return { transform: `translateY(${-1100 * k * k}px)`, filter: mb('y', 360 * k) };
   return {};
 };
-const Move: React.FC<{ entry?: Move; exit?: Move; dur: number; children: React.ReactNode }> = ({ entry, exit, dur, children }) => {
+const MoveInner: React.FC<{ entry?: Move; exit?: Move; dur: number; children: React.ReactNode }> = ({ entry, exit, dur, children }) => {
   const f = useCurrentFrame();
   const a = entry ? moveStyle(entry, f) : {}; const z = exitStyle(exit, f, dur);
   const tr = [a.transform, z.transform].filter(Boolean).join(' '); const fl = [a.filter, z.filter].filter(Boolean).join(' ');
   return <AbsoluteFill style={{ transform: tr || undefined, filter: fl || undefined }}>{children}</AbsoluteFill>;
+};
+/* frames (relative to the block) where something moves fast enough to need real motion blur */
+const motionWindows = (b: Block, entry?: Move, exit?: Move): number[][] => {
+  const d = b.f1 - b.f0; const w: number[][] = [];
+  if (entry) w.push([0, 10]); if (exit) w.push([d - 4, d]);
+  const rel = (t: number) => fr(t) - b.f0;
+  if (b.kind === 'stickies') for (const n of b.props.notes) w.push([rel(n[1]) - 2, rel(n[1]) + 7]);
+  if (b.kind === 'notes') for (const n of b.props.items) w.push([rel(n[1]) - 3, rel(n[1]) + 6]);
+  if (b.kind === 'path') w.push([0, 9], [rel(3.12), rel(3.12) + 8]);
+  if (b.kind === 'polaroid' || b.kind === 'poster') w.push([0, 15]);
+  if (b.kind === 'endcard') for (const n of b.props.words) w.push([rel(n[1]) - 2, rel(n[1]) + 4]);
+  if (b.kind === 'stamp') w.push([rel(b.props.at), rel(b.props.at) + 6]);
+  return w;
+};
+const Move: React.FC<{ b: Block; entry?: Move; exit?: Move; dur: number; children: React.ReactNode }> = ({ b, entry, exit, dur, children }) => {
+  const f = useCurrentFrame();
+  const inner = <MoveInner entry={entry} exit={exit} dur={dur}>{children}</MoveInner>;
+  const moving = motionWindows(b, entry, exit).some(([a, z]) => f >= a && f < z);
+  return moving ? <CameraMotionBlur samples={14} shutterAngle={250}>{inner}</CameraMotionBlur> : inner;
 };
 /* frame-level accents: white flash, negative flash, blackout beat */
 const fx = (t: number) => fr(t);
@@ -413,12 +454,23 @@ const FlashLayer: React.FC = () => {
 };
 
 /* ---------- footage block with treatments ---------- */
+const MORPH = [fr(4.333), fr(26.433), fr(38.667)];
 const FootageBlock: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const abs = b.f0 + f;
   let gray = 0; for (const [a, z] of DATA.treat.gray) if (abs >= fr(a) - 6 && abs < fr(z)) gray = Math.max(gray, interpolate(abs, [fr(a) - 6, fr(a)], [0, 1], clamp));
   let dull = false; for (const [a, z] of DATA.treat.dull) if (abs >= fr(a) && abs < fr(z)) dull = true;
   const [fa, fz] = DATA.treat.focus; const blur = abs >= fr(fa) && abs < fr(fz) + 4 ? interpolate(abs, [fr(fa), fr(fz), fr(fz) + 4], [10, 2, 0], clamp) : 0;
-  return <><Footage from={b.f0} gray={gray} blur={blur} style={dull ? { filter: 'saturate(.3) brightness(.82) contrast(.9)' } : undefined} /><Vignette corner={0.45} bottom={0.5} /><Grain opacity={dull ? 0.08 : 0.05} /></>;
+  const fstyle = dull ? { filter: 'saturate(.3) brightness(.82) contrast(.9)' } : undefined;
+  const behind = isBehind(abs);
+  const morph = MORPH.includes(b.f0) && f < 9;
+  return <>
+    <Footage from={b.f0} gray={gray} blur={blur} style={fstyle} />
+    {behind && <><HeroBehind abs={abs} />
+      <AbsoluteFill style={{ WebkitMaskImage: `url(${staticFile(`matte/m${abs}.png`)})`, maskImage: `url(${staticFile(`matte/m${abs}.png`)})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }}>
+        <Footage from={b.f0} gray={gray} blur={blur} style={fstyle} /></AbsoluteFill></>}
+    {morph && <Freeze frame={0}><AbsoluteFill style={{ opacity: interpolate(f, [0, 8], [1, 0], { ...clamp, easing: easeOut }), transform: `scale(${1 + 0.1 * prog(f, 0, 8)})`, filter: `blur(${prog(f, 0, 8) * 14}px)` }}>
+      <Footage from={b.f0 - 1} /></AbsoluteFill></Freeze>}
+    <Vignette corner={0.45} bottom={0.5} /><Grain opacity={dull ? 0.08 : 0.05} /></>;
 };
 
 export const MentorEdit: React.FC = () => {
@@ -435,7 +487,7 @@ export const MentorEdit: React.FC = () => {
         const exit = next && ['whip', 'slide', 'rise'].includes(next) ? next : undefined;
         return (
           <Sequence key={k} from={b.f0} durationInFrames={dur}>
-            <Move entry={entry} exit={exit} dur={dur}>
+            <Move b={b} entry={entry} exit={exit} dur={dur}>
               <SettleShot dur={dur} from={Ins ? 1.08 : 1.06} blurIn={k === 0 ? 0 : entry ? 2 : 7} blurOut={k === blocks.length - 1 || exit ? 0 : 4} punchAt={punch}>
                 {Ins ? <Ins b={b} /> : <FootageBlock b={b} />}
               </SettleShot>
