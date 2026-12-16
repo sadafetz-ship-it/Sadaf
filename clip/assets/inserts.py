@@ -270,22 +270,45 @@ def s08(k, n):
         if a < 1: sp.putalpha(sp.getchannel("A").point(lambda v: int(v * a)))
         im.paste(sp, (int(xx - sp.size[0] / 2), int(yy - sp.size[1] / 2)), sp)
     return bottom_shade(im, 120)
+def scan_grid(im, k, col=(158, 198, 255), x0=0, x1=W):
+    """scan grid overlay (user request for shots 11-13): fine grid, brighter major lines, crosshair ticks at the major
+    crossings, frame-corner marks and a soft scan line sweeping down the frame"""
+    a = np.asarray(im, np.float32); c = np.array(col, np.float32)
+    g = np.zeros((H, W), np.float32)
+    step = 54
+    g[:, x0 % step::step] = 0.10; g[::step, x0:x1] = np.maximum(g[::step, x0:x1], 0.10)
+    g[:, x0 % (step * 4)::step * 4] = 0.20; g[::step * 4, x0:x1] = np.maximum(g[::step * 4, x0:x1], 0.20)
+    g[:, :x0] = 0; g[:, x1:] = 0
+    for y in range(0, H, step * 4):
+        for x in range(x0 - x0 % (step * 4), x1, step * 4):
+            if x < x0: continue
+            g[max(0, y - 10):y + 11, max(0, x - 1):x + 2] = 0.65; g[max(0, y - 1):y + 2, max(0, x - 10):x + 11] = 0.65
+    # moving scan line: bright thin line + fading trail above it
+    sy = (k * 46) % (H + 300) - 150
+    yy = np.arange(H, dtype=np.float32)[:, None]
+    trail = np.clip(1 - (sy - yy) / 260, 0, 1) * (yy <= sy) * 0.22 + np.exp(-((yy - sy) / 2.5) ** 2) * 0.8
+    trail = np.broadcast_to(trail, (H, W)).copy(); trail[:, :x0] = 0; trail[:, x1:] = 0
+    a = a + (g[..., None] * 0.9 + trail[..., None] * 0.5) * (c - a * 0.6)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 def s11(k, n):
-    im = bottom_shade(grade(layered("s11_study", k, n, 1.06, 1.0, 0.015, k0=0, rise=160), k, "moody"), 110)
+    # printed / collage graphic version (user: too realistic) - no photo grade, just grain
+    im = bottom_shade(scan_grid(grade(layered("s11_study_gfx", k, n, 1.06, 1.0, 0.015, k0=0, rise=160), k, "none", grain=5, ca=2), k), 110)
     return annotate(im, k, (24, 800, 420, 1290), "education", (430, 560),
                     ((560, 590), (720, 760), (430, 900)), ICE)
 def s12(k, n):
-    im = bottom_shade(grade(layered("s12_gang", k, n, 1.06, 1.0, 0.015, k0=0, rise=160), k, "moody"), 110)
+    im = bottom_shade(scan_grid(grade(layered("s12_gang_gfx", k, n, 1.06, 1.0, 0.015, k0=0, rise=160), k, "none", grain=5, ca=2), k, (255, 140, 146)), 110)
     return annotate(im, k, (150, 620, 930, 1390), "gang", (120, 420),
                     ((210, 450), (80, 560), (190, 680)), (255, 120, 126))
 def s13(k, n):
-    a = kenburns(img("s11_study"), 20, n).crop((400, 0, 940, H))
-    b = kenburns(img("s12_gang"), 20, n).crop((260, 0, 800, H))
+    a = kenburns(img("s11_study_gfx"), 20, n).crop((400, 0, 940, H))
+    b = kenburns(img("s12_gang_gfx"), 20, n).crop((260, 0, 800, H))
     im = Image.new("RGB", (W, H), (8, 8, 12))
     off = int(80 * (1 - ease(k / 10)))
     im.paste(a.crop((0, 0, 540, H)), (-off, 0)); im.paste(b.crop((0, 0, 540, H)), (540 + off, 0))
     d = ImageDraw.Draw(im); d.line((540, 0, 540, H), fill=(255, 255, 255), width=4)
-    im = bottom_shade(grade(im, k, "moody", ca=2), 140)
+    im = grade(im, k, "none", grain=6, ca=2)
+    im = scan_grid(scan_grid(im, k, (158, 198, 255), 0, 540), k, (255, 140, 146), 544, W)
+    im = bottom_shade(im, 140)
     label(im, "education", (60, 360), 4, k, ICE, 84); label(im, "a gang", (600, 360), 8, k, (255, 120, 126), 84)
     return im
 def s14(k, n):
