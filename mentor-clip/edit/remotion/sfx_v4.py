@@ -96,7 +96,7 @@ put('whip', 15.80, -14)
 for t, h in [(15.80, 0), (16.12, 0), (16.44, 1), (16.64, 0)]:
     put('newspaper' if h else 'paper', t + 0.02, -10 if h else -12)
     if h: put('tape', t + 0.02, -12)
-put('boom_ring', 16.95, -10)            # CRY
+put('impact_big', 16.95, -10)            # CRY
 put('whip', 19.85, -14)                 # negative flash
 put('impact_big', 19.92, -10)           # NEVER BEFORE stamp
 put('whip', 23.00, -13)                 # card slides in
@@ -105,11 +105,11 @@ put('whoosh', 28.60, -14)
 for t in [28.93, 29.65, 30.85]: put('paper', t + 0.02, -12)
 put('whoosh_soft', 34.85, -14)          # polaroid drop
 put('tape', 34.97, -11)
-put('boom_ring', 39.70, -10)            # red card
+put('impact_big', 39.70, -10)            # red card
 put('pop', 40.15, -17)
 put('riser', 44.30, -13)                # into white flash / hands
 put('click', 45.04, -20)
-put('boom_ring', 46.85, -8)             # blackout -> end card
+put('impact_big', 46.85, -9)             # blackout -> end card
 for t, db in [(46.94, -11), (47.40, -11), (47.56, -8)]: put('impact_big', t, db)
 
 # ------------- music bed: dark D-minor pad (Dm – Bb – Gm – A) -------------
@@ -145,6 +145,6 @@ voice = v * 10 ** (1.5 / 20)
 mix = voice + sfx[:, None] + pad + sting[:, None]
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)                       # gentle limiter
 mix = mix / np.abs(mix).max() * 10 ** (-1 / 20)
-wav.write('work/mix_v4.wav', SR, (mix * 32767).astype(np.int16))
-wav.write('work/sfx_only_v4.wav', SR, (np.clip(sfx, -1, 1) * 32767).astype(np.int16))
+wav.write('work/mix_v5.wav', SR, (mix * 32767).astype(np.int16))
+wav.write('work/sfx_only_v5.wav', SR, (np.clip(sfx, -1, 1) * 32767).astype(np.int16))
 print('ok', T, 20 * np.log10(np.sqrt((mix ** 2).mean())))
