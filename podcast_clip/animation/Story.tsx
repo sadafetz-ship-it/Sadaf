@@ -5,7 +5,7 @@ import { T, clamp, prog, easeOut } from './timing';
 import { SettleShot } from './components/SettleShot';
 import { chromatic } from './textures/Textures';
 import { Easing } from 'remotion';
-import peaksJson from '../public/sfx/real/peaks.json';
+import peaksJson from '../public/sfx/ref/peaks.json';
 import cuesJson from './cues.json';
 
 const cues = cuesJson as unknown as Cue[];
@@ -439,7 +439,7 @@ const ZoomRampOut: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur
 };
 
 const peaks = peaksJson as Record<string, number>;
-// [file, frame where the hit lands, volume, max frames]. Recorded set in public/sfx/real (normalised to -1 dBFS).
+// [file, frame where the hit lands, volume, max frames]. Effects cut from the user's 4 reference videos (public/sfx/ref, normalised to -1 dBFS).
 const SFX: [string, number, number, number?][] = [
   ['whoosh_soft', 3, 0.16], ['typing', 4, 0.07, 50],
   ['whoosh', 56, 0.2], ['pop', 57, 0.22], ['sparkle', 62, 0.14], ['click', 65, 0.2],
@@ -467,7 +467,7 @@ export const Story: React.FC = () => {
     <Audio src={staticFile('sfx/real/bed.wav')} volume={(fr) => 0.09 * interpolate(fr, [0, 15, 895, 906], [0, 1, 1, 0], clamp)} />
     {SFX.map(([n, cue, v, max], i) => { const st = cue - Math.round((peaks[n] ?? 0) * 30); return (
       <Sequence key={i} from={Math.max(0, st)} durationInFrames={max ?? 90} layout="none">
-        <Audio src={staticFile(`sfx/real/${n}.wav`)} volume={v} startFrom={st < 0 ? -st : 0} /></Sequence>); })}
+        <Audio src={staticFile(`sfx/ref/${n}.wav`)} volume={v} startFrom={st < 0 ? -st : 0} /></Sequence>); })}
     {STORY.map((s) => { const d = s.out_f - s.in_f; const k = SHOT[s.id]; const body = <SettleShot dur={d} from={k.from} blurOut={k.blurOut ?? T.blurOut} punchAt={(k.punch ?? []).map((p) => p - s.in_f)}><s.C at={s.in_f} dur={d} /></SettleShot>;
       return <Sequence key={s.id} from={s.in_f} durationInFrames={d}>{s.id === 13 ? <ZoomRampOut dur={d}>{body}</ZoomRampOut> : body}</Sequence>; })}
     {/* skill accent: inverted flicker (inv, normal, inv, inv) on the cut into shot 5, once */}
