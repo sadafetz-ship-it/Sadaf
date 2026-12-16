@@ -126,8 +126,16 @@ const CaptionTrack: React.FC = () => {
 /* ---------- inserts (frame 0 = insert start) ---------- */
 /* real sticky note: square, glue strip on top, bottom-right corner curling up */
 const POSTIT = { yellow: '#EBD55E', blue: '#86C6DA', pink: '#EC8DB0' };
-const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number; scale: number; color?: string; children: React.ReactNode }> = ({ x, y, w, h, rot, scale, color, children }) => (
-  <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: `rotate(${rot}deg) scale(${scale})`, transformOrigin: '50% 0%' }}>
+const slap = (f: number, at: number) => {
+  if (f < at) return { s: 0, dr: 0, bl: 0, o: 0 };
+  const t = f - at;
+  return { s: interpolate(t, [0, 3, 5, 8], [1.55, 0.94, 1.02, 1], clamp), dr: interpolate(t, [0, 3, 8], [14, -2, 0], clamp), bl: interpolate(t, [0, 3], [14, 0], clamp), o: interpolate(t, [0, 1], [0.4, 1], clamp) };
+};
+const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number; at: number; color?: string; children: React.ReactNode }> = ({ x, y, w, h, rot, at, color, children }) => {
+  const f = useCurrentFrame(); const k = slap(f, at);
+  if (k.s === 0) return null;
+  return (
+  <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: `rotate(${rot + k.dr}deg) scale(${k.s})`, transformOrigin: '50% 40%', filter: k.bl > 0.5 ? `blur(${k.bl}px)` : undefined, opacity: k.o }}>
     {/* shadow under the lifted corner */}
     <div style={{ position: 'absolute', left: '8%', right: '2%', bottom: -6, height: '40%', background: 'rgba(0,0,0,.55)', filter: 'blur(14px)', transform: 'skewX(-8deg) rotate(2deg)', transformOrigin: '0 100%' }} />
     <div style={{ position: 'absolute', inset: 0, clipPath: 'polygon(0 0, 100% 0, 100% 84%, 86% 100%, 0 100%)', boxShadow: '0 4px 8px rgba(0,0,0,.35)' }}>
@@ -142,7 +150,8 @@ const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number
     {/* the folded-up corner */}
     <div style={{ position: 'absolute', right: 0, bottom: 0, width: '14%', height: '16%', background: `linear-gradient(135deg, rgba(0,0,0,.0) 0 49%, ${color ?? '#DCD6CC'} 50%)`, filter: 'brightness(.82)', clipPath: 'polygon(0 100%, 100% 0, 0 0)', boxShadow: '-3px -3px 6px rgba(0,0,0,.3)' }} />
   </div>
-);
+  );
+};
 const PathScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const g = fr(3.12) - b.f0;
   const d = 'M 540 1400 C 380 1300 760 1200 560 1060 S 330 900 560 800 S 680 740 560 700';
@@ -153,8 +162,8 @@ const PathScene: React.FC<{ b: Block }> = ({ b }) => {
       <g strokeDasharray="2 26" strokeLinecap="round"><DrawPath d={d} at={2} dur={30} stroke={C.redHi} width={12} /></g>
     </svg>
     <div style={{ position: 'absolute', top: 150, width: '100%', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, color: C.cream, ...blurIn(f, 0, 6) }}>along the way</div>
-    <Sticky x={380} y={1390} w={320} h={310} rot={-5} scale={pop(f, 0, 7)} color={POSTIT.blue}><div style={{ fontFamily: HAND, fontSize: 140, color: C.black }}>you</div></Sticky>
-    <Sticky x={290} y={240} w={500} h={460} rot={3} scale={pop(f, g, 7)} color={POSTIT.yellow}><div style={{ fontFamily: HEAVY, fontSize: 132, color: C.red, lineHeight: 1 }}>MENTOR</div></Sticky>
+    <Sticky x={380} y={1390} w={320} h={310} rot={-5} at={2} color={POSTIT.blue}><div style={{ fontFamily: HAND, fontSize: 140, color: C.black }}>you</div></Sticky>
+    <Sticky x={290} y={240} w={500} h={460} rot={3} at={g} color={POSTIT.yellow}><div style={{ fontFamily: HEAVY, fontSize: 132, color: C.red, lineHeight: 1 }}>MENTOR</div></Sticky>
     <Grain opacity={0.07} />
   </AbsoluteFill>);
 };
@@ -223,22 +232,22 @@ const Notes: React.FC<{ b: Block }> = ({ b }) => {
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,8,11,.7) 0%, transparent 35%)' }} />
     <div style={{ position: 'absolute', top: 330, width: '100%' }}><Lockup setup="blessed me with" hero="NOT ONLY" at={0} heroAt={fr(28.12) - b.f0} size={150} /></div>
     {b.props.items.map(([t, s]: [string, number], i: number) => {
-      const at = fr(s) - b.f0 - 3; const p = pop(f, at, 7); const [x, y, r] = spots[i];
-      return <Sticky key={t} x={x} y={y} w={400} h={380} rot={r} scale={f >= at ? p : 0} color={[POSTIT.yellow, POSTIT.pink, POSTIT.blue][i]}><div style={{ fontFamily: HAND, fontSize: t.length > 11 && !t.includes(' ') ? 74 : 96, color: C.black, lineHeight: 1.05 }}>{t}</div></Sticky>;
+      const at = fr(s) - b.f0 - 3; const [x, y, r] = spots[i];
+      return <Sticky key={t} x={x} y={y} w={400} h={380} rot={r} at={at} color={[POSTIT.yellow, POSTIT.pink, POSTIT.blue][i]}><div style={{ fontFamily: HAND, fontSize: t.length > 11 && !t.includes(' ') ? 74 : 96, color: C.black, lineHeight: 1.05 }}>{t}</div></Sticky>;
     })}
     <Grain opacity={0.07} />
   </AbsoluteFill>);
 };
 const Polaroid: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const at = fr(b.props.at) - b.f0;
-  const drop = interpolate(f, [0, 9], [0, 1], { ...clamp, easing: easeOut });
+  const dy = interpolate(f, [0, 5, 8, 11], [-1500, 40, -10, 0], clamp); const dbl = interpolate(f, [0, 5], [3, 0], clamp);
   const write = interpolate(f, [at, at + 14], [0, 100], clamp);
   return (<AbsoluteFill style={{ background: C.black }}>
     <AbsoluteFill style={{ backgroundImage: `url(${TEX('olive')})`, backgroundSize: 'cover', filter: 'brightness(.62) saturate(.8)' }} />
     <AbsoluteFill style={{ background: 'radial-gradient(90% 70% at 50% 45%, transparent 40%, rgba(0,0,0,.55) 100%)' }} />
     <div style={{ position: 'absolute', left: 210, top: 420, width: 640, height: 780, background: `#efe7dc url(${TEX('crumple')}) center / 760px 1350px`, transform: 'rotate(9deg)', filter: 'blur(3px) brightness(.6)' }} />
     <div style={{ position: 'absolute', left: 150, top: 360, width: 780, height: 980, background: `#f3ece2 url(${TEX('crumple')}) center / 760px 1350px`, padding: '40px 40px 220px', boxShadow: '0 40px 90px rgba(0,0,0,.65)',
-      transform: `translateY(${(1 - drop) * -260}px) rotate(${-5 + drop * 2}deg) scale(${1.1 - 0.1 * drop})` }}>
+      transform: `translateY(${dy}px) rotate(${-3 + Math.min(1, f / 8) * 0}deg)`, filter: dbl > 0.05 ? `url(#mby${Math.round(dbl)})` : undefined }}>
       <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}><Footage from={b.f0} gray={0.85} style={{ transform: 'scale(1.2) translateY(6%)', filter: 'grayscale(.85) sepia(.35) contrast(1.1)' }} /></div>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 50, textAlign: 'center', fontFamily: HAND, fontSize: 110, color: C.red, clipPath: `inset(0 ${100 - write}% 0 0)` }}>{b.props.text}</div>
       <Tape x={300} y={-22} rot={2} />
@@ -254,11 +263,13 @@ const RedCard: React.FC<{ b: Block }> = ({ b }) => {
       <div style={{ fontFamily: HEAVY, fontSize: 230, lineHeight: 0.92, color: C.white, textAlign: 'center', ...blurIn(f, a2, 6) }}>GOOD<br />PEOPLE</div>
       <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 80, color: C.cream, marginTop: 14, ...blurIn(f, a3, 5) }}>{b.props.tag}</div>
     </AbsoluteFill>
+    <svg width={1080} height={1920} style={{ position: 'absolute' }}><DrawPath d="M 238 1186 C 420 1172 640 1198 852 1178" at={a2 + 7} dur={8} stroke={C.cream} width={13} /></svg>
   </AbsoluteFill>);
 };
 const EndCard: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame();
-  return (<AbsoluteFill style={{ background: C.black }}>
+  let sh = 0; for (const [, t] of b.props.words as [string, number][]) { const a = fr(t) - b.f0 - 2; if (f >= a && f < a + 5) sh = (random(`e${f}`) - 0.5) * 22 * (1 - (f - a) / 5); }
+  return (<AbsoluteFill style={{ background: C.black, transform: `translate(${sh}px, ${sh * 0.5}px)` }}>
     <Footage from={b.f0} gray={1} style={{ opacity: 0.55 }} /><Halftone opacity={0.35} />
     <AbsoluteFill style={{ background: C.red, mixBlendMode: 'multiply', opacity: 0.85 }} />
     <AbsoluteFill style={{ background: 'conic-gradient(from 180deg at 50% -2%, transparent 165deg, rgba(255,90,90,.35) 180deg, transparent 195deg)', filter: 'blur(16px)' }} />
@@ -340,7 +351,7 @@ const StickyScene: React.FC<{ b: Block }> = ({ b }) => {
     <Plate src="desk_dark.png" b={b} from={1.0} to={1.05} />
     {b.props.notes.map(([t, at, kind]: [string, number, string], i: number) => {
       const a = fr(at) - b.f0 - 2; const [x, y, r, w, h] = STICKY_SPOTS[i]; const heavy = kind === 'heavy';
-      return <Sticky key={t} x={x} y={y} w={w} h={h} rot={r} scale={f >= a ? pop(f, a, 6) : 0} color={STICKY_COLS[i]}>
+      return <Sticky key={t} x={x} y={y} w={w} h={h} rot={r} at={a} color={STICKY_COLS[i]}>
         <div style={heavy ? { fontFamily: HEAVY, fontSize: 140, color: C.red, lineHeight: 1 } : { fontFamily: HAND, fontSize: 96, color: C.black, lineHeight: 1.05 }}>{t}</div>
       </Sticky>;
     })}
@@ -348,6 +359,58 @@ const StickyScene: React.FC<{ b: Block }> = ({ b }) => {
   </AbsoluteFill>);
 };
 const INSERTS: Partial<Record<string, React.FC<{ b: Block }>>> = { path: PathScene, stickies: StickyScene, nametag: NameTag, chess: ChessScene, computer: ComputerScene, gift: GiftScene, hands: HandsScene, poster: Poster, stamp: Stamp, typecard: TypeCardScene, notes: Notes, polaroid: Polaroid, redcard: RedCard, endcard: EndCard };
+
+/* ---------- reference-style entrances (fly in with motion blur, overshoot, settle) ---------- */
+type Move = 'whip' | 'rise' | 'spin' | 'slide' | 'zoom' | 'drop';
+const ENTRY: Partial<Record<string, Move>> = { path: 'rise', chess: 'whip', computer: 'rise', gift: 'zoom', poster: 'spin', stickies: 'whip', typecard: 'slide', notes: 'rise', redcard: 'zoom', hands: 'zoom' };
+const MB = [0, 1, 2, 3, 4, 5, 6, 7, 8];                          // motion-blur strengths (x 12 px)
+const BlurDefs: React.FC = () => (
+  <svg width={0} height={0} style={{ position: 'absolute' }}><defs>
+    {MB.slice(1).map((k) => <filter key={'x' + k} id={'mbx' + k} x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur stdDeviation={`${k * 12} 0`} /></filter>)}
+    {MB.slice(1).map((k) => <filter key={'y' + k} id={'mby' + k} x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation={`0 ${k * 12}`} /></filter>)}
+  </defs></svg>
+);
+const mb = (axis: 'x' | 'y', v: number) => { const k = Math.min(8, Math.round(Math.abs(v) / 40)); return k > 0 ? `url(#mb${axis}${k})` : undefined; };
+const moveStyle = (m: Move, f: number): React.CSSProperties => {
+  const t = f; if (t > 10) return {};
+  const path = (a: number[]) => interpolate(t, [0, 3, 6, 10], a, clamp);
+  const vel = (fn: (x: number) => number) => fn(t + 1) - fn(t);
+  switch (m) {
+    case 'whip': { const fx = (x: number) => interpolate(x, [0, 3, 6, 10], [1080, -50, 12, 0], clamp); return { transform: `translateX(${fx(t)}px)`, filter: mb('x', vel(fx)) }; }
+    case 'slide': { const fx = (x: number) => interpolate(x, [0, 3, 6, 10], [-1080, 50, -12, 0], clamp); return { transform: `translateX(${fx(t)}px) rotate(${path([-6, 1, 0, 0])}deg)`, filter: mb('x', vel(fx)) }; }
+    case 'rise': { const fy = (x: number) => interpolate(x, [0, 3, 6, 10], [1700, -70, 14, 0], clamp); return { transform: `translateY(${fy(t)}px)`, filter: mb('y', vel(fy)) }; }
+    case 'drop': { const fy = (x: number) => interpolate(x, [0, 3, 6, 10], [-1700, 70, -14, 0], clamp); return { transform: `translateY(${fy(t)}px)`, filter: mb('y', vel(fy)) }; }
+    case 'spin': return { transform: `rotate(${path([-40, 5, -1, 0])}deg) scale(${path([1.7, 0.96, 1.01, 1])})`, filter: `blur(${path([26, 4, 0, 0])}px)` };
+    case 'zoom': return { transform: `scale(${path([1.55, 0.96, 1.01, 1])})`, filter: `blur(${path([22, 3, 0, 0])}px)` };
+  }
+};
+/* outgoing shot leaves in the direction the next one arrives from (3 f) */
+const exitStyle = (m: Move | undefined, f: number, dur: number): React.CSSProperties => {
+  const t = f - (dur - 3); if (!m || t < 0) return {};
+  const k = (t + 1) / 3;
+  if (m === 'whip') return { transform: `translateX(${-900 * k * k}px)`, filter: mb('x', 300 * k) };
+  if (m === 'slide') return { transform: `translateX(${900 * k * k}px)`, filter: mb('x', 300 * k) };
+  if (m === 'rise') return { transform: `translateY(${-1100 * k * k}px)`, filter: mb('y', 360 * k) };
+  return {};
+};
+const Move: React.FC<{ entry?: Move; exit?: Move; dur: number; children: React.ReactNode }> = ({ entry, exit, dur, children }) => {
+  const f = useCurrentFrame();
+  const a = entry ? moveStyle(entry, f) : {}; const z = exitStyle(exit, f, dur);
+  const tr = [a.transform, z.transform].filter(Boolean).join(' '); const fl = [a.filter, z.filter].filter(Boolean).join(' ');
+  return <AbsoluteFill style={{ transform: tr || undefined, filter: fl || undefined }}>{children}</AbsoluteFill>;
+};
+/* frame-level accents: white flash, negative flash, blackout beat */
+const fx = (t: number) => fr(t);
+const WHITE = [[fx(10.87), 2], [fx(44.30), 2], [fx(1.70), 1]];
+const NEG = [[fx(19.85), 2], [fx(16.95), 1]];
+const BLACK = [[fx(46.85) - 3, 3]];
+const inAny = (f: number, list: number[][]) => list.find(([a, d]) => f >= a && f < a + d);
+const FlashLayer: React.FC = () => {
+  const f = useCurrentFrame(); const w = inAny(f, WHITE); const k = inAny(f, BLACK);
+  if (k) return <AbsoluteFill style={{ background: '#000' }} />;
+  if (w) return <AbsoluteFill style={{ background: '#FFF8F0', opacity: f === w[0] ? 0.95 : 0.55 }} />;
+  return null;
+};
 
 /* ---------- footage block with treatments ---------- */
 const FootageBlock: React.FC<{ b: Block }> = ({ b }) => {
@@ -360,21 +423,28 @@ const FootageBlock: React.FC<{ b: Block }> = ({ b }) => {
 
 export const MentorEdit: React.FC = () => {
   const blocks = DATA.blocks as unknown as Block[];
+  const f = useCurrentFrame(); const neg = inAny(f, NEG);
   return (
-    <AbsoluteFill style={{ background: C.black }}>
+    <AbsoluteFill style={{ background: C.black, filter: neg ? 'invert(1) contrast(1.2)' : undefined }}>
+      <BlurDefs />
       <Audio src={VIDEO} />
       {blocks.map((b, k) => {
         const dur = b.f1 - b.f0; const Ins = INSERTS[b.kind];
         const punch = DATA.treat.punch.map((t) => fr(t) - b.f0).filter((p) => p >= 0 && p < dur);
+        const entry = ENTRY[b.kind]; const next = blocks[k + 1] ? ENTRY[blocks[k + 1].kind] : undefined;
+        const exit = next && ['whip', 'slide', 'rise'].includes(next) ? next : undefined;
         return (
           <Sequence key={k} from={b.f0} durationInFrames={dur}>
-            <SettleShot dur={dur} from={Ins ? 1.08 : 1.06} blurIn={k === 0 ? 0 : 7} blurOut={k === blocks.length - 1 ? 0 : 4} punchAt={punch}>
-              {Ins ? <Ins b={b} /> : <FootageBlock b={b} />}
-            </SettleShot>
+            <Move entry={entry} exit={exit} dur={dur}>
+              <SettleShot dur={dur} from={Ins ? 1.08 : 1.06} blurIn={k === 0 ? 0 : entry ? 2 : 7} blurOut={k === blocks.length - 1 || exit ? 0 : 4} punchAt={punch}>
+                {Ins ? <Ins b={b} /> : <FootageBlock b={b} />}
+              </SettleShot>
+            </Move>
           </Sequence>
         );
       })}
       <CaptionTrack />
+      <FlashLayer />
     </AbsoluteFill>
   );
 };
