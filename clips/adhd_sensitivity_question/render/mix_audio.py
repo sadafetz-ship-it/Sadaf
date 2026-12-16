@@ -136,10 +136,33 @@ for t,n_ in sorted(V4['hero']):                               # first hero word 
     if n_ in seen: cues.append(('blip_h',t,-18.0))
     else: cues.append(('pop_ui',t-0.28,-10.0)); seen.add(n_)
     taken.append(t-0.1)
+import os
+OUT_WAV='render/mix.wav'
+if os.environ.get('MIX_V5'):
+    # v5 motion pass (reference 15): a sound on every new graphic transition, skipped where a v4 hit already sits
+    OUT_WAV='render/mix_v5.wav'
+    hits=[t for n_,t,_ in cues if not n_.startswith('blip')]
+    def near(t): return any(abs(t-x)<0.2 for x in hits)
+    TR=json.load(open(R+'render/transitions_v5.json'))
+    for c,kind in TR.items():
+        t=int(c)*F_
+        if kind in ('whip','whipv'):
+            if not near(t-0.1): cues.append((rb('16'),t-0.22,IDX['16']['peak_in_reference_dBFS']+1.0))
+        elif kind=='roll':
+            if not near(t-0.1): cues.append((rb('28'),t-0.18,IDX['28']['peak_in_reference_dBFS']+1.0))
+        elif kind=='invert1':
+            cues+=[('double_click',t-0.01,-14.0),('thump_hi',t,-12.0)]
+        elif kind=='invert3':
+            if not near(t): cues.append((rb('15'),t-0.02,IDX['15']['peak_in_reference_dBFS']+0.5))
+        elif kind in ('flash','flash2'):
+            cues.append(('ref_click',t-0.01,-15.0))
+        elif kind=='glitch':
+            cues+=[('riser',t-0.75,-17.0),('double_click',t-2*F_,-12.0),('thump_hi',t,-13.0)]
+    cues.append((rb('28'),(1219-8)*F_,IDX['28']['peak_in_reference_dBFS']-2.0))   # end: scale-down fade
 for name,t,db in cues:
     s=S[name]*10**(db/20); i=int(t*SR); j=min(len(mix),i+len(s)); mix[i:j]+=s[:j-i]
 pk=np.abs(mix).max(); lim=10**(-1.5/20)
 mix=np.where(np.abs(mix)>lim*0.8, np.sign(mix)*(lim*0.8+(lim*0.2)*np.tanh((np.abs(mix)-lim*0.8)/(lim*0.2))), mix)
 print('peak before',20*np.log10(pk),'after',20*np.log10(np.abs(mix).max()), 'cues',len(cues))
 pcm=(np.clip(mix,-1,1)*32767).astype(np.int16)
-with wave.open(R+'render/mix.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+with wave.open(R+OUT_WAV,'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
