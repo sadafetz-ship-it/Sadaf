@@ -99,7 +99,7 @@ const RetroWindow: React.FC<{ title: string; x: number; y: number; w: number; h:
 /* ---------- captions on footage ---------- */
 type Cue = { in_f: number; out_f: number; words: readonly { word: string; hero: boolean; in_f: number }[] };
 const cueAt = (f: number) => (DATA.cues as readonly Cue[]).find((c) => f >= c.in_f && f < c.out_f);
-const isBehind = (f: number) => MATTE.has(f);
+const isBehind = (_f: number) => false && MATTE.size > 0;   // captions now live in the lower third
 const heroSize = (w: string) => Math.min(400, Math.round(1010 / (0.47 * Math.max(3, w.length))));
 /* big hero word placed behind the speaker's head (rendered inside the footage block, under the cut-out) */
 const HeroBehind: React.FC<{ abs: number }> = ({ abs }) => {
@@ -111,30 +111,32 @@ const HeroBehind: React.FC<{ abs: number }> = ({ abs }) => {
     letterSpacing: '-0.01em', textShadow: '0 10px 40px rgba(0,0,0,.35)', opacity: (abs >= hero.in_f - 4 ? k : 0) * (1 - out),
     filter: `blur(${(1 - k) * 22 + out * 10}px)`, transform: `translateY(${(1 - k) * 60}px) scale(${1.12 - 0.12 * k})` }}>{word}</div>;
 };
+/* lower-third captions: each word slides up into place one by one (grey -> white, 4 f), phrase lifts out */
+const CAP_Y = 1370;                                    // top of the caption block (lower third, clear of the UI safe zone)
 const CaptionTrack: React.FC = () => {
   const f = useCurrentFrame();
   const cue = cueAt(f);
   if (!cue) return null;
-  const behind = isBehind(f);
   const hi = cue.words.findIndex((w) => w.hero);
   const setup = hi >= 0 ? cue.words.slice(0, hi) : cue.words;
   const hero = hi >= 0 ? cue.words[hi] : null;
   const tail = hi >= 0 ? cue.words.slice(hi + 1) : [];
   const out = prog(f, cue.out_f - 4, 4);
-  const word = (w: Cue['words'][number], size: number) => {
-    const p = prog(f, w.in_f, 3);
-    return <span key={w.in_f + w.word} style={{ opacity: f >= w.in_f ? 0.35 + 0.65 * p : 0, marginRight: size * 0.24 }}>{w.word}</span>;
-  };
   const shadow = '0 3px 10px rgba(0,0,0,.75), 0 0 34px rgba(0,0,0,.55)';
+  const slide = (at: number, d: number, dist: number): React.CSSProperties => {
+    const p = prog(f, at, d);
+    return { display: 'inline-block', opacity: f >= at ? p : 0, transform: `translateY(${(1 - p) * dist}px)`, filter: p < 1 ? `blur(${(1 - p) * 6}px)` : undefined,
+      color: `rgb(${Math.round(185 + 70 * p)}, ${Math.round(185 + 70 * p)}, ${Math.round(185 + 70 * p)})` };
+  };
+  const line = (ws: readonly Cue['words'][number][], size: number) => ws.map((w) =>
+    <span key={w.in_f + w.word} style={{ ...slide(w.in_f, 4, size * 0.55), marginRight: size * 0.24 }}>{w.word}</span>);
   return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'flex-start', top: '56%', opacity: 1 - out, filter: `blur(${out * 8}px)` }}>
-      <div style={{ position: 'absolute', top: -110, width: 1300, height: 520, background: 'radial-gradient(ellipse at center, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 42%, transparent 70%)' }} />
-      {setup.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 72, color: C.white, textShadow: shadow, whiteSpace: 'nowrap', position: behind ? 'absolute' : 'relative', top: behind ? 190 - 0.56 * 1920 : undefined }}>
-        {setup.map((w) => word(w, 72))}</div>}
-      {hero && !behind && <div style={{ fontFamily: HEAVY, fontSize: 176, lineHeight: 0.95, color: C.white, textTransform: 'uppercase', textShadow: shadow, WebkitTextStroke: '7px rgba(10,8,11,.55)', paintOrder: 'stroke fill',
-        whiteSpace: 'nowrap', position: 'relative', ...blurIn(f, hero.in_f, 6) }}>{hero.word}</div>}
-      {tail.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 58, color: C.white, textShadow: shadow, position: 'relative', marginTop: 6 }}>
-        {tail.map((w) => word(w, 58))}</div>}
+    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'flex-start', top: CAP_Y, opacity: 1 - out, filter: out > 0 ? `blur(${out * 8}px)` : undefined, transform: `translateY(${-out * 30}px)` }}>
+      <div style={{ position: 'absolute', top: -130, width: 1400, height: 560, background: 'radial-gradient(ellipse at center, rgba(0,0,0,.6) 0%, rgba(0,0,0,.28) 45%, transparent 72%)' }} />
+      {setup.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, textShadow: shadow, whiteSpace: 'nowrap', position: 'relative', overflow: 'visible' }}>{line(setup, 70)}</div>}
+      {hero && <div style={{ fontFamily: HEAVY, fontSize: 168, lineHeight: 0.95, textTransform: 'uppercase', textShadow: shadow, WebkitTextStroke: '7px rgba(10,8,11,.55)', paintOrder: 'stroke fill',
+        whiteSpace: 'nowrap', position: 'relative' }}><span style={{ ...slide(hero.in_f - 2, 5, 90), color: C.white }}>{hero.word}</span></div>}
+      {tail.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 58, textShadow: shadow, whiteSpace: 'nowrap', position: 'relative', marginTop: 6 }}>{line(tail, 58)}</div>}
     </AbsoluteFill>
   );
 };
