@@ -126,12 +126,14 @@ def _layers(name, box=None):
 def eob(x, c=1.5):
     x = min(max(x, 0), 1); return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
 
+_LAST_A = [None]
 def layered(name, k, n, z0=1.08, z1=1.0, drift=0.02, cy=0.5, box=None, k0=3, rise=300):
     """bg: settle zoom-out. subject: rises in from below (6 f, back-ease, motion blur) k0 frames after the bg, then keeps
     scaling toward camera (1.00 -> 1.05) while the bg recedes = parallax depth."""
     bg, subj, fr, (ax, ay) = _layers(name, box)
     out = kenburns(bg, k, n, z0, z1, drift, cy).convert("RGB")
     sb = kenburns(subj, k, n, z0, z1, drift, cy)
+    _LAST_A[0] = None
     q = (k - k0) / 6.0
     if q > 0:
         e = eob(q); e_prev = eob((k - 1 - k0) / 6.0); v = abs(e - e_prev) * rise
@@ -143,6 +145,7 @@ def layered(name, k, n, z0=1.08, z1=1.0, drift=0.02, cy=0.5, box=None, k0=3, ris
         alpha = 1.0 if k0 == 0 else min(1, q * 3)
         arr = arr.astype(np.float32); arr[..., 3] *= alpha
         sp = Image.fromarray(arr.astype(np.uint8), "RGBA"); out.paste(sp, (0, 0), sp)
+        _LAST_A[0] = arr[..., 3] / 255
     if fr is not None:
         fs = kenburns(fr, k, n, z0, z1, drift, cy); out.paste(fs, (0, 0), fs)
     return out
@@ -270,7 +273,7 @@ def s08(k, n):
         if a < 1: sp.putalpha(sp.getchannel("A").point(lambda v: int(v * a)))
         im.paste(sp, (int(xx - sp.size[0] / 2), int(yy - sp.size[1] / 2)), sp)
     return bottom_shade(im, 120)
-def scan_grid(im, k, col=(158, 198, 255), x0=0, x1=W):
+def scan_grid(im, k, col=(158, 198, 255), x0=0, x1=W, mask=None):
     """scan grid overlay (user request for shots 11-13): fine grid, brighter major lines, crosshair ticks at the major
     crossings, frame-corner marks and a soft scan line sweeping down the frame"""
     a = np.asarray(im, np.float32); c = np.array(col, np.float32)
@@ -288,15 +291,19 @@ def scan_grid(im, k, col=(158, 198, 255), x0=0, x1=W):
     yy = np.arange(H, dtype=np.float32)[:, None]
     trail = np.clip(1 - (sy - yy) / 260, 0, 1) * (yy <= sy) * 0.22 + np.exp(-((yy - sy) / 2.5) ** 2) * 0.8
     trail = np.broadcast_to(trail, (H, W)).copy(); trail[:, :x0] = 0; trail[:, x1:] = 0
-    a = a + (g[..., None] * 0.9 + trail[..., None] * 0.5) * (c - a * 0.6)
+    ov = g * 0.9 + trail * 0.5
+    if mask is not None: ov = np.clip(ov * 1.9, 0, 1) * mask   # grid only on the object (stronger there), not over the frame
+    a = a + ov[..., None] * (c - a * 0.6)
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 def s11(k, n):
     # printed / collage graphic version (user: too realistic) - no photo grade, just grain
-    im = bottom_shade(scan_grid(grade(layered("s11_study_gfx", k, n, 1.06, 1.0, 0.015, k0=0, rise=160), k, "none", grain=5, ca=2), k), 110)
+    im = grade(layered("s11_study_gfx", k, n, 1.06, 1.0, 0.015, k0=0, rise=160), k, "none", grain=5, ca=2)
+    im = bottom_shade(scan_grid(im, k, mask=_LAST_A[0] if _LAST_A[0] is not None else 0), 110)
     return annotate(im, k, (24, 800, 420, 1290), "education", (430, 560),
                     ((560, 590), (720, 760), (430, 900)), ICE)
 def s12(k, n):
-    im = bottom_shade(scan_grid(grade(layered("s12_gang_gfx", k, n, 1.06, 1.0, 0.015, k0=0, rise=160), k, "none", grain=5, ca=2), k, (255, 140, 146)), 110)
+    im = grade(layered("s12_gang_gfx", k, n, 1.06, 1.0, 0.015, k0=0, rise=160), k, "none", grain=5, ca=2)
+    im = bottom_shade(scan_grid(im, k, (255, 140, 146), mask=_LAST_A[0] if _LAST_A[0] is not None else 0), 110)
     return annotate(im, k, (150, 620, 930, 1390), "gang", (120, 420),
                     ((210, 450), (80, 560), (190, 680)), (255, 120, 126))
 def s13(k, n):
@@ -307,7 +314,10 @@ def s13(k, n):
     im.paste(a.crop((0, 0, 540, H)), (-off, 0)); im.paste(b.crop((0, 0, 540, H)), (540 + off, 0))
     d = ImageDraw.Draw(im); d.line((540, 0, 540, H), fill=(255, 255, 255), width=4)
     im = grade(im, k, "none", grain=6, ca=2)
-    im = scan_grid(scan_grid(im, k, (158, 198, 255), 0, 540), k, (255, 140, 146), 544, W)
+    ma = np.asarray(kenburns(Image.open(MATTES + "s11_study_gfx.png").convert("L").resize((W, H)), 20, n).crop((400, 0, 940, H)), np.float32) / 255
+    mb = np.asarray(kenburns(Image.open(MATTES + "s12_gang_gfx.png").convert("L").resize((W, H)), 20, n).crop((260, 0, 800, H)), np.float32) / 255
+    mk = np.zeros((H, W), np.float32); mk[:, :540 - off] = ma[:, off:540]; mk[:, 540 + off:] = mb[:, :540 - off]   # follow the slide-in
+    im = scan_grid(scan_grid(im, k, (158, 198, 255), 0, 540, mk), k, (255, 140, 146), 544, W, mk)
     im = bottom_shade(im, 140)
     label(im, "education", (60, 360), 4, k, ICE, 84); label(im, "a gang", (600, 360), 8, k, (255, 120, 126), 84)
     return im
