@@ -32,13 +32,13 @@ def halftone(l, cell, ang):
     return np.clip((np.sqrt(ink) - d) * 6 + 0.5, 0, 1)   # 1 = ink
 
 # background: posterised navy duotone + coarse halftone
-lb = np.clip((cv2.GaussianBlur(lum, (0, 0), 2.5 if NAME == "s11_study" else 7) - 0.04) / 0.5, 0, 1) ** 0.8 * 0.8
+lb = np.clip((lum - 0.04) / 0.5, 0, 1) ** 0.8
 post = np.round(lb * 3) / 3
 bg = NAVY * (1 - post[..., None]) + MID * post[..., None]
-dots = halftone(np.clip(lb * 1.3, 0, 1), 9, math.radians(45))
-bg = bg * (1 - 0.22 * dots[..., None])
+dots = halftone(np.clip(lb * 1.3, 0, 1), 11, math.radians(45))
+bg = bg * (1 - 0.35 * dots[..., None])
 # lamp + bright highlights -> flat ice / cream shapes with a soft flat glow disc behind the lamp
-hi = cv2.GaussianBlur((cv2.GaussianBlur(lum, (0, 0), 4) > 0.6).astype(np.float32), (0, 0), 3) * (1 - m) * 0.8
+hi = cv2.GaussianBlur((lum > 0.55).astype(np.float32), (0, 0), 2)
 glow = np.clip(1 - np.hypot(xx - GX, yy - GY) / 520, 0, 1)
 glow = np.round(glow * 4) / 4 * 0.55
 bg = bg * (1 - glow[..., None]) + ICE * 0.55 * glow[..., None] + bg * 0.45 * glow[..., None] * 0
@@ -47,9 +47,8 @@ bg = bg * (1 - hi[..., None]) + CREAM * hi[..., None]
 # subject: high-contrast B&W, halftone shading, slight ice duotone
 ls = np.clip((lum - 0.015) / 0.2, 0, 1) ** 0.65
 ls = ls * ls * (3 - 2 * ls)
-sd = halftone(ls, 4.5, math.radians(15))
-tone = CREAM * ls[..., None] + np.array([14, 16, 30], np.float32) * (1 - ls[..., None])
-subj = tone * 0.6 + (CREAM * (1 - sd[..., None]) + np.array([14, 16, 30], np.float32) * sd[..., None]) * 0.4
+sd = halftone(ls, 7, math.radians(15))
+subj = CREAM * (1 - sd[..., None]) + np.array([14, 16, 30], np.float32) * sd[..., None]
 subj = subj * (1 - 0.18 * (1 - ls[..., None])) + ICE * 0.12 * ls[..., None]
 
 # white sticker edge + drop shadow around the cut-out
