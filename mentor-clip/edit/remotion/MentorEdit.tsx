@@ -54,6 +54,29 @@ const Tape: React.FC<{ x: number | string; y: number | string; rot?: number; w?:
   <div style={{ position: 'absolute', left: x, top: y, width: w, height: 46, background: 'rgba(238,228,205,.82)', transform: `rotate(${rot}deg)`,
     boxShadow: '0 2px 6px rgba(0,0,0,.25)', clipPath: 'polygon(0 6%,4% 0,9% 8%,15% 0,100% 4%,96% 50%,100% 94%,90% 100%,85% 92%,78% 100%,0 96%,3% 50%)' }} />
 );
+/* torn paper strip with tape on both ends (user's reference: "OH MY GOD") */
+const tornEdge = (seed: string, n = 46) => {
+  const top: string[] = [], bot: string[] = [];
+  for (let i = 0; i <= n; i++) { const x = (i / n) * 100;
+    top.push(`${x.toFixed(2)}% ${(2 + random(seed + 't' + i) * 9).toFixed(2)}%`);
+    bot.unshift(`${x.toFixed(2)}% ${(89 + random(seed + 'b' + i) * 9).toFixed(2)}%`); }
+  return `polygon(${[...top, ...bot].join(',')})`;
+};
+const PaperStrip: React.FC<{ w: number; h: number; rot?: number; seed?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ w, h, rot = -1.5, seed = 's', style, children }) => (
+  <div style={{ position: 'relative', width: w, height: h, transform: `rotate(${rot}deg)`, ...style }}>
+    <div style={{ position: 'absolute', inset: 0, filter: 'drop-shadow(0 10px 14px rgba(0,0,0,.45))' }}>
+      <div style={{ position: 'absolute', inset: 0, clipPath: tornEdge(seed), background: '#FAFAF7' }}>
+        <AbsoluteFill style={{ backgroundImage: `url(${TEX('crumple')})`, backgroundSize: `${w * 1.3}px ${w * 2.3}px`, backgroundPosition: 'center', opacity: 0.4, mixBlendMode: 'multiply', filter: 'grayscale(1) contrast(1.15) brightness(1.25)' }} />
+        {/* fibrous torn rim */}
+        <AbsoluteFill style={{ boxShadow: 'inset 0 6px 6px -4px rgba(120,110,95,.35), inset 0 -6px 6px -4px rgba(120,110,95,.35)' }} />
+      </div>
+    </div>
+    {[-1, 1].map((sd) => <div key={sd} style={{ position: 'absolute', top: -h * 0.06, [sd < 0 ? 'left' : 'right']: -w * 0.04, width: Math.max(70, w * 0.11), height: h * 1.12,
+      background: 'linear-gradient(90deg, rgba(222,206,160,.78), rgba(236,224,186,.62))', transform: `rotate(${sd * 4}deg)`, mixBlendMode: 'multiply',
+      clipPath: 'polygon(6% 0, 94% 2%, 100% 8%, 92% 16%, 100% 26%, 93% 38%, 100% 50%, 92% 62%, 100% 74%, 93% 86%, 100% 96%, 4% 100%, 0 90%, 7% 78%, 0 66%, 8% 54%, 0 42%, 7% 30%, 0 18%, 6% 8%)' } as React.CSSProperties} />)}
+    <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center' }}>{children}</div>
+  </div>
+);
 /* red stage spotlight (from the user's caption reference) */
 const Spotlight: React.FC<{ intensity?: number }> = ({ intensity = 1 }) => (
   <AbsoluteFill style={{ background: '#1a0306' }}>
@@ -299,8 +322,9 @@ const EndCard: React.FC<{ b: Block }> = ({ b }) => {
       {b.props.words.map(([w, t]: [string, number]) => {
         const at = fr(t) - b.f0 - 2; const s = interpolate(f, [at, at + 4], [1.5, 1], { ...clamp, easing: easeOut });
         const last = w === 'FORWARD';
-        return <div key={w} style={{ fontFamily: HEAVY, fontSize: last ? 250 : 200, lineHeight: 0.95, color: last ? C.red : C.white, background: last ? C.cream : 'transparent',
-          padding: last ? '0 26px' : 0, opacity: f >= at ? 1 : 0, transform: `scale(${s}) rotate(${last ? -2 : 0}deg)` }}>{w}</div>;
+        if (last) return <div key={w} style={{ opacity: f >= at ? 1 : 0, transform: `scale(${s})`, marginTop: 18 }}>
+          <PaperStrip w={900} h={300} rot={-2} seed="fwd"><div style={{ fontFamily: HEAVY, fontSize: 230, lineHeight: 1, color: '#111', paddingTop: 8 }}>{w}</div></PaperStrip></div>;
+        return <div key={w} style={{ fontFamily: HEAVY, fontSize: 200, lineHeight: 0.95, color: C.white, opacity: f >= at ? 1 : 0, transform: `scale(${s})` }}>{w}</div>;
       })}
     </AbsoluteFill>
     <Grain opacity={0.09} />
@@ -320,12 +344,9 @@ const ChessScene: React.FC<{ b: Block }> = ({ b }) => {
       <div style={{ position: 'absolute', left: 250, bottom: -66, width: 0, height: 0, borderLeft: '34px solid transparent', borderRight: '34px solid transparent', borderTop: `70px solid ${C.black}` }} />
       <div style={{ position: 'absolute', left: 260, bottom: -52, width: 0, height: 0, borderLeft: '24px solid transparent', borderRight: '24px solid transparent', borderTop: `52px solid ${C.redHi}` }} />
     </div>}
-    {/* label box under the king */}
-    <div style={{ position: 'absolute', left: 170, top: 1440, width: 740, height: 190, transform: `rotate(-1.5deg) scale(${pop(f, 1, 7)})`, border: `6px solid ${C.black}`, boxShadow: '0 16px 30px rgba(0,0,0,.45)', overflow: 'hidden' }}>
-      <PaperTex />
-      <div style={{ position: 'absolute', inset: 0, display: 'grid', placeContent: 'center', textAlign: 'center' }}>
-        <div style={{ fontFamily: HEAVY, fontSize: 92, color: C.black, lineHeight: 0.95 }}>I HAD A FEW,<br />BUT…</div>
-      </div>
+    {/* torn paper strip under the king */}
+    <div style={{ position: 'absolute', left: 110, top: 1430, transform: `scale(${pop(f, 1, 7)})`, transformOrigin: '50% 50%' }}>
+      <PaperStrip w={860} h={210} rot={-1.5} seed="chess"><div style={{ fontFamily: HEAVY, fontSize: 96, color: '#111', lineHeight: 0.95 }}>I HAD A FEW, BUT…</div></PaperStrip>
     </div>
     <Grain opacity={0.08} />
   </AbsoluteFill>);
