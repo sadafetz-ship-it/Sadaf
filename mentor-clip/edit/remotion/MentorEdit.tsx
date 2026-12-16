@@ -35,8 +35,8 @@ const Halftone: React.FC<{ opacity?: number; size?: number }> = ({ opacity = 0.3
 );
 const TEX = (n: string) => staticFile('assets/tex_' + n + '.png');
 const PaperTex: React.FC<{ color?: string }> = ({ color = C.cream }) => (
-  <AbsoluteFill style={{ backgroundImage: `url(${TEX('paper')})`, backgroundSize: '1080px 1920px' }}>
-    <AbsoluteFill style={{ background: color, mixBlendMode: 'multiply', opacity: 0.35 }} />
+  <AbsoluteFill style={{ backgroundImage: `url(${TEX('paper2')})`, backgroundSize: '1080px 1920px' }}>
+    <AbsoluteFill style={{ background: color, mixBlendMode: 'multiply', opacity: 0.3 }} />
     <AbsoluteFill style={{ background: 'radial-gradient(120% 90% at 30% 20%, transparent 55%, rgba(90,60,50,.18) 100%)' }} />
   </AbsoluteFill>
 );
@@ -225,8 +225,8 @@ const Polaroid: React.FC<{ b: Block }> = ({ b }) => {
   const write = interpolate(f, [at, at + 14], [0, 100], clamp);
   return (<AbsoluteFill style={{ background: C.black }}>
     <AbsoluteFill style={{ background: `radial-gradient(80% 60% at 50% 42%, #3a2a26 0%, ${C.black} 100%)` }} />
-    <div style={{ position: 'absolute', left: 210, top: 420, width: 640, height: 780, background: '#efe7dc', transform: 'rotate(9deg)', filter: 'blur(3px) brightness(.6)' }} />
-    <div style={{ position: 'absolute', left: 150, top: 360, width: 780, height: 980, background: '#f3ece2', padding: '40px 40px 220px', boxShadow: '0 40px 90px rgba(0,0,0,.65)',
+    <div style={{ position: 'absolute', left: 210, top: 420, width: 640, height: 780, background: `#efe7dc url(${TEX('paper2')}) 0 0 / 1080px 1920px`, transform: 'rotate(9deg)', filter: 'blur(3px) brightness(.6)' }} />
+    <div style={{ position: 'absolute', left: 150, top: 360, width: 780, height: 980, background: `#f3ece2 url(${TEX('paper2')}) 0 0 / 1080px 1920px`, padding: '40px 40px 220px', boxShadow: '0 40px 90px rgba(0,0,0,.65)',
       transform: `translateY(${(1 - drop) * -260}px) rotate(${-5 + drop * 2}deg) scale(${1.1 - 0.1 * drop})` }}>
       <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}><Footage from={b.f0} gray={0.85} style={{ transform: 'scale(1.2) translateY(6%)', filter: 'grayscale(.85) sepia(.35) contrast(1.1)' }} /></div>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 50, textAlign: 'center', fontFamily: HAND, fontSize: 110, color: C.red, clipPath: `inset(0 ${100 - write}% 0 0)` }}>{b.props.text}</div>
