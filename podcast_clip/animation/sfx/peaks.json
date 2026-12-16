@@ -1,0 +1,15 @@
+{
+ "whoosh": 0.32,
+ "whoosh_soft": 0.2,
+ "riser": 1.18,
+ "impact": 0.0,
+ "boom_ring": 0.0,
+ "pop": 0.0,
+ "paper": 0.18,
+ "tape": 0.03,
+ "tick": 0.0,
+ "sparkle": 0.01,
+ "click": 0.0,
+ "typing": 0.0,
+ "glitch": 0.0
+}
