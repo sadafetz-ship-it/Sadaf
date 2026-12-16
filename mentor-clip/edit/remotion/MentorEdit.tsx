@@ -33,10 +33,10 @@ const Footage: React.FC<{ from: number; gray?: number; blur?: number; style?: Re
 const Halftone: React.FC<{ opacity?: number; size?: number }> = ({ opacity = 0.35, size = 7 }) => (
   <AbsoluteFill style={{ backgroundImage: `radial-gradient(circle, rgba(0,0,0,.9) 32%, transparent 36%)`, backgroundSize: `${size}px ${size}px`, opacity, mixBlendMode: 'multiply' }} />
 );
-const TEX = (n: string) => staticFile('assets/tex_' + n + '.png');
-const PaperTex: React.FC<{ color?: string }> = ({ color = C.cream }) => (
-  <AbsoluteFill style={{ backgroundImage: `url(${TEX('paper2')})`, backgroundSize: '1080px 1920px' }}>
-    <AbsoluteFill style={{ background: color, mixBlendMode: 'multiply', opacity: 0.3 }} />
+const TEX = (n: string) => staticFile('assets/tex_' + n + (['smooth', 'crumple', 'olive'].includes(n) ? '.jpg' : '.png'));
+const PaperTex: React.FC<{ color?: string; kind?: 'smooth' | 'crumple' }> = ({ color = C.cream, kind = 'smooth' }) => (
+  <AbsoluteFill style={{ backgroundImage: `url(${TEX(kind)})`, backgroundSize: kind === 'crumple' ? '760px 1350px' : '1080px 1920px', backgroundPosition: 'center' }}>
+    <AbsoluteFill style={{ background: color, mixBlendMode: 'multiply', opacity: 0.12 }} />
     <AbsoluteFill style={{ background: 'radial-gradient(120% 90% at 30% 20%, transparent 55%, rgba(90,60,50,.18) 100%)' }} />
   </AbsoluteFill>
 );
@@ -194,7 +194,7 @@ const TypeCardScene: React.FC<{ b: Block }> = ({ b }) => {
   return (<AbsoluteFill style={{ background: C.black }}>
     <Plate src="dinner.png" b={b} from={1.08} to={1.0} style={{ filter: 'brightness(.8)' }} />
     <div style={{ position: 'absolute', left: 130, top: 600, width: 820, height: 720, transform: 'rotate(-2deg)', boxShadow: '0 40px 90px rgba(0,0,0,.6)' }}>
-      <PaperTex /><Tape x={-30} y={-16} rot={-24} /><Tape x={680} y={670} rot={-20} />
+      <PaperTex kind="crumple" /><Tape x={-30} y={-16} rot={-24} /><Tape x={680} y={670} rot={-20} />
       <div style={{ position: 'absolute', inset: 70, display: 'grid', placeContent: 'center', textAlign: 'center' }}>
         <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 64, color: C.char, lineHeight: 1.1, ...blurIn(f, 0, 6) }}>{b.props.setup}</div>
         <div style={{ fontFamily: HEAVY, fontSize: 250, color: C.red, lineHeight: 1, marginTop: 20, ...blurIn(f, at, 6) }}>{b.props.hero}</div>
@@ -224,9 +224,10 @@ const Polaroid: React.FC<{ b: Block }> = ({ b }) => {
   const drop = interpolate(f, [0, 9], [0, 1], { ...clamp, easing: easeOut });
   const write = interpolate(f, [at, at + 14], [0, 100], clamp);
   return (<AbsoluteFill style={{ background: C.black }}>
-    <AbsoluteFill style={{ background: `radial-gradient(80% 60% at 50% 42%, #3a2a26 0%, ${C.black} 100%)` }} />
-    <div style={{ position: 'absolute', left: 210, top: 420, width: 640, height: 780, background: `#efe7dc url(${TEX('paper2')}) 0 0 / 1080px 1920px`, transform: 'rotate(9deg)', filter: 'blur(3px) brightness(.6)' }} />
-    <div style={{ position: 'absolute', left: 150, top: 360, width: 780, height: 980, background: `#f3ece2 url(${TEX('paper2')}) 0 0 / 1080px 1920px`, padding: '40px 40px 220px', boxShadow: '0 40px 90px rgba(0,0,0,.65)',
+    <AbsoluteFill style={{ backgroundImage: `url(${TEX('olive')})`, backgroundSize: 'cover', filter: 'brightness(.62) saturate(.8)' }} />
+    <AbsoluteFill style={{ background: 'radial-gradient(90% 70% at 50% 45%, transparent 40%, rgba(0,0,0,.55) 100%)' }} />
+    <div style={{ position: 'absolute', left: 210, top: 420, width: 640, height: 780, background: `#efe7dc url(${TEX('crumple')}) center / 760px 1350px`, transform: 'rotate(9deg)', filter: 'blur(3px) brightness(.6)' }} />
+    <div style={{ position: 'absolute', left: 150, top: 360, width: 780, height: 980, background: `#f3ece2 url(${TEX('crumple')}) center / 760px 1350px`, padding: '40px 40px 220px', boxShadow: '0 40px 90px rgba(0,0,0,.65)',
       transform: `translateY(${(1 - drop) * -260}px) rotate(${-5 + drop * 2}deg) scale(${1.1 - 0.1 * drop})` }}>
       <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}><Footage from={b.f0} gray={0.85} style={{ transform: 'scale(1.2) translateY(6%)', filter: 'grayscale(.85) sepia(.35) contrast(1.1)' }} /></div>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 50, textAlign: 'center', fontFamily: HAND, fontSize: 110, color: C.red, clipPath: `inset(0 ${100 - write}% 0 0)` }}>{b.props.text}</div>
