@@ -5,6 +5,7 @@ import { T, clamp, prog, easeOut } from './timing';
 import { SettleShot } from './components/SettleShot';
 import { chromatic } from './textures/Textures';
 import { Easing } from 'remotion';
+import { CameraMotionBlur } from '@remotion/motion-blur';
 import peaksJson from '../public/sfx/ref/peaks.json';
 import cuesJson from './cues.json';
 
@@ -15,6 +16,22 @@ const shade = (hex: string, k: number) => '#' + [1, 3, 5].map((i) => Math.round(
 const DEEP = shade(GREEN, 0.38);
 const RED = '#E8382E';
 
+// ---------------- camera: always moving, with parallax ----------------
+/** current shot camera: s = scale, x/y = pan in px (the whole shot layer moves by this) */
+const Cam = React.createContext({ s: 1, x: 0, y: 0 });
+/** a layer at depth d (0 = infinitely far, 1 = moves with the camera, >1 = closer): cancels part of the camera move */
+const Depth: React.FC<{ d: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ d, children, style }) => {
+  const c = React.useContext(Cam);
+  const k = (1 + d * (c.s - 1)) / c.s;
+  return <AbsoluteFill style={{ transform: `translate(${(d - 1) * c.x}px, ${(d - 1) * c.y}px) scale(${k})`, ...style }}>{children}</AbsoluteFill>;
+};
+/** damped spring 0 -> 1 (zeta < 1 overshoots a little): organic entrances instead of plain ease-out */
+const spr = (f: number, at: number, zeta = 0.72, hz = 2.0) => {
+  const t = (f - at) / 30; if (t <= 0) return 0;
+  const w = 2 * Math.PI * hz, wd = w * Math.sqrt(1 - zeta * zeta);
+  return 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + (zeta * w / wd) * Math.sin(wd * t));
+};
+
 // ---------------- shared props ----------------
 const pad = (n: number) => String(n).padStart(4, '0');
 const Footage: React.FC<{ at: number; style?: React.CSSProperties }> = ({ at, style }) => (
@@ -23,11 +40,11 @@ const Footage: React.FC<{ at: number; style?: React.CSSProperties }> = ({ at, st
 /** Speaker cut-out: per-frame RGBA matte rendered by tools/matte.py */
 const Cutout: React.FC<{ at: number; style?: React.CSSProperties; hold?: number }> = ({ at, style, hold }) => {
   const f = useCurrentFrame();
-  return <Img src={staticFile(`matte/m${pad(hold ?? at + f)}.png`)} style={{ position: 'absolute', width: 1080, height: 1920,
+  return <Img src={staticFile(`matte/m${pad(Math.floor(hold ?? at + f))}.png`)} style={{ position: 'absolute', width: 1080, height: 1920,
     WebkitMaskImage: 'linear-gradient(180deg,#000 78%,transparent 96%)', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.35))', ...style }} />;
 };
 const Grain: React.FC<{ o?: number }> = ({ o = 0.09 }) => {
-  const f = useCurrentFrame(); const s = Math.floor(random(`g${f}`) * 999);
+  const f = Math.floor(useCurrentFrame()); const s = Math.floor(random(`g${f}`) * 999);
   return <AbsoluteFill style={{ opacity: o, mixBlendMode: 'overlay', pointerEvents: 'none' }}>
     <svg width="100%" height="100%"><filter id={`n${s}`}><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={s} />
       <feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter={`url(#n${s})`} /></svg></AbsoluteFill>;
@@ -48,7 +65,7 @@ const Scribble: React.FC<{ w: number; at: number; f: number; color?: string; sty
   return <svg width={w} height={60} style={{ position: 'absolute', overflow: 'visible', ...style }}>
     <path d={d} fill="none" stroke={color} strokeWidth={11} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} /></svg>;
 };
-const pop = (f: number, at: number, d = T.chipPop) => ({ opacity: f >= at ? 1 : 0, transform: `scale(${interpolate(f, [at, at + 4, at + d], [0, 1.1, 1], clamp)})` });
+const pop = (f: number, at: number, _d = T.chipPop) => ({ opacity: f >= at ? 1 : 0, transform: `scale(${spr(f, at, 0.5, 2.6)})` });
 const blurIn = (f: number, at: number, d = T.heroIn) => { const p = prog(f, at, d); return { opacity: p, filter: `blur(${(1 - p) * 20}px)`, transform: `scale(${1.05 - 0.05 * p})` }; };
 /** stamp: heavy word lands from 120 % and blurred, 4 f (ref R3 "NO") */
 const stamp = (f: number, at: number, d = 4) => { const p = prog(f, at, d); return { opacity: f >= at ? p : 0, filter: `blur(${(1 - p) * 10}px)`, transform: `scale(${1.15 - 0.15 * p})` }; };
@@ -57,9 +74,9 @@ const fringe = (f: number, at: number, d = 4): React.CSSProperties => (f >= at &
 /** idle: objects bob +-6 px over ~2 s, nothing is fully still for more than ~1 s */
 const bob = (f: number, ph = 0, amp = 6) => Math.sin((f / 60) * Math.PI * 2 + ph) * amp;
 /** rise from the bottom while defocused, 14 f ease-out (ref R5 speaker rise) */
-const rise = (f: number, at: number, d = 8, dist = 60) => { const p = prog(f, at, d); const b = prog(f, at, T.blurIn); return { transform: `translateY(${(1 - p) * dist}px)`, filter: `blur(${(1 - b) * 24}px)`, opacity: f >= at ? Math.min(1, p * 2) : 0 }; };
+const rise = (f: number, at: number, _d = 8, dist = 90) => { const p = spr(f, at, 0.78, 1.8); const b = prog(f, at, T.blurIn); return { transform: `translateY(${(1 - p) * dist}px)`, filter: `blur(${(1 - b) * 18}px)`, opacity: f >= at ? Math.min(1, b * 2) : 0 }; };
 /** slide in from a side with motion blur, 7 f ease-out (ref R4 hands) */
-const slideX = (f: number, at: number, from: number, d = 8) => { const p = prog(f, at, d); return { transform: `translateX(${(1 - p) * from}px)`, filter: `blur(${(1 - p) * 14}px)`, opacity: f >= at ? 1 : 0 }; };
+const slideX = (f: number, at: number, from: number, _d = 8) => { const p = spr(f, at, 0.74, 1.9); return { transform: `translateX(${(1 - p) * from}px)`, opacity: f >= at ? 1 : 0 }; };
 /** zoom punch +amt in 2 f, relax over 8 f */
 const punch = (f: number, at: number, amt = 0.04) => f < at ? 1 : 1 + amt * (f < at + 2 ? (f - at) / 2 : Math.max(0, 1 - (f - at - 2) / 8));
 /** setup word step-on: ghost 30 % grey -> white in 3 f (premium skill + ref R14) */
@@ -68,6 +85,12 @@ const Sparkle: React.FC<{ f: number; at: number; x: number; y: number; size?: nu
   const p = prog(f, at, 3); const s2 = f < at ? 0 : interpolate(f, [at, at + 4, at + T.chipPop], [0, 1.1, 1], clamp);
   return <svg width={size} height={size} viewBox="-50 -50 100 100" style={{ position: 'absolute', left: x - size / 2, top: y - size / 2, overflow: 'visible', opacity: p,
     transform: `scale(${s2}) rotate(${(f - at) * 0.8}deg)`, filter: `drop-shadow(0 0 10px ${color})` }}><path d="M0 -50 C6 -8 8 -6 50 0 C8 6 6 8 0 50 C-6 8 -8 6 -50 0 C-8 -6 -6 -8 0 -50Z" fill={color} /></svg>;
+};
+/** 3D card: swings in from an angle on a spring, then keeps a slow floating tilt (perspective, not flat) */
+const card3d = (f: number, at: number, o: { fromX?: number; fromY?: number; fromRY?: number; fromRX?: number; rz?: number; ph?: number; amp?: number } = {}) => {
+  const p = spr(f, at, 0.7, 1.7); const q = 1 - p; const ph = o.ph ?? 0; const a = o.amp ?? 1;
+  const ry = q * (o.fromRY ?? 0) + Math.sin(f / 26 + ph) * 5 * a, rx = q * (o.fromRX ?? 0) + Math.sin(f / 33 + ph * 2) * 3 * a;
+  return { opacity: f >= at ? 1 : 0, transform: `perspective(1600px) translate3d(${q * (o.fromX ?? 0)}px, ${q * (o.fromY ?? 0) + bob(f, ph, 5 * a)}px, 0) rotateY(${ry}deg) rotateX(${rx}deg) rotate(${(o.rz ?? 0) + Math.sin(f / 40 + ph) * 0.8 * a}deg)` };
 };
 const anton = (size: number, color = '#fff'): React.CSSProperties => ({ fontFamily: 'Anton', fontSize: size, lineHeight: 0.92, color, textTransform: 'uppercase', letterSpacing: '-0.01em' });
 const serif = (size: number, color = '#fff'): React.CSSProperties => ({ fontFamily: 'Instrument Serif', fontStyle: 'italic', fontSize: size, color, lineHeight: 1 });
@@ -82,7 +105,8 @@ const Sky: React.FC = () => (
 );
 
 const A = (n: string) => staticFile('assets/' + n);
-const Plate: React.FC<{ src: string; style?: React.CSSProperties }> = ({ src, style }) => <Img src={A(src)} style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, ...style }} />;
+const Plate: React.FC<{ src: string; style?: React.CSSProperties; d?: number }> = ({ src, style, d = 0.45 }) =>
+  <Depth d={d}><Img src={A(src)} style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: d < 1 ? 'scale(1.04)' : undefined, ...style }} /></Depth>;
 /** footage behind a keyed screen hole */
 const InHole: React.FC<{ at: number; box: [number, number, number, number]; pos?: string; style?: React.CSSProperties }> = ({ at, box, pos = '50% 30%', style }) => (
   <div style={{ position: 'absolute', left: box[0] - 6, top: box[1] - 6, width: box[2] - box[0] + 12, height: box[3] - box[1] + 12, overflow: 'hidden', ...style }}><Footage at={at} style={{ objectPosition: pos }} /></div>);
@@ -123,15 +147,16 @@ const S1: React.FC<SP> = ({ at }) => {
     <AbsoluteFill>
       <Plate src="meadow.jpg" style={{ filter: 'saturate(.7) brightness(.5) contrast(1.15) hue-rotate(-10deg)' }} />
       <AbsoluteFill style={{ background: 'linear-gradient(180deg,rgba(2,10,20,.92) 0%,rgba(4,20,35,.55) 22%,transparent 45%,transparent 75%,rgba(0,0,0,.6) 100%)' }} />
-      <div style={{ position: 'absolute', inset: 0, ...rise(f, 0) }}><Cutout at={at} style={{ top: 560, left: 60, transform: 'scale(.92)', transformOrigin: '50% 100%' }} /></div>
+      <Depth d={1.1}><div style={{ position: 'absolute', inset: 0, ...rise(f, 0) }}><Cutout at={at} style={{ top: 560, left: 60, transform: 'scale(.92)', transformOrigin: '50% 100%' }} /></div></Depth>
     </AbsoluteFill>
+    <Depth d={1.35}><AbsoluteFill style={{ transform: `perspective(1800px) rotateX(${Math.sin(f / 22) * 3}deg) rotateY(${Math.sin(f / 29) * 4}deg)` }}>
     <div style={{ position: 'absolute', left: 80, right: 80, top: 470, background: '#C3C3C3', border: '4px solid', borderColor: '#fff #404040 #404040 #fff', boxShadow: '0 30px 60px rgba(0,0,0,.6)', ...pop(f, 1), translate: `0 ${bob(f)}px` }}>
       <div style={{ background: 'linear-gradient(90deg,#000A7A,#1084D0)', color: '#fff', fontFamily: 'Inter', fontWeight: 700, fontSize: 30, padding: '8px 14px', display: 'flex', justifyContent: 'space-between' }}>
         <span>question.exe</span><span style={{ background: '#C3C3C3', color: '#000', padding: '0 12px', border: '3px solid', borderColor: '#fff #404040 #404040 #fff' }}>✕</span></div>
       <div style={{ padding: '30px 34px 10px', fontFamily: 'Anton', fontSize: 70, lineHeight: 1.02, color: '#000', textTransform: 'uppercase', minHeight: 230 }}>{text.slice(0, n)}<span style={{ opacity: f % 16 < 8 ? 1 : 0 }}>▌</span></div>
       <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 0 26px' }}>
         <div style={{ fontFamily: 'Inter', fontWeight: 700, fontSize: 32, padding: '8px 70px', border: '3px solid #000', outline: '2px dotted #000', outlineOffset: -8 }}>Done</div></div>
-    </div>
+    </div></AbsoluteFill></Depth>
     <Grain o={0.14} /><Vig a={0.6} />
   </AbsoluteFill>;
 };
@@ -140,10 +165,10 @@ const S1: React.FC<SP> = ({ at }) => {
 const S2: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame();
   const sel = prog(f, 9, 4);
-  const fy = (1 - prog(f, 0, 8)) * 60 + bob(f, 1);
+  const fy = (1 - spr(f, 0, 0.72, 1.8)) * 120 + bob(f, 1);
   return <AbsoluteFill style={{ background: GREEN }}>
     <AbsoluteFill style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,.16) 2px, transparent 2.6px)', backgroundSize: '18px 18px', opacity: 0.5 }} />
-    <AbsoluteFill style={{ transform: `translateY(${fy}px)` }}>
+    <AbsoluteFill style={{ transform: `perspective(2200px) translateY(${fy}px) rotateY(${Math.sin(f / 18) * 4}deg) rotateX(${(1 - spr(f, 0, 0.72, 1.8)) * 18}deg)` }}>
     <div style={{ position: 'absolute', left: 282, top: 466, width: 516, height: 399, background: 'radial-gradient(90% 90% at 50% 45%,#FAFAF7,#E4E4DE)', display: 'grid', placeItems: 'center' }}>
       <div style={{ textAlign: 'center' }}>
         <div style={{ ...serif(40, DEEP), ...blurIn(f, 0) }}>social</div>
@@ -157,7 +182,7 @@ const S2: React.FC<SP> = ({ at }) => {
         <div style={{ width: 300, height: 1, background: 'rgba(0,0,0,.08)', margin: '16px auto 0' }} /><div style={{ width: 300, height: 1, background: 'rgba(0,0,0,.08)', margin: '30px auto 0' }} />
       </div>
     </div>
-    <Plate src="computer2.png" />
+    <Plate src="computer2.png" d={1} />
     </AbsoluteFill>
     <Sparkle f={f} at={6} x={850} y={430} size={110} color="#FFE45C" />
     <div style={{ position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', ...blurIn(f, 0) }}><span style={{ ...serif(86, '#fff'), textShadow: '0 4px 20px rgba(0,0,0,.35)' }}>if you had your eye on</span></div>
@@ -182,7 +207,7 @@ const S4: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame();
   const tile = (at2: number, bg: string, fg: string, label: string, sub: string, x: number, y: number, r: number, from: number) => (
     <div style={{ position: 'absolute', left: x, top: y, width: 420, height: 420, borderRadius: 96, background: bg, display: 'grid', placeItems: 'center',
-      boxShadow: '0 40px 70px rgba(0,0,0,.45), inset 0 -12px 0 rgba(0,0,0,.15)', ...slideX(f, at2, from), rotate: `${r + (1 - prog(f, at2, 8)) * (from > 0 ? 6 : -6)}deg`, translate: `0 ${bob(f, at2)}px` }}>
+      boxShadow: '0 40px 70px rgba(0,0,0,.45), inset 0 -12px 0 rgba(0,0,0,.15)', ...card3d(f, at2, { fromX: from, fromRY: from > 0 ? -70 : 70, rz: r, ph: at2 }) }}>
       <div style={{ textAlign: 'center' }}><div style={{ ...anton(label.length > 7 ? 96 : 110, fg) }}>{label}</div><div style={{ fontFamily: 'Inter', fontWeight: 800, fontSize: 30, color: fg, opacity: 0.75, marginTop: 10 }}>{sub}</div></div>
     </div>);
   const swapT = prog(f, 186 - at - T.heroLead, 8);
@@ -190,7 +215,7 @@ const S4: React.FC<SP> = ({ at }) => {
   return <AbsoluteFill style={{ background: '#2A0505' }}>
     <Plate src="redbeam.jpg" />
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1240, textAlign: 'center', ...blurIn(f, 142 - at - T.heroLead) }}><div style={serif(84, '#FFD9D2')}>in the age of</div><div style={{ ...anton(190, '#fff') }}>SOCIAL</div></div>
-    <div style={{ transform: `translateX(${-swapT * 1000}px)`, filter: `blur(${swapT * 16}px)`, opacity: 1 - swapT }}>{tile(160 - at - T.heroLead, '#FFE33B', '#111', 'whatnot', 'LIVE AUCTIONS', 330, 640, -4, -600)}</div>
+    <div style={{ transform: `perspective(1600px) translateX(${-swapT * 900}px) rotateY(${swapT * 60}deg)`, opacity: 1 - swapT * swapT }}>{tile(160 - at - T.heroLead, '#FFE33B', '#111', 'whatnot', 'LIVE AUCTIONS', 330, 640, -4, -600)}</div>
     {tile(186 - at - T.heroLead, '#0B0B0B', '#fff', 'TikTok Shop', 'SHOP IN-APP', 330, 640, 3, 600)}
     <AbsoluteFill style={{ background: `linear-gradient(100deg, transparent 30%, rgba(255,120,110,.0) 38%, rgba(255,190,180,.9) 50%, rgba(255,120,110,0) 62%, transparent 70%)`,
       transform: `translateX(${beamX}px)`, mixBlendMode: 'screen', opacity: beamO }} />
@@ -214,16 +239,16 @@ const S5: React.FC<SP> = ({ at }) => {
 // 6 · guest cut out on the sky: ANOTHER LEVEL (TikTok Shop now)
 const S6: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame(); const h = 329 - at; const t = 271 - at;
-  return <AbsoluteFill><Plate src="meadow.jpg" />
+  return <AbsoluteFill><Plate src="meadow.jpg" d={0.35} style={{ transform: `scale(1.08) translateX(${-12 + f * 0.25}px)` }} />
     <AbsoluteFill style={{ background: 'linear-gradient(180deg,rgba(5,20,50,.7) 0%,rgba(5,20,50,.35) 18%,transparent 34%)' }} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center' }}>
+    <Depth d={1.3}><div style={{ position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', transform: `perspective(1800px) rotateX(${Math.sin(f / 30) * 4}deg) rotateY(${Math.sin(f / 41) * 5}deg)` }}>
       <div style={{ ...blurIn(f, t - T.heroLead), ...serif(104, '#fff'), textShadow: '0 3px 0 rgba(0,0,0,.35), 0 0 30px rgba(0,15,45,.9), 0 0 60px rgba(0,15,45,.6)' }}>if I had TikTok Shop now…</div>
       <div style={{ marginTop: 30 }}>
         <div style={{ ...anton(230, '#fff'), textShadow: extrude(18, '#1B3E8A'), ...blurIn(f, h - T.heroLead) }}>ANOTHER</div>
         <div style={{ ...anton(230, GREEN), textShadow: extrude(18, DEEP), ...stamp(f, h) }}>LEVEL</div>
       </div>
-    </div>
-    <div style={{ position: 'absolute', inset: 0, ...rise(f, 0) }}><Cutout at={at} style={{ top: 520, left: 40, transform: 'scale(1.0)' }} /></div>
+    </div></Depth>
+    <Depth d={1.1}><div style={{ position: 'absolute', inset: 0, ...rise(f, 0) }}><Cutout at={at} style={{ top: 520, left: 40, transform: 'scale(1.0)' }} /></div></Depth>
     <Grain /><Vig a={0.3} />
   </AbsoluteFill>;
 };
@@ -231,25 +256,30 @@ const S6: React.FC<SP> = ({ at }) => {
 // 7 · note taped on blue lockers: why don't we just START?
 const S7: React.FC<SP> = ({ at }) => {
   const f = useCurrentFrame(); const st = 403 - at;
-  const push = interpolate(f, [0, 12], [1.0, 1.06], { ...clamp, easing: easeOut });
+  const push = 1 + 0.06 * Math.sin((Math.PI / 2) * Math.min(1, f / 87));  // slow continuous push across the whole shot
   const pl = prog(f, 6, 7);
-  const tp = f < 14 ? 0 : interpolate(f, [14, 18, 20], [0, 1.1, 1], clamp);
+  const tp = f < 40 ? 0 : interpolate(f, [40, 43, 45], [0, 1.1, 1], clamp);  // tape slaps on once the paper lands (f40)
   return <AbsoluteFill style={{ background: '#0B2730' }}>
     <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: '50% 45%' }}>
-      <Plate src="lockers_clean.jpg" />
-      <div style={{ position: 'absolute', left: 307, top: 487, width: 459, height: 648, opacity: f >= 6 ? 1 : 0, filter: `blur(${(1 - pl) * 24}px) drop-shadow(0 ${10 + (1 - pl) * 30}px ${14 + (1 - pl) * 20}px rgba(0,0,0,.4))`,
-        transform: `translateY(${(1 - pl) * 60 + bob(f, 0, 3)}px) scale(${interpolate(f, [6, 10, 12], [1.1, 1.0, 1.0], clamp)})` }}>
-      <Img src={A('locker_paper.png')} style={{ position: 'absolute', left: 0, top: 0, width: 459, height: 648 }} />
-      <div style={{ position: 'absolute', left: 18, top: 113, width: 420, textAlign: 'center', transform: 'rotate(-1deg)', mixBlendMode: 'multiply' }}>
-        <div style={{ ...serif(40, '#444'), ...blurIn(f, 14) }}>somebody the other day…</div>
-        <div style={{ ...serif(52, '#333'), marginTop: 36, ...blurIn(f, 391 - at) }}>why don't we just</div>
-        <div style={{ ...anton(150, '#1d1d1d'), ...stamp(f, 412 - at - T.heroLead) }}>START?</div>
-        <div style={{ ...serif(40, '#555'), marginTop: 18, ...blurIn(f, 421 - at) }}>doing this TikTok thing</div>
-      </div>
-      </div>
-      <Img src={A('locker_tape.png')} style={{ position: 'absolute', left: 439, top: 495, width: 178, height: 74, opacity: f >= 14 ? 1 : 0, transform: `translateY(${bob(f, 0, 3)}px) scale(${tp}) rotate(-1deg)`, filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.25))' }} />
+      <Plate src="lockers_clean.jpg" d={1} />
+      <Img src={staticFile(`bl/locker5/f${pad(Math.min(86, Math.max(0, Math.floor(f))))}.png`)} style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, filter: 'drop-shadow(0 14px 18px rgba(0,0,0,.4))' }} />
     </AbsoluteFill>
     <Grain o={0.12} /><Vig a={0.6} />
+  </AbsoluteFill>;
+};
+
+/** S7 paper face, rendered as a PNG sequence and wrapped onto Blender paper (tools/paper3d.py) */
+export const PaperS7: React.FC = () => {
+  const f = useCurrentFrame(); const at = 364;
+  return <AbsoluteFill>
+    <Img src={A('locker_paper.png')} style={{ position: 'absolute', left: 0, top: 0, width: 459, height: 648 }} />
+    <div style={{ position: 'absolute', left: 18, top: 113, width: 420, textAlign: 'center', transform: 'rotate(-1deg)', mixBlendMode: 'multiply' }}>
+      <div style={{ ...serif(40, '#444'), ...blurIn(f, 14) }}>somebody the other day…</div>
+      <div style={{ ...serif(52, '#333'), marginTop: 36, ...blurIn(f, 391 - at) }}>why don't we just</div>
+      <div style={{ ...anton(150, '#1d1d1d'), ...stamp(f, 412 - at - T.heroLead) }}>START?</div>
+      <div style={{ ...serif(40, '#555'), marginTop: 18, ...blurIn(f, 421 - at) }}>doing this TikTok thing</div>
+    </div>
+    <Img src={A('locker_tape.png')} style={{ position: 'absolute', left: 132, top: 8, width: 178, height: 74, opacity: f >= 34 ? 1 : 0, transform: `scale(${f < 34 ? 0 : interpolate(f, [34, 37, 39], [1.25, 0.97, 1], clamp)}) rotate(-1deg)` }} />
   </AbsoluteFill>;
 };
 
@@ -285,19 +315,15 @@ const S9: React.FC<SP> = ({ at }) => {
   return <AbsoluteFill style={{ background: '#1a0f08' }}>
     <Plate src="study.jpg" style={{ filter: 'blur(4px) brightness(.72) sepia(.15)' }} />
     {/* AI picture of the speaker (FLUX Kontext), same placement as the reference woman */}
-    <Img src={A('spk_study.jpg')} style={{ position: 'absolute', left: 130, top: 150, width: 830, height: 1152, filter: 'blur(0.8px) brightness(.9)',
-      WebkitMaskImage: 'radial-gradient(48% 52% at 50% 45%,#000 62%,transparent 100%)' }} />
-    <div style={{ position: 'absolute', left: NX, top: NY, width: 1536, height: 1024, transform: `scale(${K}) rotate(-0.6deg)`, transformOrigin: '0 0', filter: `drop-shadow(0 18px 30px rgba(0,0,0,.5)) blur(${(1 - prog(f, 0, T.blurIn)) * 24}px)`, translate: `0 ${(1 - np) * 60 + bob(f, 0, 4)}px` }}>
-      {hole(799, 222, 594, 365, <Img src={A('spk_news1.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', ...ph(8) }} />)}
-      {hole(401, 451, 327, 190, <Img src={A('spk_tv.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', ...ph(12) }} />)}
-      {hole(399, 679, 326, 191, <Img src={A('spk_portrait.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', ...ph(16) }} />)}
-      <Img src={A('newspaper.png')} style={{ position: 'absolute', left: 0, top: 0, width: 1536, height: 1024 }} />
-    </div>
+<Depth d={0.75}><Img src={A('spk_study.jpg')} style={{ position: 'absolute', left: 130, top: 150, width: 830, height: 1152, filter: 'blur(0.8px) brightness(.9)',
+      WebkitMaskImage: 'radial-gradient(48% 52% at 50% 45%,#000 62%,transparent 100%)' }} /></Depth>
+    {/* Blender: 3D newspaper (bends, rises from behind the desk, keeps floating), RGBA sequence from tools/paper3d.py */}
+    <Img src={staticFile(`bl/news/f${pad(Math.min(63, Math.max(0, Math.floor(f))))}.png`)} style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, filter: 'drop-shadow(0 22px 30px rgba(0,0,0,.5))' }} />
     {/* desk in front of the paper */}
-    <div style={{ position: 'absolute', left: 0, top: 1420, width: 1080, height: 500, overflow: 'hidden' }}>
+    <Depth d={0.45}><div style={{ position: 'absolute', left: 0, top: 1420, width: 1080, height: 500, overflow: 'hidden', transform: 'scale(1.04)', transformOrigin: '540px -460px' }}>
       <Img src={A('study.jpg')} style={{ position: 'absolute', left: 0, top: -1225, width: 1080, height: 1920, filter: 'blur(4px) brightness(.8) sepia(.15)' }} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 40, background: 'linear-gradient(180deg,rgba(0,0,0,.45),transparent)' }} />
-    </div>
+    </div></Depth>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 110, textAlign: 'center', ...blurIn(f, 0) }}><span style={{ ...serif(70, '#F4ECDA'), textShadow: '0 4px 18px rgba(0,0,0,.6)' }}>I've been a presenter for</span></div>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 195, textAlign: 'center', opacity: f >= y ? 1 : 0, filter: `blur(${kick}px)` }}><span style={cream(200)}>{n} YEARS</span></div>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1560, textAlign: 'center', ...stamp(f, 551 - at - T.heroLead) }}><span style={{ ...cream(230), ...fringe(f, 551 - at - T.heroLead) }}>ON TV.</span></div>
@@ -318,11 +344,12 @@ const S10: React.FC<SP> = ({ at }) => {
     fontFamily: 'Inter', fontWeight: 800, fontSize: 200, letterSpacing: '-0.05em', color: '#bdbdbd' }}>OVER AND OVER AND OVER</div>;
   const second = f >= o;
   return <AbsoluteFill style={{ background: 'radial-gradient(70% 50% at 50% 50%,#141414,#070707)' }}>
-    {[0, 1, 2, 3, 4, 5].map(word)}
+    <Depth d={0.6}>{[0, 1, 2, 3, 4, 5].map(word)}</Depth>
+    <Depth d={1.15}>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 900, textAlign: 'center', fontFamily: 'Inter', fontWeight: 500, fontSize: 60, letterSpacing: '-0.045em', color: '#f2f2f2' }}>
       {(second ? [['<', o], ['over', o], ['and', o + 6], ['over', o + 11], ['again', o + 17], ['>', o + 17]] : [['<', b], ['the', b], ['features', 594 - at], ['and', 601 - at], ['benefits', 606 - at], ['>', 606 - at]])
         .map(([w, t], i) => <span key={`${second}${i}`} style={{ display: 'inline-block', marginRight: 16, ...stepOn(f, t as number) }}>{w}</span>)}</div>
-    <Scribble w={430} at={(second ? o : b) + 6} f={f} color="#4D7BFF" style={{ left: 470, top: 975, filter: 'drop-shadow(0 0 6px #2F5BFF) drop-shadow(0 0 18px #2F5BFF)' }} />
+    <Scribble w={430} at={(second ? o : b) + 6} f={f} color="#4D7BFF" style={{ left: 470, top: 975, filter: 'drop-shadow(0 0 6px #2F5BFF) drop-shadow(0 0 18px #2F5BFF)' }} /></Depth>
     <AbsoluteFill style={{ background: 'radial-gradient(30% 12% at 62% 52%,rgba(47,91,255,.18),transparent 70%)' }} />
     <Grain o={0.1} />
   </AbsoluteFill>;
@@ -334,12 +361,11 @@ const S11: React.FC<SP> = ({ at }) => {
   return <AbsoluteFill style={{ background: 'radial-gradient(75% 60% at 50% 45%,#ECECEA 0%,#C9C9C6 55%,#7E7E7B 100%)' }}>
     <AbsoluteFill style={{ opacity: 0.55, mixBlendMode: 'multiply' }}><svg width="100%" height="100%"><filter id="rp"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={4} seed={7} /><feColorMatrix type="saturate" values="0" /><feComponentTransfer><feFuncA type="linear" slope="0.6" /></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#rp)" /></svg></AbsoluteFill>
     <AbsoluteFill style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,.18) 1px, transparent 1.4px)', backgroundSize: '5px 5px', opacity: 0.5 }} />
-    <div style={{ position: 'absolute', left: 70, top: 220, width: 940, height: 1260, background: '#fff', padding: 28, paddingBottom: 140, boxShadow: '0 30px 60px rgba(0,0,0,.3)', filter: `blur(${(1 - prog(f, 0, T.blurIn)) * 24}px)`,
-      transform: `translateX(${(1 - prog(f, 0, 8)) * 600}px) translateY(${bob(f)}px) rotate(-2deg)` }}>
+    <div style={{ position: 'absolute', left: 70, top: 220, width: 940, height: 1260, background: '#fff', padding: 28, paddingBottom: 140, boxShadow: '0 30px 60px rgba(0,0,0,.3)', ...card3d(f, 0, { fromX: 700, fromRY: -60, fromRX: 10, rz: -2, amp: 0.6 }) }}>
       <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}><Footage at={at} /></div>
       <div style={{ ...serif(70, '#222'), marginTop: 26, textAlign: 'center' }}>in a different capacity…</div>
     </div>
-    <div style={{ opacity: f >= 10 ? 1 : 0, transform: `translateY(${bob(f)}px) scale(${interpolate(f, [10, 14, 16], [0, 1.1, 1], clamp)})`, transformOrigin: '530px 210px' }}><Tape x={420} y={190} r={3} w={220} /></div>
+    <div style={{ opacity: f >= 10 ? 1 : 0, transform: `translateY(${bob(f, 0, 3)}px) scale(${spr(f, 10, 0.5, 2.6)})`, transformOrigin: '530px 210px' }}><Tape x={420} y={190} r={3} w={220} /></div>
     <Grain o={0.1} />
   </AbsoluteFill>;
 };
@@ -351,13 +377,13 @@ const S12: React.FC<SP> = ({ at }) => {
     ['Features', 230, 1230, -5, '#F6E33A', 'o'], ['Benefits', 580, 1215, 4, '#5DD3EA', 'o'],
     ['Price', 240, 1540, 3, '#5DD3EA', 'x'], ['Story', 590, 1530, -4, '#FF4FA3', '']];
   return <AbsoluteFill style={{ background: '#1F6B4B' }}>
-    <Plate src="mat.jpg" style={{ filter: 'blur(2px) brightness(.8)' }} />
+    <Plate src="mat.jpg" d={0.85} style={{ filter: 'blur(2px) brightness(.8)' }} />
     <div style={{ position: 'absolute', left: 0, right: 0, top: 190, textAlign: 'center', ...blurIn(f, p - T.heroLead) }}><span style={{ ...anton(180, '#fff'), textShadow: extrude(12, '#0B3324'), whiteSpace: 'nowrap' }}>PICK & CHOOSE</span></div>
-    <div style={{ position: 'absolute', left: 290, top: 520, width: 500, height: 640, background: '#fff', padding: 18, rotate: '-2deg', boxShadow: '0 20px 40px rgba(0,0,0,.45)', ...rise(f, 0), translate: `0 ${bob(f, 2, 4)}px` }}>
+    <div style={{ position: 'absolute', left: 290, top: 520, width: 500, height: 640, background: '#fff', padding: 18, boxShadow: '0 20px 40px rgba(0,0,0,.45)', ...card3d(f, 0, { fromY: 160, fromRX: 45, rz: -2, ph: 2, amp: 0.6 }) }}>
       <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}><Footage at={at} style={{ objectPosition: '50% 25%' }} /></div></div>
     {notes.map(([t, x, y, r, c, m], i) => { const a = [751, 765, 772, 776][i] - at - T.heroLead; const d = prog(f, a, 8); return (
       <div key={t} style={{ position: 'absolute', left: x, top: y, width: 250, height: 250, background: `linear-gradient(170deg,${c},${c} 80%,rgba(0,0,0,.12))`, boxShadow: '0 12px 22px rgba(0,0,0,.4)', display: 'grid', placeItems: 'center', opacity: f >= a ? 1 : 0, filter: `blur(${(1 - d) * 10}px)`,
-        transform: `translateY(${(1 - d) * -20 + bob(f, i * 1.3, 3)}px) rotate(${r}deg) scale(${interpolate(f, [a, a + 4, a + 6], [0, 1.1, 1], clamp)})`, overflow: 'visible' }}>
+        transform: `perspective(1200px) translateY(${(1 - spr(f, a, 0.6, 2.2)) * -120 + bob(f, i * 1.3, 3)}px) rotateX(${(1 - spr(f, a, 0.55, 2.0)) * -70 + Math.sin(f / 21 + i) * 4}deg) rotate(${r + Math.sin(f / 31 + i) * 1.2}deg) scale(${0.6 + 0.4 * spr(f, a, 0.5, 2.6)})`, overflow: 'visible' }}>
         <svg style={{ position: 'absolute', inset: 0, mixBlendMode: 'multiply', opacity: 0.55 }} width={250} height={250}>
           <filter id={`pp${i}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={3} seed={i + 3} /><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .52  0 0 0 0 .48  0 0 0 -1.6 1.25" /></filter>
           <filter id={`pf${i}`}><feTurbulence type="fractalNoise" baseFrequency="0.012 0.25" numOctaves={2} seed={i + 9} /><feColorMatrix type="matrix" values="0 0 0 0 .6  0 0 0 0 .58  0 0 0 0 .55  0 0 0 -1.2 .95" /></filter>
@@ -379,7 +405,7 @@ const S13: React.FC<SP> = ({ at }) => {
   return <AbsoluteFill style={{ background: '#111' }}>
     <div style={{ position: 'absolute', left: 30, top: 250, width: 1020,  display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14 }}>
       {Array.from({ length: 9 }, (_, i) => { const hl = i === 4; return (
-        <div key={i} style={{ height: 520, overflow: 'hidden', position: 'relative', opacity: f >= i * 2 ? 1 : 0, transform: `scale(${interpolate(f, [i * 2, i * 2 + 4, i * 2 + 6], [0, 1.1, 1], clamp)})`, outline: hl && f >= a ? `8px solid ${RED}` : 'none', outlineOffset: 4 }}>
+        <div key={i} style={{ height: 520, overflow: 'hidden', position: 'relative', opacity: f >= i * 2 ? 1 : 0, transform: `perspective(1200px) rotateY(${(1 - spr(f, i * 2, 0.62, 2.2)) * 90}deg) scale(${0.85 + 0.15 * spr(f, i * 2, 0.62, 2.2)})`, outline: hl && f >= a ? `8px solid ${RED}` : 'none', outlineOffset: 4 }}>
           {hl ? <Footage at={at} /> : <Img src={staticFile(`grid/g${i + 1 - (i > 4 ? 1 : 0)}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) brightness(.75)' }} />}
         </div>); })}
     </div>
@@ -397,15 +423,21 @@ const S14: React.FC<SP> = ({ at }) => {
   return <AbsoluteFill style={{ background: '#1b2416' }}>
     <Plate src="clipnote.jpg" style={{ filter: 'blur(22px) brightness(.7) saturate(.9)', transform: 'scale(1.15)' }} />
     <AbsoluteFill style={{ background: 'radial-gradient(70% 55% at 50% 48%,transparent 40%,rgba(0,0,0,.55) 100%)' }} />
-    <div style={{ position: 'absolute', left: 0, top: 460, width: 1080, height: 1920, transform: `translateY(${drop}px) scale(1.3) rotate(${sway}deg)`, transformOrigin: '536px 300px', WebkitMaskImage: 'linear-gradient(180deg,transparent 0px,#000 160px)', filter: `blur(${(1 - prog(f, 0, T.blurIn)) * 24}px)` }}>
-      <Img src={staticFile('assets/clipnote_cut.png')} style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, filter: 'drop-shadow(0 18px 24px rgba(0,0,0,.45))' }} />
-      <div style={{ position: 'absolute', left: 236, top: 330, width: 600, height: 370, display: 'grid', placeItems: 'center', textAlign: 'center', mixBlendMode: 'multiply' }}>
-        <div><div style={{ ...serif(62, '#333'), ...blurIn(f, 0) }}>and that's what I carry</div>
-          <div style={{ ...serif(50, '#444'), marginTop: 4, opacity: f >= r ? 0.3 + 0.7 * prog(f, r, 3) : 0 }}>now into</div>
-          <div style={{ ...anton(116, '#1a1a1a'), whiteSpace: 'nowrap', ...stamp(f, 912 - at - T.heroLead) }}>REAL ESTATE</div></div>
-      </div>
-    </div>
+    <Img src={staticFile(`bl/note/f${pad(Math.min(84, Math.max(0, Math.floor(f))))}.png`)} style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, filter: `blur(${(1 - prog(f, 0, T.blurIn)) * 24}px) drop-shadow(0 18px 24px rgba(0,0,0,.45))` }} />
     <Grain o={0.14} />
+  </AbsoluteFill>;
+};
+
+/** S14 note face (layer in 1080x1920 local coords), wrapped onto Blender paper */
+export const NoteS14: React.FC = () => {
+  const f = useCurrentFrame(); const at = 855; const r = 899 - at;
+  return <AbsoluteFill style={{ WebkitMaskImage: 'linear-gradient(180deg,transparent 0px,#000 160px)' }}>
+    <Img src={staticFile('assets/clipnote_cut.png')} style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920 }} />
+    <div style={{ position: 'absolute', left: 236, top: 330, width: 600, height: 370, display: 'grid', placeItems: 'center', textAlign: 'center', mixBlendMode: 'multiply' }}>
+      <div><div style={{ ...serif(62, '#333'), ...blurIn(f, 0) }}>and that's what I carry</div>
+        <div style={{ ...serif(50, '#444'), marginTop: 4, opacity: f >= r ? 0.3 + 0.7 * prog(f, r, 3) : 0 }}>now into</div>
+        <div style={{ ...anton(116, '#1a1a1a'), whiteSpace: 'nowrap', ...stamp(f, 912 - at - T.heroLead) }}>REAL ESTATE</div></div>
+    </div>
   </AbsoluteFill>;
 };
 
@@ -432,6 +464,18 @@ const SHOT: Record<number, { from: number; punch?: number[]; blurOut?: number }>
   6: { from: 1.08, punch: [329] }, 7: { from: 1.0, punch: [412] }, 8: { from: 1.06 }, 9: { from: 1.10, punch: [551] }, 10: { from: 1.08 },
   11: { from: 1.10, punch: [658] }, 12: { from: 1.10, punch: [719] }, 13: { from: 1.10, punch: [834] }, 14: { from: 1.08, punch: [912], blurOut: 0 },
 };
+/** continuous camera for a whole shot: odd shots push in, even shots pull out, with a slow pan; never stops */
+const CamShot: React.FC<{ id: number; dur: number; children: React.ReactNode }> = ({ id, dur, children }) => {
+  const f = useCurrentFrame(); const t = Math.min(1, Math.max(0, f / dur));
+  const io = 0.5 - 0.5 * Math.cos(Math.PI * t);
+  const sc = id % 2 ? 1.02 + 0.06 * Math.sin((Math.PI / 2) * t) : 1.08 - 0.06 * (1 - (1 - t) * (1 - t));
+  const dir = id % 3 === 0 ? -1 : 1;
+  const x = dir * (-12 + 24 * io), y = 6 * Math.sin(Math.PI * t * 1.2 + id);
+  return <Cam.Provider value={{ s: sc, x, y }}>
+    <AbsoluteFill style={{ transform: `translate(${x}px, ${y}px) scale(${sc})` }}>{children}</AbsoluteFill>
+  </Cam.Provider>;
+};
+
 /** zoom-ramp out (skill transition): outgoing shot scales +6 % in its last 4 f, used once, 13 -> 14 */
 const ZoomRampOut: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
   const f = useCurrentFrame();
@@ -439,6 +483,8 @@ const ZoomRampOut: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur
 };
 
 const peaks = peaksJson as Record<string, number>;
+/** motion-blur samples per frame (render with --props '{"mb":1}' for quick previews) */
+const MB = Number((getInputProps() as any).mb ?? 6);
 // [file, frame where the hit lands, volume, max frames]. Effects cut from the user's 4 reference videos (public/sfx/ref, normalised to -1 dBFS).
 const SFX: [string, number, number, number?][] = [
   ['whoosh_soft', 3, 0.16], ['typing', 4, 0.07, 50],
@@ -447,7 +493,7 @@ const SFX: [string, number, number, number?][] = [
   ['whoosh_soft', 133, 0.14], ['pop', 138, 0.18], ['whip', 156, 0.18], ['whip', 182, 0.2], ['riser', 210, 0.1],
   ['glitch', 210, 0.16], ['paper', 231, 0.3], ['impact_big', 233, 0.32],
   ['whoosh_soft', 261, 0.16], ['pop', 267, 0.18], ['riser', 325, 0.16], ['impact_big', 329, 0.34],
-  ['whoosh_soft', 364, 0.16], ['paper', 371, 0.3], ['pop_long', 378, 0.2], ['impact', 408, 0.3],
+  ['whoosh_soft', 364, 0.18], ['whoosh', 367, 0.16], ['paper', 394, 0.26], ['tape', 398, 0.22], ['impact', 408, 0.3],
   ['whoosh_soft', 451, 0.12],
   ['newspaper', 501, 0.3], ['pop', 508, 0.16], ['pop', 512, 0.16], ['pop', 516, 0.16],
   ...[523, 527, 531, 535, 539].map((t) => ['tick', t, 0.22] as [string, number, number]), ['impact_big', 547, 0.32],
@@ -462,13 +508,14 @@ export const Story: React.FC = () => {
   const f = useCurrentFrame();
   const sc = STORY.find((s) => f >= s.in_f && f < s.out_f);
   return <AbsoluteFill style={{ background: '#000' }}>
-    <Audio src={staticFile('input.mp4')} />
+    <Audio src={staticFile('voice_clean.wav')} />
     {/* low ambient bed under the voice; drops out just before the final hit */}
     <Audio src={staticFile('sfx/real/bed.wav')} volume={(fr) => 0.09 * interpolate(fr, [0, 15, 895, 906], [0, 1, 1, 0], clamp)} />
     {SFX.map(([n, cue, v, max], i) => { const st = cue - Math.round((peaks[n] ?? 0) * 30); return (
       <Sequence key={i} from={Math.max(0, st)} durationInFrames={max ?? 90} layout="none">
         <Audio src={staticFile(`sfx/ref/${n}.wav`)} volume={v} startFrom={st < 0 ? -st : 0} /></Sequence>); })}
-    {STORY.map((s) => { const d = s.out_f - s.in_f; const k = SHOT[s.id]; const body = <SettleShot dur={d} from={k.from} blurOut={k.blurOut ?? T.blurOut} punchAt={(k.punch ?? []).map((p) => p - s.in_f)}><s.C at={s.in_f} dur={d} /></SettleShot>;
+    {STORY.map((s) => { const d = s.out_f - s.in_f; const k = SHOT[s.id]; const body = <SettleShot dur={d} from={1} blurOut={k.blurOut ?? T.blurOut} punchAt={(k.punch ?? []).map((p) => p - s.in_f)}>
+        <CamShot id={s.id} dur={d}><CameraMotionBlur shutterAngle={180} samples={MB}><s.C at={s.in_f} dur={d} /></CameraMotionBlur></CamShot></SettleShot>;
       return <Sequence key={s.id} from={s.in_f} durationInFrames={d}>{s.id === 13 ? <ZoomRampOut dur={d}>{body}</ZoomRampOut> : body}</Sequence>; })}
     {/* skill accent: inverted flicker (inv, normal, inv, inv) on the cut into shot 5, once */}
     {[1, 0, 1, 1][f - 210] === 1 && <AbsoluteFill style={{ backdropFilter: 'invert(1) hue-rotate(180deg)' }} />}
