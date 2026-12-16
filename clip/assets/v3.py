@@ -343,7 +343,7 @@ def whip(top, under, off, off_prev, sgn, enter=True):
 
 SEG = []
 # reference-style redesign shots (rdanim.py): replace the talking-head footage for these ranges
-RD = [(1, 0, 42), (3, 87, 185), (10, 591, 628), (15, 895, 956), (16, 956, 1006), (18, 1082, 1209)]   # 4, 6, 13, 19: plain speaker + captions
+RD = [(1, 0, 42), (3, 87, 185), (10, 591, 628), (16, 956, 1006), (18, 1082, 1209)]   # 4, 6, 13, 15, 19: plain speaker + captions
 _talk = [not any(a <= k < e for a, e in [(356, 449), (552, 591), (1006, 1082)] + [(a, b) for _, a, b, _ in I.SCENES] + [(a, b) for _, a, b in RD]) for k in range(1300)]
 _st = None
 for k in range(1300):

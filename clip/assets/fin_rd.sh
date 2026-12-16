@@ -1,6 +1,5 @@
 set -e
 C=/home/user/Sadaf/clip
-python3 rdanim.py 15
 MAPSTYLE=C python3 usmap.py
 python3 v3.py full v3_base.mp4
 E="-c:v libx264 -b:v 16M -maxrate 20M -bufsize 32M -tune grain -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -map 0:v:0 -map 1:a:0 -shortest -movflags +faststart"
