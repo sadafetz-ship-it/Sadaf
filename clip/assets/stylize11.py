@@ -10,6 +10,7 @@ SRC = f"/home/user/Sadaf/clip/assets/ai_images/{NAME}.png"
 MAT = f"/tmp/claude-0/s/379116401015/scratchpad/work/mattes/{NAME}.png"
 OUT = f"/home/user/Sadaf/clip/assets/ai_images/{NAME}_gfx.png"
 PAL = {"s11_study": ((10, 18, 52), (46, 72, 140), (158, 198, 255), (190, 520)),     # education: navy / ice
+       "p16_chess": ((8, 14, 40), (40, 62, 120), (158, 198, 255), (540, 700)),     # decision: navy / ice
        "s12_gang": ((30, 8, 12), (110, 30, 36), (255, 120, 126), (820, 260))}       # gang: deep red / coral
 p = PAL[NAME]
 NAVY = np.array(p[0], np.float32); MID = np.array(p[1], np.float32)

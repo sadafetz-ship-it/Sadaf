@@ -212,8 +212,7 @@ def sh15():
 
 def sh16():
     """'So I decided I'm gonna': chessboard, lone knight, label above it (ref: 'ARTIST / DON'T LET PEOPLE DEFINE YOU')"""
-    a = cover(AI + "p16_chess.png", 1.0)
-    a = a * 1.05
+    a = cover(AI + "p16_chess_gfx.png", 1.0)     # halftone duotone print version (user: too realistic)
     a = tag(a, (540, 330), [("I DECIDED", 110)], bg=ICE, fg=(12, 18, 40), rot=-2, pad=(40, 22))
     a = tag(a, (560, 1560), [("so i'm gonna...", 56)], bg=(236, 232, 222), rot=2)
     return finish(a, 16)
