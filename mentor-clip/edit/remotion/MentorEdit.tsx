@@ -125,13 +125,14 @@ const CaptionTrack: React.FC = () => {
 
 /* ---------- inserts (frame 0 = insert start) ---------- */
 /* real sticky note: square, glue strip on top, bottom-right corner curling up */
+const POSTIT = { yellow: '#EBD55E', blue: '#86C6DA', pink: '#EC8DB0' };
 const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number; scale: number; color?: string; children: React.ReactNode }> = ({ x, y, w, h, rot, scale, color, children }) => (
   <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: `rotate(${rot}deg) scale(${scale})`, transformOrigin: '50% 0%' }}>
     {/* shadow under the lifted corner */}
     <div style={{ position: 'absolute', left: '8%', right: '2%', bottom: -6, height: '40%', background: 'rgba(0,0,0,.55)', filter: 'blur(14px)', transform: 'skewX(-8deg) rotate(2deg)', transformOrigin: '0 100%' }} />
     <div style={{ position: 'absolute', inset: 0, clipPath: 'polygon(0 0, 100% 0, 100% 84%, 86% 100%, 0 100%)', boxShadow: '0 4px 8px rgba(0,0,0,.35)' }}>
       <AbsoluteFill style={{ backgroundImage: `url(${TEX('crumple')})`, backgroundSize: `${Math.max(w, h) * 1.6}px ${Math.max(w, h) * 2.84}px`, backgroundPosition: `${(x * 7) % 100}% ${(y * 3) % 100}%`, filter: 'contrast(1.35) brightness(1.06)' }} />
-      {color && <AbsoluteFill style={{ background: color, mixBlendMode: 'multiply', opacity: 0.25 }} />}
+      {color && <AbsoluteFill style={{ background: color, mixBlendMode: 'multiply', opacity: 0.9 }} />}
       {/* glue strip */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: '17%', background: 'linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.04))', borderBottom: '1px solid rgba(0,0,0,.06)' }} />
       {/* curl shading toward the bottom-right */}
@@ -152,8 +153,8 @@ const PathScene: React.FC<{ b: Block }> = ({ b }) => {
       <g strokeDasharray="2 26" strokeLinecap="round"><DrawPath d={d} at={2} dur={30} stroke={C.redHi} width={12} /></g>
     </svg>
     <div style={{ position: 'absolute', top: 150, width: '100%', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, color: C.cream, ...blurIn(f, 0, 6) }}>along the way</div>
-    <Sticky x={380} y={1390} w={320} h={310} rot={-5} scale={pop(f, 0, 7)}><div style={{ fontFamily: HAND, fontSize: 140, color: C.black }}>you</div></Sticky>
-    <Sticky x={290} y={240} w={500} h={460} rot={3} scale={pop(f, g, 7)}><div style={{ fontFamily: HEAVY, fontSize: 132, color: C.red, lineHeight: 1 }}>MENTOR</div></Sticky>
+    <Sticky x={380} y={1390} w={320} h={310} rot={-5} scale={pop(f, 0, 7)} color={POSTIT.blue}><div style={{ fontFamily: HAND, fontSize: 140, color: C.black }}>you</div></Sticky>
+    <Sticky x={290} y={240} w={500} h={460} rot={3} scale={pop(f, g, 7)} color={POSTIT.yellow}><div style={{ fontFamily: HEAVY, fontSize: 132, color: C.red, lineHeight: 1 }}>MENTOR</div></Sticky>
     <Grain opacity={0.07} />
   </AbsoluteFill>);
 };
@@ -223,7 +224,7 @@ const Notes: React.FC<{ b: Block }> = ({ b }) => {
     <div style={{ position: 'absolute', top: 330, width: '100%' }}><Lockup setup="blessed me with" hero="NOT ONLY" at={0} heroAt={fr(28.12) - b.f0} size={150} /></div>
     {b.props.items.map(([t, s]: [string, number], i: number) => {
       const at = fr(s) - b.f0 - 3; const p = pop(f, at, 7); const [x, y, r] = spots[i];
-      return <Sticky key={t} x={x} y={y} w={400} h={380} rot={r} scale={f >= at ? p : 0}><div style={{ fontFamily: HAND, fontSize: t.length > 11 && !t.includes(' ') ? 74 : 96, color: C.black, lineHeight: 1.05 }}>{t}</div></Sticky>;
+      return <Sticky key={t} x={x} y={y} w={400} h={380} rot={r} scale={f >= at ? p : 0} color={[POSTIT.yellow, POSTIT.pink, POSTIT.blue][i]}><div style={{ fontFamily: HAND, fontSize: t.length > 11 && !t.includes(' ') ? 74 : 96, color: C.black, lineHeight: 1.05 }}>{t}</div></Sticky>;
     })}
     <Grain opacity={0.07} />
   </AbsoluteFill>);
@@ -331,6 +332,7 @@ const HandsScene: React.FC<{ b: Block }> = ({ b }) => {
     <Grain opacity={0.09} />
   </AbsoluteFill>);
 };
+const STICKY_COLS = [POSTIT.yellow, POSTIT.blue, POSTIT.yellow, POSTIT.pink];
 const STICKY_SPOTS = [[90, 260, -6, 400, 380], [560, 470, 5, 400, 380], [150, 860, -3, 560, 520], [610, 1330, 7, 340, 330]];
 const StickyScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame();
@@ -338,7 +340,7 @@ const StickyScene: React.FC<{ b: Block }> = ({ b }) => {
     <Plate src="desk_dark.png" b={b} from={1.0} to={1.05} />
     {b.props.notes.map(([t, at, kind]: [string, number, string], i: number) => {
       const a = fr(at) - b.f0 - 2; const [x, y, r, w, h] = STICKY_SPOTS[i]; const heavy = kind === 'heavy';
-      return <Sticky key={t} x={x} y={y} w={w} h={h} rot={r} scale={f >= a ? pop(f, a, 6) : 0}>
+      return <Sticky key={t} x={x} y={y} w={w} h={h} rot={r} scale={f >= a ? pop(f, a, 6) : 0} color={STICKY_COLS[i]}>
         <div style={heavy ? { fontFamily: HEAVY, fontSize: 140, color: C.red, lineHeight: 1 } : { fontFamily: HAND, fontSize: 96, color: C.black, lineHeight: 1.05 }}>{t}</div>
       </Sticky>;
     })}
