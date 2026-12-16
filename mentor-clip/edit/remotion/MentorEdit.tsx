@@ -124,16 +124,27 @@ const CaptionTrack: React.FC = () => {
 };
 
 /* ---------- inserts (frame 0 = insert start) ---------- */
-const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number; scale: number; children: React.ReactNode }> = ({ x, y, w, h, rot, scale, children }) => (
-  <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: `rotate(${rot}deg) scale(${scale})`, boxShadow: '0 22px 36px rgba(0,0,0,.55)' }}>
-    <PaperTex color="#F3E9C9" />
-    <div style={{ position: 'absolute', left: '50%', top: -14, width: 30, height: 30, marginLeft: -15, borderRadius: '50%', background: C.redHi, boxShadow: '0 4px 6px rgba(0,0,0,.5)' }} />
-    <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center' }}>{children}</div>
+/* real sticky note: square, glue strip on top, bottom-right corner curling up */
+const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number; scale: number; color?: string; children: React.ReactNode }> = ({ x, y, w, h, rot, scale, color = '#F6DE6E', children }) => (
+  <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: `rotate(${rot}deg) scale(${scale})`, transformOrigin: '50% 0%' }}>
+    {/* shadow under the lifted corner */}
+    <div style={{ position: 'absolute', left: '8%', right: '2%', bottom: -6, height: '40%', background: 'rgba(0,0,0,.55)', filter: 'blur(14px)', transform: 'skewX(-8deg) rotate(2deg)', transformOrigin: '0 100%' }} />
+    <div style={{ position: 'absolute', inset: 0, clipPath: 'polygon(0 0, 100% 0, 100% 84%, 86% 100%, 0 100%)', boxShadow: '0 4px 8px rgba(0,0,0,.35)' }}>
+      <AbsoluteFill style={{ background: color }} />
+      <AbsoluteFill style={{ backgroundImage: `url(${TEX('smooth')})`, backgroundSize: '1080px 1920px', mixBlendMode: 'multiply', opacity: 0.9 }} />
+      {/* glue strip */}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: '17%', background: 'linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.04))', borderBottom: '1px solid rgba(0,0,0,.06)' }} />
+      {/* curl shading toward the bottom-right */}
+      <AbsoluteFill style={{ background: 'linear-gradient(160deg, transparent 55%, rgba(0,0,0,.10) 80%, rgba(255,255,255,.18) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center', padding: '14% 8% 8%' }}>{children}</div>
+    </div>
+    {/* the folded-up corner */}
+    <div style={{ position: 'absolute', right: 0, bottom: 0, width: '14%', height: '16%', background: `linear-gradient(135deg, rgba(0,0,0,.0) 0 49%, ${color} 50%)`, filter: 'brightness(.82)', clipPath: 'polygon(0 100%, 100% 0, 0 0)', boxShadow: '-3px -3px 6px rgba(0,0,0,.3)' }} />
   </div>
 );
 const PathScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame(); const g = fr(3.12) - b.f0;
-  const d = 'M 540 1440 C 380 1300 760 1200 560 1060 S 330 820 560 700 S 720 560 540 520';
+  const d = 'M 540 1400 C 380 1300 760 1200 560 1060 S 330 900 560 800 S 680 740 560 700';
   return (<AbsoluteFill style={{ background: C.black }}>
     <AbsoluteFill style={{ background: `radial-gradient(90% 60% at 50% 40%, ${C.char} 0%, ${C.black} 100%)` }} />
     <DotGrid color={C.cream} opacity={0.1} spacing={28} size={2} />
@@ -141,8 +152,8 @@ const PathScene: React.FC<{ b: Block }> = ({ b }) => {
       <g strokeDasharray="2 26" strokeLinecap="round"><DrawPath d={d} at={2} dur={30} stroke={C.redHi} width={12} /></g>
     </svg>
     <div style={{ position: 'absolute', top: 150, width: '100%', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, color: C.cream, ...blurIn(f, 0, 6) }}>along the way</div>
-    <Sticky x={320} y={1400} w={440} h={290} rot={-5} scale={pop(f, 0, 7)}><div style={{ fontFamily: HAND, fontSize: 150, color: C.black }}>you</div></Sticky>
-    <Sticky x={250} y={300} w={580} h={300} rot={3} scale={pop(f, g, 7)}><div style={{ fontFamily: HEAVY, fontSize: 150, color: C.red, lineHeight: 1 }}>MENTOR</div></Sticky>
+    <Sticky x={380} y={1390} w={320} h={310} rot={-5} scale={pop(f, 0, 7)}><div style={{ fontFamily: HAND, fontSize: 140, color: C.black }}>you</div></Sticky>
+    <Sticky x={290} y={240} w={500} h={460} rot={3} scale={pop(f, g, 7)} color={C.redHi}><div style={{ fontFamily: HEAVY, fontSize: 132, color: C.cream, lineHeight: 1 }}>MENTOR</div></Sticky>
     <Grain opacity={0.07} />
   </AbsoluteFill>);
 };
@@ -205,16 +216,14 @@ const TypeCardScene: React.FC<{ b: Block }> = ({ b }) => {
 };
 const Notes: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame();
-  const spots = [[110, 640, -6], [420, 930, 4], [150, 1230, -3]];
+  const spots = [[110, 560, -6], [560, 820, 5], [170, 1200, -3]];
   return (<AbsoluteFill style={{ background: C.char }}>
     <Plate src="desk.png" b={b} from={1.0} to={1.06} style={{ filter: 'brightness(.7)' }} />
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,8,11,.7) 0%, transparent 35%)' }} />
     <div style={{ position: 'absolute', top: 330, width: '100%' }}><Lockup setup="blessed me with" hero="NOT ONLY" at={0} heroAt={fr(28.12) - b.f0} size={150} /></div>
     {b.props.items.map(([t, s]: [string, number], i: number) => {
       const at = fr(s) - b.f0 - 3; const p = pop(f, at, 7); const [x, y, r] = spots[i];
-      return <div key={t} style={{ position: 'absolute', left: x, top: y, width: 560, height: 230, transform: `scale(${p}) rotate(${r}deg)`, opacity: f >= at ? 1 : 0, boxShadow: '0 24px 40px rgba(0,0,0,.5)' }}>
-        <PaperTex /><div style={{ position: 'absolute', left: 250, top: -16, width: 34, height: 34, borderRadius: '50%', background: C.redHi, boxShadow: '0 4px 6px rgba(0,0,0,.4)' }} />
-        <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', fontFamily: HAND, fontSize: 92, color: C.black }}>{t}</div></div>;
+      return <Sticky key={t} x={x} y={y} w={400} h={380} rot={r} scale={f >= at ? p : 0}><div style={{ fontFamily: HAND, fontSize: t.length > 11 && !t.includes(' ') ? 74 : 96, color: C.black, lineHeight: 1.05 }}>{t}</div></Sticky>;
     })}
     <Grain opacity={0.07} />
   </AbsoluteFill>);
@@ -322,15 +331,15 @@ const HandsScene: React.FC<{ b: Block }> = ({ b }) => {
     <Grain opacity={0.09} />
   </AbsoluteFill>);
 };
-const STICKY_SPOTS = [[90, 330, -6, 520, 230], [470, 640, 5, 500, 230], [130, 930, -3, 820, 330], [560, 1300, 6, 400, 210]];
+const STICKY_SPOTS = [[90, 260, -6, 400, 380], [560, 470, 5, 400, 380], [150, 860, -3, 560, 520], [610, 1330, 7, 340, 330]];
 const StickyScene: React.FC<{ b: Block }> = ({ b }) => {
   const f = useCurrentFrame();
   return (<AbsoluteFill style={{ background: C.black }}>
     <Plate src="desk_dark.png" b={b} from={1.0} to={1.05} />
     {b.props.notes.map(([t, at, kind]: [string, number, string], i: number) => {
       const a = fr(at) - b.f0 - 2; const [x, y, r, w, h] = STICKY_SPOTS[i]; const heavy = kind === 'heavy';
-      return <Sticky key={t} x={x} y={y} w={w} h={h} rot={r} scale={f >= a ? pop(f, a, 6) : 0}>
-        <div style={heavy ? { fontFamily: HEAVY, fontSize: 200, color: C.red, lineHeight: 1 } : { fontFamily: HAND, fontSize: 100, color: C.black }}>{t}</div>
+      return <Sticky key={t} x={x} y={y} w={w} h={h} rot={r} scale={f >= a ? pop(f, a, 6) : 0} color={heavy ? C.redHi : undefined}>
+        <div style={heavy ? { fontFamily: HEAVY, fontSize: 140, color: C.cream, lineHeight: 1 } : { fontFamily: HAND, fontSize: 96, color: C.black, lineHeight: 1.05 }}>{t}</div>
       </Sticky>;
     })}
     <Grain opacity={0.07} />
