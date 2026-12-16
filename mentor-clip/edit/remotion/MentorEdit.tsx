@@ -162,22 +162,41 @@ const CaptionTrack: React.FC = () => {
   const setup = hi >= 0 ? cue.words.slice(0, hi) : cue.words;
   const hero = hi >= 0 ? cue.words[hi] : null;
   const tail = hi >= 0 ? cue.words.slice(hi + 1) : [];
-  const out = prog(f, cue.out_f - 4, 4);
+  const out = 0; /* reference: phrase hard-cuts out */
   const shadow = '0 3px 10px rgba(0,0,0,.75), 0 0 34px rgba(0,0,0,.55)';
   const slide = (onset: number, d: number, dist: number, bl: number, sc: number): React.CSSProperties => {
     const st = onset - 2; const p = prog(f, st, d); const ghost = f - st < 3;
     return { display: 'inline-block', opacity: f >= st ? p : 0, transform: `translateY(${(1 - p) * dist}px) scale(${sc - (sc - 1) * p})`, transformOrigin: '50% 100%',
       filter: p < 1 ? `blur(${(1 - p) * bl}px)` : undefined, color: ghost ? '#A5A5A5' : C.white };
   };
+  /* ADHD setup word: appears in place at ~70 % size on the baseline, grey, and grows to full size / white in 3 f */
+  const grow = (onset: number, size: number): React.CSSProperties => {
+    /* reference (VID_20261213): word appears in place ~0.55 em low, grey + soft, slides up to the baseline in 5 f (ease-out) and turns white */
+    const st = onset - 1; const t = f - st;
+    if (t < 0) return { display: 'inline-block', opacity: 0 };
+    const y = interpolate(t, [0, 1, 2, 3, 5], [0.55, 0.36, 0.2, 0.09, 0], clamp) * size;
+    const g = interpolate(t, [0, 4], [0, 1], { ...clamp, easing: easeOut }); const c = Math.round(140 + 115 * g);
+    return { display: 'inline-block', transform: `translateY(${y}px) scale(${0.94 + 0.06 * g})`, transformOrigin: '50% 100%',
+      opacity: interpolate(t, [0, 2], [0.45, 1], clamp), filter: t < 2 ? `blur(${(2 - t) * 1.2}px)` : undefined, color: `rgb(${c},${c},${c})` };
+  };
   const line = (ws: readonly Cue['words'][number][], size: number) => ws.map((w) =>
-    <span key={w.in_f + w.word} style={{ ...slide(w.in_f, 5, size * 0.2, 8, 0.88), marginRight: size * 0.24 }}>{w.word}</span>);
+    <span key={w.in_f + w.word} style={{ ...grow(w.in_f, size), whiteSpace: 'nowrap', margin: `0 ${size * 0.12}px` }}>{w.word}</span>);
+  /* ADHD hero: the word sits in a label box that fades from dark to full colour over 4 f, dashed outline around it */
+  const label = (onset: number, word: string) => {
+    const st = onset - 2; const t = f - st; if (t < 0) return null;
+    const p = interpolate(t, [0, 4], [0, 1], { ...clamp, easing: easeOut });
+    return <div style={{ position: 'relative', display: 'inline-block', marginTop: 14, opacity: interpolate(t, [0, 2], [0.5, 1], clamp), transform: `translateY(${interpolate(t, [0, 1, 2, 3, 5], [80, 52, 29, 13, 0], clamp)}px) scale(${0.94 + 0.06 * p})` }}>
+      <div style={{ position: 'absolute', inset: -10, border: '3px dashed rgba(255,255,255,.85)', borderRadius: 6, opacity: interpolate(t, [1, 4], [0, 1], clamp) }} />
+      <div style={{ background: C.redHi, filter: `brightness(${0.3 + 0.7 * p})`, opacity: 0.35 + 0.65 * p, borderRadius: 4, padding: '4px 34px 0', boxShadow: '0 10px 30px rgba(0,0,0,.35)' }}>
+        <span style={{ fontFamily: HEAVY, fontSize: 150, lineHeight: 1.05, color: C.white, opacity: 0.4 + 0.6 * p, textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{word}</span>
+      </div></div>;
+  };
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'flex-start', top: CAP_Y, opacity: 1 - out, filter: out > 0 ? `blur(${out * 8}px)` : undefined, transform: `translateY(${-out * 30}px)` }}>
       <div style={{ position: 'absolute', top: -130, width: 1400, height: 560, background: 'radial-gradient(ellipse at center, rgba(0,0,0,.6) 0%, rgba(0,0,0,.28) 45%, transparent 72%)' }} />
-      {setup.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, textShadow: shadow, whiteSpace: 'nowrap', position: 'relative', overflow: 'visible' }}>{line(setup, 70)}</div>}
-      {hero && <div style={{ fontFamily: HEAVY, fontSize: 168, lineHeight: 0.95, textTransform: 'uppercase', textShadow: shadow, WebkitTextStroke: '7px rgba(10,8,11,.55)', paintOrder: 'stroke fill',
-        whiteSpace: 'nowrap', position: 'relative' }}><span style={{ ...slide(hero.in_f, 7, 24, 14, 1.04) }}>{hero.word}</span></div>}
-      {tail.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 58, textShadow: shadow, whiteSpace: 'nowrap', position: 'relative', marginTop: 6 }}>{line(tail, 58)}</div>}
+      {setup.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, textShadow: shadow, maxWidth: 960, textAlign: 'center', lineHeight: 1.12, position: 'relative', overflow: 'visible' }}>{line(setup, 70)}</div>}
+      {hero && <div style={{ position: 'relative' }}>{label(hero.in_f, hero.word)}</div>}
+      {tail.length > 0 && <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 58, textShadow: shadow, maxWidth: 960, textAlign: 'center', lineHeight: 1.12, position: 'relative', marginTop: 6 }}>{line(tail, 58)}</div>}
     </AbsoluteFill>
   );
 };
