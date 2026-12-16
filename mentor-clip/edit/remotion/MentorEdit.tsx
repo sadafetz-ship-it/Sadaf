@@ -35,8 +35,8 @@ const Halftone: React.FC<{ opacity?: number; size?: number }> = ({ opacity = 0.3
 );
 const TEX = (n: string) => staticFile('assets/tex_' + n + (['smooth', 'crumple', 'olive'].includes(n) ? '.jpg' : '.png'));
 const PaperTex: React.FC<{ color?: string; kind?: 'smooth' | 'crumple' }> = ({ color = C.cream, kind = 'smooth' }) => (
-  <AbsoluteFill style={{ backgroundImage: `url(${TEX(kind)})`, backgroundSize: kind === 'crumple' ? '760px 1350px' : '1080px 1920px', backgroundPosition: 'center' }}>
-    <AbsoluteFill style={{ background: color, mixBlendMode: 'multiply', opacity: 0.12 }} />
+  <AbsoluteFill style={{ backgroundImage: `url(${TEX(kind)})`, backgroundSize: kind === 'crumple' ? '900px 1600px' : '540px 960px', backgroundPosition: 'center', filter: 'contrast(1.35) brightness(1.05)' }}>
+    <AbsoluteFill style={{ background: color, mixBlendMode: 'multiply', opacity: 0.08 }} />
     <AbsoluteFill style={{ background: 'radial-gradient(120% 90% at 30% 20%, transparent 55%, rgba(90,60,50,.18) 100%)' }} />
   </AbsoluteFill>
 );
@@ -125,13 +125,13 @@ const CaptionTrack: React.FC = () => {
 
 /* ---------- inserts (frame 0 = insert start) ---------- */
 /* real sticky note: square, glue strip on top, bottom-right corner curling up */
-const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number; scale: number; color?: string; children: React.ReactNode }> = ({ x, y, w, h, rot, scale, color = '#F6DE6E', children }) => (
+const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number; scale: number; color?: string; children: React.ReactNode }> = ({ x, y, w, h, rot, scale, color, children }) => (
   <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: `rotate(${rot}deg) scale(${scale})`, transformOrigin: '50% 0%' }}>
     {/* shadow under the lifted corner */}
     <div style={{ position: 'absolute', left: '8%', right: '2%', bottom: -6, height: '40%', background: 'rgba(0,0,0,.55)', filter: 'blur(14px)', transform: 'skewX(-8deg) rotate(2deg)', transformOrigin: '0 100%' }} />
     <div style={{ position: 'absolute', inset: 0, clipPath: 'polygon(0 0, 100% 0, 100% 84%, 86% 100%, 0 100%)', boxShadow: '0 4px 8px rgba(0,0,0,.35)' }}>
-      <AbsoluteFill style={{ background: color }} />
-      <AbsoluteFill style={{ backgroundImage: `url(${TEX('smooth')})`, backgroundSize: '1080px 1920px', mixBlendMode: 'multiply', opacity: 0.9 }} />
+      <AbsoluteFill style={{ backgroundImage: `url(${TEX('crumple')})`, backgroundSize: `${Math.max(w, h) * 1.6}px ${Math.max(w, h) * 2.84}px`, backgroundPosition: `${(x * 7) % 100}% ${(y * 3) % 100}%`, filter: 'contrast(1.35) brightness(1.06)' }} />
+      {color && <AbsoluteFill style={{ background: color, mixBlendMode: 'multiply', opacity: 0.25 }} />}
       {/* glue strip */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: '17%', background: 'linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.04))', borderBottom: '1px solid rgba(0,0,0,.06)' }} />
       {/* curl shading toward the bottom-right */}
@@ -139,7 +139,7 @@ const Sticky: React.FC<{ x: number; y: number; w: number; h: number; rot: number
       <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center', padding: '14% 8% 8%' }}>{children}</div>
     </div>
     {/* the folded-up corner */}
-    <div style={{ position: 'absolute', right: 0, bottom: 0, width: '14%', height: '16%', background: `linear-gradient(135deg, rgba(0,0,0,.0) 0 49%, ${color} 50%)`, filter: 'brightness(.82)', clipPath: 'polygon(0 100%, 100% 0, 0 0)', boxShadow: '-3px -3px 6px rgba(0,0,0,.3)' }} />
+    <div style={{ position: 'absolute', right: 0, bottom: 0, width: '14%', height: '16%', background: `linear-gradient(135deg, rgba(0,0,0,.0) 0 49%, ${color ?? '#DCD6CC'} 50%)`, filter: 'brightness(.82)', clipPath: 'polygon(0 100%, 100% 0, 0 0)', boxShadow: '-3px -3px 6px rgba(0,0,0,.3)' }} />
   </div>
 );
 const PathScene: React.FC<{ b: Block }> = ({ b }) => {
@@ -153,7 +153,7 @@ const PathScene: React.FC<{ b: Block }> = ({ b }) => {
     </svg>
     <div style={{ position: 'absolute', top: 150, width: '100%', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, color: C.cream, ...blurIn(f, 0, 6) }}>along the way</div>
     <Sticky x={380} y={1390} w={320} h={310} rot={-5} scale={pop(f, 0, 7)}><div style={{ fontFamily: HAND, fontSize: 140, color: C.black }}>you</div></Sticky>
-    <Sticky x={290} y={240} w={500} h={460} rot={3} scale={pop(f, g, 7)} color={C.redHi}><div style={{ fontFamily: HEAVY, fontSize: 132, color: C.cream, lineHeight: 1 }}>MENTOR</div></Sticky>
+    <Sticky x={290} y={240} w={500} h={460} rot={3} scale={pop(f, g, 7)}><div style={{ fontFamily: HEAVY, fontSize: 132, color: C.red, lineHeight: 1 }}>MENTOR</div></Sticky>
     <Grain opacity={0.07} />
   </AbsoluteFill>);
 };
@@ -338,8 +338,8 @@ const StickyScene: React.FC<{ b: Block }> = ({ b }) => {
     <Plate src="desk_dark.png" b={b} from={1.0} to={1.05} />
     {b.props.notes.map(([t, at, kind]: [string, number, string], i: number) => {
       const a = fr(at) - b.f0 - 2; const [x, y, r, w, h] = STICKY_SPOTS[i]; const heavy = kind === 'heavy';
-      return <Sticky key={t} x={x} y={y} w={w} h={h} rot={r} scale={f >= a ? pop(f, a, 6) : 0} color={heavy ? C.redHi : undefined}>
-        <div style={heavy ? { fontFamily: HEAVY, fontSize: 140, color: C.cream, lineHeight: 1 } : { fontFamily: HAND, fontSize: 96, color: C.black, lineHeight: 1.05 }}>{t}</div>
+      return <Sticky key={t} x={x} y={y} w={w} h={h} rot={r} scale={f >= a ? pop(f, a, 6) : 0}>
+        <div style={heavy ? { fontFamily: HEAVY, fontSize: 140, color: C.red, lineHeight: 1 } : { fontFamily: HAND, fontSize: 96, color: C.black, lineHeight: 1.05 }}>{t}</div>
       </Sticky>;
     })}
     <Grain opacity={0.07} />
