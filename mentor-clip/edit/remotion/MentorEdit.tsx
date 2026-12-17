@@ -331,7 +331,7 @@ const Polaroid: React.FC<{ b: Block }> = ({ b }) => {
     <div style={{ position: 'absolute', left: 210, top: 420, width: 640, height: 780, background: `#efe7dc url(${TEX('crumple')}) center / 760px 1350px`, transform: 'rotate(9deg)', filter: 'blur(3px) brightness(.6)' }} />
     <div style={{ position: 'absolute', left: 150, top: 360, width: 780, height: 980, background: `#f3ece2 url(${TEX('crumple')}) center / 760px 1350px`, padding: '40px 40px 220px', boxShadow: '0 40px 90px rgba(0,0,0,.65)',
       transform: `perspective(1800px) translateY(${dy}px) rotateX(${interpolate(f, [0, 6, 9, 12], [65, -6, 2, 0], clamp)}deg) rotate(${interpolate(f, [0, 8], [-14, -3], clamp)}deg)`, transformOrigin: '50% 0%' }}>
-      <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}><Footage from={b.f0} gray={0.85} style={{ transform: 'scale(1.2) translateY(6%)', filter: 'grayscale(.85) sepia(.35) contrast(1.1)' }} /></div>
+      <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>{/* face (61 %, 27 % of source) centred in the 700x720 photo window (user) */}<Footage from={b.f0} gray={0.85} style={{ position: 'absolute', width: 920, height: 1636, left: 350 - 0.61 * 920, top: 345 - 0.27 * 1636, filter: 'grayscale(.85) sepia(.35) contrast(1.1)' }} /></div>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 50, textAlign: 'center', fontFamily: HAND, fontSize: 110, color: C.red, clipPath: `inset(0 ${100 - write}% 0 0)` }}>{b.props.text}</div>
       <Tape x={300} y={-22} rot={2} />
     </div>
