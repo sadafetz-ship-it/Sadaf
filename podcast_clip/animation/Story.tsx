@@ -65,6 +65,29 @@ const Scribble: React.FC<{ w: number; at: number; f: number; color?: string; sty
   return <svg width={w} height={60} style={{ position: 'absolute', overflow: 'visible', ...style }}>
     <path d={d} fill="none" stroke={color} strokeWidth={11} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} /></svg>;
 };
+/** neon underline (user ref "10th grade"): white-hot core + blue glow, thin echo line below; draws on left->right with a bright tip, then the glow breathes */
+const NeonLine: React.FC<{ w: number; at: number; f: number; style?: React.CSSProperties }> = ({ w, at, f, style }) => {
+  if (f < at) return null;
+  const draw = (t0: number, d: number) => interpolate(f, [at + t0, at + t0 + d], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 0.8, 0.3, 1) });
+  const p1 = draw(0, 11), p2 = draw(3, 13);
+  const breathe = 1 + 0.12 * Math.sin((f - at) / 7);
+  const main = `M 0 16 C ${w * 0.3} 20, ${w * 0.62} 19, ${w * 0.86} 13 S ${w * 0.98} 4, ${w} 3`;
+  const echo = `M ${-w * 0.16} 40 C ${w * 0.2} 38, ${w * 0.55} 36, ${w * 0.95} 26`;
+  // tip position along the main curve (approx: cubic in x, y from the same curve shape)
+  const tx = w * p1, ty = 16 + 4 * Math.sin(Math.PI * p1) - 13 * Math.pow(p1, 6);
+  const S = (d: string, p: number, width: number, color: string, blur: number, op: number) =>
+    <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p}
+      style={{ filter: blur ? `blur(${blur}px)` : undefined, opacity: op }} />;
+  return <svg width={w} height={60} style={{ position: 'absolute', overflow: 'visible', ...style }}>
+    {S(echo, p2, 2, '#9DB8FF', 1.5, 0.45 * breathe)}
+    {S(echo, p2, 1.2, '#E6EEFF', 0, 0.55)}
+    {S(main, p1, 30, '#2F5BFF', 16, 0.75 * breathe)}
+    {S(main, p1, 12, '#4D7BFF', 4, 0.9)}
+    {S(main, p1, 5, '#BFD2FF', 1, 1)}
+    {S(main, p1, 2.4, '#FFFFFF', 0, 1)}
+    {p1 < 1 && <circle cx={tx} cy={ty} r={9} fill="#fff" style={{ filter: 'blur(5px)', opacity: 0.95 }} />}
+  </svg>;
+};
 const pop = (f: number, at: number, _d = T.chipPop) => ({ opacity: f >= at ? 1 : 0, transform: `scale(${spr(f, at, 0.5, 2.6)})` });
 const blurIn = (f: number, at: number, d = T.heroIn) => { const p = prog(f, at, d); return { opacity: p, filter: `blur(${(1 - p) * 20}px)`, transform: `scale(${1.05 - 0.05 * p})` }; };
 /** stamp: heavy word lands from 120 % and blurred, 4 f (ref R3 "NO") */
@@ -349,7 +372,7 @@ const S10: React.FC<SP> = ({ at }) => {
     <div style={{ position: 'absolute', left: 0, right: 0, top: 900, textAlign: 'center', fontFamily: 'Inter', fontWeight: 500, fontSize: 60, letterSpacing: '-0.045em', color: '#f2f2f2' }}>
       {(second ? [['<', o], ['over', o], ['and', o + 6], ['over', o + 11], ['again', o + 17], ['>', o + 17]] : [['<', b], ['the', b], ['features', 594 - at], ['and', 601 - at], ['benefits', 606 - at], ['>', 606 - at]])
         .map(([w, t], i) => <span key={`${second}${i}`} style={{ display: 'inline-block', marginRight: 16, ...stepOn(f, t as number) }}>{w}</span>)}</div>
-    <Scribble w={430} at={(second ? o : b) + 6} f={f} color="#4D7BFF" style={{ left: 470, top: 975, filter: 'drop-shadow(0 0 6px #2F5BFF) drop-shadow(0 0 18px #2F5BFF)' }} /></Depth>
+    <NeonLine key={second ? 'b' : 'a'} w={430} at={second ? o + 17 : 606 - at} f={f} style={{ left: 470, top: 968 }} /></Depth>
     <AbsoluteFill style={{ background: 'radial-gradient(30% 12% at 62% 52%,rgba(47,91,255,.18),transparent 70%)' }} />
     <Grain o={0.1} />
   </AbsoluteFill>;
@@ -497,7 +520,7 @@ const SFX: [string, number, number, number?][] = [
   ['whoosh_soft', 451, 0.12],
   ['newspaper', 501, 0.3], ['pop', 508, 0.16], ['pop', 512, 0.16], ['pop', 516, 0.16],
   ...[523, 527, 531, 535, 539].map((t) => ['tick', t, 0.22] as [string, number, number]), ['impact_big', 547, 0.32],
-  ['whoosh_soft', 564, 0.14], ['scribble', 595, 0.1], ['scribble', 624, 0.1],
+  ['whoosh_soft', 564, 0.14], ['whoosh_soft', 606, 0.1], ['whoosh_soft', 635, 0.1],
   ['whip', 648, 0.16], ['pop_long', 658, 0.16],
   ['whoosh_soft', 712, 0.14], ['impact', 715, 0.24], ['pop', 747, 0.2], ['scribble', 755, 0.1], ['pop', 761, 0.2], ['scribble', 769, 0.1], ['pop', 768, 0.18], ['pop', 772, 0.18],
   ['pop', 787, 0.12], ['pop', 791, 0.1], ['pop', 795, 0.1], ['impact_big', 830, 0.32], ['whoosh', 855, 0.2],
