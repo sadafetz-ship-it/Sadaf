@@ -166,7 +166,8 @@ if os.environ.get('MIX_V5'):
     HY=json.load(open(R+'render/hyper12.json'))
     cues+=[('typing',wt+4*F_,-20.0) for wt in HY['type'][::2]]
     cues+=[('dash_draw',HY['arc']*F_,-20.0),('whoosh_cut',HY['reframe']*F_-WP,-13.0),
-           ('whoosh_cut',(HY['whip']+2)*F_-WP,-6.0),('thump',HY['hero']+4*F_,-7.0)]
+           ('whoosh_cut',(HY['whip']+HY.get('whipn',8)/2)*F_-WP,-6.0),('thump',HY['hero']+6*F_,-7.0),
+           ('whoosh_cut',(HY['f_in']+5)*F_-WP,-12.0)]
     cues.append((rb('28'),(1219-8)*F_,IDX['28']['peak_in_reference_dBFS']-2.0))   # end: scale-down fade
 for name,t,db in cues:
     s=S[name]*10**(db/20); i=int(t*SR); j=min(len(mix),i+len(s)); mix[i:j]+=s[:j-i]

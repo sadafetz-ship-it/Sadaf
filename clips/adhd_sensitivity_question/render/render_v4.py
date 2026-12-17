@@ -702,104 +702,134 @@ def _slash_pts():
         P=np.array(Q+[P[-1]])
     seg=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; return P.astype(np.float32),seg
 SLP12,SLS12=_slash_pts()
-# v6: choreography copied from the reference's NVIDIA board (ref f358-458), final frame unchanged:
-#  phase 1  torn photo slides in from the right edge (13 f, motion blur), a thin white dashed arc draws,
-#           the setup line types letter by letter lower-left; re-frame cut (1.35x) on "don't"
-#  phase 2  the camera whips down (6 f): phase 1 leaves downwards, the final board drops in from the top;
-#           HYPER/ACTIVE. falls in from the top with blur, then the red dashed zig-zag slash draws (8 f)
-F12_IN=int(round(B('12')['t0']*FPS))                                  # first frame of the board
-WHIP12=1070                                                           # whip-down start (frame)
-HERO_T12=(WHIP12+5)/FPS; SLASH_T12=HERO_T12+6*F
+# v7 "clean": one wood board in world space, filmed by a virtual camera (like an After Effects comp with a 3D camera),
+# with true sub-frame motion blur (averaged samples over a 180-degree shutter) on every move. Ref: NVIDIA board f358-458.
+#  979-992   torn photo slides in from the right            (8 shutter samples)
+#  996-1014  thin white dashed arc draws; setup line types letter by letter, in the board's own space
+#  REFRAME   hard re-frame cut 1.35x on "don't", then a slow push to 1.41x
+#  WHIP      the camera flies down-left and out to the final framing in 8 f (12 samples, eased in-out)
+#  HERO      HYPER/ACTIVE. falls in from the top (8 samples), the red dashed slash draws (8 f)
+F12_IN=int(round(B('12')['t0']*FPS)); WHIP12=1066; WHIPN12=8
+HERO_F12=WHIP12+WHIPN12-2; HERO_T12=HERO_F12/FPS; SLASH_T12=(HERO_F12+8)/FPS
 REFRAME12=int(round((find("don't",34.0) or 34.30)*FPS))+6
 TYPE12=[(w_,find(w_,33.5) or t_) for w_,t_ in [('sometimes',33.74),('people',33.88),("don't",34.30),('present',34.64),('as',34.96),('classically',35.16)]]
 LINES12=[[0,1],[2,3,4],[5]]
 TF12=ImageFont.truetype(LIGHT,70)
-V1X12,V1Y12=330,-700                                                  # phase-1 framing: photo up and right
-def _photo_layers(ph,M):
-    return cv2.warpAffine(EDGE12,M,(W,H)),cv2.warpAffine(IN12,M,(W,H)),cv2.warpAffine(ph,M,(W,H))
-def _comp12(ed,inn,phw,blur=0):
-    if blur>1:
-        k=np.zeros((1,int(blur)*2+1),np.float32); k[0,:]=1/k.size
-        ed=cv2.filter2D(ed,-1,k); inn=cv2.filter2D(inn,-1,k); phw=cv2.filter2D(phw,-1,k)
+X0W,WW12,WH12=-450,1530,2750                                          # world canvas: x from -450, 1530 x 2750
+def _wood_world():
+    """the same wood as WOOD12, generated on the whole world canvas (no mirrored edges); canvas x = world x + 450"""
+    Wc,Hc=WW12,WH12
+    yy,xx=np.mgrid[0:Hc,0:Wc].astype(np.float32); xw=xx+X0W
+    def an(gx,gy,sd): g=np.random.default_rng(sd).normal(0,1,(gy,gx)).astype(np.float32); return cv2.resize(g,(Wc,Hc),interpolation=cv2.INTER_CUBIC)
+    sx,sy=Wc/W,Hc/H                                                   # keep the noise scale of the 1080x1920 board
+    A=lambda gx,gy,sd: an(max(2,int(round(gx*sx))),max(2,int(round(gy*sy))),sd)
+    kx,ky=860,1520; dx=xw-kx; dy=(yy-ky)*0.55; rr=np.hypot(dx,dy)
+    flow=np.exp(-(rr/330)**2)*np.sign(dx)*np.clip(330-np.abs(dx),0,None)*0.55
+    u=xw+A(6,5,1)*40+A(20,8,2)*9+flow
+    fine=np.sin(u/3.1)*0.25+np.sin(u/7.3+A(40,6,3)*2)*0.35
+    band=np.sin(u/38.0+A(8,4,4)*1.5)
+    fib=A(540,30,5)*0.5+A(270,16,6)*0.5
+    ring=np.sin(rr/7.5)*np.exp(-(rr/120)**2)
+    lum=0.50+0.07*fine+0.10*band+0.08*fib+0.10*ring-0.18*np.exp(-(rr/55)**2)
+    seam=np.exp(-((np.abs(((xw+1800+A(3,3,7)*6)%360)-180)-180)/2.2)**2)
+    lum=lum*(1-0.55*seam)
+    lum*=0.88+0.22*np.exp(-((xw-700)/650)**2-((yy-650)/800)**2)
+    lum=np.clip(lum,0.05,1)
+    lum=lum**1.35*(1+0.10*np.random.default_rng(9).normal(0,1,(Hc,Wc)).astype(np.float32))
+    return np.clip(np.stack([lum*178,lum*112,lum*70],-1),0,255).astype(np.float32)
+WOODW=_wood_world()
+_tm=np.zeros((WH12,WW12),np.float32); _fi=np.zeros((WH12,WW12),np.float32)
+_tm[PY12:PY12+PH12,PX12-X0W:PX12-X0W+PW12]=tm; _fi[PY12:PY12+PH12,PX12-X0W:PX12-X0W+PW12]=inner
+_MRW=cv2.getRotationMatrix2D((PX12-X0W+PW12/2,PY12+PH12/2),ROT12,1.0)
+EDGEW=cv2.warpAffine(_tm,_MRW,(WW12,WH12)); INW=cv2.GaussianBlur(cv2.warpAffine(_fi,_MRW,(WW12,WH12)),(0,0),0.8)
+MSW=MS12.copy(); MSW[0,2]-=X0W
+_c=cv2.VideoCapture(SRC); _c.set(cv2.CAP_PROP_POS_FRAMES,1016); _ok,_g=_c.read(); _c.release()
+GUEST12=cv2.cvtColor(_g,cv2.COLOR_BGR2RGB)                            # the photo shows the guest from the start (no host->guest jump)
+def _cam(z,anchor_w=None,anchor_s=None,c=None):
+    if c is None: c=(anchor_w[0]-(anchor_s[0]-W/2)/z, anchor_w[1]-(anchor_s[1]-H/2)/z)
+    return z,c
+CAM_A=_cam(1.0,c=(210.0,1660.0))                                       # phase 1: photo up-right in frame, text lower-left
+def _cam1(fr):
+    if fr<REFRAME12: return CAM_A
+    z=1.35+0.06*clamp((fr-REFRAME12)/(WHIP12-REFRAME12))
+    return _cam(z,(-30.0,2000.0),(300.0,1300.0))
+CAM_F=(1.0,(540.0,960.0))
+def _cam_at(fr):
+    if fr<WHIP12: return _cam1(fr)
+    u=eio(clamp((fr-WHIP12)/WHIPN12)); (za,ca),(zb,cb)=_cam1(WHIP12),CAM_F
+    z=np.exp(np.log(za)+(np.log(zb)-np.log(za))*u)
+    return z,(ca[0]+(cb[0]-ca[0])*u, ca[1]+(cb[1]-ca[1])*u)
+def _shoot(world,cam):
+    z,(cx,cy)=cam
+    M=np.float32([[z,0,z*(X0W-cx)+W/2],[0,z,-z*cy+H/2]])
+    return cv2.warpAffine(world,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+def _world(ph,dx,over):
+    M=np.float32([[1,0,dx],[0,1,0]])
+    ed=cv2.warpAffine(EDGEW,M,(WW12,WH12)); inn=cv2.warpAffine(INW,M,(WW12,WH12)); phw=cv2.warpAffine(ph,M,(WW12,WH12))
     sh=cv2.GaussianBlur(np.roll(np.roll(ed,16,0),10,1),(0,0),16)
-    out=WOOD12*(1-0.7*sh[...,None])
+    out=WOODW*(1-0.7*sh[...,None])
     rgb=np.array([238,234,226],np.float32)*(1-inn[...,None])+phw*inn[...,None]
-    return out*(1-ed[...,None])+rgb*ed[...,None]
-def _phase1(ph,fr):
-    p=E_OUT(clamp((fr-F12_IN)/13)); pp=E_OUT(clamp((fr-1-F12_IN)/13)); dxs=1000*(1-p)
-    M=np.float32([[1,0,V1X12+dxs],[0,1,V1Y12]])
-    out=_comp12(*_photo_layers(ph,M),blur=min(60,(p-pp)*1000*0.5))
-    im=rgba(np.clip(out,0,255).astype(np.uint8)); d=ImageDraw.Draw(im)
-    # thin white dashed arc from the text up to the photo (ref: draws over ~18 f)
+    out=out*(1-ed[...,None])+rgb*ed[...,None]
+    a=over[...,3:4].astype(np.float32)/255
+    return out*(1-a)+over[...,:3].astype(np.float32)*a
+def _overlay(fr):
+    im=Image.new('RGBA',(WW12,WH12),(0,0,0,0)); d=ImageDraw.Draw(im)
+    ox,oy=120,700                                                     # phase-1 screen -> world canvas
     r=eio(clamp((fr-(F12_IN+17))/18))
     if r>0:
-        u=np.linspace(0,1,200); P0,C,P1=np.array([170,1360.]),np.array([40,1160.]),np.array([300,1000.])
+        u=np.linspace(0,1,200); P0,C,P1=np.array([170+ox,1360.+oy]),np.array([40+ox,1160.+oy]),np.array([300+ox,1000.+oy])
         pts=((1-u)**2)[:,None]*P0+(2*(1-u)*u)[:,None]*C+(u**2)[:,None]*P1
         sg=np.r_[0,np.cumsum(np.hypot(*np.diff(pts,axis=0).T))]; up=sg[-1]*r; k=0.0
         while k<up:
             i0,i1=np.searchsorted(sg,[k,min(k+14,up)]); sub=pts[i0:max(i1,i0+2)]
-            d.line([tuple(q) for q in sub],fill=(236,232,226,220),width=4); k+=24
-    # setup line typed letter by letter (1 letter per frame from 4 f after the word)
+            d.line([tuple(q) for q in sub],fill=(236,232,226,230),width=4); k+=24
     for li,ws in enumerate(LINES12):
-        x=130; y=1430+li*86
+        x=130+ox; y=1430+li*86+oy
         for wi in ws:
             w_,wt=TYPE12[wi]; n=int(fr-(wt*FPS+4))+1
-            if n>0:
-                txt=w_[:n]; d.text((x,y),txt,font=TF12,fill=(240,236,230,255))
+            if n>0: d.text((x,y),w_[:n],font=TF12,fill=(240,236,230,255))
             x+=d.textlength(w_+' ',font=TF12)
-    a=np.array(im.convert('RGB'))
-    if fr>=REFRAME12:                                                 # re-frame cut: jump 1.35x closer, then a slow push
-        s_=1.35+0.06*clamp((fr-REFRAME12)/(WHIP12-REFRAME12))
-        Mz=cv2.getRotationMatrix2D((300,1300),0,s_); a=cv2.warpAffine(a,Mz,(W,H),borderMode=cv2.BORDER_REFLECT)
-    return a
-def _final12(ph,t):
-    M=np.float32([[1,0,0],[0,1,0]])
-    im=rgba(np.clip(_comp12(*_photo_layers(ph,M)),0,255).astype(np.uint8))
-    for L,x,wt in SETW12: paste_c(im,L,SETX12+x+L.size[0]/2,SETY12+L.size[1]/2,1.0,1.0,0)
-    if t>=HERO_T12:
-        q=E_OUT(clamp((t-HERO_T12)/(5*F))); q1=E_OUT(clamp((t-F-HERO_T12)/(5*F)))
-        Hm=HERO12.copy()
-        r=clamp((t-SLASH_T12)/(8*F))
-        if r>0:
-            d=ImageDraw.Draw(Hm); upto=SLS12[-1]*eio(r); k=0.0
-            while k<upto:
-                a,b_=k,min(k+46,upto); i0,i1=np.searchsorted(SLS12,[a,b_]); sub=SLP12[i0:max(i1,i0+2)]
-                d.line([tuple(p_) for p_ in sub],fill=(230,36,28,255),width=18,joint='curve')
-                for e_ in (sub[0],sub[-1]): d.ellipse([e_[0]-9,e_[1]-9,e_[0]+9,e_[1]+9],fill=(230,36,28,255))
-                k+=46+26
-        Hr=Hm.rotate(-ROTH12,resample=Image.BICUBIC,expand=True)
-        if q<0.999:                                                   # vertical motion blur while it falls
-            vb=(q-q1)*420*0.5
-            arr=np.array(Hr).astype(np.float32); kk=max(1,int(vb))
-            if kk>1:
-                ker=np.ones((kk*2+1,1),np.float32)/(kk*2+1); arr=cv2.filter2D(arr,-1,ker)
-            Hr=Image.fromarray(np.clip(arr,0,255).astype(np.uint8),'RGBA')
-        shd=Image.new('RGBA',Hr.size,(0,0,0,0)); shd.putalpha(Hr.split()[3].point(lambda v:int(v*0.45)))
-        cx,cy=560,640-420*(1-q)
-        paste_c(im,shd.filter(ImageFilter.GaussianBlur(14)),cx+10,cy+16,1.0,q,0)
-        paste_c(im,Hr,cx,cy,1.0,min(1,q*1.6),0)
-    return np.array(im.convert('RGB'))
-def _vblur(a,L):
-    L=int(L)
-    if L<2: return a
-    k=np.ones((L*2+1,1),np.float32)/(L*2+1); return cv2.filter2D(a,-1,k,borderType=cv2.BORDER_REFLECT)
+    for L,x,wt in SETW12:                                             # the top-right line lives on the board; the camera reveals it
+        im.alpha_composite(L,(int(SETX12+x-X0W),int(SETY12)))
+    return np.array(im)
+def _hero_layer(t):
+    Hm=HERO12.copy(); r=clamp((t-SLASH_T12)/(8*F))
+    if r>0:
+        d=ImageDraw.Draw(Hm); upto=SLS12[-1]*eio(r); k=0.0
+        while k<upto:
+            a,b_=k,min(k+46,upto); i0,i1=np.searchsorted(SLS12,[a,b_]); sub=SLP12[i0:max(i1,i0+2)]
+            d.line([tuple(p_) for p_ in sub],fill=(230,36,28,255),width=18,joint='curve')
+            for e_ in (sub[0],sub[-1]): d.ellipse([e_[0]-9,e_[1]-9,e_[0]+9,e_[1]+9],fill=(230,36,28,255))
+            k+=46+26
+    Hr=Hm.rotate(-ROTH12,resample=Image.BICUBIC,expand=True)
+    shd=Image.new('RGBA',Hr.size,(0,0,0,0)); shd.putalpha(Hr.split()[3].point(lambda v:int(v*0.45)))
+    return Hr,shd.filter(ImageFilter.GaussianBlur(14))
+def _with_hero(a,fr):
+    if fr<HERO_F12-0.5: return a
+    t=fr/FPS; Hr,shd=_hero_layer(t)
+    def place(f_):
+        q=E_OUT(clamp((f_-HERO_F12)/6)); im=rgba(a); cx,cy=560,640-560*(1-q)
+        if f_>=HERO_F12:
+            paste_c(im,shd,cx+10,cy+16,1.0,q,0); paste_c(im,Hr,cx,cy,1.0,1.0,0)
+        return np.array(im.convert('RGB')).astype(np.float32)
+    if fr>HERO_F12+7: return place(fr).astype(np.uint8)
+    S=24; acc=sum(place(fr-0.25+0.5*k/(S-1)) for k in range(S))   # 180-degree shutter
+    return (acc/S).astype(np.uint8)
 def shot12b(src,t):
-    fr=t*FPS
-    ph=cv2.warpAffine(src,MS12,(W,H),borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    fr=int(round(t*FPS))
+    sv=GUEST12 if fr<1016 else src
+    ph=cv2.warpAffine(sv,MSW,(WW12,WH12),borderMode=cv2.BORDER_REFLECT).astype(np.float32)
     ph=np.clip((ph-118)*1.10+108,0,255)
-    k=fr-WHIP12
-    if k<0: return _phase1(ph,fr)
-    if k<3:                                                           # phase 1 leaves downwards, shrinking
-        a=_phase1(ph,fr); dy=[140,460,980][int(k)]; s_=[0.97,0.9,0.82][int(k)]
-        M=cv2.getRotationMatrix2D((W/2,H/2),0,s_); M[1,2]+=dy
-        return _vblur(cv2.warpAffine(a,M,(W,H),borderMode=cv2.BORDER_REFLECT),[40,90,120][int(k)])
-    a=_final12(ph,t)
-    if k<6:                                                           # final board drops in from the top
-        dy=[-620,-200,-40][int(k)-3]; s_=[1.12,1.04,1.01][int(k)-3]
-        M=cv2.getRotationMatrix2D((W/2,H/2),0,s_); M[1,2]+=dy
-        return _vblur(cv2.warpAffine(a,M,(W,H),borderMode=cv2.BORDER_REFLECT),[110,60,20][int(k)-3])
-    return a
-json.dump(dict(f_in=F12_IN,reframe=REFRAME12,whip=WHIP12,hero=HERO_T12,arc=F12_IN+17,type=[w[1] for w in TYPE12]),open(OUT+'hyper12.json','w'))
+    over=_overlay(fr)
+    slide=lambda f_: 1100*(1-E_OUT(clamp((f_-F12_IN)/13)))
+    if fr<F12_IN+14:                                                  # slide-in: shutter samples of the photo's travel
+        S=32; wd0=None; acc=sum(_shoot(_world(ph,slide(fr-0.25+0.5*k/(S-1)),over),CAM_A) for k in range(S)); a=acc/S
+    elif WHIP12<=fr<WHIP12+WHIPN12+1:                                 # camera fly: shutter samples of the camera path
+        wd=_world(ph,0,over); S=48; acc=sum(_shoot(wd,_cam_at(fr-0.25+0.5*k/(S-1))) for k in range(S)); a=acc/S
+    else:
+        a=_shoot(_world(ph,0,over),_cam_at(fr))
+    return _with_hero(np.clip(a,0,255).astype(np.uint8),fr)
+json.dump(dict(f_in=F12_IN,reframe=REFRAME12,whip=WHIP12,whipn=WHIPN12,hero=HERO_T12,arc=F12_IN+17,type=[w[1] for w in TYPE12]),open(OUT+'hyper12.json','w'))
 C4['12'][0].hidden=True          # 12 draws its own type (shot12b); the Cap4 still supplies the word-sound times
 json.dump(SLASH_T12,open(OUT+'slash12.json','w'))
 print('frame 12 board ready')

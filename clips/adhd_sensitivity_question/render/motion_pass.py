@@ -28,12 +28,12 @@ TRANS = {  # cut frame: (kind, dir)
     777: ('flash', 0),       # crowd -> lamp room
     846: ('roll', 1),        # lamp room -> CRT desk: whip-rotate the other way
     918: ('flash2', 0),      # CRT -> bars: two-frame white blur flash
-    979: ('whip', 1),        # bars -> wood board: whip-pan right (photo slides in from the left)
+    979: ('cut', 0),         # bars -> wood board: clean cut; the board animates its own camera (render_v4 shot12b)
     1100: ('glitch', 0),     # hyperactive -> monitor desk
     1187: ('invert1', 0),    # monitor notes -> "I hate it"
 }
 CUTS = sorted(TRANS)
-DESIGNED = [(69, 74), (208, 232)]           # keep untouched by camera discontinuities
+DESIGNED = [(69, 74), (208, 232), (979, 1098)]   # 979-1097: the wood board has its own camera + shutter blur           # keep untouched by camera discontinuities
 BOUNDS = [0] + CUTS + [N]
 
 # camera per scene: alternate push / pull, eased in-out over the whole scene; tiny drift and roll
@@ -187,7 +187,7 @@ def main():
         sc = scene_of(f)[0]
         need = want is None or any(abs(f - w) <= 1 for w in want)
         if need:
-            im = flow_blur(img, prev, sc == prev_scene)
+            im = img if 979 <= f < 1098 else flow_blur(img, prev, sc == prev_scene)
             im = camera(im, f)
             t = transition(im if True else img, f)
             im = t if t is not None else im
