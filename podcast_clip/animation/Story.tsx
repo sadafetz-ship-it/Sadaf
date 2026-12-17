@@ -79,8 +79,6 @@ const NeonLine: React.FC<{ w: number; at: number; f: number; style?: React.CSSPr
     <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p}
       style={{ filter: blur ? `blur(${blur}px)` : undefined, opacity: op }} />;
   return <svg width={w} height={60} style={{ position: 'absolute', overflow: 'visible', ...style }}>
-    {S(echo, p2, 2, '#9DB8FF', 1.5, 0.45 * breathe)}
-    {S(echo, p2, 1.2, '#E6EEFF', 0, 0.55)}
     {S(main, p1, 30, '#2F5BFF', 16, 0.75 * breathe)}
     {S(main, p1, 12, '#4D7BFF', 4, 0.9)}
     {S(main, p1, 5, '#BFD2FF', 1, 1)}
