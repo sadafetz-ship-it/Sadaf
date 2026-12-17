@@ -184,10 +184,12 @@ const CaptionTrack: React.FC = () => {
   /* ADHD hero: the word sits in a label box that fades from dark to full colour over 4 f, dashed outline around it */
   const label = (onset: number, word: string) => {
     const st = onset - 2; const t = f - st; if (t < 0) return null;
+    const card = /^mentor/i.test(word);   /* red card only for MENTOR (user) */
     const p = interpolate(t, [0, 4], [0, 1], { ...clamp, easing: easeOut });
     return <div style={{ position: 'relative', display: 'inline-block', marginTop: 14, opacity: interpolate(t, [0, 2], [0.5, 1], clamp), transform: `translateY(${interpolate(t, [0, 1, 2, 3, 5], [80, 52, 29, 13, 0], clamp)}px) scale(${0.94 + 0.06 * p})` }}>
-      <div style={{ position: 'absolute', inset: -10, border: '3px dashed rgba(255,255,255,.85)', borderRadius: 6, opacity: interpolate(t, [1, 4], [0, 1], clamp) }} />
-      <div style={{ background: C.redHi, filter: `brightness(${0.3 + 0.7 * p})`, opacity: 0.35 + 0.65 * p, borderRadius: 4, padding: '4px 34px 0', boxShadow: '0 10px 30px rgba(0,0,0,.35)' }}>
+      {card && <div style={{ position: 'absolute', inset: -10, border: '3px dashed rgba(255,255,255,.85)', borderRadius: 6, opacity: interpolate(t, [1, 4], [0, 1], clamp) }} />}
+      <div style={card ? { background: C.redHi, filter: `brightness(${0.3 + 0.7 * p})`, opacity: 0.35 + 0.65 * p, borderRadius: 4, padding: '4px 34px 0', boxShadow: '0 10px 30px rgba(0,0,0,.35)' }
+        : { padding: '4px 0 0', textShadow: '0 4px 14px rgba(0,0,0,.8), 0 0 40px rgba(0,0,0,.5)' }}>
         <span style={{ fontFamily: HEAVY, fontSize: 150, lineHeight: 1.05, color: C.white, opacity: 0.4 + 0.6 * p, textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{word}</span>
       </div></div>;
   };
