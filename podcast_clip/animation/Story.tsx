@@ -522,7 +522,7 @@ const SFX: [string, number, number, number?][] = [
   ['whip', 648, 0.16], ['pop_long', 658, 0.16],
   ['whoosh_soft', 712, 0.14], ['impact', 715, 0.24], ['pop', 747, 0.2], ['scribble', 755, 0.1], ['pop', 761, 0.2], ['scribble', 769, 0.1], ['pop', 768, 0.18], ['pop', 772, 0.18],
   ['pop', 787, 0.12], ['pop', 791, 0.1], ['pop', 795, 0.1], ['impact_big', 830, 0.32], ['whoosh', 855, 0.2],
-  ['riser', 908, 0.16], ['boom_ring', 908, 0.4],
+  ['riser', 908, 0.16],
 ];
 
 export const Story: React.FC = () => {
