@@ -73,7 +73,7 @@
 
   /* ---- side menu: highlight current section ---- */
   const links = $$('nav.rail a[data-sec]');
-  const alias = { hero: 'top', formats: 'work', about: 'services', faq: 'pricing' };
+  const alias = { hero: 'top', formats: 'work', podcast: 'work', about: 'services', faq: 'pricing' };
   const secIO = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     const id = alias[e.target.id] || e.target.id;
