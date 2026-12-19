@@ -16,6 +16,7 @@ project. Ask only when the user's new instructions conflict with them. When the 
 10. Frame (keep 16:9), face-free side zones, Scripts-style name lockup
 11. Motion-graphics library (gauge, product card + ribbon, calendar→card morph, gold key, $$$, beam sweep...)
 12. Vertical cinematic "look v4" edits (Dec 2026): paper, sticky notes, page turns, charts, CRT, grades, caption sounds
+13. "Smooth animation like my reference" (Dec 2026): keep the frames, add After Effects-grade motion; whoosh levels; tools
 
 ---
 
@@ -265,6 +266,12 @@ Code for all of these is in the crypto-websites project's `remotion/src/CardFx.t
 - Loader-row / dissolve / grid pixels (see §5).
 - Thumbnail tiles in a zigzag (see §7).
 - Redesigning a card when only its animation was requested (see §1).
+- Re-designing the whole edit into new boards when the user asked for a reference's *animation*: "The frame should be
+  same. I just want smooth animation like those in my reference video" (Dec 2026). Stop and keep the frames.
+- Stepped "ghost copy" motion blur, smeared jump-cuts between two layouts, mirrored/reflected texture edges, streaky text
+  drops: the user calls these "not clean". Use shutter-sample blur and one continuous camera (§13).
+- Inaudible transition whooshes (reference swish files at −28 dB): "Where are the whoosh".
+- A torn photo/cut-out that shows a different person than the one speaking on that board (host → guest jump inside it).
 
 ## 10. Frame, face and title rules (Nov 2026)
 - **Frame:** a 16:9 source stays **16:9 (1920×1080)**, full frame with no crop, unless the user asks for vertical.
@@ -365,9 +372,27 @@ Full recipes, numbers and code: `references/paper_and_props.md` + `scripts/paper
   - keep any one file under ~10 plays (vary the blip across 5 variants).
 - **Paper sounds:** `paper_slide` for page turns and flips; `ref2_g_drop` for sticky notes sticking on. If the user says a
   sound is "in the previous video" and it isn't in any upload, ask for it. Don't fake it.
-- **Still no vignette, no camera zoom/blur moves, no shake** (earlier rules). Fonts can change when the user asks for a
+- **Still no vignette, no camera zoom/blur moves, no shake** (earlier rules), *unless* the user asks for a reference's
+  motion (see §13: for reference 15 they chose camera drift, whips and motion blur). Fonts can change when the user asks for a
   reference look; say so when you do.
 - **Deliverables:**
   - after each change: the video plus a frame strip from the final mp4;
   - "different frames" → one still per beat + a contact sheet + a zip;
   - when the user can't see a change, slow it down and show it in a strip.
+
+## 13. "Smooth animation like my reference" (Dec 2026, ADHD clip v5–v7)
+Full recipes and code: `references/smooth_motion.md`, `scripts/motion_pass.py`, `scripts/shutter_cam.py`.
+- **Meaning:** keep every frame's design; change motion only. Ask once which parts (the user chose *all*): smooth element
+  motion with motion blur, reference transitions on the hard cuts, a slow camera drift on every scene.
+- **"Not clean"** = anything that looks computed: stepped blur copies, jumps between two layouts, mirrored texture edges,
+  text that streaks. Clean = one board in world space, one continuous eased camera, shutter-sample motion blur
+  (average 24–48 sub-frame renders, step ≤ 2.5 px), a real texture generated over the whole area the camera sees.
+- **The user benchmarks against After Effects** ("the videos I sent were made in After Effects"). Aim for AE behaviour:
+  eased keyframes, 180° shutter motion blur, camera moves, no artefacts. AE itself can't run in the Linux container;
+  offer a generated ExtendScript `.jsx` project or the desktop app with computer use (setup steps in `smooth_motion.md`).
+- **Whooshes must be heard:** every whip/roll gets a whoosh whose peak lands on the cut, at about voice level
+  (whoosh RMS within ~3 dB of the voice in a 0.25 s window). Never skip one because another hit is near.
+- **Keep the designed transitions** the user asked for earlier (lens flick, page turns) out of the generic motion pass.
+- **Photos/cut-outs show the right person:** freeze the board's speaker on a clean frame until they start talking.
+- **Upload description** (the user asks "description about the type of video"): give it in the style of
+  `premium-short-form-editor/references/podcast_genres.md` §6, then a short version if asked ("little short half").

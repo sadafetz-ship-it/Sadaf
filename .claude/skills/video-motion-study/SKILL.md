@@ -33,6 +33,9 @@ For a **vertical cinematic / collage look** (3D type behind the speaker, paper p
 - `scripts/make_sfx.py`: emergency stand-in SFX only. Use it when `assets/sfx/` is somehow missing, and tell the user.
 - `scripts/cutout_speaker.py`: speaker cut-out → alpha WebM, for text behind the head. `scripts/sfx_tools.py`: analyse SFX files (peak offsets, duplicates) and split SFX out of a reference video.
 
+- `references/smooth_motion.md`: **"smooth animation like my reference" without changing the frames**: optical-flow element blur, camera drift, the reference transition set, the clean wood-board recipe (world-space board + one virtual camera + shutter-sample motion blur), whoosh levels, and tool notes (Blender headless, Remotion, After Effects options). Code: `scripts/motion_pass.py` (pass over a finished video) and `scripts/shutter_cam.py` (self-test: `python3 -I shutter_cam.py out.jpg`).
+- Podcast niches from the user's real edits (ADHD, TikTok Shop marketing, the Playbook entrepreneur story, the school-days "education or a gang" story) and the upload-description template: `premium-short-form-editor/references/podcast_genres.md`.
+
 ## Defaults to confirm only if unclear
 These came from the user who commissioned this skill. Apply them silently unless the user says otherwise.
 - **Grids count as separate videos.** If a frame holds 2×2 (or other) panels, split them and analyse each panel as its own clip.
