@@ -1,0 +1,27 @@
+{
+ "fps": 30,
+ "angles": {
+  "INT_WIDE":  {"zoom": 1.00, "cx": 560, "cy": 360},
+  "INT_CLOSE": {"zoom": 1.45, "cx": 650, "cy": 300},
+  "GST_WIDE":  {"zoom": 1.00, "cx": 600, "cy": 360},
+  "GST_MED":   {"zoom": 1.30, "cx": 615, "cy": 330},
+  "GST_CLOSE": {"zoom": 1.65, "cx": 620, "cy": 300}
+ },
+ "segments": [
+  {"v": [2.28, 5.40], "a": [2.28, 5.40], "fade_in": 0.04, "angle": "INT_WIDE",  "text": "What makes Iconic Sales special?"},
+  {"v": [5.40, 9.70],  "angle": "INT_CLOSE", "text": "What is the unique value proposition that you offer to your clients at the moment?"},
+  {"v": [27.80, 34.32], "angle": "GST_MED",  "text": "The main premise is we build outbound sales systems and implement them in your companies,"},
+  {"v": [34.74, 38.14], "angle": "GST_CLOSE", "text": "with the power of AI, where instead of"},
+  {"v": [40.16, 43.16], "angle": "GST_WIDE", "text": "continuously paying for agency fees,"},
+  {"v": [43.60, 46.44], "angle": "GST_MED",  "text": "you have a system that you implement, pay for it once,"},
+  {"v": [47.52, 50.08], "angle": "GST_CLOSE", "text": "and you can keep it for as long as it works."},
+  {"v": [54.34, 58.94], "angle": "GST_WIDE", "text": "You build a system, you put in $1, and you get $3, $5, $10 out,"},
+  {"v": [65.26, 67.20], "angle": "GST_MED",  "text": "whereas at the end of that process,"},
+  {"v": [73.12, 73.98], "angle": "GST_CLOSE", "text": "you are the owner."},
+  {"v": [74.26, 78.00], "angle": "GST_MED",  "text": "You own the playbook. You own the copy. You own the"},
+  {"v": [9.78, 10.55], "a": [78.00, 78.77], "angle": "INT_CLOSE", "settle": false, "text": "[interviewer reaction] lists."},
+  {"v": [78.77, 84.10], "angle": "GST_WIDE", "text": "You own everything that relates to that process,"},
+  {"v": [84.40, 87.60], "angle": "GST_MED",  "text": "and then you can decide whether to hire somebody, right?"},
+  {"v": [87.60, 90.95], "angle": "GST_CLOSE", "text": "That's when you hire somebody, when you have a working system."}
+ ]
+}
