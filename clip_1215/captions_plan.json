@@ -1,0 +1,33 @@
+{
+ "_note": "Each caption = small setup line (Inter Light) over a big hero line (Inter ExtraBold, white to ice-blue gradient), as in the reference. Words must follow the transcript in order. Edit freely: move words between setup and hero, or split a caption.",
+ "captions": [
+  {"setup": "what makes iconic sales", "hero": "special?"},
+  {"setup": "what is the unique", "hero": "value proposition"},
+  {"setup": "that you offer to your", "hero": "clients"},
+  {"setup": "at the", "hero": "moment?"},
+  {"setup": "the main premise is we build", "hero": "outbound sales systems"},
+  {"setup": "and implement them in", "hero": "your companies"},
+  {"setup": "with the power of", "hero": "AI,"},
+  {"setup": "where instead of", "hero": "continuously"},
+  {"setup": "paying for", "hero": "agency fees,"},
+  {"setup": "you have a", "hero": "system"},
+  {"setup": "that you", "hero": "implement,"},
+  {"setup": "pay for it", "hero": "once,"},
+  {"setup": "and you can", "hero": "keep it"},
+  {"setup": "for as long as it", "hero": "works."},
+  {"setup": "you build a", "hero": "system,"},
+  {"setup": "you put in", "hero": "$1,"},
+  {"setup": "and you get", "hero": "$3, $5, $10 out,"},
+  {"setup": "whereas at the end of", "hero": "that process,"},
+  {"setup": "you are the", "hero": "owner."},
+  {"setup": "you own the", "hero": "playbook,"},
+  {"setup": "you own the", "hero": "copy,"},
+  {"setup": "you own the", "hero": "lists,"},
+  {"setup": "you own", "hero": "everything"},
+  {"setup": "that relates to", "hero": "that process,"},
+  {"setup": "and then you can", "hero": "decide"},
+  {"setup": "whether to", "hero": "hire somebody."},
+  {"setup": "that's when you", "hero": "hire somebody,"},
+  {"setup": "when you have a", "hero": "working system."}
+ ]
+}

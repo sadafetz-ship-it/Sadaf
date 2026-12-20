@@ -1,0 +1,532 @@
+[
+{
+"sound": "blip0",
+"t": -0.067,
+"gain_db": -21.0
+},
+{
+"sound": "blip1",
+"t": 0.333,
+"gain_db": -21.0
+},
+{
+"sound": "blip2",
+"t": 0.753,
+"gain_db": -21.0
+},
+{
+"sound": "blip3",
+"t": 1.153,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 1.45,
+"gain_db": -10.0
+},
+{
+"sound": "blip4",
+"t": 3.153,
+"gain_db": -21.0
+},
+{
+"sound": "blip1",
+"t": 3.333,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 3.47,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 4.033,
+"gain_db": -18.0
+},
+{
+"sound": "blip3",
+"t": 4.433,
+"gain_db": -21.0
+},
+{
+"sound": "blip4",
+"t": 4.633,
+"gain_db": -21.0
+},
+{
+"sound": "blip0",
+"t": 4.813,
+"gain_db": -21.0
+},
+{
+"sound": "blip1",
+"t": 5.093,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 5.27,
+"gain_db": -10.0
+},
+{
+"sound": "blip3",
+"t": 6.073,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 6.71,
+"gain_db": -10.0
+},
+{
+"sound": "blip0",
+"t": 7.853,
+"gain_db": -21.0
+},
+{
+"sound": "blip1",
+"t": 7.953,
+"gain_db": -21.0
+},
+{
+"sound": "blip2",
+"t": 8.193,
+"gain_db": -21.0
+},
+{
+"sound": "blip3",
+"t": 8.673,
+"gain_db": -21.0
+},
+{
+"sound": "blip4",
+"t": 9.133,
+"gain_db": -21.0
+},
+{
+"sound": "blip0",
+"t": 9.773,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 10.01,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 10.893,
+"gain_db": -18.0
+},
+{
+"sound": "blip_h",
+"t": 11.273,
+"gain_db": -18.0
+},
+{
+"sound": "blip1",
+"t": 12.033,
+"gain_db": -21.0
+},
+{
+"sound": "blip2",
+"t": 12.433,
+"gain_db": -21.0
+},
+{
+"sound": "blip3",
+"t": 12.893,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 12.97,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 13.433,
+"gain_db": -18.0
+},
+{
+"sound": "blip0",
+"t": 13.833,
+"gain_db": -21.0
+},
+{
+"sound": "blip1",
+"t": 14.093,
+"gain_db": -21.0
+},
+{
+"sound": "blip2",
+"t": 14.293,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 14.49,
+"gain_db": -10.0
+},
+{
+"sound": "blip4",
+"t": 16.033,
+"gain_db": -21.0
+},
+{
+"sound": "blip0",
+"t": 16.553,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 17.07,
+"gain_db": -10.0
+},
+{
+"sound": "blip2",
+"t": 17.913,
+"gain_db": -21.0
+},
+{
+"sound": "blip3",
+"t": 18.393,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 18.89,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 19.653,
+"gain_db": -18.0
+},
+{
+"sound": "blip4",
+"t": 20.553,
+"gain_db": -21.0
+},
+{
+"sound": "blip0",
+"t": 20.793,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 20.93,
+"gain_db": -10.0
+},
+{
+"sound": "blip2",
+"t": 21.493,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 21.57,
+"gain_db": -10.0
+},
+{
+"sound": "blip4",
+"t": 22.433,
+"gain_db": -21.0
+},
+{
+"sound": "blip0",
+"t": 22.533,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 22.61,
+"gain_db": -10.0
+},
+{
+"sound": "blip2",
+"t": 23.113,
+"gain_db": -21.0
+},
+{
+"sound": "blip3",
+"t": 23.273,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 23.37,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 23.973,
+"gain_db": -18.0
+},
+{
+"sound": "blip0",
+"t": 24.233,
+"gain_db": -21.0
+},
+{
+"sound": "blip1",
+"t": 24.393,
+"gain_db": -21.0
+},
+{
+"sound": "blip2",
+"t": 24.593,
+"gain_db": -21.0
+},
+{
+"sound": "blip3",
+"t": 24.873,
+"gain_db": -21.0
+},
+{
+"sound": "blip4",
+"t": 25.093,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 25.11,
+"gain_db": -10.0
+},
+{
+"sound": "blip0",
+"t": 25.733,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 25.87,
+"gain_db": -10.0
+},
+{
+"sound": "blip3",
+"t": 26.693,
+"gain_db": -21.0
+},
+{
+"sound": "blip4",
+"t": 26.913,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 27.07,
+"gain_db": -10.0
+},
+{
+"sound": "blip1",
+"t": 27.733,
+"gain_db": -21.0
+},
+{
+"sound": "blip2",
+"t": 28.253,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 28.33,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 29.073,
+"gain_db": -18.0
+},
+{
+"sound": "blip_h",
+"t": 29.473,
+"gain_db": -18.0
+},
+{
+"sound": "blip_h",
+"t": 29.633,
+"gain_db": -18.0
+},
+{
+"sound": "blip4",
+"t": 30.373,
+"gain_db": -21.0
+},
+{
+"sound": "blip0",
+"t": 30.613,
+"gain_db": -21.0
+},
+{
+"sound": "blip1",
+"t": 31.213,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 31.29,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 31.693,
+"gain_db": -18.0
+},
+{
+"sound": "blip4",
+"t": 32.313,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 32.41,
+"gain_db": -10.0
+},
+{
+"sound": "blip2",
+"t": 33.233,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 34.27,
+"gain_db": -10.0
+},
+{
+"sound": "blip0",
+"t": 35.333,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 35.75,
+"gain_db": -10.0
+},
+{
+"sound": "blip3",
+"t": 36.733,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 36.97,
+"gain_db": -10.0
+},
+{
+"sound": "blip1",
+"t": 37.753,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 37.91,
+"gain_db": -10.0
+},
+{
+"sound": "blip3",
+"t": 38.653,
+"gain_db": -21.0
+},
+{
+"sound": "blip4",
+"t": 39.093,
+"gain_db": -21.0
+},
+{
+"sound": "blip0",
+"t": 40.833,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 40.87,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 41.453,
+"gain_db": -18.0
+},
+{
+"sound": "blip1",
+"t": 42.493,
+"gain_db": -21.0
+},
+{
+"sound": "blip2",
+"t": 42.993,
+"gain_db": -21.0
+},
+{
+"sound": "blip3",
+"t": 43.113,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 43.13,
+"gain_db": -10.0
+},
+{
+"sound": "blip0",
+"t": 43.773,
+"gain_db": -21.0
+},
+{
+"sound": "blip1",
+"t": 44.053,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 44.63,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 45.133,
+"gain_db": -18.0
+},
+{
+"sound": "blip2",
+"t": 46.253,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 46.71,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 47.233,
+"gain_db": -18.0
+},
+{
+"sound": "blip0",
+"t": 47.673,
+"gain_db": -21.0
+},
+{
+"sound": "blip1",
+"t": 47.793,
+"gain_db": -21.0
+},
+{
+"sound": "blip2",
+"t": 47.933,
+"gain_db": -21.0
+},
+{
+"sound": "pop_ui",
+"t": 48.03,
+"gain_db": -10.0
+},
+{
+"sound": "blip_h",
+"t": 48.593,
+"gain_db": -18.0
+}
+]

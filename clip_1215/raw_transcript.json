@@ -1,0 +1,946 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.04,
+   "text": "What makes iconic sales special?",
+   "words": [
+    {
+     "word": "What",
+     "start": 0.0,
+     "end": 0.4,
+     "p": 0.586
+    },
+    {
+     "word": "makes",
+     "start": 0.4,
+     "end": 0.82,
+     "p": 0.938
+    },
+    {
+     "word": "iconic",
+     "start": 0.82,
+     "end": 1.22,
+     "p": 0.181
+    },
+    {
+     "word": "sales",
+     "start": 1.22,
+     "end": 1.8,
+     "p": 0.989
+    },
+    {
+     "word": "special?",
+     "start": 1.8,
+     "end": 3.04,
+     "p": 0.955
+    }
+   ]
+  },
+  {
+   "start": 3.22,
+   "end": 4.5,
+   "text": "What is the unique value proposition",
+   "words": [
+    {
+     "word": "What",
+     "start": 3.22,
+     "end": 3.28,
+     "p": 0.975
+    },
+    {
+     "word": "is",
+     "start": 3.28,
+     "end": 3.4,
+     "p": 0.983
+    },
+    {
+     "word": "the",
+     "start": 3.4,
+     "end": 3.56,
+     "p": 0.971
+    },
+    {
+     "word": "unique",
+     "start": 3.56,
+     "end": 3.82,
+     "p": 0.994
+    },
+    {
+     "word": "value",
+     "start": 3.82,
+     "end": 4.1,
+     "p": 0.992
+    },
+    {
+     "word": "proposition",
+     "start": 4.1,
+     "end": 4.5,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 4.5,
+   "end": 7.34,
+   "text": "that you offer to your clients at the moment?",
+   "words": [
+    {
+     "word": "that",
+     "start": 4.5,
+     "end": 4.7,
+     "p": 0.957
+    },
+    {
+     "word": "you",
+     "start": 4.7,
+     "end": 4.88,
+     "p": 0.998
+    },
+    {
+     "word": "offer",
+     "start": 4.88,
+     "end": 5.16,
+     "p": 0.94
+    },
+    {
+     "word": "to",
+     "start": 5.16,
+     "end": 5.38,
+     "p": 0.988
+    },
+    {
+     "word": "your",
+     "start": 5.38,
+     "end": 5.62,
+     "p": 0.996
+    },
+    {
+     "word": "clients",
+     "start": 5.62,
+     "end": 6.14,
+     "p": 0.996
+    },
+    {
+     "word": "at",
+     "start": 6.14,
+     "end": 6.92,
+     "p": 0.934
+    },
+    {
+     "word": "the",
+     "start": 6.92,
+     "end": 7.06,
+     "p": 0.999
+    },
+    {
+     "word": "moment?",
+     "start": 7.06,
+     "end": 7.34,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 7.92,
+   "end": 12.1,
+   "text": "The main premise is we build outbound sales systems",
+   "words": [
+    {
+     "word": "The",
+     "start": 7.92,
+     "end": 8.02,
+     "p": 0.843
+    },
+    {
+     "word": "main",
+     "start": 8.02,
+     "end": 8.26,
+     "p": 0.998
+    },
+    {
+     "word": "premise",
+     "start": 8.26,
+     "end": 8.74,
+     "p": 0.991
+    },
+    {
+     "word": "is",
+     "start": 8.74,
+     "end": 9.2,
+     "p": 0.997
+    },
+    {
+     "word": "we",
+     "start": 9.2,
+     "end": 9.84,
+     "p": 0.821
+    },
+    {
+     "word": "build",
+     "start": 9.84,
+     "end": 10.36,
+     "p": 0.964
+    },
+    {
+     "word": "outbound",
+     "start": 10.36,
+     "end": 10.96,
+     "p": 0.881
+    },
+    {
+     "word": "sales",
+     "start": 10.96,
+     "end": 11.34,
+     "p": 0.992
+    },
+    {
+     "word": "systems",
+     "start": 11.34,
+     "end": 12.1,
+     "p": 0.991
+    }
+   ]
+  },
+  {
+   "start": 12.1,
+   "end": 13.9,
+   "text": "and implement them in your companies",
+   "words": [
+    {
+     "word": "and",
+     "start": 12.1,
+     "end": 12.5,
+     "p": 0.943
+    },
+    {
+     "word": "implement",
+     "start": 12.5,
+     "end": 12.96,
+     "p": 0.993
+    },
+    {
+     "word": "them",
+     "start": 12.96,
+     "end": 13.2,
+     "p": 0.997
+    },
+    {
+     "word": "in",
+     "start": 13.2,
+     "end": 13.32,
+     "p": 0.988
+    },
+    {
+     "word": "your",
+     "start": 13.32,
+     "end": 13.5,
+     "p": 0.992
+    },
+    {
+     "word": "companies",
+     "start": 13.5,
+     "end": 13.9,
+     "p": 0.512
+    }
+   ]
+  },
+  {
+   "start": 13.9,
+   "end": 15.24,
+   "text": "with the power of AI,",
+   "words": [
+    {
+     "word": "with",
+     "start": 13.9,
+     "end": 14.16,
+     "p": 0.874
+    },
+    {
+     "word": "the",
+     "start": 14.16,
+     "end": 14.36,
+     "p": 0.997
+    },
+    {
+     "word": "power",
+     "start": 14.36,
+     "end": 14.58,
+     "p": 0.998
+    },
+    {
+     "word": "of",
+     "start": 14.58,
+     "end": 14.84,
+     "p": 0.999
+    },
+    {
+     "word": "AI,",
+     "start": 14.84,
+     "end": 15.24,
+     "p": 0.938
+    }
+   ]
+  },
+  {
+   "start": 16.1,
+   "end": 20.22,
+   "text": "where instead of continuously paying for agency fees,",
+   "words": [
+    {
+     "word": "where",
+     "start": 16.1,
+     "end": 16.62,
+     "p": 0.987
+    },
+    {
+     "word": "instead",
+     "start": 16.62,
+     "end": 17.14,
+     "p": 0.935
+    },
+    {
+     "word": "of",
+     "start": 17.14,
+     "end": 17.42,
+     "p": 0.999
+    },
+    {
+     "word": "continuously",
+     "start": 17.42,
+     "end": 17.98,
+     "p": 0.996
+    },
+    {
+     "word": "paying",
+     "start": 17.98,
+     "end": 18.46,
+     "p": 0.995
+    },
+    {
+     "word": "for",
+     "start": 18.46,
+     "end": 19.24,
+     "p": 0.998
+    },
+    {
+     "word": "agency",
+     "start": 19.24,
+     "end": 19.72,
+     "p": 0.996
+    },
+    {
+     "word": "fees,",
+     "start": 19.72,
+     "end": 20.22,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 20.62,
+   "end": 23.16,
+   "text": "you have a system that you implement, pay for it once,",
+   "words": [
+    {
+     "word": "you",
+     "start": 20.62,
+     "end": 20.86,
+     "p": 0.989
+    },
+    {
+     "word": "have",
+     "start": 20.86,
+     "end": 21.1,
+     "p": 0.996
+    },
+    {
+     "word": "a",
+     "start": 21.1,
+     "end": 21.28,
+     "p": 0.999
+    },
+    {
+     "word": "system",
+     "start": 21.28,
+     "end": 21.56,
+     "p": 0.999
+    },
+    {
+     "word": "that",
+     "start": 21.56,
+     "end": 21.8,
+     "p": 0.967
+    },
+    {
+     "word": "you",
+     "start": 21.8,
+     "end": 21.92,
+     "p": 0.997
+    },
+    {
+     "word": "implement,",
+     "start": 21.92,
+     "end": 22.28,
+     "p": 0.987
+    },
+    {
+     "word": "pay",
+     "start": 22.5,
+     "end": 22.6,
+     "p": 0.962
+    },
+    {
+     "word": "for",
+     "start": 22.6,
+     "end": 22.78,
+     "p": 0.996
+    },
+    {
+     "word": "it",
+     "start": 22.78,
+     "end": 22.96,
+     "p": 0.956
+    },
+    {
+     "word": "once,",
+     "start": 22.96,
+     "end": 23.16,
+     "p": 0.962
+    }
+   ]
+  },
+  {
+   "start": 23.18,
+   "end": 25.72,
+   "text": "and you can keep it for as long as it works.",
+   "words": [
+    {
+     "word": "and",
+     "start": 23.18,
+     "end": 23.34,
+     "p": 0.972
+    },
+    {
+     "word": "you",
+     "start": 23.34,
+     "end": 23.48,
+     "p": 0.996
+    },
+    {
+     "word": "can",
+     "start": 23.48,
+     "end": 23.72,
+     "p": 0.999
+    },
+    {
+     "word": "keep",
+     "start": 23.72,
+     "end": 24.04,
+     "p": 0.999
+    },
+    {
+     "word": "it",
+     "start": 24.04,
+     "end": 24.3,
+     "p": 0.998
+    },
+    {
+     "word": "for",
+     "start": 24.3,
+     "end": 24.46,
+     "p": 0.994
+    },
+    {
+     "word": "as",
+     "start": 24.46,
+     "end": 24.66,
+     "p": 0.999
+    },
+    {
+     "word": "long",
+     "start": 24.66,
+     "end": 24.94,
+     "p": 1.0
+    },
+    {
+     "word": "as",
+     "start": 24.94,
+     "end": 25.16,
+     "p": 0.998
+    },
+    {
+     "word": "it",
+     "start": 25.16,
+     "end": 25.46,
+     "p": 0.998
+    },
+    {
+     "word": "works.",
+     "start": 25.46,
+     "end": 25.72,
+     "p": 0.935
+    }
+   ]
+  },
+  {
+   "start": 25.8,
+   "end": 27.8,
+   "text": "You build a system, you put in $1,",
+   "words": [
+    {
+     "word": "You",
+     "start": 25.8,
+     "end": 25.88,
+     "p": 0.99
+    },
+    {
+     "word": "build",
+     "start": 25.88,
+     "end": 26.06,
+     "p": 0.985
+    },
+    {
+     "word": "a",
+     "start": 26.06,
+     "end": 26.22,
+     "p": 0.86
+    },
+    {
+     "word": "system,",
+     "start": 26.22,
+     "end": 26.58,
+     "p": 1.0
+    },
+    {
+     "word": "you",
+     "start": 26.76,
+     "end": 26.98,
+     "p": 0.995
+    },
+    {
+     "word": "put",
+     "start": 26.98,
+     "end": 27.2,
+     "p": 0.999
+    },
+    {
+     "word": "in",
+     "start": 27.2,
+     "end": 27.42,
+     "p": 0.99
+    },
+    {
+     "word": "$1,",
+     "start": 27.42,
+     "end": 27.8,
+     "p": 0.825
+    }
+   ]
+  },
+  {
+   "start": 27.8,
+   "end": 30.3,
+   "text": "and you get $3, $5, $10 out,",
+   "words": [
+    {
+     "word": "and",
+     "start": 27.8,
+     "end": 28.32,
+     "p": 0.804
+    },
+    {
+     "word": "you",
+     "start": 28.32,
+     "end": 28.44,
+     "p": 0.997
+    },
+    {
+     "word": "get",
+     "start": 28.44,
+     "end": 28.68,
+     "p": 0.996
+    },
+    {
+     "word": "$3,",
+     "start": 28.68,
+     "end": 28.98,
+     "p": 0.553
+    },
+    {
+     "word": "$5,",
+     "start": 29.14,
+     "end": 29.38,
+     "p": 0.989
+    },
+    {
+     "word": "$10",
+     "start": 29.54,
+     "end": 29.7,
+     "p": 0.99
+    },
+    {
+     "word": "out,",
+     "start": 29.7,
+     "end": 30.3,
+     "p": 0.906
+    }
+   ]
+  },
+  {
+   "start": 30.44,
+   "end": 33.02,
+   "text": "whereas at the end of that process, you are the owner.",
+   "words": [
+    {
+     "word": "whereas",
+     "start": 30.44,
+     "end": 30.68,
+     "p": 0.958
+    },
+    {
+     "word": "at",
+     "start": 30.68,
+     "end": 31.28,
+     "p": 0.927
+    },
+    {
+     "word": "the",
+     "start": 31.28,
+     "end": 31.4,
+     "p": 0.999
+    },
+    {
+     "word": "end",
+     "start": 31.4,
+     "end": 31.52,
+     "p": 1.0
+    },
+    {
+     "word": "of",
+     "start": 31.52,
+     "end": 31.64,
+     "p": 0.999
+    },
+    {
+     "word": "that",
+     "start": 31.64,
+     "end": 31.76,
+     "p": 0.923
+    },
+    {
+     "word": "process,",
+     "start": 31.76,
+     "end": 32.2,
+     "p": 0.999
+    },
+    {
+     "word": "you",
+     "start": 32.38,
+     "end": 32.46,
+     "p": 0.995
+    },
+    {
+     "word": "are",
+     "start": 32.46,
+     "end": 32.6,
+     "p": 0.986
+    },
+    {
+     "word": "the",
+     "start": 32.6,
+     "end": 32.76,
+     "p": 0.999
+    },
+    {
+     "word": "owner.",
+     "start": 32.76,
+     "end": 33.02,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 33.3,
+   "end": 36.44,
+   "text": "You own the playbook, you own the copy,",
+   "words": [
+    {
+     "word": "You",
+     "start": 33.3,
+     "end": 33.34,
+     "p": 0.986
+    },
+    {
+     "word": "own",
+     "start": 33.34,
+     "end": 34.4,
+     "p": 0.426
+    },
+    {
+     "word": "the",
+     "start": 34.4,
+     "end": 34.62,
+     "p": 0.996
+    },
+    {
+     "word": "playbook,",
+     "start": 34.62,
+     "end": 34.94,
+     "p": 0.911
+    },
+    {
+     "word": "you",
+     "start": 35.4,
+     "end": 35.42,
+     "p": 0.994
+    },
+    {
+     "word": "own",
+     "start": 35.42,
+     "end": 35.86,
+     "p": 0.999
+    },
+    {
+     "word": "the",
+     "start": 35.86,
+     "end": 36.1,
+     "p": 0.998
+    },
+    {
+     "word": "copy,",
+     "start": 36.1,
+     "end": 36.44,
+     "p": 0.99
+    }
+   ]
+  },
+  {
+   "start": 36.8,
+   "end": 38.72,
+   "text": "you own the lists, you own everything",
+   "words": [
+    {
+     "word": "you",
+     "start": 36.8,
+     "end": 36.84,
+     "p": 0.994
+    },
+    {
+     "word": "own",
+     "start": 36.84,
+     "end": 37.16,
+     "p": 0.999
+    },
+    {
+     "word": "the",
+     "start": 37.16,
+     "end": 37.32,
+     "p": 0.999
+    },
+    {
+     "word": "lists,",
+     "start": 37.32,
+     "end": 37.6,
+     "p": 0.845
+    },
+    {
+     "word": "you",
+     "start": 37.82,
+     "end": 37.88,
+     "p": 0.988
+    },
+    {
+     "word": "own",
+     "start": 37.88,
+     "end": 38.26,
+     "p": 0.999
+    },
+    {
+     "word": "everything",
+     "start": 38.26,
+     "end": 38.72,
+     "p": 0.992
+    }
+   ]
+  },
+  {
+   "start": 38.72,
+   "end": 42.56,
+   "text": "that relates to that process,",
+   "words": [
+    {
+     "word": "that",
+     "start": 38.72,
+     "end": 39.16,
+     "p": 0.997
+    },
+    {
+     "word": "relates",
+     "start": 39.16,
+     "end": 40.9,
+     "p": 0.979
+    },
+    {
+     "word": "to",
+     "start": 40.9,
+     "end": 41.22,
+     "p": 0.999
+    },
+    {
+     "word": "that",
+     "start": 41.22,
+     "end": 41.52,
+     "p": 0.998
+    },
+    {
+     "word": "process,",
+     "start": 41.52,
+     "end": 42.56,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 42.56,
+   "end": 45.62,
+   "text": "and then you can decide whether to hire somebody.",
+   "words": [
+    {
+     "word": "and",
+     "start": 42.56,
+     "end": 43.06,
+     "p": 0.99
+    },
+    {
+     "word": "then",
+     "start": 43.06,
+     "end": 43.18,
+     "p": 0.993
+    },
+    {
+     "word": "you",
+     "start": 43.18,
+     "end": 43.3,
+     "p": 0.988
+    },
+    {
+     "word": "can",
+     "start": 43.3,
+     "end": 43.48,
+     "p": 0.998
+    },
+    {
+     "word": "decide",
+     "start": 43.48,
+     "end": 43.84,
+     "p": 0.998
+    },
+    {
+     "word": "whether",
+     "start": 43.84,
+     "end": 44.12,
+     "p": 0.987
+    },
+    {
+     "word": "to",
+     "start": 44.12,
+     "end": 44.98,
+     "p": 0.996
+    },
+    {
+     "word": "hire",
+     "start": 44.98,
+     "end": 45.2,
+     "p": 0.999
+    },
+    {
+     "word": "somebody.",
+     "start": 45.2,
+     "end": 45.62,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 46.32,
+   "end": 47.66,
+   "text": "That's when you hire somebody,",
+   "words": [
+    {
+     "word": "That's",
+     "start": 46.32,
+     "end": 46.8,
+     "p": 0.926
+    },
+    {
+     "word": "when",
+     "start": 46.8,
+     "end": 46.92,
+     "p": 0.998
+    },
+    {
+     "word": "you",
+     "start": 46.92,
+     "end": 47.06,
+     "p": 0.999
+    },
+    {
+     "word": "hire",
+     "start": 47.06,
+     "end": 47.3,
+     "p": 0.999
+    },
+    {
+     "word": "somebody,",
+     "start": 47.3,
+     "end": 47.66,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 47.74,
+   "end": 49.1,
+   "text": "when you have a working system.",
+   "words": [
+    {
+     "word": "when",
+     "start": 47.74,
+     "end": 47.86,
+     "p": 0.997
+    },
+    {
+     "word": "you",
+     "start": 47.86,
+     "end": 48.0,
+     "p": 0.999
+    },
+    {
+     "word": "have",
+     "start": 48.0,
+     "end": 48.2,
+     "p": 0.999
+    },
+    {
+     "word": "a",
+     "start": 48.2,
+     "end": 48.38,
+     "p": 0.999
+    },
+    {
+     "word": "working",
+     "start": 48.38,
+     "end": 48.66,
+     "p": 0.999
+    },
+    {
+     "word": "system.",
+     "start": 48.66,
+     "end": 49.1,
+     "p": 0.999
+    }
+   ]
+  }
+ ]
+}

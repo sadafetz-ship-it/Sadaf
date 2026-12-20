@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iconic Sales edit plan</title>
+<meta name="claude:search" content="An edit plan for a 49-second vertical podcast clip. Each of 14 rows shows a designed frame with plan boxes and a pasted-reference-image area on the left, and the script line with timecodes on the right. Three colour palettes sampled from the footage and the caption style sit at the top. Also called a storyboard, scene plan or shot list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ebe6df,#151110);--panel:light-dark(#fbf9f6,#201b19);--ink:light-dark(#191412,#f0e9e0);--mute:light-dark(#6b625a,#a99e94);--line:light-dark(#d8d0c6,#3a322d);--acc:light-dark(#b8381f,#e5603f);--field:light-dark(#ffffff,#1a1614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,4.4vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 10px}
+h2{font:700 22px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 12px}
+p{margin:0}
+.meta{color:var(--mute);max-width:72ch}
+.top{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:end;justify-content:space-between}
+#status{font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:26px}
+.pals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.pal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.pal[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:-1px}
+.pal b{display:block;font-weight:600}
+.pal small{color:var(--mute);font-size:13px;display:block;line-height:1.4}
+.sw{display:flex;height:58px;border-radius:8px;overflow:hidden;margin:10px 0 8px}
+.sw span{flex:1;display:flex;align-items:end;padding:4px 5px;font-size:11px;line-height:1.2}
+.cap{background:#0c0a09;color:#eee;border-radius:12px;padding:20px 18px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.cap .s{font:300 20px/1.1 "Inter Tight",sans-serif;color:#ececf0}
+.cap .h{font:800 46px/1 "Inter Tight",sans-serif;background:linear-gradient(90deg,#F2F5FB,#AFC6E8);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.cap small{color:#aaa;font-size:13px;margin-top:12px;line-height:1.45}
+.board{background:var(--panel);border-top:1px solid var(--line)}
+.head,.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 28px}
+.head{font-weight:600;color:var(--mute);font-size:14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.row{padding:20px 0;border-bottom:1px solid var(--line)}
+.scene{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+.frame{width:150px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#0003;cursor:zoom-in;border:0;padding:0}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.plan{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.plan .full{grid-column:1/-1}
+.sid{font:700 15px Inter,sans-serif;margin-bottom:6px}
+.design{font-size:14px;color:var(--mute);background:var(--bg);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.design b{color:var(--ink);font-weight:600}
+.dec{display:flex;gap:8px;flex-wrap:wrap}
+.dec button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.dec button[aria-pressed=true][data-v=keep]{background:#3d7a4f;border-color:#3d7a4f;color:#fff}
+.dec button[aria-pressed=true][data-v=change]{background:var(--acc);border-color:var(--acc);color:#fff}
+.dec button[aria-pressed=true][data-v=unsure]{background:var(--mute);border-color:var(--mute);color:#fff}
+.row.change{box-shadow:inset 4px 0 0 var(--acc);padding-left:12px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:3px;font-weight:500}
+textarea,input{width:100%;font:16px/1.45 Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px}
+textarea{resize:vertical;min-height:76px}
+textarea:focus,input:focus,.drop:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:10px;min-height:96px;background:var(--field);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.drop.over{border-color:var(--acc)}
+.drop .hint{color:var(--mute);font-size:14px;flex:1 1 180px}
+.thumb{position:relative;width:96px;height:96px;border-radius:8px;overflow:hidden;background:#0002}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.thumb button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.add{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;font:500 14px Inter,sans-serif;cursor:pointer}
+.script{border-left:3px solid var(--line);padding-left:16px}
+.row.guest .script{border-left-color:var(--acc)}
+.tc{font:600 14px Inter,sans-serif;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
+.tc .spk{color:var(--ink)}
+.row.guest .tc .spk{color:var(--acc)}
+.line{font:500 clamp(19px,2vw,23px)/1.35 "Inter Tight",Inter,sans-serif;margin:6px 0 8px}
+.ref{font-size:14px;color:var(--mute)}
+.tally{font-size:14px;color:var(--mute);margin-top:6px}
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+dialog img{max-width:94vw;max-height:90vh;display:block;border-radius:8px}
+dialog::backdrop{background:#000c}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.head{display:none}.row{grid-template-columns:minmax(0,1fr);gap:14px}.script{order:-1}}
+@media(max-width:600px){.scene{grid-template-columns:96px minmax(0,1fr)}.frame{width:96px}}
+@media(max-width:460px){.plan{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Iconic Sales: edit plan</h1>
+      <p class="meta">14 frames across the 49.5 s vertical cut. Left: my designed frame, then your plan boxes and reference images (click the box and paste with Ctrl/⌘+V, drop files, or pick). Right: the script with timecodes and frames. Mark each frame Keep or Change. It saves as you type.</p>
+    </div>
+    <div><p id="status">Loading saved plan…</p><p class="tally" id="tally"></p></div>
+  </div>
+  <div class="grid2">
+    <div><h2>Palette (sampled from the footage)</h2><div class="pals" id="pals"></div></div>
+    <div><h2>Captions</h2><div class="cap"><span class="s">and you get</span><span class="h">$3, $5, $10 out,</span>
+      <small>Setup in Inter Display Light, hero in Inter Display ExtraBold with your reference's white to ice-blue gradient (#F2F5FB → #AFC6E8). Lower third only. Each word slides up as it's spoken, with a soft blip on setup words and a pop on each caption's first hero word, as in the ADHD edit.</small></div></div>
+  </div>
+</div></header>
+
+<main class="band board"><div class="wrap">
+  <div class="head"><span>Frame, design and your plan</span><span>Script</span></div>
+  <div id="rows"></div>
+</div></main>
+<dialog id="viewer"><img id="vimg" alt="Image, enlarged"></dialog>
+
+<script>
+{
+const BEATS=[{"id": "F01", "t0": 0.0, "t1": 3.13, "f0": 0, "f1": 93, "spk": "INTERVIEWER", "text": "What makes iconic sales special?", "type": "HOOK \u00b7 type behind speaker", "ref": "'2008' behind the keynote speaker", "design": "Interviewer wide. ICONIC / SALES in Anton, accent red, sits BEHIND her (person cut-out); slams in on 'iconic'."}, {"id": "F02", "t0": 3.13, "t1": 7.43, "f0": 94, "f1": 222, "spk": "INTERVIEWER", "text": "What is the unique value proposition that you offer to your clients at the moment?", "type": "TALKING HEAD", "ref": "plain head + caption", "design": "Interviewer close, tracked; captions carry it."}, {"id": "F03", "t0": 7.43, "t1": 12.1, "f0": 223, "f1": 362, "spk": "GUEST", "text": "The main premise is we build outbound sales systems", "type": "PROP \u00b7 retro computer", "ref": "'$60M' on the beige computer, green halftone backdrop", "design": "Beige computer on green seamless; the screen types OUTBOUND / SALES SYSTEMS inside a selection box with handles + cursor; star badge spins in."}, {"id": "F04", "t0": 12.1, "t1": 13.9, "f0": 363, "f1": 416, "spk": "GUEST", "text": "and implement them in your companies", "type": "TALKING HEAD", "ref": "plain head + caption", "design": "Guest medium, tracked."}, {"id": "F05", "t0": 13.9, "t1": 16.1, "f0": 417, "f1": 482, "spk": "GUEST", "text": "with the power of AI,", "type": "UI \u00b7 spotlight app tile", "ref": "red spotlight + 'TIKTOK SHOP' app tile", "design": "Red spotlight cone from the top, black rounded app tile 'AI' drops in with overshoot; label 'SALES ENGINE' under it."}, {"id": "F06", "t0": 16.1, "t1": 20.62, "f0": 483, "f1": 618, "spk": "GUEST", "text": "where instead of continuously paying for agency fees,", "type": "UI \u00b7 Win95 dialog over footage", "ref": "'WHEN YOU WERE LIKE 18' system dialog", "design": "Guest stays on screen; a Win95 dialog 'agency_fees.exe' pops at chest height (UI pop 0\u2192110\u2192100 %) with 'PAY AGAIN?' and a greyed [Cancel]."}, {"id": "F07", "t0": 20.62, "t1": 23.2, "f0": 619, "f1": 695, "spk": "GUEST", "text": "you have a system that you implement, pay for it once,", "type": "PROP \u00b7 clipped paper note", "ref": "'Paid Ads' torn note in a binder clip", "design": "Footage blurs and darkens to a moody field; a torn paper note on a binder clip swings in (damped \u00b16\u00b0): 'Paid once.'"}, {"id": "F08", "t0": 23.2, "t1": 25.77, "f0": 696, "f1": 772, "spk": "GUEST", "text": "and you can keep it for as long as it works.", "type": "TALKING HEAD", "ref": "plain head + caption", "design": "Guest close, tracked."}, {"id": "F09", "t0": 25.77, "t1": 30.4, "f0": 773, "f1": 911, "spk": "GUEST", "text": "You build a system, you put in $1, and you get $3, $5, $10 out,", "type": "DATA \u00b7 bar chart", "ref": "'If you had 200 followers' yellow bars on white", "design": "Light board, ink panel holds the captions. $1 grey bar, then $3 / $5 / $10 bars grow on each spoken number (6\u201340 f draw-on), chips pop on top."}, {"id": "F10", "t0": 30.4, "t1": 33.17, "f0": 912, "f1": 994, "spk": "GUEST", "text": "whereas at the end of that process, you are the owner.", "type": "HEAD-HERO \u00b7 red type board + cut-out", "ref": "red '2008' board + speaker cut-out", "design": "Hard cut to an accent-red board: 'at the end, you are the' (serif italic) and OWNER. (Anton, cream) slam in; the guest, cut out and desaturated, rises from the bottom edge."}, {"id": "F11", "t0": 33.17, "t1": 37.67, "f0": 995, "f1": 1129, "spk": "GUEST", "text": "You own the playbook, you own the copy, you own the lists,", "type": "LIST \u00b7 sticky notes", "ref": "'Attention / connection / Trust' notes under the monitor", "design": "Footage dims and blurs to a desk; three sticky notes slap on, one per spoken noun (top edge 7 f, flap 8 f), each with a small 'OWNED' stamp."}, {"id": "F12", "t0": 37.67, "t1": 42.5, "f0": 1130, "f1": 1274, "spk": "GUEST", "text": "you own everything that relates to that process,", "type": "TYPE-CARD \u00b7 kinetic rows", "ref": "'< here's what nobody says >' repeated rows", "design": "Black field; rows of EVERYTHING drift left/right with motion blur; the centre line '< you own everything >' sits sharp with an accent scribble that draws on."}, {"id": "F13", "t0": 42.5, "t1": 45.62, "f0": 1275, "f1": 1368, "spk": "GUEST", "text": "and then you can decide whether to hire somebody.", "type": "PHOTO \u00b7 torn paper on texture", "ref": "'NVIDIA' torn photo + red dashed slash on wood", "design": "Warm textured board; the guest as a torn-paper photo (bottom left) slides up; HIRE in Archivo Black with a red dashed slash that strikes 'too early' small text, then '?' pops."}, {"id": "F14", "t0": 45.62, "t1": 49.47, "f0": 1369, "f1": 1483, "spk": "GUEST", "text": "That's when you hire somebody, when you have a working system.", "type": "HEAD-HERO \u00b7 payoff", "ref": "end on the pay-off word", "design": "Guest close, slow push-in 100\u2192106 %; 'working system.' lands as the last hero; 6-frame fade to black."}];
+const PALS=[
+ {id:"a",name:"A · Copper & cream",note:"Warm editorial. Copper is taken from the lit bar behind the guest.",c:[["#F1EAE0","Paper"],["#17120F","Ink"],["#C9774F","Copper"],["#B9A58F","Sand"]]},
+ {id:"b",name:"B · Lanyard red (used in v1)",note:"Bold and punchy. Red is lifted from his lanyard (#A6493D).",c:[["#140F0D","Night"],["#F1E8DA","Cream"],["#D9472F","Lanyard red"],["#8D8A86","Steel"]]},
+ {id:"c",name:"C · Badge gold & olive",note:"Calm and premium. Gold from the event badge, olive from the plants.",c:[["#1E1C14","Deep olive"],["#F3ECDD","Cream"],["#E1BC5E","Badge gold"],["#6E7446","Olive"]]}];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const fmt=t=>{const m=Math.floor(t/60),s=(t%60).toFixed(2).padStart(5,"0");return m+":"+s};
+let state={rows:{},palette:""};
+let db=null,assets=null,saveT={},busy={},pend={};
+const status=t=>{$("status").textContent=t};
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+const DEF=Object.fromEntries(BEATS.map(b=>[b.id,b]));
+function rowState(id){return state.rows[id]||(state.rows[id]={decision:"",visual:"",onscreen:"",notes:"",imgs:[]})}
+
+$("pals").innerHTML=PALS.map(p=>`<button class="pal" id="pal-${p.id}" aria-pressed="false" data-p="${p.id}"><b>${p.name}</b><span class="sw">${p.c.map(([h,n],i)=>`<span style="background:${h};color:${lum(h)>.55?"#1b1714":"#fff"}">${n}<br>${h}</span>`).join("")}</span><small>${p.note}</small></button>`).join("");
+
+$("rows").innerHTML=BEATS.map(b=>`<section class="row ${b.spk==="GUEST"?"guest":"host"}" id="r-${b.id}">
+ <div class="scene">
+  <button class="frame" type="button" data-zoom="frames/${b.id}.jpg" aria-label="Enlarge designed frame ${b.id}"><img src="frames/${b.id}.jpg" alt="Designed frame ${b.id}: ${esc(b.type)}" loading="lazy"></button>
+  <div class="plan">
+   <div class="full"><div class="sid">${b.id} · ${esc(b.type)}</div>
+    <p class="design"><b>My design:</b> ${esc(b.design)}</p>
+    <div class="dec" role="group" aria-label="Decision for ${b.id}"><button type="button" data-dec="${b.id}" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-dec="${b.id}" data-v="change" aria-pressed="false">Change</button><button type="button" data-dec="${b.id}" data-v="unsure" aria-pressed="false">Not sure</button></div></div>
+   <div><label for="visual-${b.id}">Visual / scene</label><textarea id="visual-${b.id}" data-k="visual" data-r="${b.id}" placeholder="What we see: footage, prop, board, B-roll…"></textarea></div>
+   <div><label for="onscreen-${b.id}">On-screen text</label><textarea id="onscreen-${b.id}" data-k="onscreen" data-r="${b.id}" placeholder="Title, labels, hero word…"></textarea></div>
+   <div class="full"><label for="notes-${b.id}">Motion, sound, notes</label><textarea id="notes-${b.id}" data-k="notes" data-r="${b.id}" placeholder="How it moves, sound effects, anything else…"></textarea></div>
+   <div class="full"><label for="drop-${b.id}">Reference images</label><div class="drop" id="drop-${b.id}" tabindex="0" data-r="${b.id}" aria-label="Reference images: paste, drop or pick"><span class="hint">Click here and paste (Ctrl/⌘+V), or drop images</span><button class="add" type="button" data-pick="${b.id}">Add image</button><input type="file" accept="image/*" multiple hidden id="file-${b.id}" data-file="${b.id}"></div></div>
+  </div>
+ </div>
+ <div class="script"><div class="tc"><span class="spk">${b.spk}</span><span>${fmt(b.t0)} – ${fmt(b.t1)}</span><span>f${b.f0}–${b.f1}</span></div><p class="line">${esc(b.text)}</p><p class="ref">Reference: ${esc(b.ref)}</p></div>
+</section>`).join("");
+
+function paint(){
+ for(const b of BEATS){const r=rowState(b.id);
+  for(const k of["visual","onscreen","notes"]){const e=$(k+"-"+b.id);if(document.activeElement!==e&&e.value!==r[k])e.value=r[k]}
+  const d=$("drop-"+b.id);d.querySelectorAll(".thumb").forEach(x=>x.remove());
+  r.imgs.forEach((im,i)=>{const t=document.createElement("div");t.className="thumb";const g=document.createElement("img");g.alt="Reference image "+(i+1);g.src=im.url;g.onclick=()=>{$("vimg").src=im.url;$("viewer").showModal()};const x=document.createElement("button");x.type="button";x.ariaLabel="Remove image";x.textContent="×";x.onclick=()=>removeImg(b.id,i);t.append(g,x);d.insertBefore(t,d.querySelector(".hint"))});}
+ let k=0,c=0,u=0;for(const b of BEATS){const r=rowState(b.id);$("r-"+b.id).classList.toggle("change",r.decision==="change");document.querySelectorAll(`[data-dec="${b.id}"]`).forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===r.decision));k+=r.decision==="keep";c+=r.decision==="change";u+=r.decision==="unsure"}
+ $("tally").textContent=`${k} keep · ${c} change · ${u} not sure · ${BEATS.length-k-c-u} not marked`;
+ for(const p of PALS)$("pal-"+p.id).setAttribute("aria-pressed",state.palette===p.id)
+}
+function local(){try{localStorage.setItem("iconic-plan-v1",JSON.stringify(state))}catch(e){}}
+function queue(id){local();window.claude?.hot?.snapshot?.(()=>state);if(!db)return;clearTimeout(saveT[id]);saveT[id]=setTimeout(()=>write(id),600)}
+async function write(id){
+ if(busy[id]){pend[id]=1;return}busy[id]=1;status("Saving…");
+ try{const data=id==="_meta"?{palette:state.palette}:rowState(id);await db.doc("plan/"+id).set(JSON.parse(JSON.stringify({...data,imgs:(data.imgs||[]).filter(i=>!i.temp)})));status("Saved")}
+ catch(e){status("Couldn't save just now; kept in this browser")}
+ busy[id]=0;if(pend[id]){pend[id]=0;write(id)}
+}
+document.addEventListener("input",e=>{const k=e.target.dataset.k,r=e.target.dataset.r;if(!k)return;rowState(r)[k]=e.target.value;queue(r)});
+document.addEventListener("change",e=>{if(e.target.dataset.file){addFiles(e.target.dataset.file,[...e.target.files]);e.target.value=""}});
+document.addEventListener("click",e=>{const p=e.target.closest(".pal");if(p){state.palette=state.palette===p.dataset.p?"":p.dataset.p;paint();queue("_meta")}const k=e.target.dataset.pick;if(k)$("file-"+k).click();const dz=e.target.closest("[data-zoom]");if(dz){$("vimg").src=dz.dataset.zoom;$("viewer").showModal()}const dc=e.target.closest("[data-dec]");if(dc){const r=rowState(dc.dataset.dec);r.decision=r.decision===dc.dataset.v?"":dc.dataset.v;paint();queue(dc.dataset.dec)}});
+$("viewer").addEventListener("click",()=>$("viewer").close());
+let lastRow=BEATS[0].id;
+document.addEventListener("focusin",e=>{const r=e.target.closest?.(".row");if(r)lastRow=r.id.slice(2)});
+document.addEventListener("paste",e=>{const files=[...(e.clipboardData?.items||[])].filter(i=>i.type.startsWith("image/")).map(i=>i.getAsFile()).filter(Boolean);if(!files.length)return;const t=e.target.closest?.(".row");e.preventDefault();addFiles(t?t.id.slice(2):lastRow,files)});
+for(const b of BEATS){const d=$("drop-"+b.id);
+ d.addEventListener("dragover",e=>{e.preventDefault();d.classList.add("over")});
+ d.addEventListener("dragleave",()=>d.classList.remove("over"));
+ d.addEventListener("drop",e=>{e.preventDefault();d.classList.remove("over");addFiles(b.id,[...e.dataTransfer.files].filter(f=>f.type.startsWith("image/")))})}
+async function addFiles(id,files){
+ for(const f of files){
+  if(assets){status("Uploading image…");try{const a=await assets.upload(f);rowState(id).imgs.push({id:a.id,url:a.url});status("Image saved")}catch(err){status(err?.message||"Upload failed");continue}}
+  else{const url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});rowState(id).imgs.push({url,temp:1});status("Image shown here only; it can't be saved in this view")}
+  paint();queue(id)}
+}
+function removeImg(id,i){rowState(id).imgs.splice(i,1);paint();queue(id)}
+function boot(d){
+ try{const s=JSON.parse(localStorage.getItem("iconic-plan-v1")||"null");if(s&&s.rows)state=s}catch(e){}
+ if(d&&d.rows)state=d;
+ for(const r of Object.values(state.rows))r.imgs=(r.imgs||[]).filter(i=>!i.temp||i.url.length<2e6);
+ paint();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+(async()=>{
+ const tm=setTimeout(()=>status("Working offline: your plan is kept in this browser"),10000);
+ db=await window.claude?.use?.("db").catch(()=>null)??null;
+ assets=await window.claude?.use?.("assets").catch(()=>null)??null;
+ if(!db){clearTimeout(tm);status("Saving in this browser only");return}
+ try{
+  const snap=await db.collection("plan").get();const mine=snap.docs.filter(d=>d.id==="_meta"||DEF[d.id]);clearTimeout(tm);
+  for(const doc of mine){const v=doc.data();if(doc.id==="_meta")state.palette=v.palette||"";else state.rows[doc.id]={decision:"",visual:"",onscreen:"",notes:"",...v,imgs:[...(v.imgs||[])]}}
+  paint();status(mine.length>1?"Saved plan loaded":"Ready: your plan saves as you type");local();
+ }catch(e){clearTimeout(tm);status("Couldn't load the saved plan; kept in this browser")}
+})();
+addEventListener("claude:export",e=>e.detail.setRows("#rows",BEATS.map(b=>{const r=rowState(b.id);return{"Frame":b.id,"Time":fmt(b.t0)+"–"+fmt(b.t1),"Speaker":b.spk,"Script":b.text,"My design":b.design,"Decision":r.decision,"Visual":r.visual,"On-screen text":r.onscreen,"Notes":r.notes,"Images":r.imgs.filter(i=>!i.temp).map(i=>i.url).join(" ")}})));
+}
+</script>
+</body>
+</html>
