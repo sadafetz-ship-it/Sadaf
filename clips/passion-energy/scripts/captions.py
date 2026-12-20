@@ -95,20 +95,20 @@ while True:
     if len(buf)<W*H*3:break
     fr=Image.frombytes("RGB",(W,H),buf).convert("RGBA");fr.alpha_composite(frame_overlay(n/FPS));enc.stdin.write(fr.convert("RGB").tobytes());n+=1
 enc.stdin.close();enc.wait()
-# ---- sfx: tick on setup words, pop on bold words, transient aligned to the word's arrival
+# ---- sfx: a crisp "tak" on every word (deeper, louder tak on bold words), transient on the word's pop-in
 S="/tmp/claude-0/s/318028508740/scratchpad/sfx/"
 def load(f):
     r=subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","2","-ar","48000","-f","f32le","-"],capture_output=True,check=True).stdout
     return np.frombuffer(r,np.float32).reshape(-1,2)
-SND={"set":load(S+"ref_blue/09_faint_tick.wav")*10**(-16/20),"bold":load(S+"pop_ui.wav")*10**(-14/20)}
+SND={"set":load(S+"tak_small.wav")*10**(-9/20),"bold":load(S+"tak_bold.wav")*10**(-7/20)}
 dur=n/FPS;trk=np.zeros((int(dur*48000)+48000,2),np.float32)
 for x in items:
-    t=x["t"]-(3/FPS if x["kind"]=="bold" else 1/FPS)+4/FPS     # transient lands as the word settles
+    t=x["t"]-(3/FPS if x["kind"]=="bold" else 1/FPS)+1/FPS     # transient lands as the word pops in
     k=int(max(t,0)*48000);snd=SND[x["kind"]];trk[k:k+len(snd)]+=snd[:len(trk)-k]
 trk[:].tofile("/tmp/claude-0/s/318028508740/scratchpad/work/_sfx.f32")
 subprocess.run(["ffmpeg","-v","error","-y","-i","/tmp/claude-0/s/318028508740/scratchpad/work/_cap_v.mp4","-i",VID,
   "-f","f32le","-ar","48000","-ac","2","-i","/tmp/claude-0/s/318028508740/scratchpad/work/_sfx.f32",
-  "-filter_complex","[1:a]aresample=48000[v];[v][2:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89[a]",
+  "-filter_complex","[1:a]aresample=48000[v];[v][2:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.84:level=disabled[a]",
   "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",OUT],check=True)
 json.dump([{k:v for k,v in x.items() if k!="img"} for x in items],open(OUT+".cues.json","w"),indent=0)
 print("frames",n,"words",len(items),"groups",len(GROUPS))
