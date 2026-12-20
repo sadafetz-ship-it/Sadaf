@@ -6,7 +6,7 @@ VID,WORDS,AUD,OUT=sys.argv[1:5]
 FPS=30;W,H=1080,1920
 F_SET="/usr/share/fonts/opentype/inter/Inter-Light.otf";F_HERO="/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 SET_PX,HERO_PX=58,124;X0=92;BASE_HERO=1530;GAP=18          # lower third: block sits ~1380-1560 of 1920
-G0,G1=(0xFA,0xF6,0xF0),(0xF0,0xC7,0x99)                     # near-white -> light tint of the clip accent (amber #E39A45 at 55 %), per word
+G0,G1=(0xF5,0xF8,0xF0),(0xB7,0xCC,0x91)                     # near-white -> light tint of the chosen accent (palette C palm green #6E9A2B at 50 %), per word
 # caption groups: (setup words, bold words) in spoken order
 GROUPS=[("Do you think it can","change?"),("So I might","present"),("a particular","way now,"),("and then something","changes,"),
 ("","switches in me"),("that I can","activate"),("that","passion"),("you're looking for.",""),("You","have to,"),
