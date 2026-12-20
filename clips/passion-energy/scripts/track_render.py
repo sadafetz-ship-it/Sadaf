@@ -3,7 +3,7 @@ SRC,NOSE,OUT=sys.argv[1:4]
 D={int(k):v for k,v in json.load(open(NOSE)).items()}
 FR=lambda t: round(t*30)
 # crop sizes in source px (9:16). nose sits at horizontal centre; NY = nose height as fraction of crop
-SIZE={"med":(405,720,None),"cu":(340,604,0.40),"wide":(405,720,None)}
+SIZE={"med":(352,626,0.34),"cu":(292,519,0.33),"wide":(405,720,None)}
 SEG=[
  (49.53,66.88,[(49.53,"med"),(54.47,"cu"),(60.733,"med"),(63.10,"cu")]),
  (68.27,72.05,[(68.27,"med")]),

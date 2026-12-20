@@ -1,6 +1,6 @@
 # Clip: "Do you think passion can change?" (9:16, 35.0 s)
 
-**Deliverable:** `passion_energy_clip_9x16.mp4`, 1080×1920, 30 fps, H.264 CRF 17, AAC 192k, loudness-normalised to −14 LUFS.
+**Deliverables:** `raw_cut_9x16.mp4` (tracked raw cut), `captioned_v1_9x16.mp4` (word-by-word captions + sound), `frames/S01–S13.jpg` (designed frames). Raw cut:, 1080×1920, 30 fps, H.264 CRF 17, AAC 192k, loudness-normalised to −14 LUFS.
 **Source:** `VID_20261215_183158.mp4`, 104.8 s. This is a phone screen recording of a YouTube podcast (16:9 picture, 1280×720 inside a 1600×720 frame).
 
 ---
@@ -109,3 +109,30 @@ There are 3 real camera angles (host MCU, guest MCU, wide) plus a medium/close-u
 Note: when a speaker turns three-quarters, the nose tip sits near the edge of the face. So with the nose centred, the head can look slightly off-centre. That's expected.
 
 Files: `nose.py` (detection) → `nose_mp.py` (nose landmark) → `nose_track.json` → `track_render.py` (render). The audio is the same edit as in section 4.
+
+## 8. v2 tracking: face in the upper half
+- **Close-ups:** the crop is 292×519 source px, with the nose at 33 % of the height.
+- **Medium shots:** the crop is 352×626 and now tracks vertically too, with the nose at 34 %.
+- **Wide shot:** full height.
+
+Measured on every output frame: nose |dx| median 4.6 px, p90 19 px; nose y median 33.5 %, max 39 %. The chin is below the midline in only 19 of 1049 frames, by at most 1.2 %.
+
+## 9. Captions (v1)
+- **Setup words:** Inter Light 300, 58 px, white, −1 % tracking.
+- **Bold line:** the hero word plus any following words, in Inter ExtraBold 800, 124 px (shrinks to fit 900 px), −4 % tracking. Each word has a left-to-right gradient from #F4F5F8 to #B3C3DA, sampled from the user's reference ("weird dynamic.").
+- **Placement:** lower third only. The bold baseline is at y 1530 of 1920, left-aligned at x 92, with a soft shadow.
+- **Animation:** each word slides up 30 px (setup) or 40 px (bold) with a cubic ease-out over 7 frames. Opacity rises over 4 frames. Setup words start 1 frame before the onset; bold words start 3 frames before and also blur in from 10 px to 0.
+- **Exit:** a group clears at the next group or 0.45 s after its last word, with a 4-frame fade and 12 px lift.
+- **Sound** (from the ADHD clip): `ref_blue/09_faint_tick.wav` at −16 dB on every setup word and `pop_ui.wav` at −14 dB on every bold word, landing as each word settles. Limiter at −1 dBFS.
+- **Groups:** 26 groups, 125 words. The groups are in `scripts/captions.py`.
+
+## 10. Designed frames (S01–S13)
+These are built in code (`scripts/boards.py`, `scripts/make_boards.py`) from real frames: procedural wood, a red spotlight stage, a cutting mat and a green field; torn-paper photos, tape, a retro computer, sticky notes, a light switch, giant type and a dashed slash. Person cut-outs come from MediaPipe selfie segmentation.
+The AI image-edit services (FLUX Kontext, Qwen Image Edit) were out of ZeroGPU quota on 2026-12-20, so no AI-generated plates are used.
+
+Palette options, sampled from the footage (oak #A57C45, felt #9E9A86, palm #4C5F20, suits #161515):
+- A · Oak and amber: #121110 / #ECE6DC / **#E39A45** / #9E9A86
+- B · Spotlight red: #0E0B0A / #F4F1EC / **#D82B22** / #E39A45
+- C · Palm green: #EDEAE2 / #141412 / **#6E9A2B** / #2F4A1C
+
+Plan page (frames, script, plan boxes, pasted references, palettes, transcript): artifact "Passion can change: edit plan".
