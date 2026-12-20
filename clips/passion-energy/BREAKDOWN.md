@@ -119,7 +119,7 @@ Measured on every output frame: nose |dx| median 4.6 px, p90 19 px; nose y media
 
 ## 9. Captions (v1)
 - **Setup words:** Inter Light 300, 58 px, white, −1 % tracking.
-- **Bold line:** the hero word plus any following words, in Inter ExtraBold 800, 124 px (shrinks to fit 900 px), −4 % tracking. Each word has a left-to-right gradient from #F4F5F8 to #B3C3DA, sampled from the user's reference ("weird dynamic.").
+- **Bold line:** the hero word plus any following words, in Inter ExtraBold 800, 124 px (shrinks to fit 900 px), −4 % tracking. Each word has a left-to-right gradient from warm white #FAF6F0 to light amber #F0C799 (the clip accent #E39A45 at 55 %), following the light-tint look of the user's reference ("weird dynamic.").
 - **Placement:** lower third only. The bold baseline is at y 1530 of 1920, left-aligned at x 92, with a soft shadow.
 - **Animation:** each word slides up 30 px (setup) or 40 px (bold) with a cubic ease-out over 7 frames. Opacity rises over 4 frames. Setup words start 1 frame before the onset; bold words start 3 frames before and also blur in from 10 px to 0.
 - **Exit:** a group clears at the next group or 0.45 s after its last word, with a 4-frame fade and 12 px lift.
