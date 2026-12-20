@@ -25,10 +25,10 @@
    "id": "F03",
    "t0": 7.43,
    "t1": 12.1,
-   "kind": "COMPOSITE \u00b7 speaker in the sky",
+   "kind": "AI PHOTO \u00b7 speaker in the sky",
    "ref": "user ref: man with laptop in the clouds, 'who might have / very tiny audiences'",
    "line": "The main premise is we build outbound sales systems",
-   "design": "Guest cut out and placed in a blue sky; a soft cloud bank in front hides his lower body; the caption moves up into the sky above his head (ref text spot), centred, same fonts + gradient. Clouds drift slowly.",
+   "design": "Figma AI picture in the ref's pose and spot: the guest-lookalike sits right of centre on a sofa in the clouds, typing, looking down at the laptop; soft clouds in front; grainy dreamy film look. Caption sits in the sky above his head (ref text spot), centred. Clouds drift slowly.",
    "still_t": 11.0
   },
   {
@@ -48,7 +48,7 @@
    "kind": "PROP \u00b7 3D object + highlighted word",
    "ref": "user ref: 'all of our / BRAINS' with the 3D brain",
    "line": "with the power of AI",
-   "design": "Warm brown board; 'with the power of' thin cream line, then AI pops in a cream tag (bold serif italic, like BRAINS); the brain-shaped AI chip (Figma AI render) drops in below with a soft shadow + slow float.",
+   "design": "Palette B: ink board with a soft accent-red glow; 'with the power of' thin cream line, then AI pops in a cream tag in accent-red bold serif italic (like BRAINS); the brain-shaped AI chip drops in below with a soft shadow + slow float.",
    "still_t": 14.95
   },
   {
@@ -68,7 +68,7 @@
    "kind": "PROP \u00b7 clipped paper note",
    "ref": "'Paid Ads' torn note in a binder clip",
    "line": "you have a system that you implement, pay for it once",
-   "design": "Footage blurs and darkens to a moody field; a torn paper note on a binder clip swings in (damped \u00b16\u00b0): 'Paid once.'",
+   "design": "Footage blurs and darkens to a warm ink field (palette B); a torn paper note on a binder clip swings in (damped \u00b16\u00b0): 'Paid once.'",
    "still_t": 22.9
   },
   {
@@ -95,10 +95,10 @@
    "id": "F10",
    "t0": 30.4,
    "t1": 33.17,
-   "kind": "COMPOSITE \u00b7 one man behind the crowd",
+   "kind": "AI PHOTO \u00b7 one man behind the crowd",
    "ref": "user ref: 'Don't copy the noise' crowd + yellow glow",
    "line": "whereas at the end of that process, you are the owner.",
-   "design": "Black-and-white photo crowd from behind (Figma AI); the guest rises from the bottom behind the crowd, a soft yellow spotlight disc fades up behind his head; the caption sits above (serif italic, ink, spread across like 'Don't  copy the  noise').",
+   "design": "Figma AI picture in the ref's layout: black-and-white crowd from behind, the guest-lookalike at the back centre facing camera with a calm, serious look, a soft yellow glow behind his head (rises from the bottom in the edit); caption above in serif italic ink, spread like 'Don't  copy the  noise'.",
    "still_t": 32.95
   },
   {

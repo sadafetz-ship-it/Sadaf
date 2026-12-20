@@ -184,44 +184,37 @@ def f01(t):
        "What is the unique value proposition that you offer to your clients at the moment?", "Interviewer close, tracked; captions carry it.", 5.0)
 def f02(t): return with_captions(raw(t), t)
 
-@frame("F03", 7.43, 12.10, "COMPOSITE · speaker in the sky", "user ref: man with laptop in the clouds, 'who might have / very tiny audiences'",
-       "The main premise is we build outbound sales systems", "Guest cut out and placed in a blue sky; a soft cloud bank in front hides his lower body; the caption moves up into the sky above his head (ref text spot), centred, same fonts + gradient. Clouds drift slowly.", 11.0)
+@frame("F03", 7.43, 12.10, "AI PHOTO · speaker in the sky", "user ref: man with laptop in the clouds, 'who might have / very tiny audiences'",
+       "The main premise is we build outbound sales systems", "Figma AI picture in the ref's pose and spot: the guest-lookalike sits right of centre on a sofa in the clouds, typing, looking down at the laptop; soft clouds in front; grainy dreamy film look. Caption sits in the sky above his head (ref text spot), centred. Clouds drift slowly.", 11.0)
 def f03(t):
-    sky = cover(HERE + "/assets/figma/sky.png"); g = cutout(t)
-    ga = np.asarray(g, np.float32); ga[..., :3] = ga[..., :3] * 1.04 + np.array([4, 8, 16]); g = Image.fromarray(ga.clip(0, 255).astype(np.uint8))
-    sc = 0.74; g = g.resize((int(W * sc), int(H * sc)), Image.LANCZOS)
-    img = sky.copy(); img.alpha_composite(g, (int(600 - 540 * sc), int(1060 - 0.36 * H * sc)))
-    s_ = np.asarray(sky, np.float32); lum = s_[..., :3].mean(-1)
-    ca = np.clip((lum - 205) / 30, 0, 1); ca[:1250] = 0
-    ca = np.asarray(Image.fromarray((ca * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), np.float32) / 255
-    front = sky.filter(ImageFilter.GaussianBlur(6)); front.putalpha(Image.fromarray((ca * 255).astype(np.uint8)))
-    img.alpha_composite(front)
-    puff = Image.new("L", (W, H), 0); dp = ImageDraw.Draw(puff)
-    for cx, cy, r in [(60, 1560, 260), (300, 1700, 280), (820, 1600, 300), (1040, 1500, 220), (560, 1820, 320)]: dp.ellipse((cx - r, cy - r * 0.6, cx + r, cy + r * 0.6), fill=235)
-    puff = puff.filter(ImageFilter.GaussianBlur(60)); white = Image.new("RGBA", (W, H), (246, 248, 252, 0)); white.putalpha(puff)
-    img.alpha_composite(white)
-    return caption_at(film(img, 0.18, 200, (255, 255, 255), 0, 0.25, 8, 3), t, 600, gap=14)
+    img = cover(HERE + "/assets/figma/sky_man.png")
+    return caption_at(film(img, 0.2, 205, (255, 255, 255), 1, 0.22, 12, 3), t, 600, gap=14)
 
 @frame("F04", 12.10, 13.90, "TALKING HEAD", "plain head + caption",
        "and implement them in your companies", "Guest medium, tracked.", 13.5)
 def f04(t): return with_captions(raw(t), t)
 
 @frame("F05", 13.90, 15.30, "PROP · 3D object + highlighted word", "user ref: 'all of our / BRAINS' with the 3D brain",
-       "with the power of AI", "Warm brown board; 'with the power of' thin cream line, then AI pops in a cream tag (bold serif italic, like BRAINS); the brain-shaped AI chip (Figma AI render) drops in below with a soft shadow + slow float.", 14.95)
+       "with the power of AI", "Palette B: ink board with a soft accent-red glow; 'with the power of' thin cream line, then AI pops in a cream tag in accent-red bold serif italic (like BRAINS); the brain-shaped AI chip drops in below with a soft shadow + slow float.", 14.95)
 def f05(t):
     chip = Image.open(HERE + "/assets/figma/ai_chip.png").convert("RGB")
-    bgc = tuple(int(v) for v in np.median(np.asarray(chip)[:40, :40].reshape(-1, 3), 0))
-    img = Image.new("RGBA", (W, H), bgc + (255,))
-    chip = chip.resize((1060, 1060), Image.LANCZOS).convert("RGBA")
-    m = Image.new("L", chip.size, 0); ImageDraw.Draw(m).ellipse((90, 90, 970, 970), fill=255); chip.putalpha(m.filter(ImageFilter.GaussianBlur(70)))
-    img.alpha_composite(chip, (10, 470)); d = ImageDraw.Draw(img)
+    a = np.asarray(chip, np.float32); bgc = np.median(a[:60, :60].reshape(-1, 3), 0)
+    dist = np.sqrt(((a - bgc) ** 2).sum(-1)); m = np.clip((dist - 28) / 30, 0, 1)
+    m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.5)))
+    obj = chip.convert("RGBA"); obj.putalpha(Image.fromarray(m)); obj = obj.resize((980, 980), Image.LANCZOS)
+    img = Image.new("RGBA", (W, H), INK + (255,))
+    yy, xx = np.mgrid[0:H, 0:W]; r = np.sqrt(((xx - W / 2) / 1.0) ** 2 + ((yy - 1000) / 1.1) ** 2)
+    g = np.clip(1 - r / 640, 0, 1) ** 1.8 * 0.55
+    base = np.asarray(img.convert("RGB"), np.float32) * (1 - g[..., None]) + np.array(ACC, np.float32) * g[..., None]
+    img = Image.fromarray(base.astype(np.uint8)).convert("RGBA")
+    paste_c(img, shadowed(obj, 40, (0, 40), 200), W / 2, 1000); d = ImageDraw.Draw(img)
     text(d, (W / 2, 400), "with the power of", font("light", 78), CREAM, "mm")
     f = font("serif_bi", 190); tw = f.getlength("AI")
     tag = Image.new("RGBA", (int(tw + 150), 230), (0, 0, 0, 0)); dt = ImageDraw.Draw(tag)
     dt.rounded_rectangle((0, 0, tag.width - 1, 229), 26, fill=CREAM + (255,))
-    text(dt, (tag.width / 2, 120), "AI", f, (78, 50, 36), "mm")
-    paste_c(img, shadowed(tag, 22, (0, 12), 110), W / 2, 560)
-    return vignette(grain(img, 7, 5), 0.35)
+    text(dt, (tag.width / 2, 120), "AI", f, ACC, "mm")
+    paste_c(img, shadowed(tag, 22, (0, 12), 140), W / 2, 560)
+    return vignette(grain(img, 7, 5), 0.4)
 
 @frame("F06", 16.10, 20.30, "UI · Win95 dialog over footage", "'WHEN YOU WERE LIKE 18' system dialog",
        "where instead of continuously paying for agency fees", "Guest stays on screen; a Win95 dialog 'agency_fees.exe' pops BELOW his face, at chest height (UI pop 0→110→100 %), with 'PAY AGAIN?' and a greyed [Cancel]; clear of the captions.", 19.95)
@@ -229,7 +222,7 @@ def f06(t):
     img = raw(t); dlg = Image.new("RGBA", (720, 310), (0, 0, 0, 0)); d = ImageDraw.Draw(dlg)
     d.rectangle((0, 0, 719, 309), fill=(212, 208, 200, 255)); d.rectangle((0, 0, 719, 309), outline=(255, 255, 255), width=3)
     d.line((719, 0, 719, 309), fill=(64, 64, 64), width=4); d.line((0, 309, 719, 309), fill=(64, 64, 64), width=4)
-    for i in range(44): d.line((6, 6 + i, 713, 6 + i), fill=(int(10 + i * 0.6), int(20 + i * 1.2), int(110 + i * 2.2)))
+    for i in range(44): d.line((6, 6 + i, 713, 6 + i), fill=tuple(int(c * (0.78 + i * 0.006)) for c in ACC))
     text(d, (22, 28), "agency_fees.exe", font("semibold", 28), (255, 255, 255), "lm")
     d.rectangle((670, 11, 704, 45), fill=(212, 208, 200)); text(d, (687, 28), "×", font("bold", 32), (0, 0, 0), "mm")
     text(d, (360, 120), "PAY AGAIN?", font("anton", 96), (10, 10, 10), "mm")
@@ -241,14 +234,14 @@ def f06(t):
     return with_captions(img, t)
 
 @frame("F07", 20.62, 23.20, "PROP · clipped paper note", "'Paid Ads' torn note in a binder clip",
-       "you have a system that you implement, pay for it once", "Footage blurs and darkens to a moody field; a torn paper note on a binder clip swings in (damped ±6°): 'Paid once.'", 22.9)
+       "you have a system that you implement, pay for it once", "Footage blurs and darkens to a warm ink field (palette B); a torn paper note on a binder clip swings in (damped ±6°): 'Paid once.'", 22.9)
 def f07(t):
     bg = raw(t).filter(ImageFilter.GaussianBlur(28))
-    a = np.asarray(bg.convert("RGB"), np.float32) * 0.45 + np.array([10, 26, 12], np.float32)
+    a = np.asarray(bg.convert("RGB"), np.float32).mean(-1, keepdims=True) * 0.42 * np.array([1.0, 0.86, 0.8]) + np.array(INK, np.float32) * 0.6 + np.array(ACC, np.float32) * 0.08
     img = vignette(Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert("RGBA"), 0.6)
-    note = torn_rect(640, 360, seed=4); dn = ImageDraw.Draw(note)
+    note = torn_rect(640, 360, seed=4, color=CREAM + (255,)); dn = ImageDraw.Draw(note)
     text(dn, (320, 160), "Paid once.", font("semibold", 104), (28, 26, 24), "mm")
-    text(dn, (320, 262), "the system is yours", font("serif_i", 52), (110, 100, 92), "mm")
+    text(dn, (320, 262), "the system is yours", font("serif_i", 52), ACC, "mm")
     clip = Image.new("RGBA", (260, 180), (0, 0, 0, 0)); dc = ImageDraw.Draw(clip)
     dc.arc((40, 0, 220, 150), 200, 340, fill=(190, 190, 195), width=9)
     dc.polygon([(30, 70), (230, 70), (250, 170), (10, 170)], fill=(18, 18, 20)); dc.line((30, 72, 230, 72), fill=(70, 70, 75), width=3)
@@ -288,33 +281,16 @@ def f09(t):
         d = ImageDraw.Draw(img); d.ellipse((x + bw // 2 - 7, y - 7, x + bw // 2 + 7, y + 7), fill=(255, 255, 255), outline=ACC if hot else (150, 146, 141), width=3)
     return caption_at(grain(img, 3, 9), t, 560, INK, gap=22)
 
-@frame("F10", 30.40, 33.17, "COMPOSITE · one man behind the crowd", "user ref: 'Don't copy the noise' crowd + yellow glow",
-       "whereas at the end of that process, you are the owner.", "Black-and-white photo crowd from behind (Figma AI); the guest rises from the bottom behind the crowd, a soft yellow spotlight disc fades up behind his head; the caption sits above (serif italic, ink, spread across like 'Don't  copy the  noise').", 32.95)
+@frame("F10", 30.40, 33.17, "AI PHOTO · one man behind the crowd", "user ref: 'Don't copy the noise' crowd + yellow glow",
+       "whereas at the end of that process, you are the owner.", "Figma AI picture in the ref's layout: black-and-white crowd from behind, the guest-lookalike at the back centre facing camera with a calm, serious look, a soft yellow glow behind his head (rises from the bottom in the edit); caption above in serif italic ink, spread like 'Don't  copy the  noise'.", 32.95)
 def f10(t):
-    crowd = cover(HERE + "/assets/figma/crowd3.png").convert("L").convert("RGBA")
-    c = np.asarray(crowd, np.float32); topf = np.asarray(Image.fromarray(c[:40].astype(np.uint8)).resize((8, 1), Image.BOX).resize((W, 150), Image.BICUBIC), np.float32); c = np.concatenate([topf, c[:-150]], 0)
-    crowd = Image.fromarray(c.astype(np.uint8)); lum = c[..., 0]
-    edge = np.full(W, H, np.int32)
-    for x in range(W):
-        col = np.where(lum[700:, x] < 150)[0]
-        if len(col): edge[x] = 700 + col[0]
-    edge = np.minimum.accumulate(np.minimum.accumulate(edge)) if False else edge
-    edge = np.convolve(np.pad(edge, 6, mode="edge"), np.ones(13) / 13, "valid").astype(int)
-    fg = np.zeros((H, W), np.uint8); ys = np.arange(H)[:, None]; fg[ys >= edge[None, :] + 4] = 255
-    fg = Image.fromarray(fg).filter(ImageFilter.GaussianBlur(2))
-    img = crowd.copy()
-    hx, hy = W // 2, 742
-    yy, xx = np.mgrid[0:H, 0:W]; r = np.sqrt((xx - hx) ** 2 + (yy - hy) ** 2)
-    ga = np.clip(1 - (r - 98) / 36, 0, 1) * 0.92
-    glow = Image.new("RGBA", (W, H), (240, 226, 120, 0)); glow.putalpha(Image.fromarray((ga * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10)))
-    img.alpha_composite(glow)
-    g = cutout(28.0); g = Image.fromarray(np.dstack([np.asarray(g.convert("L"))] * 3 + [np.asarray(g)[..., 3]]))
-    sc = 0.24; g = g.resize((int(W * sc), int(H * sc)), Image.LANCZOS)
-    img.alpha_composite(g, (int(hx - 56 - 540 * sc), int(hy + 22 - 0.36 * H * sc)))
-    front = crowd.copy(); front.putalpha(fg); img.alpha_composite(front)
+    img = cover(HERE + "/assets/figma/crowd_man2.png")
+    a = np.asarray(img, np.float32); lum = a[..., :3].mean(-1, keepdims=True)
+    sat = np.abs(a[..., :3] - lum).max(-1, keepdims=True) > 18      # keep only the yellow glow in colour
+    a[..., :3] = np.where(sat, a[..., :3], lum); img = Image.fromarray(a.clip(0, 255).astype(np.uint8))
     d = ImageDraw.Draw(img); f = font("serif_i", 76)
-    for s_, x in [("You", 230), ("are the", 540), ("owner.", 850)]: text(d, (x, 590), s_, f, (22, 20, 18), "mm")
-    out = film(img, 0.12, 200, (255, 255, 255), 1, 0.4, 10, 17)
+    for s_, x in [("You", 230), ("are the", 540), ("owner.", 850)]: text(d, (x, 470), s_, f, (22, 20, 18), "mm")
+    out = film(img, 0.14, 200, (255, 255, 255), 1, 0.4, 13, 17)
     a = np.asarray(out, np.float32); a[::4, :, :3] *= 0.96
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
