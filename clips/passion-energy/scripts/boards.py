@@ -131,7 +131,7 @@ def switch(on=True):
     else:d.rounded_rectangle([w/2-46,h/2-10,w/2+46,h/2+104],radius=18,fill=(250,246,236),outline=(170,160,140),width=3)
     return s
 # ---------- caption (settled state, same spec as the video)
-G0,G1=(0xF4,0xF5,0xF8),(0xB3,0xC3,0xDA)
+G0,G1=(0xF5,0xF8,0xF0),(0xB7,0xCC,0x91)
 def caption(cv,setup,bold,base=1530,x0=92):
     px=124
     while bold:
