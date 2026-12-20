@@ -74,7 +74,7 @@ The first 0–49 s was rejected. It starts mid-thought ("because I know you're g
 Every edit falls in a measured silence gap or at a word boundary, with 12–15 ms audio fades. I re-transcribed the finished clip to confirm that no edit clips a word.
 
 ## 5. Shot list of the clip (multi-angle)
-Each vertical crop comes from the 16:9 source. Every shot opens at 104.5 % and settles to 100 % over 0.7 s (ease-out cubic), so no shot is static, as the house style asks.
+Each vertical crop comes from the 16:9 source and **tracks the speaker's nose** (see section 7). Every shot opens at 104.5 % and settles to 100 % over 0.7 s (ease-out cubic), so no shot is static, as the house style asks.
 
 | # | clip time | angle | line |
 |---|---|---|---|
@@ -85,7 +85,7 @@ Each vertical crop comes from the 16:9 source. Every shot opens at 104.5 % and s
 | 5 | 17.33–21.13 | Guest · medium | "You can't have that. So you've got to have the right energy, the right vibe…" |
 | 6 | 21.13–23.80 | Guest · close-up | "…there's got to be something that I feel in you." |
 | 7 | 23.80–26.20 | Guest · medium | "Do we have the right energy and the right connection going on here?" |
-| 8 | 26.20–31.30 | **Wide two-shot** (real camera; 16:9 over a blurred fill of itself) | "Sometimes you have that and it doesn't work out, and that's okay as well." |
+| 8 | 26.20–31.30 | **Wide angle** (real camera), cropped vertically on the guest, who is speaking | "Sometimes you have that and it doesn't work out, and that's okay as well." |
 | 9 | 31.30–31.80 | Guest · close-up | (end of "…as well") |
 | 10 | 31.80–33.63 | Guest · medium | "But if you've got the right energy" |
 | 11 | 33.63–34.97 | Guest · close-up (payoff) | "and you're in it." |
@@ -95,3 +95,17 @@ There are 3 real camera angles (host MCU, guest MCU, wide) plus a medium/close-u
 ## 6. Notes
 - The source is a 720p screen recording, so the vertical crops are upscaled (2.7× medium, 3.2× close-up) with Lanczos and a light unsharp mask. Images will be sharper from the original podcast file, if you can get it.
 - The clip has no captions or motion graphics yet. Next is the premium layer: word-by-word setup/hero captions, hero words such as **ENERGY**, **PASSION**, **IN IT**, settle-outs and defocus transitions. It follows the approve-the-storyboard-first workflow.
+
+## 7. Nose tracking
+1. **Find the face.** YuNet (OpenCV) finds every face in every source frame (frames 1484–2959). Picking the target: host and guest shots take the largest face; the wide shot takes the right-hand face, which is the guest, who is speaking.
+2. **Find the nose tip.** MediaPipe Face Landmarker reads the nose tip (landmark 1) from a crop around that face. This holds up on three-quarter turns, which the host does constantly.
+3. **Smooth.** A Gaussian with σ = 3 frames (0.1 s) runs within each shot, never across a cut. It removes detector jitter and keeps the head locked.
+4. **Crop.** Each frame is cropped with sub-pixel accuracy (warpAffine with Lanczos), so the nose sits at the horizontal centre.
+   - Close-ups also track vertically: the nose sits at 40 % of the height.
+   - Medium shots use the full source height.
+   - The 104.5 % → 100 % settle-out runs on top.
+5. **Verify.** The landmarker was run again on every output frame. The nose is a median **4 px** from centre (p90 17 px, of 1080), and the crop never hit the frame edge.
+
+Note: when a speaker turns three-quarters, the nose tip sits near the edge of the face. So with the nose centred, the head can look slightly off-centre. That's expected.
+
+Files: `nose.py` (detection) → `nose_mp.py` (nose landmark) → `nose_track.json` → `track_render.py` (render). The audio is the same edit as in section 4.
