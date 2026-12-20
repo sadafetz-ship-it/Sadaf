@@ -46,6 +46,13 @@ def person_alpha(img):
     a = np.clip((1 - bg - 0.35) / 0.3, 0, 1)
     return Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))
 
+def _seg_any(img):
+    """person matte for any RGB image (used on AI-generated portraits, not on the footage)"""
+    import mediapipe as mp
+    r = _seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.asarray(img.convert("RGB")).copy()))
+    bg = np.squeeze(r.confidence_masks[0].numpy_view())
+    return Image.fromarray((np.clip((1 - bg - 0.35) / 0.3, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
+
 def grain(img, amt=10, seed=0):
     n = np.random.default_rng(seed).normal(0, amt, (H, W, 1))
     a = np.asarray(img.convert("RGB"), np.float32) + n
@@ -185,10 +192,28 @@ def f01(t):
 def f02(t): return with_captions(raw(t), t)
 
 @frame("F03", 7.43, 12.10, "AI PHOTO · speaker in the sky", "user ref: man with laptop in the clouds, 'who might have / very tiny audiences'",
-       "The main premise is we build outbound sales systems", "Figma AI picture in the ref's pose and spot: the guest-lookalike sits right of centre on a sofa in the clouds, typing, looking down at the laptop; soft clouds in front; grainy dreamy film look. Caption sits in the sky above his head (ref text spot), centred. Clouds drift slowly.", 11.0)
+       "The main premise is we build outbound sales systems", "Matches the ref: a real-photo man (Figma AI) on a black sofa with a laptop, typing and looking down, sits right of centre in a blue sky; soft blurred clouds in front hide the sofa and legs; grainy dreamy film look. Caption sits in the sky above his head (ref text spot), centred. Clouds drift slowly.", 11.0)
 def f03(t):
-    img = cover(HERE + "/assets/figma/sky_man.png")
-    return caption_at(film(img, 0.2, 205, (255, 255, 255), 1, 0.22, 12, 3), t, 600, gap=14)
+    sky = cover(HERE + "/assets/figma/sky.png").filter(ImageFilter.GaussianBlur(5))
+    sa = np.asarray(sky, np.float32); sa[..., :3] = sa[..., :3] * np.array([0.82, 0.97, 1.0]) + np.array([0, 10, 8]); sky = Image.fromarray(sa.clip(0, 255).astype(np.uint8))
+    man = Image.open(HERE + "/assets/figma/man_laptop.png").convert("RGB")      # Figma AI photo, matte made with GrabCut
+    m = man.convert("RGBA"); m.putalpha(Image.open(HERE + "/assets/figma/man_laptop_mask.png").convert("L").filter(ImageFilter.GaussianBlur(1.6)))
+    ma = np.asarray(m, np.float32); ma[..., :3] = ma[..., :3] * np.array([0.97, 0.99, 1.04]); m = Image.fromarray(ma.clip(0, 255).astype(np.uint8))
+    sc = 1.08; m = m.resize((int(1024 * sc), int(1024 * sc)), Image.LANCZOS)
+    img = sky.copy(); img.alpha_composite(m, (-20, int(840 - 120 * sc)))
+    s_ = np.asarray(sky, np.float32); lum = s_[..., :3].mean(-1)
+    ca = np.clip((lum - 205) / 30, 0, 1); ca[:1600] = 0
+    ca = np.asarray(Image.fromarray((ca * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(16)), np.float32) / 255
+    front = sky.filter(ImageFilter.GaussianBlur(10)); front.putalpha(Image.fromarray((ca * 255).astype(np.uint8))); img.alpha_composite(front)
+    puff = Image.new("L", (W, H), 0); dp = ImageDraw.Draw(puff)
+    for cx, cy, r in [(40, 1640, 300), (260, 1840, 320), (900, 1700, 260), (1080, 1560, 220), (560, 1960, 380), (980, 1900, 300)]:
+        dp.ellipse((cx - r, cy - r * 0.62, cx + r, cy + r * 0.62), fill=250)
+    puff = puff.filter(ImageFilter.GaussianBlur(70))
+    white = Image.new("RGBA", (W, H), (244, 247, 252, 0)); white.putalpha(puff); img.alpha_composite(white)
+    shade = Image.new("L", (W, H), 0); ImageDraw.Draw(shade).ellipse((780, 1560, 1180, 1860), fill=110)
+    sh = Image.new("RGBA", (W, H), (120, 130, 145, 0)); sh.putalpha(shade.filter(ImageFilter.GaussianBlur(60))); img.alpha_composite(sh)
+    out = film(img.filter(ImageFilter.GaussianBlur(0.6)), 0.22, 205, (255, 255, 255), 1, 0.22, 14, 3)
+    return caption_at(out, t, 600, gap=14)
 
 @frame("F04", 12.10, 13.90, "TALKING HEAD", "plain head + caption",
        "and implement them in your companies", "Guest medium, tracked.", 13.5)
@@ -282,16 +307,32 @@ def f09(t):
     return caption_at(grain(img, 3, 9), t, 560, INK, gap=22)
 
 @frame("F10", 30.40, 33.17, "AI PHOTO · one man behind the crowd", "user ref: 'Don't copy the noise' crowd + yellow glow",
-       "whereas at the end of that process, you are the owner.", "Figma AI picture in the ref's layout: black-and-white crowd from behind, the guest-lookalike at the back centre facing camera with a calm, serious look, a soft yellow glow behind his head (rises from the bottom in the edit); caption above in serif italic ink, spread like 'Don't  copy the  noise'.", 32.95)
+       "whereas at the end of that process, you are the owner.", "Matches the ref: high-key black-and-white photo crowd from behind, large dark backlit figures on a glowing white backdrop (Figma AI), one man in a suit and tie at the back centre facing camera with a calm, serious look (Figma AI portrait), a soft pale-yellow disc glowing behind his head; he rises from behind the crowd in the edit. Caption above in serif italic ink, spread like 'Don't  copy the  noise'. Faded film, grain, faint scan lines.", 32.95)
 def f10(t):
-    img = cover(HERE + "/assets/figma/crowd_man2.png")
-    a = np.asarray(img, np.float32); lum = a[..., :3].mean(-1, keepdims=True)
-    sat = np.abs(a[..., :3] - lum).max(-1, keepdims=True) > 18      # keep only the yellow glow in colour
-    a[..., :3] = np.where(sat, a[..., :3], lum); img = Image.fromarray(a.clip(0, 255).astype(np.uint8))
-    d = ImageDraw.Draw(img); f = font("serif_i", 76)
-    for s_, x in [("You", 230), ("are the", 540), ("owner.", 850)]: text(d, (x, 470), s_, f, (22, 20, 18), "mm")
-    out = film(img, 0.14, 200, (255, 255, 255), 1, 0.4, 13, 17)
-    a = np.asarray(out, np.float32); a[::4, :, :3] *= 0.96
+    crowd = cover(HERE + "/assets/figma/crowd4.png").convert("L"); c = np.asarray(crowd, np.float32)
+    edge = np.full(W, H, np.int32)
+    for x in range(W):
+        col = np.where(c[780:, x] < 150)[0]
+        if len(col): edge[x] = 780 + col[0]
+    edge = np.convolve(np.pad(edge, 6, mode="edge"), np.ones(13) / 13, "valid").astype(int)
+    fg = np.zeros((H, W), np.uint8); fg[np.arange(H)[:, None] >= edge[None, :] + 3] = 255
+    fg = Image.fromarray(fg).filter(ImageFilter.GaussianBlur(2))
+    base = Image.fromarray(np.dstack([c] * 3).astype(np.uint8)).convert("RGBA")
+    img = base.copy(); hx, hy = W // 2, 772
+    yy, xx = np.mgrid[0:H, 0:W]; r = np.sqrt((xx - hx) ** 2 + (yy - hy) ** 2)
+    ga = np.clip(1 - (r - 118) / 26, 0, 1) * 0.85
+    glow = Image.new("RGBA", (W, H), (240, 228, 128, 0)); glow.putalpha(Image.fromarray((ga * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(8)))
+    img.alpha_composite(glow)
+    man = Image.open(HERE + "/assets/figma/man_suit.png").convert("RGB")
+    person_alpha(Image.new("RGB", (W, H))); al = _seg_any(man)
+    man = man.convert("L").convert("RGBA"); man.putalpha(al)
+    sc = 0.4; man = man.resize((int(1024 * sc), int(1024 * sc)), Image.LANCZOS)
+    img.alpha_composite(man, (int(hx - 512 * sc), int(hy - 222 * sc)))
+    front = base.copy(); front.putalpha(fg); img.alpha_composite(front)
+    d = ImageDraw.Draw(img); f = font("serif_i", 74)
+    for s_, x in [("You", 250), ("are the", 540), ("owner.", 830)]: text(d, (x, 612), s_, f, (24, 22, 20), "mm")
+    out = film(img, 0.28, 170, (255, 252, 245), 2, 0.28, 5, 17)
+    a = np.asarray(out, np.float32); a[..., :3] *= np.array([1.0, 0.99, 0.965]); a[::4, :, :3] *= 0.975
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 @frame("F11", 33.17, 37.67, "LIST · three equal cards over blur", "user ref: '01 learn something / 02 read a book / 03 build a habit' cards",
