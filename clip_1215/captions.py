@@ -98,14 +98,14 @@ for i, r in enumerate(layout):
 scrim = np.zeros((H, W, 1), np.float32)
 ys = np.arange(H)[:, None, None]; scrim[:] = (np.clip((ys - 1180) / (1920 - 1180), 0, 1) ** 1.4) * 0.55
 
-def overlay(t):
+def overlay(t, only=None):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for (st, end), row in zip(win, layout):
         if not (st <= t < end + 3 * F): continue
         fade = 1 - clamp((t - end) / (3 * F)) if t >= end else 1.0
         for w in row:
             ws = w["t"] - 6 * F
-            if t < ws: continue
+            if t < ws or (only and w["kind"] != only): continue
             hero = w["kind"] == "hero"; frames = 18 if hero else 14
             p = e_out((t - ws) / (frames * F)); q = clamp((t - ws) / ((10 if hero else 8) * F)); bo = back_out(q)
             sc = (0.62 + 0.38 * bo) if hero else (0.88 + 0.12 * bo)

@@ -8,7 +8,7 @@
    "kind": "HOOK \u00b7 type behind speaker",
    "ref": "'2008' behind the keynote speaker",
    "line": "What makes Iconic Sales special?",
-   "design": "Interviewer wide. ICONIC / SALES in Anton, accent red, sits BEHIND her (person cut-out); slams in on 'iconic'.",
+   "design": "Interviewer wide. Background dims + softens so ICONIC (full width, above her head) and SALES (right of her face) read clearly in accent red; she stays bright in front of the type.",
    "still_t": 2.9
   },
   {
@@ -25,10 +25,10 @@
    "id": "F03",
    "t0": 7.43,
    "t1": 12.1,
-   "kind": "PROP \u00b7 retro computer",
-   "ref": "'$60M' on the beige computer, green halftone backdrop",
+   "kind": "COMPOSITE \u00b7 speaker in the sky",
+   "ref": "user ref: man with laptop in the clouds, 'who might have / very tiny audiences'",
    "line": "The main premise is we build outbound sales systems",
-   "design": "Beige computer on green seamless; the screen types OUTBOUND / SALES SYSTEMS inside a selection box with handles + cursor; star badge spins in.",
+   "design": "Guest cut out and placed in a blue sky; a soft cloud bank in front hides his lower body; the caption moves up into the sky above his head (ref text spot), centred, same fonts + gradient. Clouds drift slowly.",
    "still_t": 11.0
   },
   {
@@ -45,10 +45,10 @@
    "id": "F05",
    "t0": 13.9,
    "t1": 15.3,
-   "kind": "UI \u00b7 spotlight app tile",
-   "ref": "red spotlight + 'TIKTOK SHOP' app tile",
+   "kind": "PROP \u00b7 3D object + highlighted word",
+   "ref": "user ref: 'all of our / BRAINS' with the 3D brain",
    "line": "with the power of AI",
-   "design": "Red spotlight cone from the top, black rounded app tile 'AI' drops in with overshoot; label 'SALES ENGINE' under it.",
+   "design": "Warm brown board; 'with the power of' thin cream line, then AI pops in a cream tag (bold serif italic, like BRAINS); the brain-shaped AI chip (Figma AI render) drops in below with a soft shadow + slow float.",
    "still_t": 14.95
   },
   {
@@ -58,7 +58,7 @@
    "kind": "UI \u00b7 Win95 dialog over footage",
    "ref": "'WHEN YOU WERE LIKE 18' system dialog",
    "line": "where instead of continuously paying for agency fees",
-   "design": "Guest stays on screen; a Win95 dialog 'agency_fees.exe' pops at chest height (UI pop 0\u2192110\u2192100 %) with 'PAY AGAIN?' and a greyed [Cancel].",
+   "design": "Guest stays on screen; a Win95 dialog 'agency_fees.exe' pops BELOW his face, at chest height (UI pop 0\u2192110\u2192100 %), with 'PAY AGAIN?' and a greyed [Cancel]; clear of the captions.",
    "still_t": 19.95
   },
   {
@@ -86,29 +86,29 @@
    "t0": 25.77,
    "t1": 30.4,
    "kind": "DATA \u00b7 bar chart",
-   "ref": "'If you had 200 followers' yellow bars on white",
+   "ref": "user ref: 'If you had 200 followers' bars on off-white",
    "line": "You build a system, you put in $1, and you get $3, $5, $10 out,",
-   "design": "Light board, ink panel holds the captions. $1 grey bar, then $3 / $5 / $10 bars grow on each spoken number (6\u201340 f draw-on), chips pop on top.",
+   "design": "Off-white board like the ref: faint ring top-left, the caption sits where 'If you had 200 followers' is (centred, ink). Four tall track bars bleed off the bottom; glowing accent fills grow on each spoken number, amount tags ride the top of each bar.",
    "still_t": 29.9
   },
   {
    "id": "F10",
    "t0": 30.4,
    "t1": 33.17,
-   "kind": "HEAD-HERO \u00b7 red type board + cut-out",
-   "ref": "red '2008' board + speaker cut-out",
+   "kind": "COMPOSITE \u00b7 one man behind the crowd",
+   "ref": "user ref: 'Don't copy the noise' crowd + yellow glow",
    "line": "whereas at the end of that process, you are the owner.",
-   "design": "Hard cut to an accent-red board: 'at the end, you are the' (serif italic) and OWNER. (Anton, cream) slam in; the guest, cut out and desaturated, rises from the bottom edge.",
+   "design": "Black-and-white photo crowd from behind (Figma AI); the guest rises from the bottom behind the crowd, a soft yellow spotlight disc fades up behind his head; the caption sits above (serif italic, ink, spread across like 'Don't  copy the  noise').",
    "still_t": 32.95
   },
   {
    "id": "F11",
    "t0": 33.17,
    "t1": 37.67,
-   "kind": "LIST \u00b7 sticky notes",
-   "ref": "'Attention / connection / Trust' notes under the monitor",
+   "kind": "LIST \u00b7 three equal cards over blur",
+   "ref": "user ref: '01 learn something / 02 read a book / 03 build a habit' cards",
    "line": "You own the playbook. You own the copy. You own the lists.",
-   "design": "Footage dims and blurs to a desk; three sticky notes slap on, one per spoken noun (top edge 7 f, flap 8 f), each with a small 'OWNED' stamp.",
+   "design": "Footage blurs + darkens behind; three equal dark glass cards (01 / 02 / 03) land one per spoken noun, each with a small icon (book, page + pen, checklist) and the word Playbook / Copy / List in light italic.",
    "still_t": 37.5
   },
   {
@@ -116,19 +116,19 @@
    "t0": 37.67,
    "t1": 42.5,
    "kind": "TYPE-CARD \u00b7 kinetic rows",
-   "ref": "'< here's what nobody says >' repeated rows",
+   "ref": "user ref: '< here's what nobody says >' blurred rows + glowing underline",
    "line": "You own everything that relates to that process,",
-   "design": "Black field; rows of EVERYTHING drift left/right with motion blur; the centre line '< you own everything >' sits sharp with an accent scribble that draws on.",
+   "design": "Exactly the ref layout: black field, big defocused grey EVERYTHING rows drift (3 top, 3 bottom), the line '< you own everything >' sits sharp in the centre; a glowing accent-red double scribble draws on under 'everything' only. No lower-third caption on this card.",
    "still_t": 39.6
   },
   {
    "id": "F13",
    "t0": 42.5,
    "t1": 45.62,
-   "kind": "PHOTO \u00b7 torn paper on texture",
-   "ref": "'NVIDIA' torn photo + red dashed slash on wood",
+   "kind": "PHOTO \u00b7 busy at the computer",
+   "ref": "user ref: 'YOU NEED TO BE PREPARED' CRT + sticky notes",
    "line": "and then you can decide whether to hire somebody",
-   "design": "Warm textured board; the guest as a torn-paper photo (bottom left) slides up; HIRE in Archivo Black with a red dashed slash that strikes 'too early' small text, then '?' pops.",
+   "design": "Figma AI photo: a busy man from behind at a beige CRT, phone to his ear, typing. The screen glows with 'DECIDE WHEN TO / HIRE.' (chunky, cream, RGB fringe + accent swoosh); the sticky notes get handwritten Playbook / Copy / Lists / System. Warm film grade, halation, vignette.",
    "still_t": 45.3
   },
   {
