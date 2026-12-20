@@ -74,6 +74,7 @@ Use the recipes in `references/animation_library.md`. The non-negotiables:
 - **Setup words** appear on their spoken onset: opacity 30 → 100 % and grey → white over 3 f.
 - **Hero words** start their entrance about **4 f early** (blur 20 → 0 px, scale 105 → 100 %, 6 f ease-out), so they are readable *on* the spoken onset. Across 1,081 matched words the measured median lead is 0.00 s for setup words and +0.02 s for heroes.
 - **Phrase length.** Keep 2–4 words on screen. The phrase is replaced, never stacked, and clears at the clause end.
+- **Caption gradient follows the accent.** A light per-word gradient on caption words runs from near-white to a **light tint of this video's accent** (accent mixed ~55 % into white, e.g. amber #E39A45 → #FAF6F0 → #F0C799). Never reuse a reference's tint (the pale blue of a blue-accent reference) on a video with another accent: the user rejected that mismatch (Dec 2026).
 - **Sound on every word: a sharp keyboard click** (the user's chosen caption sound, Dec 2026). Each word gets one short key click (~40 ms: switch click, plastic ping, bottom-out tap) that lands 1 f after the word starts its pop-in. Hero/bold words get a lower, heavier click, like a spacebar. Level: about −9 dB setup, −7 dB hero, under a voice at −14 LUFS, so it is clearly heard but never covers the words. Don't use faint ticks, soft blips or `pop_ui` for per-word caption sound: the user rejected them as unclear ("I want it to sound like tak tak", then "sharper, like a keyboard click"). Build and mix it with `scripts/key_click.py` (step 5).
 
 **Shots**
